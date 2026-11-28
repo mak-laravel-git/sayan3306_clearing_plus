@@ -102,4 +102,42 @@ export async function authedRequest<T>(
   );
 }
 
+/**
+ * Fetches a file the API hands out through a signed link. The link is the
+ * relative URL the API gave (`/api/v1/...`); the signed-in person's token goes
+ * with it, and the API checks both again.
+ */
+export async function authedDownload(
+  signedPath: string,
+): Promise<{ data: ArrayBuffer; contentType: string; disposition: string | null }> {
+  const session = await getSession();
+  if (!session?.accessToken) {
+    endSession("throw");
+  }
+
+  const url = signedPath.replace(/^\/api\/v1/, "");
+
+  let response;
+  try {
+    response = await laravelHttp.get(url, {
+      responseType: "arraybuffer",
+      headers: { Authorization: `Bearer ${session.accessToken}` },
+      timeout: 30_000,
+    });
+  } catch (error) {
+    throw toApiError(error, "Unable to reach the API.");
+  }
+
+  if (response.status === 401) endSession("throw");
+  if (response.status < 200 || response.status >= 300) {
+    throw new ApiError("The file could not be opened.", response.status, null);
+  }
+
+  return {
+    data: response.data as ArrayBuffer,
+    contentType: String(response.headers["content-type"] ?? "application/octet-stream"),
+    disposition: (response.headers["content-disposition"] as string | undefined) ?? null,
+  };
+}
+
 export { ApiError } from "@/lib/auth/api-error";

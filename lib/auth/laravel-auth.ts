@@ -147,3 +147,31 @@ export async function requestResetPassword(input: {
     throw toApiError(error, "Unable to reset password");
   }
 }
+
+/** The invitation a guardian opens from an emailed link: who asks, and for which address. */
+export async function requestGuardianInvitation(token: string): Promise<{
+  player_first_name: string;
+  email: string;
+  expires_at: string;
+  account_exists: boolean;
+}> {
+  try {
+    const response = await laravelHttp.get(`/guardian-invitations/${encodeURIComponent(token)}`);
+    return unwrapOrThrow(response);
+  } catch (error) {
+    throw toApiError(error, "This invitation could not be opened.");
+  }
+}
+
+/** A new guardian accepts: the account is created and its email still has to be verified with a code. */
+export async function requestGuardianAccept(
+  token: string,
+  input: { name: string; password: string; password_confirmation: string; accept_terms: boolean; consent: boolean },
+): Promise<VerificationChallengeResponse> {
+  try {
+    const response = await laravelHttp.post(`/guardian-invitations/${encodeURIComponent(token)}/accept`, input);
+    return unwrapOrThrow<VerificationChallengeResponse>(response);
+  } catch (error) {
+    throw toApiError(error, "Unable to accept the invitation.");
+  }
+}

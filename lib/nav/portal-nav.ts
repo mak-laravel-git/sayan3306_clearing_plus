@@ -4,6 +4,7 @@ import {
   Building2,
   Contact,
   Database,
+  FileCheck2,
   FileSearch,
   Handshake,
   History,
@@ -42,6 +43,7 @@ const account: NavGroup = {
     { title: "Profile", href: "/account/profile", icon: UserRound },
     { title: "Security", href: "/account/security", icon: Shield },
     { title: "Devices", href: "/account/devices", icon: MonitorSmartphone },
+    { title: "Privacy and data", href: "/account/privacy", icon: ShieldCheck },
     { title: "My activity", href: "/account/activity", icon: History },
     { title: "Settings", href: "/account/settings", icon: Settings },
   ],
@@ -63,6 +65,11 @@ const adminGroups: { label: string; items: Item[] }[] = [
           { title: "Club settings", href: "/admin/clubs/settings", icon: Settings2, permission: "clubs.settings.manage" },
         ],
       },
+      { title: "Guardian links", href: "/admin/guardian-links", icon: Users, permission: "guardians.view" },
+      { title: "Employers", href: "/admin/employers", icon: Building2, permission: "employers.verify" },
+      { title: "PPM assignments", href: "/admin/ppm", icon: Handshake, permission: "ppm.assignments.manage" },
+      { title: "Data requests", href: "/admin/data-requests", icon: Database, permission: "data.requests.manage" },
+      { title: "Safeguarding", href: "/admin/safeguarding", icon: Shield, permission: "safeguarding.manage" },
       { title: "Realtime", href: "/admin/realtime", icon: Radio, enabled: modules.realtime, permission: "realtime.diagnose" },
       { title: "Media", href: "/admin/media", icon: Images, enabled: modules.media, permission: "media.manage" },
     ],
@@ -93,7 +100,16 @@ const adminGroups: { label: string; items: Item[] }[] = [
 /** The other dashboards start with their home page; their features arrive with their own steps. */
 const simpleGroups: Record<Exclude<PortalKey, "admin">, { label: string; items: Item[] }[]> = {
   ppm: [{ label: "Workspace", items: [{ title: "Dashboard", href: "/ppm", icon: LayoutDashboard }] }],
-  player: [{ label: "Workspace", items: [{ title: "Dashboard", href: "/player", icon: LayoutDashboard }] }],
+  player: [
+    {
+      label: "Workspace",
+      items: [
+        { title: "Dashboard", href: "/player", icon: LayoutDashboard },
+        { title: "Guardian", href: "/player/guardians", icon: Users },
+        { title: "Private documents", href: "/player/documents", icon: FileCheck2 },
+      ],
+    },
+  ],
   guardian: [{ label: "Workspace", items: [{ title: "Dashboard", href: "/guardian", icon: LayoutDashboard }] }],
   club: [
     {

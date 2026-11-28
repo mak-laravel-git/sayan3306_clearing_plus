@@ -1,0 +1,130 @@
+import "server-only";
+
+import { authedRequest } from "@/lib/auth/api";
+
+/**
+ * Everything a player, a guardian and the platform team do about guardians,
+ * private papers, data requests and safeguarding. No id of a person is ever
+ * taken from the page: the API reads who is asking from the token.
+ */
+
+export type GuardianLinkRow = {
+  id: number;
+  email: string;
+  status: "invited" | "accepted" | "declined" | "expired" | "revoked";
+  invited_at: string;
+  expires_at: string | null;
+  consent_given: boolean;
+};
+
+export type GuardiansOverview = { is_minor: boolean; visible: boolean; guardians: GuardianLinkRow[] };
+
+export const getGuardians = () => authedRequest<GuardiansOverview>("get", "/player/guardians");
+export const inviteGuardian = (email: string) => authedRequest<unknown>("post", "/player/guardians", { email });
+export const resendGuardian = (id: number) => authedRequest<unknown>("post", `/player/guardians/${id}/resend`);
+export const removeGuardian = (id: number) => authedRequest<unknown>("delete", `/player/guardians/${id}`);
+
+export type GuardedPlayer = { id: number; name: string; consent_given: boolean; visible: boolean; linked_at: string };
+
+export const getGuardedPlayers = async () => (await authedRequest<{ players: GuardedPlayer[] }>("get", "/guardian/players")).players;
+export const withdrawConsent = (playerId: number) => authedRequest<unknown>("post", `/guardian/players/${playerId}/consent/withdraw`);
+export const grantConsent = (playerId: number) => authedRequest<unknown>("post", `/guardian/players/${playerId}/consent/grant`);
+
+export type DocumentRow = {
+  id: number;
+  type: "id" | "release_letter";
+  name: string;
+  size: number;
+  status: "pending_scan" | "clean" | "rejected";
+  uploaded_at: string;
+  keep_until: string;
+};
+
+export const getDocuments = async () => (await authedRequest<{ documents: DocumentRow[] }>("get", "/player/documents")).documents;
+export const uploadDocument = (form: FormData) => authedRequest<unknown>("post", "/player/documents", form);
+export const deleteDocument = (id: number) => authedRequest<unknown>("delete", `/player/documents/${id}`);
+export const documentLink = async (id: number) => (await authedRequest<{ url: string }>("post", `/documents/${id}/link`)).url;
+
+export type DataRequestRow = {
+  id: number;
+  type: "export" | "deletion";
+  status: "pending" | "completed" | "cancelled";
+  due_at: string;
+  erased_on: string | null;
+  export_ready: boolean;
+};
+
+export const getDataRequests = async () => (await authedRequest<{ requests: DataRequestRow[] }>("get", "/profile/data-requests")).requests;
+export const createDataRequest = (type: "export" | "deletion", currentPassword: string) =>
+  authedRequest<unknown>("post", "/profile/data-requests", { type, current_password: currentPassword });
+export const cancelDataRequest = (id: number) => authedRequest<null>("delete", `/profile/data-requests/${id}`);
+export const exportLink = async (id: number) => (await authedRequest<{ url: string }>("post", `/profile/data-requests/${id}/link`)).url;
+
+export const reportConcern = (summary: string) => authedRequest<unknown>("post", "/safeguarding-reports", { summary });
+
+export type Meta = { current_page: number; per_page: number; total: number; last_page: number };
+
+export type AdminGuardianLink = {
+  id: number;
+  status: string;
+  player: { id: number; name: string; email: string };
+  guardian_email: string;
+  guardian_verified: boolean;
+  invited_at: string;
+  accepted_at: string | null;
+  expires_at: string;
+};
+
+export const adminGuardianLinks = async (status?: string) =>
+  (await authedRequest<{ links: AdminGuardianLink[] }>("get", `/admin/guardian-links${status ? `?status=${status}` : ""}`)).links;
+
+export type AdminEmployer = {
+  id: number;
+  name: string;
+  company_number: string;
+  country: string;
+  status: "pending" | "verified" | "rejected" | "suspended";
+  reject_reason: string | null;
+  people: { name: string; email: string; is_owner: boolean }[];
+  created_at: string;
+};
+
+export const adminEmployers = async (status?: string) =>
+  (await authedRequest<{ organizations: AdminEmployer[] }>("get", `/admin/employer-organizations${status ? `?status=${status}` : ""}`)).organizations;
+export const decideEmployer = (id: number, action: "verify" | "reject" | "suspend", reason?: string) =>
+  authedRequest<unknown>("post", `/admin/employer-organizations/${id}/${action}`, reason ? { reason } : undefined);
+
+export type AdminDataRequest = {
+  id: number;
+  type: "export" | "deletion";
+  status: string;
+  person: { id: number; name: string; email: string };
+  due_at: string;
+  grace_until: string | null;
+};
+
+export const adminDataRequests = async () => (await authedRequest<{ requests: AdminDataRequest[] }>("get", "/admin/data-requests?status=pending")).requests;
+export const completeExport = (id: number) => authedRequest<unknown>("post", `/admin/data-requests/${id}/complete`);
+
+export type AdminSafeguarding = {
+  id: number;
+  status: "open" | "in_review" | "closed";
+  summary: string;
+  reporter: { id: number; name: string; email: string } | null;
+  subject: { id: number; name: string; email: string } | null;
+  resolution: string | null;
+  created_at: string;
+};
+
+export const adminSafeguarding = async () => (await authedRequest<{ reports: AdminSafeguarding[] }>("get", "/admin/safeguarding-reports")).reports;
+export const updateSafeguarding = (id: number, status: string, resolution?: string) =>
+  authedRequest<unknown>("put", `/admin/safeguarding-reports/${id}`, { status, resolution });
+
+export type PpmAssignmentRow = { id: number; ppm: { id: number; name: string; email: string }; subject_type: "player" | "club"; subject_id: number; created_at: string };
+
+export const adminAssignments = async () => (await authedRequest<{ assignments: PpmAssignmentRow[] }>("get", "/admin/ppm-assignments")).assignments;
+export const addAssignment = (input: { ppm_user_id: number; subject_type: string; subject_id: number }) => authedRequest<unknown>("post", "/admin/ppm-assignments", input);
+export const endAssignment = (id: number) => authedRequest<null>("delete", `/admin/ppm-assignments/${id}`);
+
+export const ppmAssignments = () =>
+  authedRequest<{ players: { id: number; name: string }[]; clubs: { code: string; name: string }[] }>("get", "/ppm/assignments");
