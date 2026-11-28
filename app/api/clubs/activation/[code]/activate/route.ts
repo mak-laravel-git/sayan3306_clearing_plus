@@ -10,8 +10,8 @@ import type { TokenEnvelope } from "@/lib/auth/laravel-auth";
 const schema = z
   .object({
     code: z.string().regex(/^\d{6}$/, "Enter the 6-digit code."),
-    password: z.string().min(8),
-    password_confirmation: z.string().min(8),
+    password: z.string().min(12),
+    password_confirmation: z.string().min(12),
     accept_terms: z.literal(true, { error: "Accept the Club Terms to continue." }),
     terms_version: z.string().min(1).max(32),
   })

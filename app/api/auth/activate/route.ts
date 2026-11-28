@@ -8,8 +8,8 @@ const schema = z
   .object({
     email: z.string().email(),
     code: z.string().regex(/^\d{6}$/, "Enter the 6-digit code."),
-    password: z.string().min(8),
-    password_confirmation: z.string().min(8),
+    password: z.string().min(12),
+    password_confirmation: z.string().min(12),
   })
   .refine((data) => data.password === data.password_confirmation, {
     message: "Passwords do not match.",

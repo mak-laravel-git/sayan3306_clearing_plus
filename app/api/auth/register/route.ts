@@ -10,8 +10,10 @@ const registerSchema = z
   .object({
     name: z.string().min(1),
     email: z.string().email(),
-    password: z.string().min(8),
-    password_confirmation: z.string().min(8),
+    password: z.string().min(12),
+    password_confirmation: z.string().min(12),
+    date_of_birth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    accept_terms: z.literal(true),
   })
   .refine((data) => data.password === data.password_confirmation, {
     message: "Passwords do not match.",

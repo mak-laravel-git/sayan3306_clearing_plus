@@ -8,8 +8,8 @@ const schema = z
   .object({
     token: z.string().min(1),
     email: z.string().email(),
-    password: z.string().min(8),
-    password_confirmation: z.string().min(8),
+    password: z.string().min(12),
+    password_confirmation: z.string().min(12),
   })
   .refine((data) => data.password === data.password_confirmation, {
     message: "Passwords do not match.",

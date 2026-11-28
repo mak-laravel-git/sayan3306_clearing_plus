@@ -71,6 +71,15 @@ function LoginForm() {
     }
   }, [sessionExpired]);
 
+  const passwordChanged = searchParams.get("password_changed") === "1";
+  const passwordToastShown = useRef(false);
+  useEffect(() => {
+    if (passwordChanged && !passwordToastShown.current) {
+      passwordToastShown.current = true;
+      toast.success("Password changed. Sign in again with the new password.");
+    }
+  }, [passwordChanged]);
+
   useEffect(() => {
     void fetch("/api/settings/public")
       .then((response) => (response.ok ? response.json() : null))

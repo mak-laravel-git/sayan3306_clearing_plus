@@ -88,10 +88,14 @@ export async function updatePasswordAction(
         formData.get("password_confirmation") ?? "",
       ),
     });
-    return { ok: true, message: "Password updated successfully." };
   } catch (error) {
     return toResult(error, "Unable to update password.");
   }
+
+  // The API signed this device out with all the others: the person signs in
+  // again with the new password.
+  await deleteSession();
+  redirect("/login?password_changed=1");
 }
 
 export type TwoFactorEnrollment = {

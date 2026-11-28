@@ -69,6 +69,8 @@ export async function requestRegister(input: {
   email: string;
   password: string;
   password_confirmation: string;
+  date_of_birth: string;
+  accept_terms: boolean;
 }): Promise<TokenEnvelope | VerificationChallengeResponse> {
   try {
     const response = await laravelHttp.post("/auth/register", input);

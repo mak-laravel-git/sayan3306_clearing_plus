@@ -39,8 +39,12 @@ const registerSchema = z
       .string()
       .min(1, "Email is required")
       .email("Enter a valid email address"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
+    password: z.string().min(12, "Password must be at least 12 characters"),
     password_confirmation: z.string().min(1, "Please confirm your password"),
+    date_of_birth: z.string().min(1, "Enter your date of birth"),
+    accept_terms: z.boolean().refine((value) => value, {
+      message: "You need to agree to the terms and privacy notice.",
+    }),
   })
   .refine((data) => data.password === data.password_confirmation, {
     message: "Passwords do not match.",
@@ -68,6 +72,8 @@ export default function RegisterPage() {
       email: "",
       password: "",
       password_confirmation: "",
+      date_of_birth: "",
+      accept_terms: false,
     },
   });
 
@@ -157,6 +163,41 @@ export default function RegisterPage() {
                   <FormControl>
                     <PasswordInput autoComplete="new-password" {...field} />
                   </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="date_of_birth"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Date of birth</FormLabel>
+                  <FormControl>
+                    <Input type="date" autoComplete="bday" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="accept_terms"
+              render={({ field }) => (
+                <FormItem>
+                  <label className="flex items-start gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      className="mt-1"
+                      checked={field.value}
+                      onChange={(event) => field.onChange(event.target.checked)}
+                    />
+                    <span>
+                      I agree to the terms and the privacy notice.
+                    </span>
+                  </label>
                   <FormMessage />
                 </FormItem>
               )}

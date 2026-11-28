@@ -31,7 +31,7 @@ import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client";
 
 const schema = z
   .object({
-    password: z.string().min(8, "Password must be at least 8 characters"),
+    password: z.string().min(12, "Password must be at least 12 characters"),
     password_confirmation: z.string().min(1, "Please confirm your password"),
   })
   .refine((data) => data.password === data.password_confirmation, {
