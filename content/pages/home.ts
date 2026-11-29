@@ -136,9 +136,10 @@ export const homePage = {
     {
       eyebrow: "For players",
       title: "Released isn’t the end. It’s a reset.",
-      image: "/marketing/audience-players-v2.jpg",
+      image: "/marketing/audience-01-players.jpg",
       number: "01",
       label: "For players",
+      badge: "br" as const,
       points: [
         "A professional football profile built around your academy career",
         "Highlight videos moderated and approved before clubs see them",
@@ -151,9 +152,10 @@ export const homePage = {
     {
       eyebrow: "For parents & guardians",
       title: "Peace of mind at every step.",
-      image: "/marketing/audience-parents-v2.jpg",
+      image: "/marketing/audience-02-parents.jpg",
       number: "02",
       label: "For parents & guardians",
+      badge: "bl" as const,
       reverse: true,
       points: [
         "Guardian consent required for players aged 16–17",
@@ -166,9 +168,10 @@ export const homePage = {
     {
       eyebrow: "For football clubs",
       title: "Recruit verified talent with confidence.",
-      image: "/marketing/audience-clubs-v2.jpg",
+      image: "/marketing/audience-03-clubs.jpg",
       number: "03",
       label: "For football clubs",
+      badge: "br" as const,
       points: [
         "Search verified, academy-trained players by position, age, foot and availability",
         "Shortlist players and submit Claims in minutes",
