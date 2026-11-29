@@ -195,20 +195,12 @@
   }
 
   /*
-   * One scrollbar for the whole app: marketing pages, the admin shell and every
-   * inner scroll area. The colors follow the theme, so the track never turns
-   * into a light strip on the dark admin and there are no arrow buttons.
+   * App-wide scrollbar (marketing, admin, inner panes). Light brand only:
+   * transparent track, navy thumb, primary hover — no arrow buttons.
    */
   :root {
-    --scrollbar-thumb: color-mix(in srgb, var(--cp-navy) 34%, transparent);
-    --scrollbar-thumb-hover: color-mix(in srgb, var(--cp-navy) 60%, transparent);
-  }
-
-
-  /* The marketing pages are always light, even when the app theme is dark. */
-  .cp-marketing {
-    --scrollbar-thumb: color-mix(in srgb, var(--cp-navy) 34%, transparent);
-    --scrollbar-thumb-hover: color-mix(in srgb, var(--cp-navy) 60%, transparent);
+    --scrollbar-thumb: color-mix(in srgb, var(--cp-navy) 45%, transparent);
+    --scrollbar-thumb-hover: color-mix(in srgb, var(--cp-primary) 78%, transparent);
   }
 
   /* Firefox and current Chromium */
@@ -904,16 +896,15 @@ html[data-navigation-progress-active] .route-fallback__track {
   }
 
   .cp-shell-header {
-    @apply sticky top-0 z-40 border-b border-cp-navy/8 bg-white/90 backdrop-blur-md;
-    box-shadow: 0 1px 0 rgba(11, 38, 70, 0.04);
+    @apply sticky top-0 z-40 border-b border-cp-navy/10 bg-white;
   }
 
   .cp-shell-bar {
-    @apply mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6 md:py-3.5;
+    @apply mx-auto flex w-full max-w-7xl items-center px-4 py-3.5 md:px-6 md:py-4;
   }
 
   .cp-nav-link {
-    @apply inline-flex min-h-10 items-center rounded-md px-2 text-sm font-medium text-cp-navy/80 outline-none transition-colors hover:text-cp-primary focus-visible:ring-2 focus-visible:ring-cp-primary/40;
+    @apply inline-flex h-9 items-center whitespace-nowrap rounded-md px-2.5 text-[0.8125rem] font-medium tracking-tight text-cp-navy outline-none transition-colors hover:text-cp-primary focus-visible:ring-2 focus-visible:ring-cp-primary/40;
   }
 
   .cp-nav-link[data-active="true"] {
