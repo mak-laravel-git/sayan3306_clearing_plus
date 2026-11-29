@@ -3,7 +3,6 @@ import "server-only";
 import { authedRequest } from "@/lib/auth/api";
 import type {
   PaginationMeta,
-  ThemePreference,
   User,
   UserDevice,
 } from "@/types/auth";
@@ -27,7 +26,6 @@ export function updatePassword(input: {
 export function updatePreferences(input: {
   email_notifications?: boolean;
   push_notifications?: boolean;
-  theme?: ThemePreference;
   timezone?: string | null;
 }) {
   return authedRequest<{ user: User }>("put", "/profile/preferences", input);

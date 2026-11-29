@@ -21,7 +21,7 @@ export default async function SettingsPage() {
       <AccountPageHeader
         active="settings"
         title="Settings"
-        description="Theme and notification preferences for your account."
+        description="Notification and time zone preferences for your account."
       />
       <AccountSection
         title="Preferences"

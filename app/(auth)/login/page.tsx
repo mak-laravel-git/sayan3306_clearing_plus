@@ -33,7 +33,6 @@ import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client";
 import { safeNextFor } from "@/lib/auth/portals";
 import { safeRedirectPath } from "@/lib/auth/redirect";
 import { SESSION_EXPIRED_REASON } from "@/lib/auth/session-expired";
-import { syncStoredThemeToAccount } from "@/lib/theme/persist-theme";
 import type { User } from "@/types/auth";
 
 const loginSchema = z.object({
@@ -115,7 +114,6 @@ function LoginForm() {
     }
 
     if ("user" in result.data) {
-      await syncStoredThemeToAccount(result.data.user.theme);
       toast.success("Signed in");
       router.push(safeNextFor(result.data.user, requestedNext) as Route);
       router.refresh();

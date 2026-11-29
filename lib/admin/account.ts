@@ -34,6 +34,6 @@ export const accountTabs: {
     id: "settings",
     href: "/account/settings",
     title: "Settings",
-    description: "Theme and notification preferences.",
+    description: "Notification and time zone preferences.",
   },
 ];

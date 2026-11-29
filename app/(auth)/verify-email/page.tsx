@@ -12,7 +12,6 @@ import { Input } from "@/components/ui/input";
 import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client";
 import { safeNextFor } from "@/lib/auth/portals";
 import { safeRedirectPath } from "@/lib/auth/redirect";
-import { syncStoredThemeToAccount } from "@/lib/theme/persist-theme";
 import type { User } from "@/types/auth";
 
 const RESEND_SECONDS = 60;
@@ -74,7 +73,6 @@ export default function VerifyEmailPage() {
     const next = safeNextFor(result.data.user, safeRedirectPath(sessionStorage.getItem("challenge_next"), "/")) as Route;
     sessionStorage.removeItem("challenge_next");
 
-    await syncStoredThemeToAccount(result.data.user.theme);
     toast.success("Email verified");
     router.push(next);
     router.refresh();

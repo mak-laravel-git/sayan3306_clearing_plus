@@ -5,7 +5,6 @@ import { TransitionLink as Link } from "@/components/transitions/transition-link
 
 import { NavMain } from "@/components/nav/nav-main";
 import { NavUser } from "@/components/nav/nav-user";
-import { ThemeSwitch } from "@/components/nav/theme-switch";
 import { useCloseSidebar } from "@/components/nav/use-close-sidebar";
 import {
   Sidebar,
@@ -64,7 +63,6 @@ export function AppSidebar({
 
       <SidebarFooter>
         {promo}
-        <ThemeSwitch />
         <NavUser user={user} groups={menu} />
       </SidebarFooter>
       <SidebarRail />

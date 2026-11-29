@@ -16,8 +16,6 @@ export type UserRole =
 /** The dashboard a role works in; it is also the URL prefix. */
 export type PortalKey = "admin" | "ppm" | "player" | "guardian" | "club" | "employer";
 
-export type ThemePreference = "light" | "dark" | "system";
-
 /** The club a club person works for. Always the one of their own membership. */
 export type ClubSummary = {
   code: string;
@@ -51,7 +49,6 @@ export type User = {
   two_factor_enabled: boolean;
   email_notifications?: boolean;
   push_notifications?: boolean;
-  theme?: ThemePreference;
   timezone?: string | null;
 };
 

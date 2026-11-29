@@ -21,7 +21,6 @@ import {
   deleteSession,
 } from "@/lib/auth/auth-cookies";
 import { revokeLaravelToken } from "@/lib/auth/api";
-import type { ThemePreference } from "@/types/auth";
 
 export type { ActionResult };
 
@@ -61,7 +60,6 @@ export async function updateProfileAction(
 export async function updatePreferencesAction(input: {
   email_notifications?: boolean;
   push_notifications?: boolean;
-  theme?: ThemePreference;
   timezone?: string | null;
 }): Promise<ActionResult> {
   try {

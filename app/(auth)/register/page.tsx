@@ -29,7 +29,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client";
 import { homeFor } from "@/lib/auth/portals";
-import { syncStoredThemeToAccount } from "@/lib/theme/persist-theme";
 import type { User } from "@/types/auth";
 
 const registerSchema = z
@@ -96,7 +95,6 @@ export default function RegisterPage() {
       return;
     }
 
-    await syncStoredThemeToAccount(result.data.user.theme);
     toast.success("Account created");
     router.push(homeFor(result.data.user));
     router.refresh();

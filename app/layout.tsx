@@ -3,7 +3,6 @@ import { Inter, Manrope } from "next/font/google";
 import { AnimationProvider } from "@/components/animations/providers/animation-provider";
 import { AppToaster } from "@/components/app-toaster";
 import { SectionErrorBoundary } from "@/components/site/section-error-boundary";
-import { ThemeProvider } from "@/components/theme-provider";
 import { TransitionProvider } from "@/components/transitions/transition-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { fetchBrandIcons } from "@/lib/brand/icons";
@@ -61,26 +60,20 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={home.identity.locale.replace("_", "-") || "en"}
       suppressHydrationWarning
+      style={{ colorScheme: "light" }}
       className={`${inter.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="flex min-h-svh flex-col">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <AnimationProvider>
-            <TransitionProvider>
-              <TooltipProvider>
-                <div className="flex min-h-svh flex-1 flex-col">
-                  <SectionErrorBoundary>{children}</SectionErrorBoundary>
-                </div>
-                <AppToaster />
-              </TooltipProvider>
-            </TransitionProvider>
-          </AnimationProvider>
-        </ThemeProvider>
+        <AnimationProvider>
+          <TransitionProvider>
+            <TooltipProvider>
+              <div className="flex min-h-svh flex-1 flex-col">
+                <SectionErrorBoundary>{children}</SectionErrorBoundary>
+              </div>
+              <AppToaster />
+            </TooltipProvider>
+          </TransitionProvider>
+        </AnimationProvider>
       </body>
     </html>
   );

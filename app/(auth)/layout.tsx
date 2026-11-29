@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 import { KeyRound, ShieldCheck } from "lucide-react";
 
-import { ModeToggle } from "@/components/mode-toggle";
 import { fetchSiteIdentity } from "@/lib/seo/public";
 
 export const metadata: Metadata = {
@@ -34,10 +33,6 @@ export default async function AuthLayout({
 
   return (
     <div className="relative grid min-h-svh bg-muted/40 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-      <div className="absolute top-4 right-4 z-10">
-        <ModeToggle />
-      </div>
-
       <aside className="hidden flex-col justify-between border-r border-border/70 bg-card/50 px-10 py-12 lg:flex">
         <div>
           <Link href="/" className="text-sm font-semibold tracking-tight">
