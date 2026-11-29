@@ -211,7 +211,7 @@ export const homePage = {
     chat: {
       name: "Sarah Okafor",
       role: "Player Placement Manager",
-      claim: "Claim CLM-2051 — Ashford Rovers FC",
+      claim: "Claim CLM-2051 · Ashford Rovers FC",
       messages: [
         {
           from: "ppm" as const,
