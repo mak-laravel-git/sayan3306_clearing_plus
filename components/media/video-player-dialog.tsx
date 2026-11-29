@@ -14,6 +14,7 @@ type VideoPlayerDialogProps = {
   onOpenChange: (open: boolean) => void
   src: string
   type?: string
+  poster?: string
   title?: string
 }
 
@@ -22,18 +23,19 @@ export function VideoPlayerDialog({
   onOpenChange,
   src,
   type = "video/mp4",
+  poster,
   title = "Video preview",
 }: VideoPlayerDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] overflow-hidden p-0 sm:max-w-4xl">
+      <DialogContent className="w-[calc(100%-2rem)] overflow-hidden border-border/60 bg-black p-0 sm:max-w-4xl">
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>Video.js player preview</DialogDescription>
         </DialogHeader>
         {open ? (
           <div className="aspect-video w-full bg-black">
-            <VideoPlayer src={src} type={type} autoplay fluid />
+            <VideoPlayer src={src} type={type} poster={poster} autoplay fluid />
           </div>
         ) : null}
       </DialogContent>
