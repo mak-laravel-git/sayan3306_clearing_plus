@@ -17,7 +17,7 @@ export const site = {
   role: "Football recruitment clearing for released academy players" as string | undefined,
   tagline: "Global Youth Talent, Verified",
   summary:
-    "A welfare-first football recruitment platform helping released academy players aged 16+ find their next chapter — with verified clubs, guardian safeguards, and a human placement manager on every claim." as
+    "The football recruitment platform connecting released academy players with verified clubs — with professional placement support at every step." as
     | string
     | undefined,
   location: "United Kingdom" as string | undefined,
@@ -48,20 +48,28 @@ export const primaryNav: readonly NavItem[] = [
 
 export const footerPlatformNav: readonly NavItem[] = [
   { href: "/how-it-works", label: "How It Works" },
-  { href: "/players", label: "Players" },
-  { href: "/parents", label: "Parents" },
-  { href: "/clubs", label: "Clubs" },
+  { href: "/players", label: "For Players" },
+  { href: "/parents", label: "For Parents & Guardians" },
+  { href: "/clubs", label: "For Clubs" },
+  { href: "job-plus-external", label: "For Employers" },
 ]
 
 export const footerProgrammesNav: readonly NavItem[] = [
   { href: "/founding-clubs", label: "Founding Clubs" },
-  { href: "/grassroots", label: "Grassroots" },
-  { href: "/about", label: "About" },
+  { href: "/grassroots", label: "Give Back to Grassroots" },
+  { href: "job-plus-external", label: "Job+ Careers" },
+]
+
+export const footerCompanyNav: readonly NavItem[] = [
+  { href: "/about", label: "About Us" },
+  { href: "mailto:hello@clearingplus.maktechlaravel.cloud", label: "Contact" },
+  { href: "/register", label: "Register Interest" },
+  { href: "/login", label: "Log in" },
 ]
 
 export const legalNav: readonly NavItem[] = [
-  { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms of Use" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
 ]
 
 export function jobPlusUrl() {

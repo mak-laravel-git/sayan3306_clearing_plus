@@ -72,7 +72,7 @@ export const homePage = {
       title: "Complete verification",
       description:
         "Identity, eligibility and academy history checks. Players aged 16–17 need guardian consent before going live.",
-      icon: "badgeCheck" as const,
+      icon: "fingerprint" as const,
     },
     {
       step: "03",
@@ -94,25 +94,51 @@ export const homePage = {
     heading: "Every step managed.",
     subheading: "Nothing left to chance.",
     steps: [
-      { label: "Claim Submitted", detail: "01" },
-      { label: "PPM Review", detail: "02" },
-      { label: "Approved / Rejected", detail: "03" },
-      { label: "Player Discussion", detail: "04" },
-      { label: "Trial", detail: "05" },
-      { label: "Placement", detail: "06" },
+      {
+        label: "Claim Submitted",
+        detail: "STEP 1",
+        eyebrow: "Verified club",
+        body: "A verified club submits a Claim for a player, with details of the opportunity — a trial, scholarship or contract offer.",
+      },
+      {
+        label: "PPM Review",
+        detail: "STEP 2",
+        eyebrow: "Player Placement Manager",
+        body: "Your PPM checks the club’s credibility, opportunity details and safeguarding fit before anything reaches you.",
+      },
+      {
+        label: "Approved / Rejected",
+        detail: "STEP 3",
+        eyebrow: "Credibility decision",
+        body: "Claims that pass review are approved and shared with you. Claims that don’t are declined — with a clear reason logged.",
+      },
+      {
+        label: "Player Discussion",
+        detail: "STEP 4",
+        eyebrow: "PPM-managed messaging",
+        body: "Conversations stay inside Clearing+. Clubs never get your private contact details; your PPM mediates every exchange.",
+      },
+      {
+        label: "Trial",
+        detail: "STEP 5",
+        eyebrow: "Trial coordination",
+        body: "Dates, travel guidance and named club contacts are arranged with you — and guardians are kept informed for 16–17s.",
+      },
+      {
+        label: "Placement",
+        detail: "STEP 6",
+        eyebrow: "Signed & supported",
+        body: "When you sign, placement support closes the loop. Fees only apply after a successful placement outcome.",
+      },
     ],
-    card: {
-      eyebrow: "Verified club",
-      title: "Claim Submitted",
-      body: "A verified club submits a Claim for a player, with details of the opportunity — a trial, scholarship or contract offer.",
-    },
   },
   audiences: [
     {
       eyebrow: "For players",
       title: "Released isn’t the end. It’s a reset.",
-      image: "/marketing/audience-players.jpg",
-      tag: "01 For players",
+      image: "/marketing/audience-players-v2.jpg",
+      number: "01",
+      label: "For players",
       points: [
         "A professional football profile built around your academy career",
         "Highlight videos moderated and approved before clubs see them",
@@ -125,8 +151,9 @@ export const homePage = {
     {
       eyebrow: "For parents & guardians",
       title: "Peace of mind at every step.",
-      image: "/marketing/audience-parents.jpg",
-      tag: "02 For parents & guardians",
+      image: "/marketing/audience-parents-v2.jpg",
+      number: "02",
+      label: "For parents & guardians",
       reverse: true,
       points: [
         "Guardian consent required for players aged 16–17",
@@ -139,8 +166,9 @@ export const homePage = {
     {
       eyebrow: "For football clubs",
       title: "Recruit verified talent with confidence.",
-      image: "/marketing/audience-clubs.jpg",
-      tag: "03 For football clubs",
+      image: "/marketing/audience-clubs-v2.jpg",
+      number: "03",
+      label: "For football clubs",
       points: [
         "Search verified, academy-trained players by position, age, foot and availability",
         "Shortlist players and submit Claims in minutes",
@@ -154,7 +182,7 @@ export const homePage = {
   humanMiddle: {
     eyebrow: "Player Placement Manager support",
     heading: "Every Claim has a human in the middle.",
-    lead: "Your PPM reviews every Claim for credibility, mediates messaging, and stays with you through trials and placement decisions.",
+    lead: "Your PPM reviews every Claim, manages communication between you and clubs, and stays with you from first contact to signing.",
     points: [
       {
         title: "Credibility checks",
@@ -180,16 +208,16 @@ export const homePage = {
     chat: {
       name: "Sarah Okafor",
       role: "Player Placement Manager",
-      claim: "Claim CLM-2051 · Ashford Rovers FC",
+      claim: "Claim CLM-2051 — Ashford Rovers FC",
       messages: [
         {
           from: "ppm" as const,
-          text: "Ashford Rovers submitted a Claim. Credibility checks are approved — shall we book a call?",
+          text: "Hi Jordan — Ashford Rovers FC have submitted a Claim inviting you to a two-day trial. I’ve completed the credibility checks and it’s approved.",
         },
         { from: "player" as const, text: "That’s brilliant! What happens next?" },
         {
           from: "ppm" as const,
-          text: "I’ll set a call for 10:30 tomorrow with you and your guardian.",
+          text: "I’ll talk you through it tomorrow at 10:30, then confirm dates, travel and the named coach with the club.",
         },
       ],
       status: "Claim approved by PPM — status updated",
@@ -198,18 +226,18 @@ export const homePage = {
   safety: {
     eyebrow: "Verification & safeguarding",
     heading: "Safety built in — not bolted on.",
-    lead: "Every recruitment step is protected by verification, consent and private-by-default design.",
+    lead: "Young players deserve a recruitment process that protects them. Every part of Clearing+ is designed around verification, consent and controlled communication.",
     cta: { href: "/about", label: "Our safeguarding approach" },
     items: [
       {
         title: "Identity & eligibility checks",
         description: "Every player is verified before their profile goes live.",
-        icon: "badgeCheck" as const,
+        icon: "fingerprint" as const,
       },
       {
         title: "Verified clubs only",
         description: "Clubs are verified before they can search, shortlist or submit Claims.",
-        icon: "shieldCheck" as const,
+        icon: "building2" as const,
       },
       {
         title: "Guardian consent for 16–17s",
@@ -223,13 +251,13 @@ export const homePage = {
       },
       {
         title: "Private by default",
-        description: "Phone, email, address and documents stay hidden from clubs.",
-        icon: "lock" as const,
+        description: "Contact details, documents and guardian information are never shown to clubs.",
+        icon: "shieldCheck" as const,
       },
       {
         title: "Safeguarding reporting",
-        description: "A clear, confidential route to raise concerns at any time.",
-        icon: "heartHandshake" as const,
+        description: "A clear, confidential route to raise concerns with our safeguarding lead.",
+        icon: "lifeBuoy" as const,
       },
     ],
   },
@@ -246,7 +274,7 @@ export const homePage = {
       },
       {
         title: "Reduced player fees",
-        description: "Players released from Founding member academies register for £24.99.",
+        description: "Players released from Founding/member academies register for £24.99.",
       },
       {
         title: "Early access",

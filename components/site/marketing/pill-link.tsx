@@ -10,8 +10,10 @@ import { cn } from "cn"
 type Variant = "primary" | "light" | "outline" | "ghost"
 
 const variants: Record<Variant, string> = {
-  primary: "bg-cp-primary text-white shadow-[0_0_24px_color-mix(in_srgb,#3222C2_35%,transparent)] hover:bg-cp-primary/90",
-  light: "bg-white text-cp-navy hover:bg-white/90",
+  primary:
+    "border-transparent bg-cp-primary text-white shadow-[0_10px_28px_-4px_rgba(50,34,194,0.55),0_0_40px_-8px_rgba(50,34,194,0.45)] hover:bg-cp-primary/90",
+  light:
+    "border-transparent bg-white text-cp-navy shadow-[0_0_32px_rgba(255,255,255,0.35)] hover:bg-white/90",
   outline: "border border-white/70 bg-transparent text-white hover:bg-white/10",
   ghost: "border border-cp-navy/20 bg-transparent text-cp-navy hover:bg-cp-navy/5",
 }

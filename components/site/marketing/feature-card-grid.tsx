@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   BadgeCheck,
   Briefcase,
+  Building2,
   Calendar,
   ClipboardList,
   Clock3,
@@ -11,7 +12,9 @@ import {
   EyeOff,
   FileLock2,
   Film,
+  Fingerprint,
   HeartHandshake,
+  LifeBuoy,
   Lock,
   MessageCircle,
   MessageSquare,
@@ -37,6 +40,7 @@ const featureIcons = {
   alertTriangle: AlertTriangle,
   badgeCheck: BadgeCheck,
   briefcase: Briefcase,
+  building2: Building2,
   calendar: Calendar,
   clipboardList: ClipboardList,
   clock3: Clock3,
@@ -44,7 +48,9 @@ const featureIcons = {
   eyeOff: EyeOff,
   fileLock2: FileLock2,
   film: Film,
+  fingerprint: Fingerprint,
   heartHandshake: HeartHandshake,
+  lifeBuoy: LifeBuoy,
   lock: Lock,
   messageCircle: MessageCircle,
   messageSquare: MessageSquare,
@@ -95,21 +101,21 @@ export function FeatureCardGrid({
             <Card
               className={cn(
                 "h-full border-cp-navy/8 shadow-sm",
-                tone === "dark" && "border-white/10 bg-white/5 text-white",
+                tone === "dark" && "border-white/12 bg-white/[0.06] text-white shadow-none backdrop-blur-sm",
               )}
             >
               <CardHeader>
                 {Icon ? (
                   <span
                     className={cn(
-                      "mb-1 inline-flex size-10 items-center justify-center rounded-full",
-                      tone === "light" ? "bg-cp-primary/10 text-cp-primary" : "bg-cp-primary text-white",
+                      "mb-1 inline-flex size-9 items-center justify-center",
+                      tone === "light" ? "text-cp-navy/70" : "text-white",
                     )}
                   >
-                    <Icon className="size-5" aria-hidden />
+                    <Icon className="size-5" strokeWidth={1.6} aria-hidden />
                   </span>
                 ) : null}
-                <CardTitle className={cn("font-display text-lg", tone === "dark" && "text-white")}>
+                <CardTitle className={cn("font-display text-base md:text-lg", tone === "dark" && "text-white")}>
                   {item.title}
                 </CardTitle>
               </CardHeader>

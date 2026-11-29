@@ -937,7 +937,18 @@ html[data-navigation-progress-active] .route-fallback__track {
   }
 
   .cp-eyebrow {
-    @apply text-xs font-semibold tracking-[0.18em] text-cp-primary uppercase;
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-cp-primary uppercase;
+  }
+
+  .cp-eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-5 shrink-0 bg-current;
+  }
+
+  .cp-btn-glow {
+    box-shadow:
+      0 10px 28px -4px rgba(50, 34, 194, 0.55),
+      0 0 40px -8px rgba(50, 34, 194, 0.45);
   }
 
   .cp-card {

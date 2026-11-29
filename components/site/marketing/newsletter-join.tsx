@@ -1,6 +1,7 @@
 "use client"
 
 import { FormEvent, useState } from "react"
+import { Mail } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -15,17 +16,23 @@ export function NewsletterJoin() {
     event.preventDefault()
     if (!email.trim() || !site.email) return
     const subject = encodeURIComponent("Clearing+ updates")
-    const body = encodeURIComponent(`Please add me to Clearing+ updates.\n\nEmail: ${email.trim()}`)
+    const body = encodeURIComponent(
+      `Please add me to Clearing+ updates.\n\nEmail: ${email.trim()}`,
+    )
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
     setStatus("sent")
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-6 flex max-w-md flex-col gap-3 sm:flex-row sm:items-end">
-      <div className="flex-1 space-y-2">
+    <form onSubmit={onSubmit} className="mt-6 flex max-w-md flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="relative flex-1">
         <Label htmlFor="cp-newsletter-email" className="sr-only">
           Email for updates
         </Label>
+        <Mail
+          className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-white/40"
+          aria-hidden
+        />
         <Input
           id="cp-newsletter-email"
           type="email"
@@ -33,10 +40,13 @@ export function NewsletterJoin() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="Email for updates"
-          className="min-h-11 rounded-full border-white/20 bg-white/5 text-white placeholder:text-white/50"
+          className="min-h-11 rounded-full border-white/15 bg-white/5 pl-10 text-white placeholder:text-white/45"
         />
       </div>
-      <Button type="submit" className="min-h-11 rounded-full bg-cp-primary px-6">
+      <Button
+        type="submit"
+        className="min-h-11 rounded-full bg-white px-6 font-semibold text-cp-navy shadow-[0_0_28px_rgba(255,255,255,0.35)] hover:bg-white/90"
+      >
         Join
       </Button>
       {status === "sent" ? (

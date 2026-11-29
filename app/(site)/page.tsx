@@ -1,6 +1,4 @@
 import type { Metadata } from "next"
-import { ArrowRight } from "lucide-react"
-
 import { SeoJsonLd } from "@/components/seo/json-ld"
 import { FaqAccordion } from "@/components/site/marketing/faq-accordion"
 import { FoundingCounter } from "@/components/site/marketing/founding-counter"
@@ -45,8 +43,8 @@ export default async function Home() {
       <HomeImpact />
       <HomeJobPlus />
 
-      <section className="bg-[#F5F7FA]">
-        <div className="cp-section grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+      <section className="bg-white">
+        <div className="cp-section grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
           <div>
             <SectionHeading
               eyebrow={homePage.faqEyebrow}
@@ -55,8 +53,7 @@ export default async function Home() {
             />
             <SectionReveal delay={0.08}>
               <PillLink href={homePage.faqContactHref} variant="primary" className="mt-6" external>
-                Contact us
-                <ArrowRight className="size-4" aria-hidden />
+                Contact us →
               </PillLink>
             </SectionReveal>
           </div>

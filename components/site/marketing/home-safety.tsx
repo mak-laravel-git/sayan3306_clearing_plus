@@ -17,20 +17,20 @@ export function HomeSafety() {
         src="/marketing/safety-stadium.jpg"
         alt=""
         fill
-        className="object-cover object-center opacity-50"
+        className="object-cover object-center scale-105 blur-[1px]"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-[#081526]/88" aria-hidden />
-      <div className="cp-section relative z-10 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div className="absolute inset-0 bg-[#06101c]/82" aria-hidden />
+      <div className="cp-section relative z-10 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
         <div>
           <SectionHeading light eyebrow={safety.eyebrow} title={safety.heading} lead={safety.lead} />
           <SectionReveal delay={0.08}>
-            <PillLink href={safety.cta.href} variant="outline" className="mt-7">
+            <PillLink href={safety.cta.href} variant="outline" className="mt-7 border-white/55">
               {safety.cta.label} →
             </PillLink>
           </SectionReveal>
         </div>
-        <FeatureCardGrid tone="dark" columns={2} items={safety.items} />
+        <FeatureCardGrid tone="dark" columns={2} items={safety.items} className="gap-3" />
       </div>
     </section>
   )

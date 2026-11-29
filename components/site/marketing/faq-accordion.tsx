@@ -1,5 +1,7 @@
 "use client"
 
+import { Plus, X } from "lucide-react"
+
 import {
   Accordion,
   AccordionContent,
@@ -20,13 +22,37 @@ export function FaqAccordion({
 }) {
   return (
     <SectionReveal className={cn(className)}>
-      <Accordion type="single" collapsible defaultValue="item-0" className="w-full border-y border-cp-navy/10">
+      <Accordion
+        type="single"
+        collapsible
+        defaultValue="item-0"
+        className="w-full border-y border-cp-navy/10"
+      >
         {items.map((item, index) => (
-          <AccordionItem key={item.question} value={`item-${index}`} className="border-cp-navy/10 px-0">
-            <AccordionTrigger className="py-5 text-base font-semibold text-cp-ink hover:no-underline md:text-lg">
-              {item.question}
+          <AccordionItem
+            key={item.question}
+            value={`item-${index}`}
+            className="border-cp-navy/10 px-0"
+          >
+            <AccordionTrigger
+              className={cn(
+                "group/faq items-center py-5 text-base font-semibold text-cp-ink hover:no-underline md:text-lg",
+                "**:data-[slot=accordion-trigger-icon]:hidden",
+              )}
+            >
+              <span className="pr-4 text-left">{item.question}</span>
+              <span
+                className={cn(
+                  "ml-auto flex size-8 shrink-0 items-center justify-center rounded-full border border-cp-navy/15 text-cp-steel transition-colors",
+                  "group-aria-expanded/faq:border-transparent group-aria-expanded/faq:bg-cp-primary group-aria-expanded/faq:text-white",
+                )}
+                aria-hidden
+              >
+                <Plus className="size-4 group-aria-expanded/faq:hidden" strokeWidth={2} />
+                <X className="hidden size-3.5 group-aria-expanded/faq:block" strokeWidth={2.5} />
+              </span>
             </AccordionTrigger>
-            <AccordionContent className="pb-5 text-base leading-7 text-cp-navy/70">
+            <AccordionContent className="pb-5 text-base leading-7 text-cp-navy/65">
               {item.answer}
             </AccordionContent>
           </AccordionItem>
