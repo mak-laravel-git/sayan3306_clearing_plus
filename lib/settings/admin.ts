@@ -18,7 +18,7 @@ export type SmtpSettings = {
 };
 
 export type AdminSettings = {
-  general: PublicSettings & { audit_retention_days: number };
+  general: PublicSettings & { audit_retention_days: number; api_docs_enabled?: boolean };
   smtp: SmtpSettings;
 };
 
@@ -42,6 +42,7 @@ export async function saveGeneralSettings(input: {
   name: string;
   short_name: string;
   registration_enabled: boolean;
+  api_docs_enabled?: boolean;
   logo_url?: string | null;
   favicon_url?: string | null;
   audit_retention_days?: number;

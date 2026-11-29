@@ -36,6 +36,7 @@ export async function saveGeneralAction(input: {
   name: string;
   short_name: string;
   registration_enabled: boolean;
+  api_docs_enabled: boolean;
   logo_url: string | null;
   favicon_url: string | null;
   audit_retention_days: number;

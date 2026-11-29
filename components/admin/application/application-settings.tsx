@@ -116,6 +116,7 @@ function GeneralForm({
   const [name, setName] = useState(general.name);
   const [shortName, setShortName] = useState(general.short_name);
   const [registration, setRegistration] = useState(general.registration_enabled);
+  const [apiDocs, setApiDocs] = useState(general.api_docs_enabled ?? true);
   const [logoUrl, setLogoUrl] = useState(general.logo_url);
   const [faviconUrl, setFaviconUrl] = useState(general.favicon_url);
   const [retention, setRetention] = useState(String(general.audit_retention_days ?? 180));
@@ -131,6 +132,7 @@ function GeneralForm({
         name,
         short_name: shortName,
         registration_enabled: registration,
+        api_docs_enabled: apiDocs,
         logo_url: logoUrl,
         favicon_url: faviconUrl,
         audit_retention_days: Number(retention),
@@ -184,6 +186,17 @@ function GeneralForm({
           </p>
         </div>
         <Switch checked={registration} onCheckedChange={setRegistration} aria-label="Public registration" />
+      </div>
+
+      <div className="flex items-start justify-between gap-4 rounded-xl border border-border/70 p-4">
+        <div>
+          <p className="text-sm font-medium">Public API documentation</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Swagger documentation at <code className="rounded bg-muted px-1">/api/doc</code> on the API domain, open to anyone with the link.
+            When this is off, the page answers 404. This setting is shared by both sites.
+          </p>
+        </div>
+        <Switch checked={apiDocs} onCheckedChange={setApiDocs} aria-label="Public API documentation" />
       </div>
 
       <div className="flex flex-col gap-4 rounded-xl border border-border/70 p-4 sm:flex-row sm:items-start sm:justify-between">
