@@ -117,6 +117,7 @@ function GeneralForm({
   const [shortName, setShortName] = useState(general.short_name);
   const [registration, setRegistration] = useState(general.registration_enabled);
   const [apiDocs, setApiDocs] = useState(general.api_docs_enabled ?? true);
+  const [apiDocsAdmin, setApiDocsAdmin] = useState(general.api_docs_admin_enabled ?? false);
   const [logoUrl, setLogoUrl] = useState(general.logo_url);
   const [faviconUrl, setFaviconUrl] = useState(general.favicon_url);
   const [retention, setRetention] = useState(String(general.audit_retention_days ?? 180));
@@ -133,6 +134,7 @@ function GeneralForm({
         short_name: shortName,
         registration_enabled: registration,
         api_docs_enabled: apiDocs,
+        api_docs_admin_enabled: apiDocsAdmin,
         logo_url: logoUrl,
         favicon_url: faviconUrl,
         audit_retention_days: Number(retention),
@@ -197,6 +199,16 @@ function GeneralForm({
           </p>
         </div>
         <Switch checked={apiDocs} onCheckedChange={setApiDocs} aria-label="Public API documentation" />
+      </div>
+
+      <div className="flex items-start justify-between gap-4 rounded-xl border border-border/70 p-4">
+        <div>
+          <p className="text-sm font-medium">Admin API documentation</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            The back-office part of the documentation, shown next to the client documentation on the same page. It lists every admin call, so it is off by default and also needs the public documentation to be on.
+          </p>
+        </div>
+        <Switch checked={apiDocsAdmin} onCheckedChange={setApiDocsAdmin} disabled={!apiDocs} aria-label="Admin API documentation" />
       </div>
 
       <div className="flex flex-col gap-4 rounded-xl border border-border/70 p-4 sm:flex-row sm:items-start sm:justify-between">
