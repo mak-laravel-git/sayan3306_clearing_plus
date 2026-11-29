@@ -17,8 +17,11 @@ async function run(playerId: number, fallback: string, work: (id: number) => Pro
   }
 }
 
-export const withdrawConsentAction = (playerId: number) =>
-  run(playerId, "Unable to withdraw consent.", withdrawConsent, "Consent withdrawn. The profile is hidden from clubs.");
+// A server action has to be a plain async function, not an arrow assigned to a constant.
+export async function withdrawConsentAction(playerId: number): Promise<ActionResult> {
+  return run(playerId, "Unable to withdraw consent.", withdrawConsent, "Consent withdrawn. The profile is hidden from clubs.");
+}
 
-export const grantConsentAction = (playerId: number) =>
-  run(playerId, "Unable to give consent.", grantConsent, "Consent given.");
+export async function grantConsentAction(playerId: number): Promise<ActionResult> {
+  return run(playerId, "Unable to give consent.", grantConsent, "Consent given.");
+}

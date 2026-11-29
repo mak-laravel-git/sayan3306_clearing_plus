@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react"
 
+import { isAccountPath, portalOfPath } from "@/lib/auth/portals"
 import { animationConfig } from "@/lib/animations/config"
 import { shouldEnableSmoothScroll } from "@/lib/animations/reduced-motion"
 import { usePrefersReducedMotion } from "@/hooks/animations/use-prefers-reduced-motion"
@@ -61,7 +62,8 @@ export function AnimationProvider({
 
   const envDisabled = process.env.NEXT_PUBLIC_SMOOTH_SCROLL === "false"
   const mounted = enabled && !envDisabled
-  const isAppShell = pathname.startsWith("/admin")
+  // Every dashboard and the account area scroll inside their own panel, so Lenis must leave the wheel alone there.
+  const isAppShell = isAccountPath(pathname) || portalOfPath(pathname) !== null
   const smoothScroll =
     shouldEnableSmoothScroll({
       enabled,
