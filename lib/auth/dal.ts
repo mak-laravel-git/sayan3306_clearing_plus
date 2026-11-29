@@ -44,7 +44,9 @@ export async function requireUser(): Promise<User> {
 
   if (user.requirements?.two_factor_setup_needed) {
     const pathname = (await headers()).get("x-pathname");
-    if (pathname !== TWO_FACTOR_PAGE) redirect(TWO_FACTOR_PAGE);
+    // Without the path we cannot tell whether this already is the two-factor page, and redirecting
+    // blindly would send that page back to itself forever. The API still refuses everything else.
+    if (pathname !== null && pathname !== TWO_FACTOR_PAGE) redirect(TWO_FACTOR_PAGE);
   }
 
   return user;
