@@ -19,7 +19,7 @@ import { Switch } from "@/components/ui/switch";
 import { useActionToast } from "@/hooks/use-action-toast";
 import type { ActionResult } from "@/lib/actions/result";
 
-export function SignOutEverywhere() {
+export function SignOutEverywhere({ passwordConfirmed = false }: { passwordConfirmed?: boolean }) {
   const [open, setOpen] = useState(false);
   const [includeCurrent, setIncludeCurrent] = useState(false);
   const [state, formAction, pending] = useActionState(
@@ -47,15 +47,17 @@ export function SignOutEverywhere() {
         </DialogHeader>
 
         <form action={formAction} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="everywhere_current_password">Password</Label>
-            <PasswordInput
-              id="everywhere_current_password"
-              name="current_password"
-              autoComplete="current-password"
-              required
-            />
-          </div>
+          {passwordConfirmed ? null : (
+            <div className="space-y-2">
+              <Label htmlFor="everywhere_current_password">Password</Label>
+              <PasswordInput
+                id="everywhere_current_password"
+                name="current_password"
+                autoComplete="current-password"
+                required
+              />
+            </div>
+          )}
 
           <div className="flex items-start justify-between gap-4 rounded-xl border border-border/70 p-3">
             <div className="space-y-1">

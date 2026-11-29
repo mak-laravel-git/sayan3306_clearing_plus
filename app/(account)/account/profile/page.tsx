@@ -6,9 +6,12 @@ import {
 } from "@/components/admin/account/account-chrome";
 import { ProfileForm } from "@/components/admin/profile/profile-form";
 import { getSession } from "@/lib/auth/auth-cookies";
+import { requireUser } from "@/lib/auth/dal";
 import { RouteReady } from "@/components/transitions/route-ready";
 
 export default async function ProfilePage() {
+  // First, so a person who still has to set up two-factor is sent there before this page asks the API for anything.
+  const user = await requireUser();
   const session = await getSession();
   if (!session) redirect("/login");
 

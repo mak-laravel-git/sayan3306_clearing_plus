@@ -27,7 +27,7 @@ function useToastOnResult(state: { ok: boolean; message: string } | null, refres
   }, [state, refresh]);
 }
 
-export function PrivacyScreen({ requests }: { requests: DataRequestRow[] }) {
+export function PrivacyScreen({ requests, passwordConfirmed = false }: { requests: DataRequestRow[]; passwordConfirmed?: boolean }) {
   const router = useRouter();
   const [exportState, exportAction, exporting] = useActionState(requestExportAction, null);
   const [deleteState, deleteAction, deleting] = useActionState(requestDeletionAction, null);
@@ -85,7 +85,11 @@ export function PrivacyScreen({ requests }: { requests: DataRequestRow[] }) {
       <form action={exportAction} className="flex flex-col gap-2 rounded-lg border p-4 sm:flex-row sm:items-end">
         <div className="flex-1 space-y-1">
           <h2 className="font-medium">Get a copy of my data</h2>
-          <Input name="current_password" type="password" required autoComplete="current-password" placeholder="Your password" />
+          {passwordConfirmed ? (
+            <p className="text-sm text-muted-foreground">You confirmed your password a few minutes ago, so it is not needed again.</p>
+          ) : (
+            <Input name="current_password" type="password" required autoComplete="current-password" placeholder="Your password" />
+          )}
         </div>
         <Button type="submit" disabled={exporting}>
           Request a copy

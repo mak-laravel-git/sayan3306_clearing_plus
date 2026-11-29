@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { createContext, useActionState, useContext, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import {
@@ -21,6 +22,21 @@ import {
 import { Label } from "@/components/ui/label";
 import { useActionToast } from "@/hooks/use-action-toast";
 
+const PasswordConfirmedContext = createContext(false);
+
+/** Asks for the password only when it was not confirmed a few minutes ago in this browser. */
+function ConfirmPasswordField({ id, label = "Confirm your password" }: { id: string; label?: string }) {
+  const confirmed = useContext(PasswordConfirmedContext);
+  if (confirmed) return null;
+
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={id}>{label}</Label>
+      <PasswordInput id={id} name="current_password" autoComplete="current-password" required />
+    </div>
+  );
+}
+
 function RecoveryCodesList({ codes }: { codes: string[] }) {
   return (
     <ul className="grid grid-cols-2 gap-2 rounded-lg border bg-muted/40 p-4 font-mono text-xs">
@@ -32,6 +48,7 @@ function RecoveryCodesList({ codes }: { codes: string[] }) {
 }
 
 function EnableTwoFactorFlow({ onEnabled }: { onEnabled: () => void }) {
+  const router = useRouter();
   const [enrollment, setEnrollment] = useState<TwoFactorEnrollment | null>(
     null,
   );
@@ -44,6 +61,8 @@ function EnableTwoFactorFlow({ onEnabled }: { onEnabled: () => void }) {
       if (result.ok && "secret" in result) {
         setEnrollment(result);
         toast.success("Scan the QR code and confirm to finish setup.");
+        // The password was just confirmed: the page now knows, and stops asking for it.
+        router.refresh();
       }
       return result;
     },
@@ -74,15 +93,7 @@ function EnableTwoFactorFlow({ onEnabled }: { onEnabled: () => void }) {
   if (!enrollment) {
     return (
       <form action={enableFormAction} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="enable_current_password">Confirm your password</Label>
-          <PasswordInput
-            id="enable_current_password"
-            name="current_password"
-            autoComplete="current-password"
-            required
-          />
-        </div>
+        <ConfirmPasswordField id="enable_current_password" />
         <Button type="submit" disabled={enablePending}>
           {enablePending ? "Starting…" : "Enable two-factor authentication"}
         </Button>
@@ -163,15 +174,7 @@ function DisableTwoFactor({ onDisabled }: { onDisabled: () => void }) {
         {recoveryState?.ok && recoveryState.recovery_codes ? (
           <RecoveryCodesList codes={recoveryState.recovery_codes} />
         ) : null}
-        <div className="space-y-2">
-          <Label htmlFor="regen_current_password">Confirm your password</Label>
-          <PasswordInput
-            id="regen_current_password"
-            name="current_password"
-            autoComplete="current-password"
-            required
-          />
-        </div>
+        <ConfirmPasswordField id="regen_current_password" />
         <Button type="submit" variant="outline" disabled={regeneratePending}>
           {regeneratePending ? "Regenerating…" : "Regenerate codes"}
         </Button>
@@ -179,17 +182,7 @@ function DisableTwoFactor({ onDisabled }: { onDisabled: () => void }) {
 
       <form action={formAction} className="space-y-3 border-t pt-5">
         <p className="text-sm font-medium">Disable two-factor authentication</p>
-        <div className="space-y-2">
-          <Label htmlFor="disable_current_password">
-            Confirm your password
-          </Label>
-          <PasswordInput
-            id="disable_current_password"
-            name="current_password"
-            autoComplete="current-password"
-            required
-          />
-        </div>
+        <ConfirmPasswordField id="disable_current_password" />
         <Button type="submit" variant="destructive" disabled={pending}>
           {pending ? "Disabling…" : "Disable two-factor authentication"}
         </Button>
@@ -200,14 +193,21 @@ function DisableTwoFactor({ onDisabled }: { onDisabled: () => void }) {
 
 export function TwoFactorSection({
   enabled: initialEnabled,
+  passwordConfirmed = false,
 }: {
   enabled: boolean;
+  /** The person typed their password in this browser a few minutes ago. */
+  passwordConfirmed?: boolean;
 }) {
   const [enabled, setEnabled] = useState(initialEnabled);
 
-  return enabled ? (
-    <DisableTwoFactor onDisabled={() => setEnabled(false)} />
-  ) : (
-    <EnableTwoFactorFlow onEnabled={() => setEnabled(true)} />
+  return (
+    <PasswordConfirmedContext.Provider value={passwordConfirmed}>
+      {enabled ? (
+        <DisableTwoFactor onDisabled={() => setEnabled(false)} />
+      ) : (
+        <EnableTwoFactorFlow onEnabled={() => setEnabled(true)} />
+      )}
+    </PasswordConfirmedContext.Provider>
   );
 }

@@ -43,6 +43,8 @@ export type User = {
   requirements?: {
     two_factor_setup_needed: boolean;
     idle_minutes: number;
+    /** True for a few minutes after the password was typed in this browser: sensitive forms then skip asking again. */
+    password_confirmed?: boolean;
   };
   status?: "active" | "unverified" | "suspended";
   email_verified_at?: string | null;

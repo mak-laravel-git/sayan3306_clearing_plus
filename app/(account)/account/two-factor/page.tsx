@@ -38,7 +38,7 @@ export default async function TwoFactorPage() {
       )}
 
       <AccountSection title="Authenticator app" description="Scan the code with your authenticator app, then enter the 6-digit code to confirm.">
-        <TwoFactorSection enabled={user.two_factor_enabled} />
+        <TwoFactorSection enabled={user.two_factor_enabled} passwordConfirmed={Boolean(user.requirements?.password_confirmed)} />
       </AccountSection>
     </div>
   );

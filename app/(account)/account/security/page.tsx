@@ -51,7 +51,7 @@ export default async function SecurityPage({
         title="Two-factor authentication"
         description="Add an authenticator app as a second step at sign-in."
       >
-        <TwoFactorSection enabled={user.two_factor_enabled} />
+        <TwoFactorSection enabled={user.two_factor_enabled} passwordConfirmed={Boolean(user.requirements?.password_confirmed)} />
       </AccountSection>
 
       {!setupRequired ? (

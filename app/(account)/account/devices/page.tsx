@@ -9,6 +9,7 @@ import { DeviceList } from "@/components/admin/devices/device-list";
 import { SignOutEverywhere } from "@/components/admin/devices/sign-out-everywhere";
 import { RouteReady } from "@/components/transitions/route-ready";
 import { getSession } from "@/lib/auth/auth-cookies";
+import { requireUser } from "@/lib/auth/dal";
 import { listDeviceHistory, listDevices } from "@/lib/auth/profile";
 
 export default async function DevicesPage({
@@ -16,6 +17,8 @@ export default async function DevicesPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  // First, so a person who still has to set up two-factor is sent there before this page asks the API for anything.
+  const user = await requireUser();
   const session = await getSession();
   if (!session) redirect("/login");
 
@@ -42,7 +45,7 @@ export default async function DevicesPage({
       >
         <div className="space-y-4">
           <DeviceList devices={devices} />
-          <SignOutEverywhere />
+          <SignOutEverywhere passwordConfirmed={Boolean(user.requirements?.password_confirmed)} />
         </div>
       </AccountSection>
 
