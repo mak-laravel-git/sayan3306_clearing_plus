@@ -31,6 +31,9 @@ export const ACCOUNT_PREFIX = "/account";
 
 export const ACCOUNT_HOME = "/account/profile";
 
+/** The only page open to a person who still has to set up two-factor. */
+export const TWO_FACTOR_PAGE = "/account/two-factor";
+
 const ROLE_PORTAL: Record<UserRole, PortalKey> = {
   platform_super_admin: "admin",
   platform_admin: "admin",

@@ -141,7 +141,12 @@ function keep(items: Item[], permissions: readonly string[]): NavItem[] {
 }
 
 /** The groups of one person's menu: their dashboard, then their own account. */
-export function navFor(portal: PortalKey | null, user: Pick<User, "permissions">): NavGroup[] {
+export function navFor(portal: PortalKey | null, user: Pick<User, "permissions" | "requirements">): NavGroup[] {
+  // Until two-factor is set up the only page that opens is its own: no other link may lead anywhere else.
+  if (user.requirements?.two_factor_setup_needed) {
+    return [{ label: "Account", items: [{ title: "Two-factor setup", href: "/account/two-factor", icon: ShieldCheck }] }];
+  }
+
   if (portal === null) return [account];
 
   const groups = portal === "admin" ? adminGroups : simpleGroups[portal];

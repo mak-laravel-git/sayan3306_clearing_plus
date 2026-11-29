@@ -20,6 +20,7 @@ import type { PortalKey, User } from "@/types/auth";
 const ACCOUNT_SECTIONS: [string, string][] = [
   ["/account/profile", "Profile"],
   ["/account/security", "Security"],
+  ["/account/two-factor", "Two-factor"],
   ["/account/devices", "Devices"],
   ["/account/activity", "My activity"],
   ["/account/settings", "Settings"],

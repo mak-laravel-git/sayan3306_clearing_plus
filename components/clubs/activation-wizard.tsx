@@ -90,7 +90,7 @@ export function ActivationWizard({ club }: { club: ActivationClub }) {
     toast.success("Your club is active.");
 
     // Two-factor is the next thing a club has to set up; then the club dashboard.
-    const next = result.data.user.requirements?.two_factor_setup_needed ? "/account/security?setup=required" : "/club";
+    const next = result.data.user.requirements?.two_factor_setup_needed ? "/account/two-factor" : "/club";
     router.push(next as never);
     router.refresh();
   }

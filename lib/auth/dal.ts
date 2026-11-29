@@ -1,9 +1,10 @@
 import "server-only";
 
+import { headers } from "next/headers";
 import { forbidden, redirect } from "next/navigation";
 import { cache } from "react";
 
-import { ACCOUNT_HOME, PORTALS, portalForRole } from "@/lib/auth/portals";
+import { ACCOUNT_HOME, PORTALS, TWO_FACTOR_PAGE, portalForRole } from "@/lib/auth/portals";
 import { fetchLaravelUser } from "@/lib/auth/api";
 import { getSession } from "@/lib/auth/auth-cookies";
 import { ApiError } from "@/lib/auth/api-error";
@@ -31,10 +32,21 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
   }
 });
 
-/** Any signed-in person; a guest goes to the login page. */
+/**
+ * Any signed-in person; a guest goes to the login page. A person whose role
+ * must use two-factor and has not set it up is sent to the two-factor page
+ * before anything else loads: the API answers only the two-factor calls until
+ * then, so no other page may even start fetching.
+ */
 export async function requireUser(): Promise<User> {
   const user = await getCurrentUser();
   if (!user) redirect(logoutUrl());
+
+  if (user.requirements?.two_factor_setup_needed) {
+    const pathname = (await headers()).get("x-pathname");
+    if (pathname !== TWO_FACTOR_PAGE) redirect(TWO_FACTOR_PAGE);
+  }
+
   return user;
 }
 
@@ -49,10 +61,6 @@ export async function requirePortal(key: PortalKey): Promise<User> {
 
   if (!user.role || !portal.roles.includes(user.role)) {
     forbidden();
-  }
-
-  if (user.requirements?.two_factor_setup_needed) {
-    redirect(`${ACCOUNT_HOME.replace("profile", "security")}?setup=required`);
   }
 
   return user;
