@@ -156,7 +156,7 @@ export async function requestGuardianInvitation(token: string): Promise<{
   account_exists: boolean;
 }> {
   try {
-    const response = await laravelHttp.get(`/guardian-invitations/${encodeURIComponent(token)}`);
+    const response = await laravelHttp.get(`/public/guardian-invitations/${encodeURIComponent(token)}`);
     return unwrapOrThrow(response);
   } catch (error) {
     throw toApiError(error, "This invitation could not be opened.");
@@ -169,7 +169,7 @@ export async function requestGuardianAccept(
   input: { name: string; password: string; password_confirmation: string; accept_terms: boolean; consent: boolean },
 ): Promise<VerificationChallengeResponse> {
   try {
-    const response = await laravelHttp.post(`/guardian-invitations/${encodeURIComponent(token)}/accept`, input);
+    const response = await laravelHttp.post(`/public/guardian-invitations/${encodeURIComponent(token)}/accept`, input);
     return unwrapOrThrow<VerificationChallengeResponse>(response);
   } catch (error) {
     throw toApiError(error, "Unable to accept the invitation.");

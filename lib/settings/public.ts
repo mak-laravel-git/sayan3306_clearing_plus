@@ -22,7 +22,7 @@ const fallback: PublicSettings = {
 export async function fetchPublicSettings(): Promise<PublicSettings> {
   try {
     // Saving general settings calls updateTag("seo"), which drops this entry.
-    const response = await seoFetch("/settings/public", {
+    const response = await seoFetch("/public/settings", {
       next: { revalidate: 300, tags: ["seo"] },
     });
     const body = (await response.json()) as { data?: { settings?: PublicSettings } };

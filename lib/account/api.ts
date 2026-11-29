@@ -54,11 +54,11 @@ export type DataRequestRow = {
   export_ready: boolean;
 };
 
-export const getDataRequests = async () => (await authedRequest<{ requests: DataRequestRow[] }>("get", "/profile/data-requests")).requests;
+export const getDataRequests = async () => (await authedRequest<{ requests: DataRequestRow[] }>("get", "/me/data-requests")).requests;
 export const createDataRequest = (type: "export" | "deletion", currentPassword: string) =>
-  authedRequest<unknown>("post", "/profile/data-requests", { type, current_password: currentPassword });
-export const cancelDataRequest = (id: number) => authedRequest<null>("delete", `/profile/data-requests/${id}`);
-export const exportLink = async (id: number) => (await authedRequest<{ url: string }>("post", `/profile/data-requests/${id}/link`)).url;
+  authedRequest<unknown>("post", "/me/data-requests", { type, current_password: currentPassword });
+export const cancelDataRequest = (id: number) => authedRequest<null>("delete", `/me/data-requests/${id}`);
+export const exportLink = async (id: number) => (await authedRequest<{ url: string }>("post", `/me/data-requests/${id}/link`)).url;
 
 export const reportConcern = (summary: string) => authedRequest<unknown>("post", "/safeguarding-reports", { summary });
 

@@ -48,7 +48,7 @@ function endSession(behavior: SessionExpiredBehavior): never {
   throw new SessionExpiredError();
 }
 
-/** Authenticated request to the Laravel API's `/profile/*` resources. */
+/** Authenticated request to the Laravel API's `/me/*` resources. */
 export async function authedRequest<T>(
   method: "get" | "post" | "put" | "patch" | "delete",
   path: string,

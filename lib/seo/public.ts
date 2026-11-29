@@ -18,7 +18,7 @@ type PageSeoBody = { data?: { seo?: ResolvedSeo } };
  */
 export const fetchPageSeo = cache(async (path: string): Promise<ResolvedSeo> => {
   try {
-    const response = await seoFetch(`/seo/page?path=${encodeURIComponent(path)}`, {
+    const response = await seoFetch(`/public/seo/page?path=${encodeURIComponent(path)}`, {
       next: { tags: [SEO_TAG], revalidate: SEO_REVALIDATE_SECONDS },
     });
     const body = (await response.json()) as PageSeoBody;

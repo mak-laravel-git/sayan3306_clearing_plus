@@ -41,7 +41,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/clubs/activ
   }
 
   try {
-    const response = await laravelHttp.post(`/clubs/activation/${code}/activate`, parsed.data);
+    const response = await laravelHttp.post(`/public/club-activation/${code}/activate`, parsed.data);
     const result = unwrapOrThrow<Activated>(response);
 
     await createSession({

@@ -12,7 +12,7 @@ import type { ActivationClub, DirectoryContinent } from "@/lib/clubs/types";
  */
 export async function fetchActivationClub(code: string): Promise<ActivationClub | null> {
   try {
-    const response = await laravelHttp.get(`/clubs/activation/${encodeURIComponent(code)}`);
+    const response = await laravelHttp.get(`/public/club-activation/${encodeURIComponent(code)}`);
 
     if (response.status === 404) return null;
 
@@ -30,7 +30,7 @@ export async function directoryGet(path: string, params: Record<string, string |
       if (value) query.set(key, value);
     }
 
-    const response = await laravelHttp.get(`/clubs/${path}${query.size ? `?${query}` : ""}`);
+    const response = await laravelHttp.get(`/public/club-directory/${path}${query.size ? `?${query}` : ""}`);
     const data = unwrapOrThrow<Record<string, unknown>>(response);
 
     return NextResponse.json(data, { headers: { "Cache-Control": "no-store" } });
@@ -42,7 +42,7 @@ export async function directoryGet(path: string, params: Record<string, string |
 /** The regions of the directory, for the first dropdown. An empty list when the directory cannot be reached. */
 export async function fetchContinents(): Promise<DirectoryContinent[]> {
   try {
-    const response = await laravelHttp.get("/clubs/directory/continents");
+    const response = await laravelHttp.get("/public/club-directory/continents");
 
     return unwrapOrThrow<{ continents: DirectoryContinent[] }>(response).continents;
   } catch {

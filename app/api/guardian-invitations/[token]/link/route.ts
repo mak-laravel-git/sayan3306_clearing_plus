@@ -7,7 +7,7 @@ import { authErrorResponse } from "@/lib/auth/route-error";
 export async function POST(_request: Request, context: { params: Promise<{ token: string }> }) {
   try {
     const { token } = await context.params;
-    await authedRequest("post", `/guardian-invitations/${encodeURIComponent(token)}/accept`, { consent: true }, { onSessionExpired: "throw" });
+    await authedRequest("post", `/public/guardian-invitations/${encodeURIComponent(token)}/accept`, { consent: true }, { onSessionExpired: "throw" });
     return NextResponse.json({ linked: true });
   } catch (error) {
     return authErrorResponse(error, "Unable to accept the invitation.");

@@ -20,7 +20,7 @@ type ProxyOptions = {
  */
 export async function proxySeoFile(file: string, { contentType, fallback }: ProxyOptions): Promise<Response> {
   try {
-    const upstream = await seoFetch(`/seo/${file}`, {
+    const upstream = await seoFetch(`/public/seo/files/${file}`, {
       headers: { Accept: "*/*" },
       next: { tags: [FILE_TAG], revalidate: FILE_REVALIDATE_SECONDS },
     });

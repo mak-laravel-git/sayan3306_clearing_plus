@@ -59,7 +59,7 @@ export async function pingRealtimeAction(
   try {
     const data = await authedRequest<RealtimePingData>(
       "get",
-      `/realtime/ping?message=${encodeURIComponent(message)}`,
+      `/admin/realtime/ping?message=${encodeURIComponent(message)}`,
     );
     return { ok: true, data };
   } catch (error) {
@@ -73,7 +73,7 @@ export async function privateRealtimeAction(): Promise<
   try {
     const data = await authedRequest<RealtimePrivateData>(
       "post",
-      "/realtime/test-notification",
+      "/admin/realtime/test-notification",
     );
     return { ok: true, data };
   } catch (error) {
@@ -85,7 +85,7 @@ export async function realtimeHealthAction(): Promise<
   RealtimeActionResult<RealtimeHealthData>
 > {
   try {
-    const data = await authedRequest<RealtimeHealthData>("get", "/realtime/health");
+    const data = await authedRequest<RealtimeHealthData>("get", "/admin/realtime/health");
     return { ok: true, data };
   } catch (error) {
     return toResult(error, "Unable to read broadcasting config.");

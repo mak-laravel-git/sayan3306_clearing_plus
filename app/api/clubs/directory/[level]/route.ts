@@ -7,10 +7,10 @@ const slug = z.string().trim().min(1).max(160).regex(/^[a-z0-9-]+$/);
 
 /** What each level of the directory asks for, and where it goes in the API. */
 const LEVELS = {
-  continents: { path: "directory/continents", params: z.object({}) },
-  countries: { path: "directory/countries", params: z.object({ continent: slug }) },
-  leagues: { path: "directory/leagues", params: z.object({ country: slug }) },
-  clubs: { path: "directory/clubs", params: z.object({ country: slug, league: slug }) },
+  continents: { path: "continents", params: z.object({}) },
+  countries: { path: "countries", params: z.object({ continent: slug }) },
+  leagues: { path: "leagues", params: z.object({ country: slug }) },
+  clubs: { path: "clubs", params: z.object({ country: slug, league: slug }) },
 } as const;
 
 export async function GET(request: Request, ctx: RouteContext<"/api/clubs/directory/[level]">) {

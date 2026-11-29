@@ -13,7 +13,7 @@ export async function POST(_request: Request, ctx: RouteContext<"/api/clubs/acti
   }
 
   try {
-    const response = await laravelHttp.post(`/clubs/activation/${code}/send-code`, {});
+    const response = await laravelHttp.post(`/public/club-activation/${code}/send-code`, {});
 
     return NextResponse.json(unwrapOrThrow<{ masked_email: string }>(response));
   } catch (error) {

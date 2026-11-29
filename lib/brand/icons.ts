@@ -37,7 +37,7 @@ export async function fetchBrandIcons(): Promise<BrandIcons> {
   let settings: NonNullable<PublicSettingsBody["data"]>["settings"];
 
   try {
-    const response = await seoFetch("/settings/public", {
+    const response = await seoFetch("/public/settings", {
       next: { tags: [BRAND_TAG], revalidate: BRAND_REVALIDATE_SECONDS },
     });
     settings = ((await response.json()) as PublicSettingsBody).data?.settings;
