@@ -1,24 +1,17 @@
-"use client";
+"use client"
 
-import { useSearchParams } from "next/navigation";
-import { useTransitionRouter } from "@/components/transitions/transition-provider";
-import { Suspense } from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
-import { z } from "zod";
+import { useSearchParams } from "next/navigation"
+import { useTransitionRouter } from "@/components/transitions/transition-provider"
+import { Suspense } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+import { z } from "zod"
 
-import PasswordInput from "@/components/forms/password-input";
-import TextLink from "@/components/forms/text-link";
-import { RouteReady } from "@/components/transitions/route-ready";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { AuthPanel, AuthSubmitButton } from "@/components/auth/auth-panel"
+import PasswordInput from "@/components/forms/password-input"
+import TextLink from "@/components/forms/text-link"
+import { RouteReady } from "@/components/transitions/route-ready"
 import {
   Form,
   FormControl,
@@ -26,8 +19,8 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/forms/form";
-import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client";
+} from "@/components/forms/form"
+import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client"
 
 const schema = z
   .object({
@@ -37,121 +30,121 @@ const schema = z
   .refine((data) => data.password === data.password_confirmation, {
     message: "Passwords do not match.",
     path: ["password_confirmation"],
-  });
+  })
 
-type Values = z.infer<typeof schema>;
+type Values = z.infer<typeof schema>
 
 function ResetPasswordForm() {
-  const router = useTransitionRouter();
-  const searchParams = useSearchParams();
-  const token = searchParams.get("token") ?? "";
-  const email = searchParams.get("email") ?? "";
+  const router = useTransitionRouter()
+  const searchParams = useSearchParams()
+  const token = searchParams.get("token") ?? ""
+  const email = searchParams.get("email") ?? ""
 
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: { password: "", password_confirmation: "" },
-  });
+  })
 
   async function onSubmit(values: Values) {
-    const result = await postAuthApi<{ message: string }>(
-      "/api/auth/reset-password",
-      {
-        token,
-        email,
-        ...values,
-      },
-    );
+    const result = await postAuthApi<{ message: string }>("/api/auth/reset-password", {
+      token,
+      email,
+      ...values,
+    })
 
     if (!result.ok) {
-      toast.error(firstAuthErrorMessage(result.error), { duration: 4000 });
-      return;
+      toast.error(firstAuthErrorMessage(result.error), { duration: 4000 })
+      return
     }
 
-    toast.success("Password updated. You can sign in now.");
-    router.push("/login");
+    toast.success("Password updated. You can sign in now.")
+    router.push("/login")
   }
 
   if (!token || !email) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-2xl">Invalid reset link</CardTitle>
-          <CardDescription>
-            This password reset link is missing required information. Request a
-            new one below.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <TextLink href="/forgot-password">Request a new link</TextLink>
-        </CardContent>
-      </Card>
-    );
+      <AuthPanel
+        eyebrow="Reset link"
+        title="Invalid reset link"
+        description="This password reset link is missing required information. Request a new one below."
+        footer={
+          <p>
+            <TextLink href="/forgot-password">Request a new link</TextLink>
+          </p>
+        }
+      >
+        <div className="rounded-2xl border border-cp-navy/10 bg-cp-paper/80 px-4 py-4 text-sm text-cp-navy/70">
+          Links expire for security. A fresh email will get you back into your workspace.
+        </div>
+      </AuthPanel>
+    )
   }
 
   return (
-    <Card>
+    <AuthPanel
+      eyebrow="New password"
+      title="Reset your password"
+      description={
+        <>
+          Choose a new password for <strong className="font-semibold text-cp-navy">{email}</strong>.
+        </>
+      }
+      footer={
+        <p>
+          <TextLink href="/login">Back to sign in</TextLink>
+        </p>
+      }
+    >
       <RouteReady />
-      <CardHeader>
-        <CardTitle className="text-2xl">Reset your password</CardTitle>
-        <CardDescription>Choose a new password for {email}.</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>New password</FormLabel>
-                  <FormControl>
-                    <PasswordInput autoComplete="new-password" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+          <FormField
+            control={form.control}
+            name="password"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>New password</FormLabel>
+                <FormControl>
+                  <PasswordInput autoComplete="new-password" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-            <FormField
-              control={form.control}
-              name="password_confirmation"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Confirm new password</FormLabel>
-                  <FormControl>
-                    <PasswordInput autoComplete="new-password" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <FormField
+            control={form.control}
+            name="password_confirmation"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Confirm new password</FormLabel>
+                <FormControl>
+                  <PasswordInput autoComplete="new-password" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={form.formState.isSubmitting}
-            >
-              {form.formState.isSubmitting ? "Resetting…" : "Reset password"}
-            </Button>
-          </form>
-        </Form>
-      </CardContent>
-    </Card>
-  );
+          <AuthSubmitButton busy={form.formState.isSubmitting}>
+            {form.formState.isSubmitting ? "Resetting…" : "Reset password"}
+          </AuthSubmitButton>
+        </form>
+      </Form>
+    </AuthPanel>
+  )
 }
 
 export default function ResetPasswordPage() {
   return (
     <Suspense
       fallback={
-        <Card>
-          <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            Loading…
-          </CardContent>
-        </Card>
+        <AuthPanel title="Reset your password" description="Loading…">
+          <div className="h-40 animate-pulse rounded-2xl bg-cp-paper" />
+        </AuthPanel>
       }
     >
       <ResetPasswordForm />
     </Suspense>
-  );
+  )
 }

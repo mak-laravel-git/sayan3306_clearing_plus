@@ -1,23 +1,15 @@
-"use client";
+"use client"
 
-import type { Route } from "next";
-import { useTransitionRouter } from "@/components/transitions/transition-provider";
-import { useEffect, useState } from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
-import { z } from "zod";
+import type { Route } from "next"
+import { useEffect, useState, useSyncExternalStore } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+import { z } from "zod"
 
-import TextLink from "@/components/forms/text-link";
-import { RouteReady } from "@/components/transitions/route-ready";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { AuthOtpField } from "@/components/auth/auth-otp-field"
+import { AuthPanel, AuthSubmitButton } from "@/components/auth/auth-panel"
+import TextLink from "@/components/forms/text-link"
 import {
   Form,
   FormControl,
@@ -25,183 +17,164 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/forms/form";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
-import { Input } from "@/components/ui/input";
-import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client";
-import { safeNextFor } from "@/lib/auth/portals";
-import { safeRedirectPath } from "@/lib/auth/redirect";
-import type { User } from "@/types/auth";
+} from "@/components/forms/form"
+import { RouteReady } from "@/components/transitions/route-ready"
+import { useTransitionRouter } from "@/components/transitions/transition-provider"
+import { Input } from "@/components/ui/input"
+import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client"
+import { safeNextFor } from "@/lib/auth/portals"
+import { safeRedirectPath } from "@/lib/auth/redirect"
+import type { User } from "@/types/auth"
 
 const codeSchema = z.object({
   code: z.string().length(6, "Enter the 6-digit code"),
-});
+})
 const recoverySchema = z.object({
   recovery_code: z.string().min(1, "Enter a recovery code"),
-});
+})
 
-type CodeValues = z.infer<typeof codeSchema>;
-type RecoveryValues = z.infer<typeof recoverySchema>;
+type CodeValues = z.infer<typeof codeSchema>
+type RecoveryValues = z.infer<typeof recoverySchema>
+
+function subscribeSession() {
+  return () => {}
+}
+
+function readChallengeNext() {
+  return sessionStorage.getItem("challenge_next")
+}
 
 export default function TwoFactorChallengePage() {
-  const router = useTransitionRouter();
-  // The challenge token itself lives in an httpOnly cookie; this only marks
-  // that a sign-in is waiting for its second step.
-  const [challengeNext] = useState<string | null>(() =>
-    typeof window === "undefined"
-      ? null
-      : sessionStorage.getItem("challenge_next"),
-  );
-  const [useRecoveryCode, setUseRecoveryCode] = useState(false);
+  const router = useTransitionRouter()
+  const challengeNext = useSyncExternalStore(subscribeSession, readChallengeNext, () => null)
+  const [useRecoveryCode, setUseRecoveryCode] = useState(false)
 
   useEffect(() => {
     if (!challengeNext) {
-      router.replace("/login");
+      router.replace("/login")
     }
-  }, [challengeNext, router]);
+  }, [challengeNext, router])
 
   const codeForm = useForm<CodeValues>({
     resolver: zodResolver(codeSchema),
     defaultValues: { code: "" },
-  });
+  })
 
   const recoveryForm = useForm<RecoveryValues>({
     resolver: zodResolver(recoverySchema),
     defaultValues: { recovery_code: "" },
-  });
+  })
 
   async function completeChallenge(body: Record<string, string>) {
-    const result = await postAuthApi<{ user: User }>(
-      "/api/auth/two-factor-challenge",
-      body,
-    );
+    const result = await postAuthApi<{ user: User }>("/api/auth/two-factor-challenge", body)
 
     if (!result.ok) {
-      toast.error(firstAuthErrorMessage(result.error), { duration: 4000 });
+      toast.error(firstAuthErrorMessage(result.error), { duration: 4000 })
       if (result.error.status === 401) {
-        sessionStorage.removeItem("challenge_next");
-        router.replace("/login");
+        sessionStorage.removeItem("challenge_next")
+        router.replace("/login")
       }
-      return;
+      return
     }
 
-    const next = safeNextFor(result.data.user, safeRedirectPath(challengeNext, "/")) as Route;
-    sessionStorage.removeItem("challenge_next");
+    const next = safeNextFor(result.data.user, safeRedirectPath(challengeNext, "/")) as Route
+    sessionStorage.removeItem("challenge_next")
 
-    toast.success("Verified");
-    router.push(next);
-    router.refresh();
+    toast.success("Verified")
+    router.push(next)
+    router.refresh()
   }
 
   if (!challengeNext) {
-    return null;
+    return (
+      <AuthPanel eyebrow="Security check" title="Two-factor verification" description="Loading…">
+        <div className="h-40 animate-pulse rounded-2xl bg-cp-paper" />
+      </AuthPanel>
+    )
   }
 
   return (
-    <Card>
-      <RouteReady />
-      <CardHeader>
-        <CardTitle className="text-2xl">Two-factor verification</CardTitle>
-        <CardDescription>
-          {useRecoveryCode
-            ? "Enter one of your recovery codes."
-            : "Enter the 6-digit code from your authenticator app."}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        {useRecoveryCode ? (
-          <Form {...recoveryForm}>
-            <form
-              onSubmit={recoveryForm.handleSubmit((values) =>
-                completeChallenge({ recovery_code: values.recovery_code }),
-              )}
-              className="space-y-5"
-            >
-              <FormField
-                control={recoveryForm.control}
-                name="recovery_code"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Recovery code</FormLabel>
-                    <FormControl>
-                      <Input autoComplete="one-time-code" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <Button
-                type="submit"
-                className="w-full"
-                disabled={recoveryForm.formState.isSubmitting}
-              >
-                {recoveryForm.formState.isSubmitting ? "Verifying…" : "Verify"}
-              </Button>
-            </form>
-          </Form>
-        ) : (
-          <Form {...codeForm}>
-            <form
-              onSubmit={codeForm.handleSubmit((values) =>
-                completeChallenge({ code: values.code }),
-              )}
-              className="space-y-5"
-            >
-              <FormField
-                control={codeForm.control}
-                name="code"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Authentication code</FormLabel>
-                    <FormControl>
-                      <InputOTP maxLength={6} {...field}>
-                        <InputOTPGroup>
-                          <InputOTPSlot index={0} />
-                          <InputOTPSlot index={1} />
-                          <InputOTPSlot index={2} />
-                          <InputOTPSlot index={3} />
-                          <InputOTPSlot index={4} />
-                          <InputOTPSlot index={5} />
-                        </InputOTPGroup>
-                      </InputOTP>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <Button
-                type="submit"
-                className="w-full"
-                disabled={codeForm.formState.isSubmitting}
-              >
-                {codeForm.formState.isSubmitting ? "Verifying…" : "Verify"}
-              </Button>
-            </form>
-          </Form>
-        )}
-
-        <div className="text-center text-sm text-muted-foreground">
+    <AuthPanel
+      eyebrow="Security check"
+      title="Two-factor verification"
+      description={
+        useRecoveryCode
+          ? "Enter one of your recovery codes to finish signing in."
+          : "Enter the 6-digit code from your authenticator app."
+      }
+      footer={
+        <div className="space-y-3">
           <button
             type="button"
             onClick={() => setUseRecoveryCode((prev) => !prev)}
-            className="underline underline-offset-4 hover:text-foreground"
+            className="font-semibold text-cp-primary underline-offset-4 hover:underline"
           >
-            {useRecoveryCode
-              ? "Use an authenticator code instead"
-              : "Use a recovery code instead"}
+            {useRecoveryCode ? "Use an authenticator code instead" : "Use a recovery code instead"}
           </button>
+          <p>
+            <TextLink href="/login">Back to sign in</TextLink>
+          </p>
         </div>
-
-        <p className="text-center text-sm text-muted-foreground">
-          <TextLink href="/login">Back to sign in</TextLink>
-        </p>
-      </CardContent>
-    </Card>
-  );
+      }
+    >
+      <RouteReady />
+      {useRecoveryCode ? (
+        <Form {...recoveryForm}>
+          <form
+            onSubmit={recoveryForm.handleSubmit((values) =>
+              completeChallenge({ recovery_code: values.recovery_code }),
+            )}
+            className="space-y-5"
+          >
+            <FormField
+              control={recoveryForm.control}
+              name="recovery_code"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Recovery code</FormLabel>
+                  <FormControl>
+                    <Input autoComplete="one-time-code" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <AuthSubmitButton busy={recoveryForm.formState.isSubmitting}>
+              {recoveryForm.formState.isSubmitting ? "Verifying…" : "Verify"}
+            </AuthSubmitButton>
+          </form>
+        </Form>
+      ) : (
+        <Form {...codeForm}>
+          <form
+            onSubmit={codeForm.handleSubmit((values) => completeChallenge({ code: values.code }))}
+            className="space-y-6"
+          >
+            <FormField
+              control={codeForm.control}
+              name="code"
+              render={({ field }) => (
+                <FormItem className="items-center">
+                  <FormLabel className="sr-only">Authentication code</FormLabel>
+                  <FormControl>
+                    <AuthOtpField
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      name={field.name}
+                      autoFocus
+                    />
+                  </FormControl>
+                  <FormMessage className="text-center" />
+                </FormItem>
+              )}
+            />
+            <AuthSubmitButton busy={codeForm.formState.isSubmitting}>
+              {codeForm.formState.isSubmitting ? "Verifying…" : "Verify"}
+            </AuthSubmitButton>
+          </form>
+        </Form>
+      )}
+    </AuthPanel>
+  )
 }

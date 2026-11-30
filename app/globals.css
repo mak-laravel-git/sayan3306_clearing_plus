@@ -967,6 +967,48 @@ html[data-navigation-progress-active] .route-fallback__track {
   .cp-portal-main {
     @apply bg-[#F5F6F8];
   }
+
+  /* Auth workspace — branded form chrome */
+  .cp-auth-panel {
+    @apply rounded-[1.75rem] border border-cp-navy/8 bg-white/90 p-7 shadow-[0_24px_60px_-28px_rgba(11,38,70,0.35)] backdrop-blur-sm sm:p-8;
+  }
+
+  .cp-auth-panel [data-slot="input"],
+  .cp-auth-panel input:not([type="checkbox"]):not([type="radio"]) {
+    @apply h-12 rounded-xl border-cp-navy/12 bg-cp-paper/70 px-3.5 text-[0.9375rem] text-cp-navy placeholder:text-cp-navy/35;
+    @apply focus-visible:border-cp-primary/50 focus-visible:ring-cp-primary/25;
+  }
+
+  .cp-auth-panel [data-slot="form-label"],
+  .cp-auth-panel label:not(.cp-auth-check) {
+    @apply text-[0.8125rem] font-semibold tracking-tight text-cp-navy;
+  }
+
+
+  .cp-auth-check {
+    @apply flex items-center gap-2.5 text-sm font-medium text-cp-navy/75;
+  }
+
+  .cp-auth-check input {
+    @apply size-4 rounded accent-[#3222c2];
+  }
+
+  .cp-auth a {
+    @apply font-semibold text-cp-primary underline-offset-4 hover:underline;
+  }
+
+  /* Register (and other Card-based auth screens) inherit the new chrome */
+  .cp-auth [data-slot="card"] {
+    @apply rounded-[1.75rem] border-cp-navy/8 bg-white/90 shadow-[0_24px_60px_-28px_rgba(11,38,70,0.35)] backdrop-blur-sm;
+  }
+
+  .cp-auth [data-slot="card-title"] {
+    @apply font-display text-cp-navy;
+  }
+
+  .cp-auth [data-slot="card-description"] {
+    @apply text-cp-navy/65;
+  }
 }
 
 @keyframes site-reveal {
