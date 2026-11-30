@@ -1,45 +1,51 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
+import { PageHeader } from "@/components/portal-ui/page-header"
+import { Panel } from "@/components/portal-ui/panel"
+import { PreviewBadge } from "@/components/portal-ui/preview-badge"
+import { DataTable } from "@/components/portal-ui/data-table"
+import { Badge } from "@/components/ui/badge"
 import { requirePortal } from "@/lib/auth/dal"
+import { paymentHistory } from "@/lib/preview/player"
+import type { PaymentRecord } from "@/lib/preview/player"
 
-const rows = [
-  ["Item", "Status", "Updated"],
-  ["Profile photo", "Approved", "2 days ago"],
-  ["Highlight reel #1", "In moderation", "Today"],
-  ["Academy history", "Verified", "1 week ago"]
-]
+const STATUS_BADGE: Record<PaymentRecord["status"], { label: string; variant: "success" | "warning" | "neutral" }> = {
+  paid: { label: "Paid", variant: "success" },
+  pending: { label: "Pending", variant: "warning" },
+  failed: { label: "Failed", variant: "neutral" },
+}
 
 export default async function Page() {
   await requirePortal("player")
 
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Player" title="Payment History" subtitle="Registration fees and receipts." />
-      <DashboardSectionCard title="Payment History">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DashboardSectionCard>
+      <PageHeader
+        eyebrow="Player"
+        title="Payment History"
+        description="Registration fees and receipts."
+        actions={<PreviewBadge />}
+      />
+
+      <Panel title="Transactions" flush>
+        <DataTable<PaymentRecord>
+          columns={[
+            { key: "id", header: "Reference", cell: (row) => <span className="font-medium text-foreground">{row.id}</span> },
+            { key: "description", header: "Description", cell: (row) => row.description },
+            { key: "date", header: "Date", cell: (row) => <span className="text-muted-foreground">{row.date}</span> },
+            { key: "amount", header: "Amount", align: "right", cell: (row) => <span className="font-medium text-foreground">{row.amount}</span> },
+            {
+              key: "status",
+              header: "Status",
+              align: "right",
+              cell: (row) => {
+                const status = STATUS_BADGE[row.status]
+                return <Badge variant={status.variant}>{status.label}</Badge>
+              },
+            },
+          ]}
+          rows={paymentHistory}
+          rowKey={(row) => row.id}
+        />
+      </Panel>
     </div>
   )
 }

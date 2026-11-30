@@ -1,45 +1,67 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
-import { requirePortal } from "@/lib/auth/dal"
+import { Eye, PlayCircle } from "lucide-react"
 
-const rows = [
-  ["Item", "Status", "Updated"],
-  ["Profile photo", "Approved", "2 days ago"],
-  ["Highlight reel #1", "In moderation", "Today"],
-  ["Academy history", "Verified", "1 week ago"]
-]
+import { PageHeader } from "@/components/portal-ui/page-header"
+import { Panel } from "@/components/portal-ui/panel"
+import { PreviewBadge } from "@/components/portal-ui/preview-badge"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { requirePortal } from "@/lib/auth/dal"
+import { videoUploads } from "@/lib/preview/player"
+import type { VideoUpload } from "@/lib/preview/player"
+
+const STATUS_BADGE: Record<VideoUpload["status"], { label: string; variant: "success" | "warning" | "neutral" }> = {
+  approved: { label: "Approved", variant: "success" },
+  pending: { label: "In moderation", variant: "warning" },
+  rejected: { label: "Rejected", variant: "neutral" },
+}
 
 export default async function Page() {
   await requirePortal("player")
 
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Player" title="Video Uploads" subtitle="Highlight videos awaiting moderation." />
-      <DashboardSectionCard title="Video Uploads">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <PageHeader
+        eyebrow="Player"
+        title="Video Uploads"
+        description="Highlight videos awaiting moderation."
+        actions={
+          <>
+            <PreviewBadge />
+            <Button size="sm">Upload video</Button>
+          </>
+        }
+      />
+
+      <Panel title="Your videos" description="Clubs only see videos once they're approved by moderation.">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {videoUploads.map((video) => {
+            const status = STATUS_BADGE[video.status]
+            return (
+              <Card key={video.id} size="sm" className="gap-3">
+                <div className="flex aspect-video items-center justify-center rounded-lg bg-secondary/5 text-secondary/40">
+                  <PlayCircle className="size-10" />
+                </div>
+                <div className="px-(--card-spacing)">
+                  <p className="text-sm font-semibold text-foreground">{video.title}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {video.category} · {video.duration} · {video.uploadedAt}
+                  </p>
+                  <div className="mt-3 flex items-center justify-between">
+                    <Badge variant={status.variant}>{status.label}</Badge>
+                    {video.status === "approved" ? (
+                      <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <Eye className="size-3.5" />
+                        {video.views}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+              </Card>
+            )
+          })}
         </div>
-      </DashboardSectionCard>
+      </Panel>
     </div>
   )
 }

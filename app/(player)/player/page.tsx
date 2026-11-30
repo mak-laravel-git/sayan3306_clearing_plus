@@ -25,7 +25,7 @@ export default async function PlayerDashboardPage() {
         subtitle="Your profile is 82% complete. Add a second highlight video to stand out to verified clubs."
         actions={
           <>
-            <Link href={"/player/profile" as Route} className="inline-flex min-h-10 items-center rounded-full bg-white px-5 text-sm font-semibold text-cp-navy">
+            <Link href={"/player/profile" as Route} className="inline-flex min-h-10 items-center rounded-full bg-white px-5 text-sm font-semibold text-secondary">
               Complete profile
             </Link>
             <Link href={"/player/claims" as Route} className="inline-flex min-h-10 items-center rounded-full border border-white/40 px-5 text-sm font-semibold text-white hover:bg-white/10">
@@ -34,7 +34,7 @@ export default async function PlayerDashboardPage() {
           </>
         }
         aside={
-          <div className="rounded-full border-4 border-cp-primary/40 bg-white/10 px-6 py-5 text-center backdrop-blur">
+          <div className="rounded-full border-4 border-primary/40 bg-white/10 px-6 py-5 text-center backdrop-blur">
             <p className="font-display text-3xl font-bold">82%</p>
             <p className="text-[0.65rem] font-semibold tracking-wide uppercase text-white/70">Complete</p>
           </div>
@@ -55,13 +55,13 @@ export default async function PlayerDashboardPage() {
             {["Submitted", "PPM Review", "Approved", "Discussion", "Trial", "Placement"].map((step, i) => (
               <span
                 key={step}
-                className={`rounded-full px-2.5 py-1 text-[0.7rem] font-medium ${i <= 1 ? "bg-cp-primary text-white" : "bg-muted text-muted-foreground"}`}
+                className={`rounded-full px-2.5 py-1 text-[0.7rem] font-medium ${i <= 1 ? "bg-primary text-white" : "bg-muted text-muted-foreground"}`}
               >
                 {step}
               </span>
             ))}
           </div>
-          <Link href={"/player/claims" as Route} className="mt-4 inline-flex text-sm font-semibold text-cp-primary hover:underline">
+          <Link href={"/player/claims" as Route} className="mt-4 inline-flex text-sm font-semibold text-primary hover:underline">
             View details
           </Link>
         </DashboardSectionCard>
@@ -80,7 +80,7 @@ export default async function PlayerDashboardPage() {
               <p className="text-sm text-muted-foreground">Senior PPM · North & Midlands</p>
             </div>
           </div>
-          <Link href={"/player/messages" as Route} className="mt-4 inline-flex min-h-10 items-center rounded-full bg-cp-primary px-5 text-sm font-semibold text-white">
+          <Link href={"/player/messages" as Route} className="mt-4 inline-flex min-h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-white">
             Message Sarah
           </Link>
         </DashboardSectionCard>

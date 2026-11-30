@@ -1,45 +1,82 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
-import { requirePortal } from "@/lib/auth/dal"
+import { FileText } from "lucide-react"
 
-const rows = [
-  ["Item", "Status", "Updated"],
-  ["Profile photo", "Approved", "2 days ago"],
-  ["Highlight reel #1", "In moderation", "Today"],
-  ["Academy history", "Verified", "1 week ago"]
-]
+import { PageHeader } from "@/components/portal-ui/page-header"
+import { Panel } from "@/components/portal-ui/panel"
+import { PreviewBadge } from "@/components/portal-ui/preview-badge"
+import { SplitGrid } from "@/components/portal-ui/stat-grid"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { requirePortal } from "@/lib/auth/dal"
+import { jobPlusCareers, jobPlusCvStatus } from "@/lib/preview/player"
+import type { JobPlusCareer } from "@/lib/preview/player"
+
+const APPLICATION_BADGE: Record<JobPlusCareer["applicationStatus"], { label: string; variant: "success" | "warning" | "soft" | "neutral" }> = {
+  not_applied: { label: "Not applied", variant: "neutral" },
+  applied: { label: "Applied", variant: "soft" },
+  interviewing: { label: "Interviewing", variant: "warning" },
+  offer: { label: "Offer", variant: "success" },
+}
+
+const CV_BADGE: Record<typeof jobPlusCvStatus.reviewStatus, { label: string; variant: "success" | "warning" | "neutral" }> = {
+  approved: { label: "Approved", variant: "success" },
+  pending: { label: "In review", variant: "warning" },
+  needs_changes: { label: "Needs changes", variant: "neutral" },
+}
 
 export default async function Page() {
   await requirePortal("player")
 
+  const cvBadge = CV_BADGE[jobPlusCvStatus.reviewStatus]
+
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Player" title="Job+ Careers" subtitle="Opt in and manage Job+ visibility." />
-      <DashboardSectionCard title="Job+ Careers">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DashboardSectionCard>
+      <PageHeader
+        eyebrow="Player"
+        title="Job+ Careers"
+        description="Opt in and manage your Job+ visibility for life-after-football opportunities."
+        actions={<PreviewBadge />}
+      />
+
+      <SplitGrid>
+        <Panel title="Career opportunities" description="Roles curated for Clearing+ players outside of football.">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {jobPlusCareers.map((career) => {
+              const status = APPLICATION_BADGE[career.applicationStatus]
+              return (
+                <Card key={career.id} size="sm" className="gap-2">
+                  <div className="flex items-start justify-between gap-3 px-(--card-spacing)">
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">{career.title}</p>
+                      <p className="text-xs text-muted-foreground">{career.company}</p>
+                    </div>
+                    <Badge variant={status.variant}>{status.label}</Badge>
+                  </div>
+                  <p className="px-(--card-spacing) text-xs text-muted-foreground">
+                    {career.location} · {career.type}
+                  </p>
+                  <div className="px-(--card-spacing) pt-1">
+                    <Button size="sm" variant="outline">
+                      {career.applicationStatus === "not_applied" ? "Apply" : "View application"}
+                    </Button>
+                  </div>
+                </Card>
+              )
+            })}
+          </div>
+        </Panel>
+
+        <Panel title="CV status" action={<FileText className="size-4 text-secondary" />}>
+          <p className="text-sm font-semibold text-foreground">{jobPlusCvStatus.fileName}</p>
+          <p className="mt-1 text-sm text-muted-foreground">Last updated {jobPlusCvStatus.lastUpdated}</p>
+          <Badge variant={cvBadge.variant} className="mt-4">
+            {cvBadge.label}
+          </Badge>
+          <Button size="sm" variant="outline" className="mt-4 w-full">
+            Upload new CV
+          </Button>
+        </Panel>
+      </SplitGrid>
     </div>
   )
 }
