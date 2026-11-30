@@ -1,43 +1,83 @@
-import { CalendarClock, ClipboardCheck, Inbox, Siren, Briefcase } from "lucide-react";
+import type { Route } from "next"
+import { ClipboardList, Handshake, MessageSquare, Timer } from "lucide-react"
 
-import { RoleDashboard } from "@/components/portal/role-dashboard";
-import { ppmAssignments } from "@/lib/account/api";
-import { requirePortal } from "@/lib/auth/dal";
+import {
+  ActivityFeed,
+  DashboardSectionCard,
+  PortalWelcomeBanner,
+  StatCard,
+  StatCardGrid,
+} from "@/components/portal/portal-dashboard"
+import { TransitionLink as Link } from "@/components/transitions/transition-link"
+import { requirePortal } from "@/lib/auth/dal"
 
 export default async function PpmDashboardPage() {
-  const user = await requirePortal("ppm");
-  const assigned = await ppmAssignments();
+  const user = await requirePortal("ppm")
+  const firstName = user.name.split(" ")[0] ?? user.name
 
   return (
-    <RoleDashboard
-      user={user}
-      top={
-        <section className="rounded-lg border p-4 text-sm">
-          <h2 className="font-medium">Assigned to you</h2>
-          {assigned.players.length === 0 && assigned.clubs.length === 0 ? (
-            <p className="text-muted-foreground">Nothing is assigned to you yet. The platform team assigns players and clubs.</p>
-          ) : (
-            <ul className="mt-2 space-y-1">
-              {assigned.players.map((player) => (
-                <li key={`p${player.id}`}>Player: {player.name}</li>
-              ))}
-              {assigned.clubs.map((club) => (
-                <li key={club.code}>Club: {club.name}</li>
-              ))}
-            </ul>
-          )}
-        </section>
-      }
-      eyebrow="Player placement manager"
-      title={`Welcome, ${user.name}`}
-      intro="You work only on the claims and players assigned to you. This is where your queue, your conversations and your follow-ups will be."
-      sections={[
-        { title: "Claim queue", description: "New claims, claims waiting for a player discussion, holds and trials.", icon: Inbox, items: ["New claims", "Awaiting discussion", "Holds"] },
-        { title: "Credibility review", description: "Approve or reject a claim, with the reason on record.", icon: ClipboardCheck, items: ["Review a claim", "Reasons"] },
-        { title: "Conversations", description: "Separate threads with clubs and with players and guardians.", icon: CalendarClock, items: ["Club threads", "Player and guardian threads"] },
-        { title: "Job+ work", description: "CV reviews, introductions and the 30 and 90 day check-ins.", icon: Briefcase, items: ["CV review", "Introductions", "Follow-ups"] },
-        { title: "Safeguarding", description: "Concerns raised on a profile or a conversation.", icon: Siren, items: ["Open concerns"] },
-      ]}
-    />
-  );
+    <div className="flex flex-col gap-6">
+      <PortalWelcomeBanner
+        eyebrow="Player Placement Manager"
+        title={`Morning, ${firstName}`}
+        subtitle="Credibility checks, Claim decisions, Job+ CV review and safeguarding — one workspace."
+        actions={
+          <Link href={"/ppm/claims" as Route} className="inline-flex min-h-10 items-center rounded-full bg-white px-5 text-sm font-semibold text-cp-navy">
+            Open review queue
+          </Link>
+        }
+      />
+
+      <StatCardGrid>
+        <StatCard label="Review queue" value="4" hint="2 unassigned" icon={ClipboardList} />
+        <StatCard label="My active Claims" value="4" icon={Handshake} />
+        <StatCard label="Trials this week" value="3" icon={Timer} />
+        <StatCard label="Messages" value="4" icon={MessageSquare} />
+      </StatCardGrid>
+
+      <DashboardSectionCard
+        title="Needs your review"
+        action={
+          <Link href={"/ppm/claims" as Route} className="text-sm font-medium text-cp-primary hover:underline">
+            View queue
+          </Link>
+        }
+      >
+        <ul className="space-y-3 text-sm">
+          {[
+            "Jordan Ellis ← Ashford Rovers FC · CLM-2051 · Trial invitation",
+            "Noah Fischer ← SV Rheinau · CLM-2045 · Contract offer",
+            "Rhys Morgan ← Harbour Town FC · CLM-2042 · Trial invitation",
+          ].map((row) => (
+            <li key={row} className="rounded-xl border border-border/70 px-3 py-2">
+              {row}
+            </li>
+          ))}
+        </ul>
+      </DashboardSectionCard>
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <DashboardSectionCard title="Job+ tasks">
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            <li>2 AI CV drafts to review</li>
+            <li>2 employer introduction requests</li>
+            <li>1 candidate eligibility check</li>
+          </ul>
+          <Link href={"/ppm/job-plus/cv-drafts" as Route} className="mt-4 inline-flex text-sm font-semibold text-cp-primary hover:underline">
+            Open Job+ queue
+          </Link>
+        </DashboardSectionCard>
+        <DashboardSectionCard title="Today">
+          <ActivityFeed
+            items={[
+              { title: "Credibility review · CLM-2051", meta: "09:30", tone: "info" },
+              { title: "Call with Jordan Ellis", meta: "10:30", tone: "default" },
+              { title: "Trial check-in · Kai Mensah @ Bramley City", meta: "14:00", tone: "default" },
+              { title: "CV review · Luca Romano", meta: "16:00", tone: "info" },
+            ]}
+          />
+        </DashboardSectionCard>
+      </div>
+    </div>
+  )
 }

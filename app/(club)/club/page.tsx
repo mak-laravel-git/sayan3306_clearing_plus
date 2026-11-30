@@ -1,33 +1,90 @@
-import { FileSearch, Handshake, Receipt, Star, UsersRound } from "lucide-react";
+import type { Route } from "next"
+import { BadgeCheck, Handshake, Search, Users } from "lucide-react"
 
-import { ClubOverview } from "@/components/club/club-overview";
-import { RoleDashboard } from "@/components/portal/role-dashboard";
-import { hasPermission, requirePermission } from "@/lib/auth/dal";
-import { getOwnClub } from "@/lib/clubs/club";
+import {
+  ActivityFeed,
+  DashboardSectionCard,
+  PortalWelcomeBanner,
+  StatCard,
+  StatCardGrid,
+} from "@/components/portal/portal-dashboard"
+import { TransitionLink as Link } from "@/components/transitions/transition-link"
+import { requirePortal } from "@/lib/auth/dal"
 
 export default async function ClubDashboardPage() {
-  const user = await requirePermission("club.view", "club");
-  const club = await getOwnClub();
-  const admin = user.role === "club_admin";
+  const user = await requirePortal("club")
+  const firstName = user.name.split(" ")[0] ?? user.name
 
   return (
-    <RoleDashboard
-      user={user}
-      eyebrow={admin ? "Club admin" : "Club"}
-      title={`Welcome, ${user.name}`}
-      intro={
-        admin
-          ? "You manage your club's account: staff, terms and billing, as well as the player search and claims your staff use."
-          : "Search players, keep a private shortlist and submit claims for your club. Staff and billing are managed by your club admin."
-      }
-      top={<ClubOverview club={club} canAcceptTerms={hasPermission(user, "club.terms.accept")} />}
-      sections={[
-        { title: "Player search", description: "Only approved, live and consented players appear.", icon: FileSearch, items: ["Filters and sorting", "Player profiles"] },
-        { title: "Shortlist", description: "Private to your club, with notes your staff can see.", icon: Star, items: ["Shortlisted players", "Private notes"] },
-        { title: "Claims", description: "Each claim goes to a placement manager, never straight to a player.", icon: Handshake, items: ["Submit a claim", "Claim status"] },
-        ...(admin ? [{ title: "Billing", description: "Licence, monthly invoices and credits.", icon: Receipt, items: ["Invoices", "Payment method"] }] : []),
-        { title: "Your team", description: "The people of your club.", icon: UsersRound, items: ["Invite colleagues", "Roles"] },
-      ]}
-    />
-  );
+    <div className="flex flex-col gap-6">
+      <PortalWelcomeBanner
+        eyebrow="Club · Overview"
+        title={`Welcome, ${firstName}`}
+        subtitle="Founding Club · Verified · Search consented players and submit Claims through your PPM."
+        actions={
+          <>
+            <Link href={"/club/search" as Route} className="inline-flex min-h-10 items-center rounded-full bg-white px-5 text-sm font-semibold text-cp-navy">
+              Find players
+            </Link>
+            <Link href={"/club/claims" as Route} className="inline-flex min-h-10 items-center rounded-full border border-white/40 px-5 text-sm font-semibold text-white hover:bg-white/10">
+              New Claim
+            </Link>
+          </>
+        }
+      />
+
+      <StatCardGrid>
+        <StatCard label="Active Claims" value="3" icon={Handshake} />
+        <StatCard label="Shortlisted players" value="3" hint="▲ 2 this week" icon={Users} />
+        <StatCard label="Trials scheduled" value="1" hint="Next: 19 Mar 2026" icon={Search} />
+        <StatCard label="Founding credit" value="£100" hint="Claim credit · check membership" icon={BadgeCheck} />
+      </StatCardGrid>
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <DashboardSectionCard
+          title="New verified players for you"
+          action={
+            <Link href={"/club/search" as Route} className="text-sm font-medium text-cp-primary hover:underline">
+              View all
+            </Link>
+          }
+        >
+          <ul className="space-y-3 text-sm">
+            {["Kai Mensah · 18 · England", "Liam O'Connor · 20 · Ireland", "Ethan Brooks · 17 · England"].map((row) => (
+              <li key={row} className="rounded-xl border border-border/70 px-3 py-2">
+                {row}
+              </li>
+            ))}
+          </ul>
+        </DashboardSectionCard>
+        <DashboardSectionCard title="Claims by stage">
+          <ul className="space-y-2 text-sm">
+            {[
+              ["Submitted", 0],
+              ["PPM Review", 1],
+              ["Approved", 1],
+              ["Player Discussion", 1],
+              ["Trial", 1],
+              ["Placement", 0],
+            ].map(([label, n]) => (
+              <li key={String(label)} className="flex justify-between rounded-lg bg-muted/60 px-3 py-2">
+                <span>{label}</span>
+                <span className="font-semibold">{n}</span>
+              </li>
+            ))}
+          </ul>
+        </DashboardSectionCard>
+      </div>
+
+      <DashboardSectionCard title="Recent activity">
+        <ActivityFeed
+          items={[
+            { title: "CLM-2051 submitted for Jordan Ellis", meta: "10 Mar 2026", tone: "info" },
+            { title: "CLM-2050 approved — Claim Fee invoiced", meta: "05 Mar 2026", tone: "success" },
+            { title: "Trial confirmed: Oskar Lindqvist", meta: "21 Feb 2026", tone: "default" },
+          ]}
+        />
+      </DashboardSectionCard>
+    </div>
+  )
 }

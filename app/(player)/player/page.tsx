@@ -1,25 +1,88 @@
-import { BadgeCheck, CreditCard, FileCheck2, Handshake, UserRound, Users } from "lucide-react";
+import type { Route } from "next"
+import { Eye, Handshake, ShieldCheck, Sparkles } from "lucide-react"
 
-import { RoleDashboard } from "@/components/portal/role-dashboard";
-import { requirePortal } from "@/lib/auth/dal";
+import {
+  ActivityFeed,
+  DashboardSectionCard,
+  PortalWelcomeBanner,
+  StatCard,
+  StatCardGrid,
+} from "@/components/portal/portal-dashboard"
+import { TransitionLink as Link } from "@/components/transitions/transition-link"
+import { requirePortal } from "@/lib/auth/dal"
 
 export default async function PlayerDashboardPage() {
-  const user = await requirePortal("player");
+  const user = await requirePortal("player")
+  const firstName = user.name.split(" ")[0] ?? user.name
 
   return (
-    <RoleDashboard
-      user={user}
-      eyebrow="Player"
-      title={`Welcome, ${user.name}`}
-      intro="This is where you will build your football profile, add your documents and follow your registration until your profile goes live to verified clubs."
-      sections={[
-        { title: "Football profile", description: "Your career so far, in steps you can leave and come back to.", icon: UserRound, items: ["Personal details", "Football history", "Playing information"] },
-        { title: "Private documents", description: "Seen only by the platform team, never by clubs.", icon: FileCheck2, items: ["Photo ID", "Release letter"] },
-        { title: "Guardian consent", description: "Required while you are under 18.", icon: Users, items: ["Invite your guardian", "Consent status"] },
-        { title: "Eligibility and payment", description: "The last steps before your profile goes live.", icon: BadgeCheck, items: ["Eligibility review", "Registration fee", "Live status"] },
-        { title: "Club interest", description: "Your placement manager talks to you about every claim.", icon: Handshake, items: ["Claims discussed with you", "Messages from your placement manager"] },
-        { title: "Billing", description: "What you paid and when your registration ends.", icon: CreditCard, items: ["Payment history", "Registration expiry"] },
-      ]}
-    />
-  );
+    <div className="flex flex-col gap-6">
+      <PortalWelcomeBanner
+        eyebrow="Player · Overview"
+        title={`Welcome back, ${firstName}`}
+        subtitle="Your profile is 82% complete. Add a second highlight video to stand out to verified clubs."
+        actions={
+          <>
+            <Link href={"/player/profile" as Route} className="inline-flex min-h-10 items-center rounded-full bg-white px-5 text-sm font-semibold text-cp-navy">
+              Complete profile
+            </Link>
+            <Link href={"/player/claims" as Route} className="inline-flex min-h-10 items-center rounded-full border border-white/40 px-5 text-sm font-semibold text-white hover:bg-white/10">
+              View my Claims
+            </Link>
+          </>
+        }
+        aside={
+          <div className="rounded-full border-4 border-cp-primary/40 bg-white/10 px-6 py-5 text-center backdrop-blur">
+            <p className="font-display text-3xl font-bold">82%</p>
+            <p className="text-[0.65rem] font-semibold tracking-wide uppercase text-white/70">Complete</p>
+          </div>
+        }
+      />
+
+      <StatCardGrid>
+        <StatCard label="Profile views (30 days)" value="186" hint="▲ 24% vs last month" icon={Eye} />
+        <StatCard label="Shortlisted by clubs" value="6" hint="▲ 2 this week" icon={Sparkles} />
+        <StatCard label="Active Claims" value="2" hint="1 awaiting PPM review" icon={Handshake} />
+        <StatCard label="Membership" value="Active" hint="Renews 14 Jan 2027" icon={ShieldCheck} />
+      </StatCardGrid>
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <DashboardSectionCard title="Latest Claim">
+          <p className="text-sm text-muted-foreground">CLM-2051 · Ashford Rovers FC · Trial invitation</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {["Submitted", "PPM Review", "Approved", "Discussion", "Trial", "Placement"].map((step, i) => (
+              <span
+                key={step}
+                className={`rounded-full px-2.5 py-1 text-[0.7rem] font-medium ${i <= 1 ? "bg-cp-primary text-white" : "bg-muted text-muted-foreground"}`}
+              >
+                {step}
+              </span>
+            ))}
+          </div>
+          <Link href={"/player/claims" as Route} className="mt-4 inline-flex text-sm font-semibold text-cp-primary hover:underline">
+            View details
+          </Link>
+        </DashboardSectionCard>
+
+        <DashboardSectionCard title="Your Player Placement Manager">
+          <p className="font-semibold">Sarah Okafor</p>
+          <p className="text-sm text-muted-foreground">Senior PPM · North & Midlands</p>
+          <Link href={"/player/messages" as Route} className="mt-4 inline-flex min-h-10 items-center rounded-full bg-cp-primary px-5 text-sm font-semibold text-white">
+            Message Sarah
+          </Link>
+        </DashboardSectionCard>
+      </div>
+
+      <DashboardSectionCard title="Recent activity">
+        <ActivityFeed
+          items={[
+            { title: "Ashford Rovers FC submitted a Claim", meta: "CLM-2051 · Trial invitation · today", tone: "info" },
+            { title: "Highlight video submitted for moderation", meta: "Training: Passing Patterns · yesterday", tone: "default" },
+            { title: "Kingsmere United Claim approved by PPM", meta: "CLM-2040 · 18 Feb 2026", tone: "success" },
+            { title: "Profile verified", meta: "Identity and academy history confirmed · 15 Jan 2026", tone: "success" },
+          ]}
+        />
+      </DashboardSectionCard>
+    </div>
+  )
 }

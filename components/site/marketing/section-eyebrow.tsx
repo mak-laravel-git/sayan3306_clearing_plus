@@ -1,6 +1,6 @@
 import { cn } from "cn"
 
-/** Figma overline: short horizontal rule + uppercase label */
+/** Marketing overline: short horizontal rule + uppercase label */
 export function SectionEyebrow({
   children,
   className,

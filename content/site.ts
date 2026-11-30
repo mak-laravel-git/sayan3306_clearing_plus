@@ -62,7 +62,7 @@ export const footerProgrammesNav: readonly NavItem[] = [
 
 export const footerCompanyNav: readonly NavItem[] = [
   { href: "/about", label: "About Us" },
-  { href: "mailto:hello@clearingplus.maktechlaravel.cloud", label: "Contact" },
+  { href: "/contact", label: "Contact" },
   { href: "/register", label: "Register Interest" },
   { href: "/login", label: "Log in" },
 ]

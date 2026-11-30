@@ -169,14 +169,15 @@
   --score-warn: oklch(0.769 0.165 70.08);
   --score-bad: oklch(0.577 0.245 27.325);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Portal sidebar — 264px light shell */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f1419;
+  --sidebar-primary: #3222c2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: color-mix(in srgb, #3222c2 10%, white);
+  --sidebar-accent-foreground: #3222c2;
+  --sidebar-border: color-mix(in srgb, #0b2646 10%, transparent);
+  --sidebar-ring: #3222c2;
 }
 
 
@@ -957,6 +958,14 @@ html[data-navigation-progress-active] .route-fallback__track {
 
   .cp-footer {
     @apply bg-cp-ink text-white;
+  }
+
+  .cp-portal {
+    --sidebar-width: 16.5rem;
+  }
+
+  .cp-portal-main {
+    @apply bg-[#F5F6F8];
   }
 }
 

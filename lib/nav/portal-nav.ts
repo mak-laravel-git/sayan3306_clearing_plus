@@ -1,41 +1,43 @@
 import {
   Activity,
+  BadgeCheck,
   BarChart3,
+  Briefcase,
   Building2,
+  ClipboardList,
   Contact,
+  CreditCard,
   Database,
   FileCheck2,
-  FileSearch,
+  FileText,
   Handshake,
   History,
   Images,
   LayoutDashboard,
   Mail,
+  MessageSquare,
   MonitorSmartphone,
   Radio,
+  Receipt,
   ScrollText,
   Search,
   Settings,
   Settings2,
   Shield,
+  ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
   UserRound,
   Users,
   UsersRound,
-} from "lucide-react";
+  Video,
+} from "lucide-react"
 
-import { modules } from "@/lib/modules";
-import type { NavGroup, NavItem } from "@/lib/nav";
-import type { PortalKey, User } from "@/types/auth";
+import { modules } from "@/lib/modules"
+import type { NavGroup, NavItem } from "@/lib/nav"
+import type { PortalKey, User } from "@/types/auth"
 
-/**
- * The menu of each dashboard. This module has no server-only imports because
- * the sidebar is a client component. An item can name the permission it needs;
- * it is left out when the person lacks it. That only keeps the menu tidy: the
- * page and the API refuse the person anyway.
- */
-type Item = NavItem & { enabled?: boolean; permission?: string; children?: Item[] };
+type Item = NavItem & { enabled?: boolean; permission?: string; children?: Item[] }
 
 const account: NavGroup = {
   label: "Account",
@@ -47,29 +49,41 @@ const account: NavGroup = {
     { title: "My activity", href: "/account/activity", icon: History },
     { title: "Settings", href: "/account/settings", icon: Settings },
   ],
-};
+}
 
 const adminGroups: { label: string; items: Item[] }[] = [
   {
     label: "Workspace",
     items: [
-      { title: "Dashboard", href: "/admin", icon: LayoutDashboard },
+      { title: "KPI Overview", href: "/admin", icon: LayoutDashboard },
+      { title: "Country Reports", href: "/admin/country-reports", icon: BarChart3, permission: "users.view" },
+      { title: "Player Registrations", href: "/admin/player-registrations", icon: Users, permission: "users.view" },
       { title: "Users & roles", href: "/admin/users", icon: Users, permission: "users.view" },
+      { title: "Guardian Consent", href: "/admin/guardian-links", icon: Users, permission: "guardians.view" },
       {
-        title: "Clubs",
+        title: "Clubs & Memberships",
         href: "/admin/clubs",
         icon: Building2,
         permission: "clubs.view",
         children: [
           { title: "All clubs", href: "/admin/clubs", icon: Building2 },
           { title: "Club settings", href: "/admin/clubs/settings", icon: Settings2, permission: "clubs.settings.manage" },
+          { title: "Founding Club Settings", href: "/admin/founding-settings", icon: BadgeCheck, permission: "clubs.settings.manage" },
         ],
       },
-      { title: "Guardian links", href: "/admin/guardian-links", icon: Users, permission: "guardians.view" },
-      { title: "Employers", href: "/admin/employers", icon: Building2, permission: "employers.verify" },
-      { title: "PPM assignments", href: "/admin/ppm", icon: Handshake, permission: "ppm.assignments.manage" },
+      { title: "Employer Verification", href: "/admin/employers", icon: Building2, permission: "employers.verify" },
+      { title: "Claims Management", href: "/admin/claims", icon: Handshake, permission: "ppm.assignments.manage" },
+      { title: "PPM Assignments", href: "/admin/ppm", icon: Handshake, permission: "ppm.assignments.manage" },
+      { title: "Video Moderation", href: "/admin/video-moderation", icon: Video, permission: "media.manage" },
+      { title: "Job+ CV Review", href: "/admin/job-plus-cv", icon: FileText, permission: "employers.verify" },
+      { title: "Football Placements", href: "/admin/placements", icon: Briefcase, permission: "ppm.assignments.manage" },
+      { title: "Job+ Hires", href: "/admin/hires", icon: ClipboardList, permission: "employers.verify" },
+      { title: "Safeguarding Reports", href: "/admin/safeguarding", icon: Shield, permission: "safeguarding.manage" },
+      { title: "Revenue Reports", href: "/admin/revenue", icon: Receipt, permission: "application.audit.view" },
+      { title: "GBP Payments", href: "/admin/payments", icon: CreditCard, permission: "application.audit.view" },
+      { title: "Invoices", href: "/admin/invoices", icon: Receipt, permission: "application.audit.view" },
+      { title: "Give Back to Grassroots", href: "/admin/grassroots", icon: BadgeCheck, permission: "application.settings.manage" },
       { title: "Data requests", href: "/admin/data-requests", icon: Database, permission: "data.requests.manage" },
-      { title: "Safeguarding", href: "/admin/safeguarding", icon: Shield, permission: "safeguarding.manage" },
       { title: "Realtime", href: "/admin/realtime", icon: Radio, enabled: modules.realtime, permission: "realtime.diagnose" },
       { title: "Media", href: "/admin/media", icon: Images, enabled: modules.media, permission: "media.manage" },
     ],
@@ -78,7 +92,7 @@ const adminGroups: { label: string; items: Item[] }[] = [
     label: "Application",
     items: [
       {
-        title: "Application settings",
+        title: "System Settings",
         href: "/admin/application",
         icon: SlidersHorizontal,
         permission: "application.settings.manage",
@@ -90,69 +104,132 @@ const adminGroups: { label: string; items: Item[] }[] = [
           { title: "Site traffic", href: "/admin/application/seo-traffic", icon: BarChart3, enabled: modules.seoTraffic, permission: "application.traffic.view" },
           { title: "Security policy", href: "/admin/application/security", icon: ShieldCheck, permission: "security.policy.manage" },
           { title: "Database backup", href: "/admin/application/backup", icon: Database, enabled: modules.backups, permission: "application.backups.manage" },
-          { title: "Audit", href: "/admin/application/audit", icon: ScrollText, enabled: modules.audit, permission: "application.audit.view" },
+          { title: "Audit Logs", href: "/admin/application/audit", icon: ScrollText, enabled: modules.audit, permission: "application.audit.view" },
         ],
       },
     ],
   },
-];
+]
 
-/** The other dashboards start with their home page; their features arrive with their own steps. */
 const simpleGroups: Record<Exclude<PortalKey, "admin">, { label: string; items: Item[] }[]> = {
-  ppm: [{ label: "Workspace", items: [{ title: "Dashboard", href: "/ppm", icon: LayoutDashboard }] }],
+  ppm: [
+    {
+      label: "Placement",
+      items: [
+        { title: "PPM Overview", href: "/ppm", icon: LayoutDashboard },
+        { title: "Claim Review Queue", href: "/ppm/claims", icon: Handshake },
+        { title: "Assigned Claims", href: "/ppm/assigned", icon: ClipboardList },
+        { title: "Communication CRM", href: "/ppm/crm", icon: MessageSquare },
+        { title: "Notifications", href: "/ppm/notifications", icon: Mail },
+        { title: "Trials & Placements", href: "/ppm/trials", icon: Briefcase },
+      ],
+    },
+    {
+      label: "Job+",
+      items: [
+        { title: "Job+ Candidate Review", href: "/ppm/job-plus/candidates", icon: Users },
+        { title: "AI CV Draft Review", href: "/ppm/job-plus/cv-drafts", icon: FileText },
+        { title: "Introductions & Hires", href: "/ppm/job-plus/introductions", icon: Handshake },
+      ],
+    },
+    {
+      label: "Safeguarding",
+      items: [{ title: "Safeguarding Cases", href: "/ppm/safeguarding", icon: ShieldAlert }],
+    },
+  ],
   player: [
     {
-      label: "Workspace",
+      label: "My Football",
       items: [
-        { title: "Dashboard", href: "/player", icon: LayoutDashboard },
-        { title: "Guardian", href: "/player/guardians", icon: Users },
-        { title: "Private documents", href: "/player/documents", icon: FileCheck2 },
+        { title: "Overview", href: "/player", icon: LayoutDashboard },
+        { title: "My Football Profile", href: "/player/profile", icon: UserRound },
+        { title: "Video Uploads", href: "/player/videos", icon: Video },
+        { title: "Private Documents", href: "/player/documents", icon: FileCheck2 },
+        { title: "Verification", href: "/player/verification", icon: BadgeCheck },
+      ],
+    },
+    {
+      label: "Recruitment",
+      items: [
+        { title: "Available Jobs", href: "/player/jobs", icon: Briefcase },
+        { title: "My Claims", href: "/player/claims", icon: Handshake },
+        { title: "PPM Messages", href: "/player/messages", icon: MessageSquare },
+      ],
+    },
+    {
+      label: "Membership",
+      items: [
+        { title: "Registration & Renewal", href: "/player/registration", icon: ClipboardList },
+        { title: "Payment History", href: "/player/payments", icon: CreditCard },
+        { title: "Job+ Careers", href: "/player/job-plus", icon: Briefcase },
+        { title: "Guardians", href: "/player/guardians", icon: Users },
       ],
     },
   ],
-  guardian: [{ label: "Workspace", items: [{ title: "Dashboard", href: "/guardian", icon: LayoutDashboard }] }],
+  guardian: [
+    {
+      label: "Family",
+      items: [
+        { title: "Linked Player", href: "/guardian", icon: LayoutDashboard },
+        { title: "Guardian Consent", href: "/guardian/consent", icon: ShieldCheck },
+        { title: "Player Progress", href: "/guardian/progress", icon: Activity },
+        { title: "Claim Notifications", href: "/guardian/claims", icon: Handshake },
+        { title: "PPM Conversations", href: "/guardian/messages", icon: MessageSquare },
+        { title: "Report a Concern", href: "/guardian/safeguarding", icon: ShieldAlert },
+        { title: "Job+ Consent", href: "/guardian/job-plus", icon: Briefcase },
+      ],
+    },
+  ],
   club: [
     {
-      label: "Workspace",
+      label: "Recruitment",
       items: [
-        { title: "Dashboard", href: "/club", icon: LayoutDashboard },
+        { title: "Overview", href: "/club", icon: LayoutDashboard },
+        { title: "Player Search", href: "/club/search", icon: Search },
+        { title: "Shortlisted Players", href: "/club/shortlist", icon: Users },
+        { title: "My Claims", href: "/club/claims", icon: Handshake },
+        { title: "PPM Messages", href: "/club/messages", icon: MessageSquare },
+      ],
+    },
+    {
+      label: "Club",
+      items: [
+        { title: "Club Profile", href: "/club/profile", icon: Contact },
+        { title: "Club Verification", href: "/club/verification", icon: BadgeCheck },
+        { title: "Club Membership", href: "/club/membership", icon: Building2 },
+        { title: "Payments & Invoices", href: "/club/payments", icon: CreditCard },
+        { title: "Staff Management", href: "/club/staff", icon: UsersRound },
         { title: "Team", href: "/club/team", icon: UsersRound },
-        { title: "Contact details", href: "/club/profile", icon: Contact },
-        { title: "Player search", href: "/club", icon: FileSearch, enabled: false },
-        { title: "Claims", href: "/club", icon: Handshake, enabled: false },
+        { title: "Settings", href: "/club/settings", icon: Settings },
       ],
     },
   ],
   employer: [{ label: "Workspace", items: [{ title: "Dashboard", href: "/employer", icon: LayoutDashboard }] }],
-};
+}
 
 function keep(items: Item[], permissions: readonly string[]): NavItem[] {
   return items
     .filter((item) => item.enabled !== false)
     .filter((item) => item.permission === undefined || permissions.includes(item.permission))
     .map(({ enabled, permission, children, ...rest }) => {
-      void enabled;
-      void permission;
-
-      return { ...rest, ...(children ? { children: keep(children, permissions) } : {}) };
+      void enabled
+      void permission
+      return { ...rest, ...(children ? { children: keep(children, permissions) } : {}) }
     })
-    // A parent whose children were all removed has nothing left to open.
-    .filter((item) => item.children === undefined || item.children.length > 0);
+    .filter((item) => item.children === undefined || item.children.length > 0)
 }
 
-/** The groups of one person's menu: their dashboard, then their own account. */
 export function navFor(portal: PortalKey | null, user: Pick<User, "permissions" | "requirements">): NavGroup[] {
-  // Until two-factor is set up the only page that opens is its own: no other link may lead anywhere else.
   if (user.requirements?.two_factor_setup_needed) {
-    return [{ label: "Account", items: [{ title: "Two-factor setup", href: "/account/two-factor", icon: ShieldCheck }] }];
+    return [{ label: "Account", items: [{ title: "Two-factor setup", href: "/account/two-factor", icon: ShieldCheck }] }]
   }
 
-  if (portal === null) return [account];
+  if (portal === null) return [account]
 
-  const groups = portal === "admin" ? adminGroups : simpleGroups[portal];
+  const groups = portal === "admin" ? adminGroups : simpleGroups[portal]
 
   return [
     ...groups.map((group) => ({ label: group.label, items: keep(group.items, user.permissions) })).filter((group) => group.items.length > 0),
     account,
-  ];
+  ]
 }
