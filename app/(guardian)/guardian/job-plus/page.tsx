@@ -1,45 +1,46 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Panel } from "@/components/portal-ui/panel"
+import { PreviewBadge } from "@/components/portal-ui/preview-badge"
+import { WelcomeBanner } from "@/components/portal-ui/welcome-banner"
+import { jobPlusConsent } from "@/lib/preview/guardian"
 import { requirePortal } from "@/lib/auth/dal"
 
-const rows = [
-  ["Item", "Status", "Updated"],
-  ["Job+ consent", "Pending", "Today"],
-  ["Visibility preference", "Approved", "3 days ago"],
-  ["Claim alert", "Unread", "Yesterday"]
-]
+const statusVariant = {
+  Approved: "success",
+  "Action needed": "warning",
+  Withdrawn: "neutral",
+} as const
 
 export default async function Page() {
   await requirePortal("guardian")
 
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Guardian" title="Job+ Consent" subtitle="Approve Job+ career pathway consent." />
-      <DashboardSectionCard title="Job+ Consent">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DashboardSectionCard>
+      <WelcomeBanner eyebrow="Guardian" title="Job+ Consent" description="Approve Job+ career pathway consent." />
+
+      <div className="flex justify-end">
+        <PreviewBadge />
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        {jobPlusConsent.map((item) => (
+          <Panel key={item.id} title={item.title} description={item.description}>
+            <div className="flex items-center justify-between gap-4 rounded-lg bg-muted/60 px-4 py-3 text-sm">
+              <span>Status</span>
+              <Badge variant={statusVariant[item.status]}>{item.status}</Badge>
+            </div>
+            <div className="mt-4 flex justify-end gap-2">
+              <Button size="sm" variant="outline" disabled>
+                Withdraw
+              </Button>
+              <Button size="sm" disabled>
+                Grant consent
+              </Button>
+            </div>
+          </Panel>
+        ))}
+      </div>
     </div>
   )
 }

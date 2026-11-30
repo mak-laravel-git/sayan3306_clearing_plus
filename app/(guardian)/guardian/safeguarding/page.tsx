@@ -1,45 +1,18 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
+import { Panel } from "@/components/portal-ui/panel"
+import { WelcomeBanner } from "@/components/portal-ui/welcome-banner"
 import { requirePortal } from "@/lib/auth/dal"
-
-const rows = [
-  ["Item", "Status", "Updated"],
-  ["Job+ consent", "Pending", "Today"],
-  ["Visibility preference", "Approved", "3 days ago"],
-  ["Claim alert", "Unread", "Yesterday"]
-]
+import { SafeguardingForm } from "@/components/guardian/safeguarding-form"
 
 export default async function Page() {
   await requirePortal("guardian")
 
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Guardian" title="Report a Concern" subtitle="Raise a safeguarding concern." />
-      <DashboardSectionCard title="Report a Concern">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DashboardSectionCard>
+      <WelcomeBanner eyebrow="Guardian" title="Report a Concern" description="Raise a safeguarding concern." />
+
+      <Panel title="Report a Concern" description="Tell us what happened. Include names and dates if you can.">
+        <SafeguardingForm />
+      </Panel>
     </div>
   )
 }

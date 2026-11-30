@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { toResult, type ActionResult } from "@/lib/actions/result";
-import { grantConsent, withdrawConsent } from "@/lib/account/api";
+import { grantConsent, reportConcern, withdrawConsent } from "@/lib/account/api";
 import { requirePortal } from "@/lib/auth/dal";
 
 async function run(playerId: number, fallback: string, work: (id: number) => Promise<unknown>, message: string): Promise<ActionResult> {
@@ -24,4 +24,14 @@ export async function withdrawConsentAction(playerId: number): Promise<ActionRes
 
 export async function grantConsentAction(playerId: number): Promise<ActionResult> {
   return run(playerId, "Unable to give consent.", grantConsent, "Consent given.");
+}
+
+export async function reportConcernAction(_previous: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  try {
+    await requirePortal("guardian");
+    await reportConcern(String(formData.get("summary") ?? ""));
+    return { ok: true, message: "Thank you. Your report went to our safeguarding team." };
+  } catch (error) {
+    return toResult(error, "Unable to send the report.");
+  }
 }
