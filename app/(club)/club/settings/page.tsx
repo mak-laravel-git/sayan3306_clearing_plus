@@ -1,45 +1,30 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
+import { PageHeader } from "@/components/portal-ui/page-header"
+import { Panel } from "@/components/portal-ui/panel"
+import { PreviewBadge } from "@/components/portal-ui/preview-badge"
+import { Switch } from "@/components/ui/switch"
 import { requirePortal } from "@/lib/auth/dal"
+import { previewSettings } from "@/lib/preview/club"
 
-const rows = [
-  ["Item", "Status", "Updated"],
-  ["Claim CLM-204", "With PPM", "Today"],
-  ["Shortlist Marcus B.", "Active", "Yesterday"],
-  ["Membership renewal", "Current", "Oct 2026"]
-]
-
-export default async function Page() {
+export default async function ClubSettingsPage() {
   await requirePortal("club")
 
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Club" title="Settings" subtitle="Club workspace preferences." />
-      <DashboardSectionCard title="Settings">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DashboardSectionCard>
+      <PageHeader eyebrow="Club" title="Settings" description="Club workspace preferences." actions={<PreviewBadge />} />
+
+      <Panel title="Notifications & visibility" flush>
+        <ul className="divide-y divide-slate-200/80">
+          {previewSettings.map((setting) => (
+            <li key={setting.label} className="flex items-center justify-between gap-4 px-6 py-4">
+              <div>
+                <p className="font-medium text-slate-900">{setting.label}</p>
+                <p className="text-sm text-muted-foreground">{setting.description}</p>
+              </div>
+              <Switch defaultChecked={setting.enabled} aria-label={setting.label} />
+            </li>
+          ))}
+        </ul>
+      </Panel>
     </div>
   )
 }

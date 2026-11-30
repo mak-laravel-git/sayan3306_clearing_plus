@@ -12,14 +12,28 @@ import {
   resendInvitationAction,
   transferOwnershipAction,
 } from "@/app/(club)/club/team/actions";
+import { PageHeader } from "@/components/portal-ui/page-header";
+import { Panel } from "@/components/portal-ui/panel";
 import { RouteReady } from "@/components/transitions/route-ready";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { ClubMember } from "@/lib/clubs/types";
+
+function initials(name: string): string {
+  return name
+    .split(" ")
+    .map((part) => part[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
 
 type Role = "club_admin" | "club_user";
 type Result = { ok: true; message: string } | { ok: false; message: string };
@@ -65,39 +79,39 @@ export function TeamScreen({
   const admins = members.filter((member) => member.role === "club_admin" && member.status === "active").length;
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <RouteReady />
 
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-muted-foreground">Club</p>
-          <h1 className="mt-1 font-heading text-3xl font-semibold tracking-tight">Team</h1>
-          <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-            {canManage
-              ? "Invite the people of your club. They get an email with a code, confirm their address and choose their own password."
-              : "The people of your club. Your club admin manages who is here."}
-          </p>
-        </div>
-        {canManage ? (
-          <Button onClick={() => setInvite(true)}>
-            <Plus data-icon="inline-start" aria-hidden />
-            Invite someone
-          </Button>
-        ) : null}
-      </header>
+      <PageHeader
+        eyebrow="Club"
+        title="Team"
+        description={
+          canManage
+            ? "Invite the people of your club. They get an email with a code, confirm their address and choose their own password."
+            : "The people of your club. Your club admin manages who is here."
+        }
+        actions={
+          canManage ? (
+            <Button onClick={() => setInvite(true)}>
+              <Plus data-icon="inline-start" aria-hidden />
+              Invite someone
+            </Button>
+          ) : undefined
+        }
+      />
 
-      <div className="overflow-x-auto rounded-2xl border border-border/70 bg-card/70 shadow-sm">
-        <table className="w-full min-w-[40rem] text-sm">
-          <thead>
-            <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-              <th className="px-4 py-3 font-medium">Person</th>
-              <th className="px-4 py-3 font-medium">Role</th>
-              <th className="px-4 py-3 font-medium">Status</th>
-              <th className="px-4 py-3 font-medium">Two-factor</th>
-              <th className="w-12 px-4 py-3" />
-            </tr>
-          </thead>
-          <tbody>
+      <Panel title="Club members" flush>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Person</TableHead>
+              <TableHead>Role</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Two-factor</TableHead>
+              <TableHead className="w-12" />
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {members.map((member) => {
               const mine = member.email === me.email;
               const target = member.role === "club_admin";
@@ -107,22 +121,29 @@ export function TeamScreen({
               const canHandOver = me.isOwner && !mine && member.status === "active" && target;
 
               return (
-                <tr key={member.id} className="border-b last:border-0">
-                  <td className="px-4 py-3">
-                    <div className="font-medium">
-                      {member.name} {mine ? <span className="text-xs font-normal text-muted-foreground">(you)</span> : null}
+                <TableRow key={member.id}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <Avatar>
+                        <AvatarFallback>{initials(member.name)}</AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0">
+                        <div className="font-medium whitespace-normal">
+                          {member.name} {mine ? <span className="text-xs font-normal text-muted-foreground">(you)</span> : null}
+                        </div>
+                        <div className="text-xs whitespace-normal text-muted-foreground">{member.email}</div>
+                      </div>
                     </div>
-                    <div className="text-xs text-muted-foreground">{member.email}</div>
-                  </td>
-                  <td className="px-4 py-3">
+                  </TableCell>
+                  <TableCell>
                     {member.role_label}
                     {member.is_owner ? <Badge variant="outline" className="ml-2">Owner</Badge> : null}
-                  </td>
-                  <td className="px-4 py-3">
-                    {member.status === "invited" ? <Badge variant="secondary">Invited</Badge> : <Badge variant="outline">Active</Badge>}
-                  </td>
-                  <td className="px-4 py-3 text-muted-foreground">{member.two_factor_enabled ? "On" : "Off"}</td>
-                  <td className="px-4 py-3 text-right">
+                  </TableCell>
+                  <TableCell>
+                    {member.status === "invited" ? <Badge variant="secondary">Invited</Badge> : <Badge variant="success">Active</Badge>}
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">{member.two_factor_enabled ? "On" : "Off"}</TableCell>
+                  <TableCell className="text-right">
                     {canManage && (canRole || canRemove || canHandOver || member.status === "invited") ? (
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -150,13 +171,13 @@ export function TeamScreen({
                         </DropdownMenuContent>
                       </DropdownMenu>
                     ) : null}
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               );
             })}
-          </tbody>
-        </table>
-      </div>
+          </TableBody>
+        </Table>
+      </Panel>
 
       <InviteDialog
         open={invite}

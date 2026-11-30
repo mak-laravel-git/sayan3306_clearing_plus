@@ -1,45 +1,40 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
+import { PageHeader } from "@/components/portal-ui/page-header"
+import { Panel } from "@/components/portal-ui/panel"
+import { PreviewBadge } from "@/components/portal-ui/preview-badge"
+import { Badge } from "@/components/ui/badge"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { requirePortal } from "@/lib/auth/dal"
+import { previewMembershipRows } from "@/lib/preview/club"
 
-const rows = [
-  ["Item", "Status", "Updated"],
-  ["Claim CLM-204", "With PPM", "Today"],
-  ["Shortlist Marcus B.", "Active", "Yesterday"],
-  ["Membership renewal", "Current", "Oct 2026"]
-]
-
-export default async function Page() {
+export default async function ClubMembershipPage() {
   await requirePortal("club")
 
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Club" title="Club Membership" subtitle="Licence, founding benefits and credits." />
-      <DashboardSectionCard title="Club Membership">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DashboardSectionCard>
+      <PageHeader eyebrow="Club" title="Club Membership" description="Licence, founding benefits and credits." actions={<PreviewBadge />} />
+
+      <Panel title="Membership" flush>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Item</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Updated</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {previewMembershipRows.map((row) => (
+              <TableRow key={row.item}>
+                <TableCell className="font-medium">{row.item}</TableCell>
+                <TableCell>
+                  <Badge variant="soft">{row.status}</Badge>
+                </TableCell>
+                <TableCell className="text-muted-foreground">{row.updated}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Panel>
     </div>
   )
 }

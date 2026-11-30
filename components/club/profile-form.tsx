@@ -5,6 +5,8 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { saveClubProfileAction } from "@/app/(club)/club/profile/actions";
+import { PageHeader } from "@/components/portal-ui/page-header";
+import { Panel } from "@/components/portal-ui/panel";
 import { RouteReady } from "@/components/transitions/route-ready";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,61 +26,63 @@ export function ProfileForm({ club, canEdit }: { club: OwnClub; canEdit: boolean
   const set = (key: keyof typeof values) => (event: React.ChangeEvent<HTMLInputElement>) => setValues((current) => ({ ...current, [key]: event.target.value }));
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <RouteReady />
 
-      <header>
-        <p className="text-sm text-muted-foreground">Club</p>
-        <h1 className="mt-1 font-heading text-3xl font-semibold tracking-tight">Contact details</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {canEdit ? "How the Clearing+ team reaches your club." : "Your club admin keeps these up to date."}
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="Club"
+        title="Club profile"
+        description={canEdit ? "How the Clearing+ team reaches your club." : "Your club admin keeps these up to date."}
+      />
 
-      <section className="grid gap-4 rounded-2xl border border-border/70 bg-card/70 p-5 text-sm shadow-sm sm:grid-cols-3">
-        <ReadOnly label="Club" value={club.name} />
-        <ReadOnly label="League" value={`${club.league} · ${club.country}`} />
-        <ReadOnly label="Official email" value={club.official_email ?? "—"} />
-      </section>
-
-      <form
-        className="space-y-5 rounded-2xl border border-border/70 bg-card/70 p-5 shadow-sm"
-        onSubmit={(event) => {
-          event.preventDefault();
-          startTransition(async () => {
-            const result = await saveClubProfileAction(values);
-
-            if (!result.ok) {
-              toast.error(result.message);
-              return;
-            }
-
-            toast.success(result.message);
-            router.refresh();
-          });
-        }}
-      >
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field id="contact-name" label="Contact name">
-            <Input id="contact-name" value={values.contact_name} onChange={set("contact_name")} disabled={!canEdit} maxLength={160} />
-          </Field>
-          <Field id="contact-role" label="Role at the club">
-            <Input id="contact-role" value={values.key_contact_role} onChange={set("key_contact_role")} disabled={!canEdit} maxLength={120} placeholder="Academy Director" />
-          </Field>
-          <Field id="contact-phone" label="Phone">
-            <Input id="contact-phone" type="tel" value={values.phone} onChange={set("phone")} disabled={!canEdit} maxLength={48} />
-          </Field>
-          <Field id="contact-website" label="Website">
-            <Input id="contact-website" type="url" value={values.website} onChange={set("website")} disabled={!canEdit} maxLength={255} placeholder="https://" />
-          </Field>
+      <Panel title="Club details">
+        <div className="grid gap-4 text-sm sm:grid-cols-3">
+          <ReadOnly label="Club" value={club.name} />
+          <ReadOnly label="League" value={`${club.league} · ${club.country}`} />
+          <ReadOnly label="Official email" value={club.official_email ?? "—"} />
         </div>
+      </Panel>
 
-        {canEdit ? (
-          <Button type="submit" disabled={pending}>
-            {pending ? "Saving…" : "Save contact details"}
-          </Button>
-        ) : null}
-      </form>
+      <Panel title="Contact details">
+        <form
+          className="space-y-5"
+          onSubmit={(event) => {
+            event.preventDefault();
+            startTransition(async () => {
+              const result = await saveClubProfileAction(values);
+
+              if (!result.ok) {
+                toast.error(result.message);
+                return;
+              }
+
+              toast.success(result.message);
+              router.refresh();
+            });
+          }}
+        >
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field id="contact-name" label="Contact name">
+              <Input id="contact-name" value={values.contact_name} onChange={set("contact_name")} disabled={!canEdit} maxLength={160} />
+            </Field>
+            <Field id="contact-role" label="Role at the club">
+              <Input id="contact-role" value={values.key_contact_role} onChange={set("key_contact_role")} disabled={!canEdit} maxLength={120} placeholder="Academy Director" />
+            </Field>
+            <Field id="contact-phone" label="Phone">
+              <Input id="contact-phone" type="tel" value={values.phone} onChange={set("phone")} disabled={!canEdit} maxLength={48} />
+            </Field>
+            <Field id="contact-website" label="Website">
+              <Input id="contact-website" type="url" value={values.website} onChange={set("website")} disabled={!canEdit} maxLength={255} placeholder="https://" />
+            </Field>
+          </div>
+
+          {canEdit ? (
+            <Button type="submit" disabled={pending}>
+              {pending ? "Saving…" : "Save contact details"}
+            </Button>
+          ) : null}
+        </form>
+      </Panel>
     </div>
   );
 }

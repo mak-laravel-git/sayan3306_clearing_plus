@@ -1,7 +1,9 @@
 import { Award, CalendarClock, Gift, Landmark } from "lucide-react";
 
 import { TermsBanner } from "@/components/club/terms-banner";
+import { Panel } from "@/components/portal-ui/panel";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { formatMoney, type ClubCredit, type OwnClub } from "@/lib/clubs/types";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -35,20 +37,21 @@ export function ClubOverview({
   const admin = club.membership?.role === "club_admin";
 
   return (
-    <div className="space-y-4">
-      <section className="rounded-2xl border border-border/70 bg-card/70 p-5 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-sm text-muted-foreground">
-              {club.league} · {club.country}
-            </p>
-            <h2 className="mt-1 font-heading text-2xl font-semibold tracking-tight">{club.name}</h2>
-          </div>
+    <div className="flex flex-col gap-4">
+      <Panel
+        action={
           <div className="flex flex-wrap items-center gap-2">
             {/* The offer is for every club that activated; the badge shows on its dashboard and profile. */}
             <FoundingBadge />
             {club.membership?.is_owner ? <Badge variant="outline">Owner</Badge> : null}
           </div>
+        }
+      >
+        <div className="min-w-0">
+          <p className="text-sm text-muted-foreground">
+            {club.league} · {club.country}
+          </p>
+          <h2 className="mt-1 font-heading text-2xl font-semibold tracking-tight text-slate-900">{club.name}</h2>
         </div>
 
         <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
@@ -72,13 +75,13 @@ export function ClubOverview({
             <dd className="mt-1 font-mono text-xs">{club.code}</dd>
           </div>
         </dl>
-      </section>
+      </Panel>
 
       {club.terms.needs_acceptance ? <TermsBanner version={club.terms.current_version} canAccept={canAcceptTerms} /> : null}
 
       {admin && club.credits.length > 0 ? (
         <section aria-labelledby="club-credits" className="space-y-3">
-          <h2 id="club-credits" className="flex items-center gap-2 font-heading text-base font-semibold">
+          <h2 id="club-credits" className="flex items-center gap-2 font-heading text-base font-semibold text-slate-900">
             <Gift className="size-4 text-muted-foreground" aria-hidden /> Founding Club credits
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
@@ -96,10 +99,10 @@ function CreditCard({ credit }: { credit: ClubCredit }) {
   const expires = day(credit.expires_at);
 
   return (
-    <article className="rounded-2xl border border-border/70 bg-card/70 p-5 shadow-sm">
-      <p className="text-sm text-muted-foreground">{credit.label}</p>
-      <p className="mt-2 text-2xl font-semibold tracking-tight">{formatMoney(credit.amount_minor, credit.currency)}</p>
-      <p className="mt-2 text-xs text-muted-foreground">
+    <Card size="sm">
+      <p className="px-(--card-spacing) text-sm text-muted-foreground">{credit.label}</p>
+      <p className="px-(--card-spacing) mt-2 text-2xl font-semibold tracking-tight text-slate-900">{formatMoney(credit.amount_minor, credit.currency)}</p>
+      <p className="px-(--card-spacing) mt-2 text-xs text-muted-foreground">
         {credit.type === "founding_licence"
           ? credit.amount_minor === null
             ? "The licence fee of your league is still being agreed; the credit will match it."
@@ -107,6 +110,6 @@ function CreditCard({ credit }: { credit: ClubCredit }) {
           : "Covers one approved Claim, applied to your first monthly Claim invoice."}
         {expires ? ` Valid until ${expires}.` : credit.type === "founding_claim" ? " The end date is set when the platform launches." : ""}
       </p>
-    </article>
+    </Card>
   );
 }

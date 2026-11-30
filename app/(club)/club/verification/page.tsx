@@ -1,45 +1,52 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
+import { BadgeCheck, CircleAlert, Clock } from "lucide-react"
+
+import { PageHeader } from "@/components/portal-ui/page-header"
+import { Panel } from "@/components/portal-ui/panel"
+import { PreviewBadge } from "@/components/portal-ui/preview-badge"
+import { Badge } from "@/components/ui/badge"
 import { requirePortal } from "@/lib/auth/dal"
+import { previewVerification, type PreviewVerificationItem } from "@/lib/preview/club"
 
-const rows = [
-  ["Item", "Status", "Updated"],
-  ["Claim CLM-204", "With PPM", "Today"],
-  ["Shortlist Marcus B.", "Active", "Yesterday"],
-  ["Membership renewal", "Current", "Oct 2026"]
-]
+const icon: Record<PreviewVerificationItem["status"], typeof BadgeCheck> = {
+  Verified: BadgeCheck,
+  "In review": Clock,
+  "Action needed": CircleAlert,
+}
 
-export default async function Page() {
+const variant: Record<PreviewVerificationItem["status"], "success" | "neutral" | "warning"> = {
+  Verified: "success",
+  "In review": "neutral",
+  "Action needed": "warning",
+}
+
+export default async function ClubVerificationPage() {
   await requirePortal("club")
 
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Club" title="Club Verification" subtitle="Verification status and evidence." />
-      <DashboardSectionCard title="Club Verification">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DashboardSectionCard>
+      <PageHeader eyebrow="Club" title="Club Verification" description="Verification status and evidence." actions={<PreviewBadge />} />
+
+      <Panel title="Checklist" flush>
+        <ul className="divide-y divide-slate-200/80">
+          {previewVerification.map((item) => {
+            const Icon = icon[item.status]
+            return (
+              <li key={item.label} className="flex items-center justify-between gap-3 px-6 py-4">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Icon className="size-[18px]" aria-hidden />
+                  </span>
+                  <div>
+                    <p className="font-medium text-slate-900">{item.label}</p>
+                    <p className="text-sm text-muted-foreground">{item.detail}</p>
+                  </div>
+                </div>
+                <Badge variant={variant[item.status]}>{item.status}</Badge>
+              </li>
+            )
+          })}
+        </ul>
+      </Panel>
     </div>
   )
 }
