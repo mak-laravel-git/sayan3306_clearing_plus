@@ -1,6 +1,6 @@
 "use client";
 
-import { Globe, History, LogOut, MonitorSmartphone, Settings, Shield, ShieldCheck, UserRound } from "lucide-react";
+import { History, LogOut, MonitorSmartphone, Settings, Shield, UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useMemo, type ReactNode } from "react";
 
@@ -9,54 +9,13 @@ import { AppHeader } from "@/components/layout/app-header";
 import { AppShell } from "@/components/layout/app-shell";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { HeaderUser } from "@/components/nav/header-user";
-import { SidebarPromo } from "@/components/nav/sidebar-promo";
 import { useTransitionController } from "@/components/transitions/transition-provider";
 import { TimezoneProvider } from "@/lib/datetime/timezone";
-import { ACCOUNT_HOME, PORTALS, isAccountPath, portalOfPath } from "@/lib/auth/portals";
-import type { BreadcrumbItem, UserMenuGroup, UserSummary } from "@/lib/nav";
+import { ACCOUNT_HOME, PORTALS, portalOfPath } from "@/lib/auth/portals";
+import type { NavGroup, UserMenuGroup, UserSummary } from "@/lib/nav";
+import { roleLabel } from "@/lib/nav/role-labels";
 import { navFor } from "@/lib/nav/portal-nav";
 import type { PortalKey, User } from "@/types/auth";
-
-const ACCOUNT_SECTIONS: [string, string][] = [
-  ["/account/profile", "Profile"],
-  ["/account/security", "Security"],
-  ["/account/two-factor", "Two-factor"],
-  ["/account/devices", "Devices"],
-  ["/account/activity", "My activity"],
-  ["/account/settings", "Settings"],
-];
-
-const ADMIN_SECTIONS: [string, string][] = [
-  ["/admin/users", "Users & roles"],
-  ["/admin/realtime", "Realtime"],
-  ["/admin/media", "Media"],
-  ["/admin/application/smtp", "SMTP"],
-  ["/admin/application/seo-health", "SEO health"],
-  ["/admin/application/seo-traffic", "Site traffic"],
-  ["/admin/application/seo", "SEO"],
-  ["/admin/application/security", "Security policy"],
-  ["/admin/application/backup", "Database backup"],
-  ["/admin/application/audit", "Audit"],
-];
-
-function breadcrumbsFor(pathname: string, home: { title: string; href: string }): BreadcrumbItem[] {
-  if (isAccountPath(pathname)) {
-    const section = ACCOUNT_SECTIONS.find(([prefix]) => pathname.startsWith(prefix))?.[1];
-    return [{ title: home.title, href: home.href }, { title: "Account", href: ACCOUNT_HOME }, ...(section ? [{ title: section }] : [])];
-  }
-
-  if (pathname.startsWith("/admin/application")) {
-    const section = ADMIN_SECTIONS.find(([prefix]) => pathname.startsWith(prefix))?.[1] ?? "General";
-    return [
-      { title: home.title, href: home.href },
-      { title: "Application settings", href: "/admin/application" },
-      { title: section },
-    ];
-  }
-
-  const section = ADMIN_SECTIONS.find(([prefix]) => pathname.startsWith(prefix))?.[1];
-  return section ? [{ title: home.title, href: home.href }, { title: section }] : [{ title: home.title }];
-}
 
 /**
  * One shell for every dashboard. Which menu and which brand label it shows
@@ -127,43 +86,52 @@ export function PortalShell({
 
   // Cheap to build, and it depends on the person's current permissions, so it is not memoized.
   const groups = navFor(portal?.key ?? null, user);
+  const title = pageTitle(pathname, groups) ?? home.title;
 
   return (
     <AppShell defaultOpen={defaultOpen}>
       <AppSidebar
         brand={{
           href: home.href,
-          label: `${brandLabel}`,
-          icon: logoUrl ? (
+          label: brandLabel,
+          logo: (
             // eslint-disable-next-line @next/next/no-img-element -- brand file is served from this app
-            <img src={logoUrl} alt="" className="size-4 rounded-sm object-contain" />
-          ) : (
-            <ShieldCheck className="size-4" />
+            <img
+              src={logoUrl ?? "/images/brand/clearing-plus-logo.png"}
+              alt={brandLabel}
+              className="h-12 w-auto max-w-[223px] object-contain"
+            />
           ),
         }}
+        workspace={{ label: `${home.title} workspace`, detail: user.club?.name ?? (roleLabel(user.role) || brandLabel) }}
         groups={groups}
-        promo={
-          <SidebarPromo
-            title={home.title}
-            description="The public site stays separate from your workspace."
-            href="/"
-            action="Open site"
-            icon={Globe}
-          />
-        }
         user={summary}
         menu={menu}
       />
-      <AppContent
-        header={
-          <AppHeader
-            breadcrumbs={breadcrumbsFor(pathname, home)}
-            actions={<HeaderUser user={summary} groups={menu} />}
-          />
-        }
-      >
+      <AppContent header={<AppHeader eyebrow={home.title} title={title} actions={<HeaderUser user={summary} groups={menu} />} />}>
         <TimezoneProvider preference={user.timezone}>{children}</TimezoneProvider>
       </AppContent>
     </AppShell>
   );
+}
+
+/** The title of the page the person is on: the nav item with the longest matching address. */
+function pageTitle(pathname: string, groups: NavGroup[]): string | null {
+  let best: { title: string; length: number } | null = null;
+
+  const consider = (title: string, href?: string) => {
+    const path = href?.split("#")[0];
+    if (!path) return;
+    const matches = pathname === path || (path.length > 1 && pathname.startsWith(`${path}/`));
+    if (matches && (best === null || path.length > best.length)) best = { title, length: path.length };
+  };
+
+  for (const group of groups) {
+    for (const item of group.items) {
+      consider(item.title, item.href);
+      for (const child of item.children ?? []) consider(child.title, child.href);
+    }
+  }
+
+  return (best as { title: string } | null)?.title ?? null;
 }

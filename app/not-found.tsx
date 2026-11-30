@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { StatusStage } from "@/components/status/status-stage";
 import { RouteReady } from "@/components/transitions/route-ready";
+import { Button } from "@/components/ui/button";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 
 export const metadata: Metadata = {
@@ -18,9 +19,9 @@ export default function NotFound() {
       description="That address is not on this site. The page may have moved, or the link may be out of date."
     >
       <RouteReady outcome="not-found" />
-      <Link href="/" className="site-btn">
-        Back to home
-      </Link>
+      <Button asChild variant="pill" size="pill">
+        <Link href="/">Back to home</Link>
+      </Button>
     </StatusStage>
   );
 }

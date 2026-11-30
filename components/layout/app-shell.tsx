@@ -16,10 +16,7 @@ export function AppShell({
   className?: string;
 }) {
   return (
-    <SidebarProvider
-      defaultOpen={defaultOpen}
-      className={cn("cp-portal h-svh min-h-0 overflow-hidden bg-[#F5F6F8]", className)}
-    >
+    <SidebarProvider defaultOpen={defaultOpen} className={cn("h-svh min-h-0 overflow-hidden", className)}>
       <ShellSidebarBridge>{children}</ShellSidebarBridge>
     </SidebarProvider>
   );

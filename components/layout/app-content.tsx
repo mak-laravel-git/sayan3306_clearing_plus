@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { SidebarInset } from "@/components/ui/sidebar";
 
+/** The page next to the sidebar: the header, then a scrolling column no wider than 1440px with 32px padding. */
 export function AppContent({
   header,
   children,
@@ -10,9 +11,11 @@ export function AppContent({
   children: ReactNode;
 }) {
   return (
-    <SidebarInset className="min-h-0 overflow-hidden bg-background/80 shadow-sm backdrop-blur-sm">
+    <SidebarInset className="min-h-0 overflow-hidden">
       {header}
-      <div className="min-h-0 flex-1 overflow-y-auto p-4 md:p-6">{children}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 p-4 md:p-8">{children}</div>
+      </div>
     </SidebarInset>
   );
 }

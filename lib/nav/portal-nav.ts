@@ -53,10 +53,16 @@ const account: NavGroup = {
 
 const adminGroups: { label: string; items: Item[] }[] = [
   {
-    label: "Workspace",
+    label: "Overview",
     items: [
       { title: "KPI Overview", href: "/admin", icon: LayoutDashboard },
       { title: "Country Reports", href: "/admin/country-reports", icon: BarChart3, permission: "users.view" },
+      { title: "Revenue Reports", href: "/admin/revenue", icon: Receipt, permission: "application.audit.view" },
+    ],
+  },
+  {
+    label: "People & verification",
+    items: [
       { title: "Player Registrations", href: "/admin/player-registrations", icon: Users, permission: "users.view" },
       { title: "Users & roles", href: "/admin/users", icon: Users, permission: "users.view" },
       { title: "Guardian Consent", href: "/admin/guardian-links", icon: Users, permission: "guardians.view" },
@@ -72,24 +78,33 @@ const adminGroups: { label: string; items: Item[] }[] = [
         ],
       },
       { title: "Employer Verification", href: "/admin/employers", icon: Building2, permission: "employers.verify" },
+      { title: "Job+ CV Review", href: "/admin/job-plus-cv", icon: FileText, permission: "employers.verify" },
+      { title: "Safeguarding Reports", href: "/admin/safeguarding", icon: Shield, permission: "safeguarding.manage" },
+    ],
+  },
+  {
+    label: "Operations",
+    items: [
       { title: "Claims Management", href: "/admin/claims", icon: Handshake, permission: "ppm.assignments.manage" },
       { title: "PPM Assignments", href: "/admin/ppm", icon: Handshake, permission: "ppm.assignments.manage" },
       { title: "Video Moderation", href: "/admin/video-moderation", icon: Video, permission: "media.manage" },
-      { title: "Job+ CV Review", href: "/admin/job-plus-cv", icon: FileText, permission: "employers.verify" },
       { title: "Football Placements", href: "/admin/placements", icon: Briefcase, permission: "ppm.assignments.manage" },
       { title: "Job+ Hires", href: "/admin/hires", icon: ClipboardList, permission: "employers.verify" },
-      { title: "Safeguarding Reports", href: "/admin/safeguarding", icon: Shield, permission: "safeguarding.manage" },
-      { title: "Revenue Reports", href: "/admin/revenue", icon: Receipt, permission: "application.audit.view" },
-      { title: "GBP Payments", href: "/admin/payments", icon: CreditCard, permission: "application.audit.view" },
-      { title: "Invoices", href: "/admin/invoices", icon: Receipt, permission: "application.audit.view" },
-      { title: "Give Back to Grassroots", href: "/admin/grassroots", icon: BadgeCheck, permission: "application.settings.manage" },
       { title: "Data requests", href: "/admin/data-requests", icon: Database, permission: "data.requests.manage" },
       { title: "Realtime", href: "/admin/realtime", icon: Radio, enabled: modules.realtime, permission: "realtime.diagnose" },
       { title: "Media", href: "/admin/media", icon: Images, enabled: modules.media, permission: "media.manage" },
     ],
   },
   {
-    label: "Application",
+    label: "Finance",
+    items: [
+      { title: "GBP Payments", href: "/admin/payments", icon: CreditCard, permission: "application.audit.view" },
+      { title: "Invoices", href: "/admin/invoices", icon: Receipt, permission: "application.audit.view" },
+      { title: "Give Back to Grassroots", href: "/admin/grassroots", icon: BadgeCheck, permission: "application.settings.manage" },
+    ],
+  },
+  {
+    label: "System",
     items: [
       {
         title: "System Settings",
@@ -120,8 +135,10 @@ const simpleGroups: Record<Exclude<PortalKey, "admin">, { label: string; items: 
         { title: "Claim Review Queue", href: "/ppm/claims", icon: Handshake },
         { title: "Assigned Claims", href: "/ppm/assigned", icon: ClipboardList },
         { title: "Communication CRM", href: "/ppm/crm", icon: MessageSquare },
+        { title: "Messages", href: "/ppm/messages", icon: Mail },
         { title: "Notifications", href: "/ppm/notifications", icon: Mail },
         { title: "Trials & Placements", href: "/ppm/trials", icon: Briefcase },
+        { title: "Reports", href: "/ppm/reports", icon: BarChart3 },
       ],
     },
     {

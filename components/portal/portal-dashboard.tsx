@@ -21,7 +21,7 @@ export function PortalWelcomeBanner({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-3xl bg-cp-navy px-6 py-8 text-white md:px-8",
+        "relative overflow-hidden rounded-3xl bg-secondary px-6 py-8 text-white md:px-8",
         className,
       )}
     >
@@ -55,7 +55,7 @@ export function StatCard({
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{label}</p>
         {Icon ? (
-          <span className="flex size-8 items-center justify-center rounded-lg bg-cp-primary/10 text-cp-primary">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <Icon className="size-4" />
           </span>
         ) : null}
@@ -105,7 +105,7 @@ export function ActivityFeed({
             className={cn(
               "mt-1 size-2.5 shrink-0 rounded-full",
               item.tone === "success" && "bg-emerald-500",
-              item.tone === "info" && "bg-cp-primary",
+              item.tone === "info" && "bg-primary",
               (!item.tone || item.tone === "default") && "bg-muted-foreground/40",
             )}
           />
