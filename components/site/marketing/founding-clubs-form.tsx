@@ -58,7 +58,7 @@ export function FoundingClubsForm() {
 
   return (
     <SectionReveal>
-      <Card className="border-cp-navy/10 shadow-sm">
+      <Card className="border-secondary/10 shadow-sm">
         <CardHeader>
           <CardTitle className="font-display text-xl">Application</CardTitle>
           <CardDescription>{foundingClubsPage.formNote}</CardDescription>
@@ -119,11 +119,11 @@ export function FoundingClubsForm() {
               <Label htmlFor="message">How will you use Clearing+? *</Label>
               <Textarea id="message" name="message" required rows={5} className="min-h-28" />
             </div>
-            <Button type="submit" className="min-h-11 w-full rounded-full bg-cp-primary sm:w-auto">
+            <Button type="submit" className="min-h-11 w-full rounded-full bg-primary sm:w-auto">
               Submit application
             </Button>
             {status === "ready" ? (
-              <p className="text-sm text-cp-navy/70" role="status">
+              <p className="text-sm text-secondary/70" role="status">
                 Opening your email client…
               </p>
             ) : null}

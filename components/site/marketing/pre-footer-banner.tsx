@@ -19,9 +19,9 @@ export function PreFooterBanner({
   className?: string
 }) {
   const tones = {
-    navy: "bg-cp-navy text-white",
-    primary: "bg-cp-primary text-white",
-    steel: "bg-cp-steel text-white",
+    navy: "bg-secondary text-white",
+    primary: "bg-primary text-white",
+    steel: "bg-muted-foreground text-white",
   }
 
   return (

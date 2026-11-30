@@ -35,16 +35,16 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
   return (
     <m.header
       id="top"
-      className="cp-shell-header"
+      className="sticky top-0 z-40 border-b border-secondary/10 bg-white"
       initial={reduce ? false : { y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
     >
-      <a href="#content" className="site-skip">
+      <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-secondary focus:ring-2 focus:ring-primary/40 focus:outline-none">
         Skip to content
       </a>
 
-      <div className="cp-shell-bar">
+      <div className="mx-auto flex w-full max-w-7xl items-center px-4 py-3.5 md:px-6 md:py-4">
         <BrandLogo priority className="mr-5 shrink-0 xl:mr-6" />
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
@@ -59,7 +59,7 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
               >
                 <Link
                   href={item.href as Route}
-                  className={cn("cp-nav-link", active && "text-cp-primary")}
+                  className={cn("inline-flex h-9 items-center whitespace-nowrap rounded-md px-2.5 text-[0.8125rem] font-medium tracking-tight text-secondary outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40", active && "text-primary")}
                   data-active={active}
                 >
                   {item.label}
@@ -72,7 +72,7 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-2.5">
           <m.a
             href={jobPlus}
-            className="hidden items-center gap-1 rounded-full border border-cp-primary/45 bg-white px-3.5 py-1.5 text-xs font-semibold text-cp-navy transition-colors hover:border-cp-primary hover:text-cp-primary xl:inline-flex"
+            className="hidden items-center gap-1 rounded-full border border-primary/45 bg-white px-3.5 py-1.5 text-xs font-semibold text-secondary transition-colors hover:border-primary hover:text-primary xl:inline-flex"
             rel="noopener"
             target="_blank"
             whileHover={reduce ? undefined : { y: -1 }}
@@ -91,7 +91,7 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
               <Button
                 asChild
                 variant="ghost"
-                className="hidden h-9 rounded-full px-3 text-sm font-medium text-cp-navy hover:bg-cp-paper hover:text-cp-primary sm:inline-flex"
+                className="hidden h-9 rounded-full px-3 text-sm font-medium text-secondary hover:bg-background hover:text-primary sm:inline-flex"
               >
                 <Link href={"/login" as Route}>Log in</Link>
               </Button>
@@ -117,7 +117,7 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
               <Button
                 variant="outline"
                 size="icon"
-                className="border-cp-navy/15 xl:hidden"
+                className="border-secondary/15 xl:hidden"
                 aria-label="Open menu"
               >
                 <Menu />
@@ -134,8 +134,8 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
                     key={item.href}
                     href={item.href as Route}
                     className={cn(
-                      "rounded-lg px-3 py-2.5 text-sm font-medium text-cp-navy hover:bg-cp-paper",
-                      pathname === item.href && "bg-cp-primary/10 text-cp-primary",
+                      "rounded-lg px-3 py-2.5 text-sm font-medium text-secondary hover:bg-background",
+                      pathname === item.href && "bg-primary/10 text-primary",
                     )}
                     onClick={() => setOpen(false)}
                   >
@@ -144,7 +144,7 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
                 ))}
                 <a
                   href={jobPlus}
-                  className="inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-sm font-medium text-cp-primary"
+                  className="inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-sm font-medium text-primary"
                   rel="noopener"
                   target="_blank"
                   onClick={() => setOpen(false)}
@@ -156,14 +156,14 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
                   <>
                     <Link
                       href={homeFor({ role: (viewer.user.role as UserRole | null | undefined) ?? null }) as Route}
-                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-cp-navy"
+                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-secondary"
                       onClick={() => setOpen(false)}
                     >
                       Dashboard
                     </Link>
                     <Link
                       href={"/account/profile" as Route}
-                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-cp-navy"
+                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-secondary"
                       onClick={() => setOpen(false)}
                     >
                       Profile
@@ -173,7 +173,7 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
                   <>
                     <Link
                       href={"/login" as Route}
-                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-cp-navy"
+                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-secondary"
                       onClick={() => setOpen(false)}
                     >
                       Log in

@@ -10,6 +10,7 @@ import PasswordInput from "@/components/forms/password-input"
 import TextLink from "@/components/forms/text-link"
 import { RouteReady } from "@/components/transitions/route-ready"
 import { useTransitionRouter } from "@/components/transitions/transition-provider"
+import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client"
 
@@ -62,9 +63,9 @@ function ActivateForm() {
       <RouteReady />
       <form onSubmit={submit} className="space-y-5">
         <div className="space-y-2">
-          <label htmlFor="activate-email" className="text-[0.8125rem] font-semibold tracking-tight text-cp-navy">
+          <Label htmlFor="activate-email" className="text-secondary">
             Email
-          </label>
+          </Label>
           <Input
             id="activate-email"
             type="email"
@@ -75,13 +76,13 @@ function ActivateForm() {
           />
         </div>
         <div className="space-y-2">
-          <p className="text-[0.8125rem] font-semibold tracking-tight text-cp-navy">Code from the email</p>
+          <p className="text-[0.8125rem] font-semibold tracking-tight text-secondary">Code from the email</p>
           <AuthOtpField value={code} onChange={setCode} />
         </div>
         <div className="space-y-2">
-          <label htmlFor="activate-password" className="text-[0.8125rem] font-semibold tracking-tight text-cp-navy">
+          <Label htmlFor="activate-password" className="text-secondary">
             New password
-          </label>
+          </Label>
           <PasswordInput
             id="activate-password"
             autoComplete="new-password"
@@ -91,9 +92,9 @@ function ActivateForm() {
           />
         </div>
         <div className="space-y-2">
-          <label htmlFor="activate-confirm" className="text-[0.8125rem] font-semibold tracking-tight text-cp-navy">
+          <Label htmlFor="activate-confirm" className="text-secondary">
             Confirm password
-          </label>
+          </Label>
           <PasswordInput
             id="activate-confirm"
             autoComplete="new-password"
@@ -113,7 +114,7 @@ export default function ActivatePage() {
     <Suspense
       fallback={
         <AuthPanel title="Activate your account" description="Loading…">
-          <div className="h-40 animate-pulse rounded-2xl bg-cp-paper" />
+          <div className="h-40 animate-pulse rounded-2xl bg-background" />
         </AuthPanel>
       }
     >

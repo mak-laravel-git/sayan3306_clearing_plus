@@ -4,6 +4,7 @@ import { Award } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { PillLink } from "@/components/site/marketing/pill-link"
+import { Container } from "@/components/site/section"
 
 /**
  * The live count of Founding Welfare Clubs that have activated. It is fetched
@@ -27,15 +28,15 @@ export function FoundingCounter({ className }: { className?: string }) {
   }, [])
 
   return (
-    <section className={className ?? "bg-cp-paper"} aria-label="Founding Welfare Clubs">
-      <div className="cp-section flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center">
+    <section className={className ?? "bg-background"} aria-label="Founding Welfare Clubs">
+      <Container className="flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-cp-primary/10 text-cp-primary">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Award className="size-6" aria-hidden />
           </span>
           <div>
-            <p className="text-xs font-semibold tracking-[0.16em] text-cp-primary uppercase">Founding Welfare Clubs</p>
-            <p className="font-display text-2xl font-semibold text-cp-navy" aria-live="polite">
+            <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">Founding Welfare Clubs</p>
+            <p className="font-display text-2xl font-semibold text-secondary" aria-live="polite">
               {count === null ? "Clubs are joining" : `${count.toLocaleString("en-GB")} club${count === 1 ? "" : "s"} activated`}
             </p>
           </div>
@@ -43,7 +44,7 @@ export function FoundingCounter({ className }: { className?: string }) {
         <PillLink href="/register/club" variant="primary">
           Activate your club
         </PillLink>
-      </div>
+      </Container>
     </section>
   )
 }

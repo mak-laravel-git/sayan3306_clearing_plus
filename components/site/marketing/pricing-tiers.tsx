@@ -18,8 +18,8 @@ export function PricingTiers({ tiers }: { tiers: readonly PricingTier[] }) {
         <StaggerItem key={tier.id}>
           <Card
             className={cn(
-              "flex h-full flex-col border-cp-navy/10",
-              tier.featured && "border-cp-primary bg-cp-primary text-white shadow-lg",
+              "flex h-full flex-col border-secondary/10",
+              tier.featured && "border-primary bg-primary text-white shadow-lg",
             )}
           >
             <CardHeader>
@@ -28,7 +28,7 @@ export function PricingTiers({ tiers }: { tiers: readonly PricingTier[] }) {
                   variant="secondary"
                   className={cn(
                     "mb-2 w-fit",
-                    tier.featured ? "bg-white/15 text-white hover:bg-white/20" : "bg-cp-primary/10 text-cp-primary",
+                    tier.featured ? "bg-white/15 text-white hover:bg-white/20" : "bg-primary/10 text-primary",
                   )}
                 >
                   {tier.badge}
@@ -40,15 +40,15 @@ export function PricingTiers({ tiers }: { tiers: readonly PricingTier[] }) {
               <CardDescription className={cn(tier.featured && "text-white/80")}>{tier.description}</CardDescription>
               <p className="mt-4 flex items-baseline gap-1">
                 <span className="font-display text-4xl font-semibold">{tier.price}</span>
-                <span className={cn("text-sm", tier.featured ? "text-white/70" : "text-cp-navy/60")}>{tier.period}</span>
+                <span className={cn("text-sm", tier.featured ? "text-white/70" : "text-secondary/60")}>{tier.period}</span>
               </p>
             </CardHeader>
             <CardContent className="flex-1">
               <ul className="flex flex-col gap-3">
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex gap-2 text-sm">
-                    <Check className={cn("mt-0.5 size-4 shrink-0", tier.featured ? "text-white" : "text-cp-primary")} aria-hidden />
-                    <span className={tier.featured ? "text-white/90" : "text-cp-navy/80"}>{feature}</span>
+                    <Check className={cn("mt-0.5 size-4 shrink-0", tier.featured ? "text-white" : "text-primary")} aria-hidden />
+                    <span className={tier.featured ? "text-white/90" : "text-secondary/80"}>{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -59,8 +59,8 @@ export function PricingTiers({ tiers }: { tiers: readonly PricingTier[] }) {
                 className={cn(
                   "min-h-11 w-full rounded-full",
                   tier.featured
-                    ? "bg-white text-cp-navy hover:bg-white/90"
-                    : "bg-cp-primary text-white hover:bg-cp-primary/90",
+                    ? "bg-white text-secondary hover:bg-white/90"
+                    : "bg-primary text-white hover:bg-primary/90",
                 )}
               >
                 <Link href={tier.ctaHref as Route}>{tier.ctaLabel}</Link>

@@ -15,7 +15,7 @@ export function PrivacyCompare({
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <SectionReveal kind="left">
-        <Card className="border-0 bg-cp-primary text-white shadow-none">
+        <Card className="border-0 bg-primary text-white shadow-none">
           <CardHeader>
             <CardTitle className="font-display text-xl text-white">{visible.title}</CardTitle>
           </CardHeader>
@@ -32,7 +32,7 @@ export function PrivacyCompare({
         </Card>
       </SectionReveal>
       <SectionReveal kind="right" delay={0.08}>
-        <Card className="border-0 bg-cp-navy text-white shadow-none">
+        <Card className="border-0 bg-secondary text-white shadow-none">
           <CardHeader>
             <CardTitle className="font-display text-xl text-white">{hidden.title}</CardTitle>
           </CardHeader>

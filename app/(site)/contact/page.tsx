@@ -1,16 +1,24 @@
 import type { Metadata } from "next"
+import { Building2, Clock, Mail, ShieldCheck, type LucideIcon } from "lucide-react"
 
 import { SeoJsonLd } from "@/components/seo/json-ld"
-import { Breadcrumbs } from "@/components/site/breadcrumbs"
 import { ContactForm } from "@/components/site/contact-form"
+import { Eyebrow } from "@/components/site/eyebrow"
+import { Section } from "@/components/site/section"
+import { Card, CardContent } from "@/components/ui/card"
 import { RouteReady } from "@/components/transitions/route-ready"
-import { TransitionLink as Link } from "@/components/transitions/transition-link"
-import { contactPage } from "@/content/pages/contact"
 import { site } from "@/content/site"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
 
 const PATH = "/contact"
+
+const details: { icon: LucideIcon; label: string; value: string; href?: string }[] = [
+  { icon: Mail, label: "General enquiries", value: "hello@clearingplus.com", href: "mailto:hello@clearingplus.com" },
+  { icon: Building2, label: "Clubs & partnerships", value: "clubs@clearingplus.com", href: "mailto:clubs@clearingplus.com" },
+  { icon: ShieldCheck, label: "Safeguarding", value: "safeguarding@clearingplus.com", href: "mailto:safeguarding@clearingplus.com" },
+  { icon: Clock, label: "Office hours", value: "Mon–Fri, 9:00–17:30 (UK)" },
+]
 
 export async function generateMetadata(): Promise<Metadata> {
   return toMetadata(await fetchPageSeo(PATH))
@@ -20,81 +28,53 @@ export default async function ContactPage() {
   const seo = await fetchPageSeo(PATH)
 
   return (
-    <main id="content" tabIndex={-1} className="site-main">
+    <main id="content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
       <RouteReady />
       <SeoJsonLd seo={seo} />
 
-      <header className="flex max-w-3xl flex-col gap-5">
-        <Breadcrumbs identity={seo.identity} items={[{ name: "Contact", path: PATH }]} />
-        <h1 className="site-h1">{contactPage.heading}</h1>
-        <p className="site-lead">{contactPage.lead}</p>
-      </header>
-
-      <div className="grid gap-12 md:grid-cols-[1.2fr_1fr]">
-        <section aria-labelledby="message-heading" className="site-card md:p-8">
-          <h2 id="message-heading" className="site-h2s mb-4">
-            Send a message
-          </h2>
-          {site.email ? <ContactForm email={site.email} /> : null}
-        </section>
-
-        <section aria-labelledby="next-heading" className="site-copy site-prose">
-          <h2 id="next-heading">{contactPage.next.heading}</h2>
-          <ol className="site-copy border-l border-border/70 pl-6">
-            {contactPage.next.steps.map((step) => (
-              <li key={step.title}>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
-
-      <section aria-labelledby="prepare-heading" className="site-copy site-prose max-w-3xl">
-        <h2 id="prepare-heading">{contactPage.prepare.heading}</h2>
-        <p>{contactPage.prepare.intro}</p>
-        <ul>
-          {contactPage.prepare.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="details-heading" className="site-copy site-prose max-w-3xl">
-        <h2 id="details-heading">{contactPage.details.heading}</h2>
-        <p>{contactPage.details.paragraph}</p>
-        <p>{contactPage.details.availability}</p>
-        <ul className="list-none pl-0">
-          {site.email ? (
-            <li>
-              Email:{" "}
-              <a href={`mailto:${site.email}`} className="site-a">
-                {site.email}
-              </a>
-            </li>
-          ) : null}
-          {site.profiles.map((profile) => (
-            <li key={profile.href}>
-              {profile.label}:{" "}
-              <a href={profile.href} rel="me noopener" target="_blank" className="site-a">
-                {profile.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="site-small">
-          Before you write, you might want to look at the{" "}
-          <Link href="/services" className="site-a">
-            services we offer
-          </Link>
-          . Your message is handled as described in the{" "}
-          <Link href="/privacy-policy" className="site-a">
-            privacy policy
-          </Link>
-          .
+      <Section tone="navy">
+        <Eyebrow tone="light">Contact</Eyebrow>
+        <h1 className="font-display mt-6 text-5xl font-extrabold tracking-[-0.04em] text-white md:text-7xl">
+          Let&apos;s talk.
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-8 text-white/70">
+          Questions from players, families, clubs, employers and media are all welcome. We aim to reply within two
+          working days.
         </p>
-      </section>
+      </Section>
+
+      <Section tone="default">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="flex flex-col gap-3">
+            {details.map(({ icon: Icon, label, value, href }) => (
+              <Card key={label} className="rounded-2xl py-0 ring-secondary/10">
+                <CardContent className="flex items-center gap-4 p-4">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                    <Icon className="size-4" aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs text-muted-foreground">{label}</p>
+                    {href ? (
+                      <a href={href} className="text-sm font-semibold text-secondary hover:text-primary">
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="text-sm font-semibold text-secondary">{value}</p>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+            <p className="px-1 text-xs text-muted-foreground">Contact details are placeholders for this prototype.</p>
+          </div>
+
+          <Card className="rounded-3xl py-0 ring-secondary/10">
+            <CardContent className="p-8">
+              <ContactForm email={site.email ?? "hello@clearingplus.com"} />
+            </CardContent>
+          </Card>
+        </div>
+      </Section>
     </main>
   )
 }

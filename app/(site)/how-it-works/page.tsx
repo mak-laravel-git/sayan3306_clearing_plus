@@ -15,6 +15,7 @@ import { howItWorksPage } from "@/content/pages/how-it-works"
 import { playerPricingTiers } from "@/content/pricing"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
+import { Container } from "@/components/site/section"
 
 const PATH = "/how-it-works"
 
@@ -46,42 +47,42 @@ export default async function HowItWorksPage() {
           </>
         }
       />
-      <section className="bg-cp-paper">
-        <div className="cp-section">
+      <section className="bg-background">
+        <Container>
           <SectionHeading eyebrow="Step by step" title={howItWorksPage.playerJourneyHeading} />
           <StepCardGrid className="mt-10" items={howItWorksPage.playerJourney} />
-        </div>
+        </Container>
       </section>
       <section className="bg-white">
-        <div className="cp-section">
+        <Container>
           <SectionHeading eyebrow="Claims" title={howItWorksPage.claimHeading} />
           <StaggerContainer className="mt-10 grid gap-4 md:grid-cols-3 lg:grid-cols-6">
             {howItWorksPage.claimSteps.map((step, index) => (
               <StaggerItem key={step.title}>
-                <Card className="h-full border-cp-navy/10">
+                <Card className="h-full border-secondary/10">
                   <CardHeader>
-                    <CheckCircle2 className="size-5 text-cp-primary" aria-hidden />
-                    <p className="text-xs font-semibold tracking-[0.14em] text-cp-primary uppercase">
+                    <CheckCircle2 className="size-5 text-primary" aria-hidden />
+                    <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
                       {String(index + 1).padStart(2, "0")}
                     </p>
                     <CardTitle className="font-display text-base">{step.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-cp-navy/70">{step.description}</p>
+                    <p className="text-sm text-secondary/70">{step.description}</p>
                   </CardContent>
                 </Card>
               </StaggerItem>
             ))}
           </StaggerContainer>
-        </div>
+        </Container>
       </section>
-      <section className="bg-cp-paper">
-        <div className="cp-section">
+      <section className="bg-background">
+        <Container>
           <SectionHeading eyebrow="Pricing" title={howItWorksPage.pricingHeading} lead={howItWorksPage.pricingLead} />
           <div className="mt-10">
             <PricingTiers tiers={playerPricingTiers} />
           </div>
-        </div>
+        </Container>
       </section>
       <PreFooterBanner
         className="my-10"

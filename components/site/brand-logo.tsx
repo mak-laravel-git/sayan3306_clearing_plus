@@ -23,7 +23,7 @@ export function BrandLogo({
     <Link
       href="/"
       className={cn(
-        "group inline-flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-cp-primary/40",
+        "group inline-flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
         className,
       )}
       aria-label="Clearing+ home"
@@ -44,11 +44,11 @@ export function BrandLogo({
       </m.span>
 
       <span className="flex min-w-0 flex-col leading-none">
-        <span className="font-display text-[1.0625rem] font-bold tracking-tight text-cp-navy sm:text-[1.125rem]">
-          Clearing<span className="text-cp-primary">+</span>
+        <span className="font-display text-[1.0625rem] font-bold tracking-tight text-secondary sm:text-[1.125rem]">
+          Clearing<span className="text-primary">+</span>
         </span>
         {showTagline ? (
-          <span className="mt-1 truncate text-[0.625rem] font-medium tracking-[0.01em] text-cp-steel sm:text-[0.6875rem]">
+          <span className="mt-1 truncate text-[0.625rem] font-medium tracking-[0.01em] text-muted-foreground sm:text-[0.6875rem]">
             {TAGLINE}
           </span>
         ) : null}

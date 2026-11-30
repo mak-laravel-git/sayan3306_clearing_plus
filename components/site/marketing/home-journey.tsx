@@ -10,10 +10,11 @@ import {
   Trophy,
 } from "lucide-react"
 
-import { SectionEyebrow } from "@/components/site/marketing/section-eyebrow"
+import { Eyebrow } from "@/components/site/eyebrow"
 import { SectionReveal } from "@/components/site/marketing/section-reveal"
 import { homePage } from "@/content/pages/home"
 import { cn } from "cn"
+import { Container } from "@/components/site/section"
 
 const icons = [ClipboardPen, Shield, CheckCircle2, MessageSquare, Timer, Trophy]
 
@@ -42,9 +43,9 @@ export function HomeJourney() {
         aria-hidden
       />
 
-      <div className="cp-section relative z-10">
+      <Container className="relative z-10">
         <SectionReveal className="max-w-3xl text-left">
-          <SectionEyebrow className="text-white/75">{journey.eyebrow}</SectionEyebrow>
+          <Eyebrow className="text-white/75">{journey.eyebrow}</Eyebrow>
           <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
             {journey.heading}
           </h2>
@@ -128,7 +129,7 @@ export function HomeJourney() {
             </div>
           </div>
         </SectionReveal>
-      </div>
+      </Container>
     </section>
   )
 }

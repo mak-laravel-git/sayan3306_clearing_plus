@@ -41,7 +41,7 @@ export function SiteFooter({ brandName = "Clearing+" }: { brandName?: string }) 
   const year = new Date().getFullYear()
 
   return (
-    <footer className="cp-footer">
+    <footer className="bg-foreground text-white">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 md:px-6 lg:grid-cols-[1.45fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Clearing+ home">

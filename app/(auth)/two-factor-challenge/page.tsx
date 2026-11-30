@@ -88,7 +88,7 @@ export default function TwoFactorChallengePage() {
   if (!challengeNext) {
     return (
       <AuthPanel eyebrow="Security check" title="Two-factor verification" description="Loading…">
-        <div className="h-40 animate-pulse rounded-2xl bg-cp-paper" />
+        <div className="h-40 animate-pulse rounded-2xl bg-background" />
       </AuthPanel>
     )
   }
@@ -107,7 +107,7 @@ export default function TwoFactorChallengePage() {
           <button
             type="button"
             onClick={() => setUseRecoveryCode((prev) => !prev)}
-            className="font-semibold text-cp-primary underline-offset-4 hover:underline"
+            className="font-semibold text-primary underline-offset-4 hover:underline"
           >
             {useRecoveryCode ? "Use an authenticator code instead" : "Use a recovery code instead"}
           </button>

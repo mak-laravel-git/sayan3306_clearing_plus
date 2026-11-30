@@ -19,6 +19,7 @@ import { RouteReady } from "@/components/transitions/route-ready"
 import { homePage } from "@/content/pages/home"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
+import { Container } from "@/components/site/section"
 
 export async function generateMetadata(): Promise<Metadata> {
   return toMetadata(await fetchPageSeo("/"))
@@ -33,7 +34,7 @@ export default async function Home() {
       <SeoJsonLd seo={seo} />
 
       <HomeHero />
-      <FoundingCounter className="border-b border-cp-navy/10 bg-white" />
+      <FoundingCounter className="border-b border-secondary/10 bg-white" />
       <HomeSteps />
       <HomeJourney />
       <HomeAudiences />
@@ -44,7 +45,7 @@ export default async function Home() {
       <HomeJobPlus />
 
       <section className="bg-white">
-        <div className="cp-section grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
+        <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
           <div>
             <SectionHeading
               eyebrow={homePage.faqEyebrow}
@@ -58,7 +59,7 @@ export default async function Home() {
             </SectionReveal>
           </div>
           <FaqAccordion items={homePage.faq} />
-        </div>
+        </Container>
       </section>
 
       <HomeFinalCta />

@@ -4,8 +4,9 @@ import Image from "next/image"
 import type { ReactNode } from "react"
 
 import { FadeIn, ScaleIn, SlideUp } from "@/components/animations"
-import { SectionEyebrow } from "@/components/site/marketing/section-eyebrow"
+import { Eyebrow } from "@/components/site/eyebrow"
 import { cn } from "cn"
+import { Container } from "@/components/site/section"
 
 export function MarketingHero({
   eyebrow,
@@ -34,7 +35,7 @@ export function MarketingHero({
     <section
       className={cn(
         "relative isolate overflow-hidden text-white",
-        solid ? "bg-cp-navy" : "bg-cp-ink",
+        solid ? "bg-secondary" : "bg-foreground",
         className,
       )}
     >
@@ -44,7 +45,7 @@ export function MarketingHero({
       <div
         className={cn(
           "absolute inset-0",
-          solid ? "bg-cp-navy" : "bg-gradient-to-br from-cp-ink/95 via-cp-navy/85 to-cp-ink/70",
+          solid ? "bg-secondary" : "bg-gradient-to-br from-foreground/95 via-secondary/85 to-foreground/70",
         )}
         aria-hidden
       />
@@ -58,9 +59,9 @@ export function MarketingHero({
           aria-hidden
         />
       ) : null}
-      <div className="cp-section relative z-10 grid gap-10 py-20 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:items-center md:py-28">
+      <Container className="relative z-10 grid gap-10 py-20 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:items-center md:py-28">
         <SlideUp className="max-w-2xl">
-          {eyebrow ? <SectionEyebrow className="text-white/80">{eyebrow}</SectionEyebrow> : null}
+          {eyebrow ? <Eyebrow className="text-white/80">{eyebrow}</Eyebrow> : null}
           <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-balance md:text-5xl lg:text-6xl">
             {title}
           </h1>
@@ -76,7 +77,7 @@ export function MarketingHero({
           ) : null}
         </SlideUp>
         {children ? <ScaleIn delay={0.12}>{children}</ScaleIn> : null}
-      </div>
+      </Container>
     </section>
   )
 }

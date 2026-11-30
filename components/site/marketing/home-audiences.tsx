@@ -8,11 +8,12 @@ import { SectionHeading } from "@/components/site/marketing/section-heading"
 import { SectionReveal } from "@/components/site/marketing/section-reveal"
 import { homePage } from "@/content/pages/home"
 import { cn } from "cn"
+import { Container } from "@/components/site/section"
 
 export function HomeAudiences() {
   return (
     <section className="overflow-hidden bg-white">
-      <div className="cp-section flex flex-col gap-20 md:gap-28">
+      <Container className="flex flex-col gap-20 md:gap-28">
         {homePage.audiences.map((audience, index) => {
           const reverse = Boolean(audience.reverse)
           const badgeCorner = audience.badge ?? (reverse ? "bl" : "br")
@@ -101,9 +102,9 @@ export function HomeAudiences() {
                     {audience.points.map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-3 text-left text-sm leading-6 text-cp-navy/75 md:text-base"
+                        className="flex items-start gap-3 text-left text-sm leading-6 text-secondary/75 md:text-base"
                       >
-                        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-cp-primary text-white">
+                        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-white">
                           <Check className="size-3" strokeWidth={3} aria-hidden />
                         </span>
                         <span className="text-left">{point}</span>
@@ -125,7 +126,7 @@ export function HomeAudiences() {
             </div>
           )
         })}
-      </div>
+      </Container>
     </section>
   )
 }

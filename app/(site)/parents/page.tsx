@@ -11,6 +11,7 @@ import { parentsPage } from "@/content/pages/parents"
 import { site } from "@/content/site"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
+import { Container } from "@/components/site/section"
 
 const PATH = "/parents"
 
@@ -42,14 +43,14 @@ export default async function ParentsPage() {
           </>
         }
       />
-      <section className="bg-cp-paper">
-        <div className="cp-section">
+      <section className="bg-background">
+        <Container>
           <SectionHeading eyebrow="Consent" title={parentsPage.consentHeading} />
           <StepCardGrid className="mt-10" items={parentsPage.consentSteps} />
-        </div>
+        </Container>
       </section>
-      <section className="bg-cp-navy text-white">
-        <div className="cp-section">
+      <section className="bg-secondary text-white">
+        <Container>
           <SectionHeading light eyebrow="Safeguarding" title={parentsPage.safeguardingHeading} />
           <FeatureCardGrid
             className="mt-10"
@@ -62,7 +63,7 @@ export default async function ParentsPage() {
           <p className="mt-8 rounded-2xl border border-red-300/40 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-100">
             {parentsPage.emergency}
           </p>
-        </div>
+        </Container>
       </section>
       <PreFooterBanner
         className="my-10"

@@ -55,7 +55,7 @@ export default function ForgotPasswordPage() {
     >
       <RouteReady />
       {sent ? (
-        <div className="rounded-2xl border border-cp-primary/15 bg-cp-primary/5 px-4 py-5 text-sm leading-6 text-cp-navy/80">
+        <div className="rounded-2xl border border-primary/15 bg-primary/5 px-4 py-5 text-sm leading-6 text-secondary/80">
           Check your inbox for the reset link. It may take a minute to arrive — and spam folders are
           worth a glance.
         </div>

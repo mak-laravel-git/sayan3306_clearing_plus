@@ -2,6 +2,7 @@ import Image from "next/image"
 import type { ReactNode } from "react"
 import { ShieldCheck, Users, Lock } from "lucide-react"
 
+import { Eyebrow } from "@/components/site/eyebrow"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
 
 const pillars = [
@@ -12,7 +13,7 @@ const pillars = [
 
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
-    <div className="cp-auth relative min-h-svh bg-cp-paper">
+    <div className="relative min-h-svh bg-background">
       <div className="grid min-h-svh lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)]">
         <aside className="relative hidden overflow-hidden lg:block">
           <Image
@@ -42,7 +43,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
             </Link>
 
             <div className="max-w-lg">
-              <p className="cp-eyebrow text-white/70 before:bg-white/50">Workspace access</p>
+              <Eyebrow tone="light">Workspace access</Eyebrow>
               <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-balance text-white xl:text-5xl">
                 Global youth talent, verified.
               </h1>
@@ -56,7 +57,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
                     key={label}
                     className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/85 backdrop-blur-md"
                   >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-cp-primary/90 text-white shadow-[0_0_24px_rgba(50,34,194,0.45)]">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/90 text-white shadow-[0_0_24px_rgba(50,34,194,0.45)]">
                       <Icon className="size-4" aria-hidden />
                     </span>
                     {label}
@@ -89,8 +90,8 @@ export function AuthShell({ children }: { children: ReactNode }) {
                 className="size-9 object-contain"
                 priority
               />
-              <span className="font-display text-lg font-bold tracking-tight text-cp-navy">
-                Clearing<span className="text-cp-primary">+</span>
+              <span className="font-display text-lg font-bold tracking-tight text-secondary">
+                Clearing<span className="text-primary">+</span>
               </span>
             </Link>
             {children}

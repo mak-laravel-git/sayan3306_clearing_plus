@@ -100,7 +100,7 @@ export function FeatureCardGrid({
           <StaggerItem key={item.title}>
             <Card
               className={cn(
-                "h-full border-cp-navy/8 shadow-sm",
+                "h-full border-secondary/8 shadow-sm",
                 tone === "dark" && "border-white/12 bg-white/[0.06] text-white shadow-none backdrop-blur-sm",
               )}
             >
@@ -109,7 +109,7 @@ export function FeatureCardGrid({
                   <span
                     className={cn(
                       "mb-1 inline-flex size-9 items-center justify-center",
-                      tone === "light" ? "text-cp-navy/70" : "text-white",
+                      tone === "light" ? "text-secondary/70" : "text-white",
                     )}
                   >
                     <Icon className="size-5" strokeWidth={1.6} aria-hidden />

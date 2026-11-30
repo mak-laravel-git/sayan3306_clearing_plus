@@ -7,6 +7,7 @@ import { PillLink } from "@/components/site/marketing/pill-link"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
 import { homePage } from "@/content/pages/home"
 import type { Route } from "next"
+import { Container } from "@/components/site/section"
 
 export function HomeFinalCta() {
   const { finalCta } = homePage
@@ -24,7 +25,7 @@ export function HomeFinalCta() {
         className="absolute inset-0 bg-[linear-gradient(180deg,#040b14_0%,rgba(8,21,38,0.72)_40%,rgba(8,21,38,0.72)_60%,#040b14_100%)]"
         aria-hidden
       />
-      <div className="cp-section relative z-10 py-24 text-center md:py-28">
+      <Container className="relative z-10 py-24 text-center md:py-28">
         <SlideUp>
           <h2 className="font-display mx-auto max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
             {finalCta.title}
@@ -51,7 +52,7 @@ export function HomeFinalCta() {
             </Link>
           </div>
         </FadeIn>
-      </div>
+      </Container>
     </section>
   )
 }

@@ -5,36 +5,42 @@ import type { ReactNode } from "react"
 
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
 import { Button } from "@/components/ui/button"
-import { cn } from "cn"
 
-type Variant = "primary" | "light" | "outline" | "ghost"
+type Variant = "primary" | "light" | "outline" | "glass" | "ghost"
+type Size = "pill" | "pill-lg" | "pill-xl"
 
-const variants: Record<Variant, string> = {
-  primary:
-    "border-transparent bg-cp-primary text-white shadow-[0_10px_28px_-4px_rgba(50,34,194,0.55),0_0_40px_-8px_rgba(50,34,194,0.45)] hover:bg-cp-primary/90",
-  light:
-    "border-transparent bg-white text-cp-navy shadow-[0_0_32px_rgba(255,255,255,0.35)] hover:bg-white/90",
-  outline: "border border-white/70 bg-transparent text-white hover:bg-white/10",
-  ghost: "border border-cp-navy/20 bg-transparent text-cp-navy hover:bg-cp-navy/5",
-}
+const variantMap = {
+  primary: "pill",
+  light: "pill-light",
+  outline: "pill-outline",
+  glass: "pill-glass",
+  ghost: "pill-ghost",
+} as const
 
 export function PillLink({
   href,
   children,
   variant = "primary",
+  size = "pill",
   className,
   external,
 }: {
   href: string
   children: ReactNode
   variant?: Variant
+  size?: Size
   className?: string
   external?: boolean
 }) {
-  const classes = cn("min-h-11 rounded-full px-5 text-sm font-semibold", variants[variant], className)
+  const buttonProps = {
+    variant: variantMap[variant],
+    size,
+    glow: variant === "primary" || variant === "light",
+    className,
+  } as const
   if (external || href.startsWith("http") || href.startsWith("mailto:")) {
     return (
-      <Button asChild className={classes}>
+      <Button asChild {...buttonProps}>
         <a href={href} {...(href.startsWith("http") ? { rel: "noopener", target: "_blank" } : {})}>
           {children}
         </a>
@@ -42,7 +48,7 @@ export function PillLink({
     )
   }
   return (
-    <Button asChild className={classes}>
+    <Button asChild {...buttonProps}>
       <Link href={href as Route}>{children}</Link>
     </Button>
   )

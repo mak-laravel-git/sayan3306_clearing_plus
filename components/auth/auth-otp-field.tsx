@@ -23,16 +23,16 @@ function AuthOtpSlot({ index }: { index: number }) {
     <div
       data-active={isActive || undefined}
       className={cn(
-        "relative flex size-12 items-center justify-center rounded-2xl border border-cp-navy/12 bg-cp-paper font-display text-lg font-bold text-cp-navy sm:size-[3.25rem] sm:text-xl",
+        "relative flex size-12 items-center justify-center rounded-2xl border border-secondary/12 bg-background font-display text-lg font-bold text-secondary sm:size-[3.25rem] sm:text-xl",
         "shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] transition-[border-color,box-shadow,background-color,transform] duration-150",
         isActive &&
-          "z-10 scale-[1.04] border-cp-primary bg-white shadow-[0_0_0_4px_rgba(50,34,194,0.16),0_12px_28px_-14px_rgba(50,34,194,0.5)]",
+          "z-10 scale-[1.04] border-primary bg-white shadow-[0_0_0_4px_rgba(50,34,194,0.16),0_12px_28px_-14px_rgba(50,34,194,0.5)]",
       )}
     >
       {char}
       {hasFakeCaret ? (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-5 w-px animate-caret-blink bg-cp-primary duration-1000" />
+          <div className="h-5 w-px animate-caret-blink bg-primary duration-1000" />
         </div>
       ) : null}
     </div>
@@ -70,7 +70,7 @@ export function AuthOtpField({
         <AuthOtpSlot index={1} />
         <AuthOtpSlot index={2} />
       </div>
-      <span className="select-none px-0.5 font-display text-xl font-bold text-cp-primary/35" aria-hidden>
+      <span className="select-none px-0.5 font-display text-xl font-bold text-primary/35" aria-hidden>
         ·
       </span>
       <div className="flex items-center gap-2">

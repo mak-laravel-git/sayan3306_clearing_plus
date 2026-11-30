@@ -73,7 +73,7 @@ function ResetPasswordForm() {
           </p>
         }
       >
-        <div className="rounded-2xl border border-cp-navy/10 bg-cp-paper/80 px-4 py-4 text-sm text-cp-navy/70">
+        <div className="rounded-2xl border border-secondary/10 bg-background/80 px-4 py-4 text-sm text-secondary/70">
           Links expire for security. A fresh email will get you back into your workspace.
         </div>
       </AuthPanel>
@@ -86,7 +86,7 @@ function ResetPasswordForm() {
       title="Reset your password"
       description={
         <>
-          Choose a new password for <strong className="font-semibold text-cp-navy">{email}</strong>.
+          Choose a new password for <strong className="font-semibold text-secondary">{email}</strong>.
         </>
       }
       footer={
@@ -140,7 +140,7 @@ export default function ResetPasswordPage() {
     <Suspense
       fallback={
         <AuthPanel title="Reset your password" description="Loading…">
-          <div className="h-40 animate-pulse rounded-2xl bg-cp-paper" />
+          <div className="h-40 animate-pulse rounded-2xl bg-background" />
         </AuthPanel>
       }
     >

@@ -26,6 +26,8 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/forms/form";
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input";
 import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client";
 import { homeFor } from "@/lib/auth/portals";
@@ -185,17 +187,17 @@ export default function RegisterPage() {
               name="accept_terms"
               render={({ field }) => (
                 <FormItem>
-                  <label className="flex items-start gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      className="mt-1"
+                  <div className="flex items-start gap-2">
+                    <Checkbox
+                      id="register-terms"
+                      className="mt-0.5"
                       checked={field.value}
-                      onChange={(event) => field.onChange(event.target.checked)}
+                      onCheckedChange={(checked) => field.onChange(checked === true)}
                     />
-                    <span>
+                    <Label htmlFor="register-terms" className="font-normal">
                       I agree to the terms and the privacy notice.
-                    </span>
-                  </label>
+                    </Label>
+                  </div>
                   <FormMessage />
                 </FormItem>
               )}

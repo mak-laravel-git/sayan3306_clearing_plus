@@ -12,6 +12,7 @@ import { playersPage } from "@/content/pages/players"
 import { playerPricingTiers } from "@/content/pricing"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
+import { Container } from "@/components/site/section"
 
 const PATH = "/players"
 
@@ -43,8 +44,8 @@ export default async function PlayersPage() {
           </>
         }
       />
-      <section className="bg-cp-paper">
-        <div className="cp-section">
+      <section className="bg-background">
+        <Container>
           <SectionHeading eyebrow="What you get" title={playersPage.featuresHeading} />
           <FeatureCardGrid
             className="mt-10"
@@ -53,29 +54,29 @@ export default async function PlayersPage() {
               icon: (["userRound", "video", "shield", "messageSquare", "calendar", "briefcase"] as const)[index],
             }))}
           />
-        </div>
+        </Container>
       </section>
       <section className="bg-white">
-        <div className="cp-section">
+        <Container>
           <SectionHeading eyebrow="Privacy" title={playersPage.privacyHeading} />
           <div className="mt-10">
             <PrivacyCompare visible={playersPage.visible} hidden={playersPage.hidden} />
           </div>
-        </div>
+        </Container>
       </section>
-      <section className="bg-cp-paper">
-        <div className="cp-section">
+      <section className="bg-background">
+        <Container>
           <SectionHeading eyebrow="Membership" title={playersPage.pricingHeading} lead={playersPage.pricingLead} />
           <div className="mt-10">
             <PricingTiers tiers={playerPricingTiers} />
           </div>
-        </div>
+        </Container>
       </section>
       <section className="bg-white">
-        <div className="cp-section grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading eyebrow="FAQ" title={playersPage.faqHeading} />
           <FaqAccordion items={playersPage.faq} />
-        </div>
+        </Container>
       </section>
     </main>
   )

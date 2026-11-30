@@ -21,10 +21,10 @@ export function StepCardGrid({
     <StaggerContainer className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className)}>
       {items.map((item) => (
         <StaggerItem key={item.step}>
-          <Card className="h-full border-cp-navy/8 shadow-sm">
+          <Card className="h-full border-secondary/8 shadow-sm">
             <CardHeader>
-              <p className="font-display text-sm font-bold tracking-wide text-cp-primary">{item.step}</p>
-              <CardTitle className="font-display text-lg text-cp-ink">{item.title}</CardTitle>
+              <p className="font-display text-sm font-bold tracking-wide text-primary">{item.step}</p>
+              <CardTitle className="font-display text-lg text-foreground">{item.title}</CardTitle>
             </CardHeader>
             <CardContent>
               <CardDescription>{item.description}</CardDescription>

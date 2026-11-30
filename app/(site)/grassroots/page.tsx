@@ -20,6 +20,7 @@ import { grassrootsPage } from "@/content/pages/grassroots"
 import { site } from "@/content/site"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
+import { Container } from "@/components/site/section"
 
 const PATH = "/grassroots"
 
@@ -41,19 +42,19 @@ export default async function GrassrootsPage() {
         imageSrc="/marketing/safety-stadium.jpg"
         priority
       />
-      <section className="bg-cp-paper">
-        <div className="cp-section">
+      <section className="bg-background">
+        <Container>
           <SectionHeading eyebrow="Principles" title={grassrootsPage.principlesHeading} />
           <StepCardGrid className="mt-10 lg:grid-cols-4" items={grassrootsPage.principles} />
-        </div>
+        </Container>
       </section>
       <section className="bg-white">
-        <div className="cp-section">
+        <Container>
           <SectionHeading eyebrow="Reporting" title={grassrootsPage.tableHeading} lead={grassrootsPage.tableNote} />
-          <SectionReveal className="mt-8 overflow-hidden rounded-3xl border border-cp-navy/10">
+          <SectionReveal className="mt-8 overflow-hidden rounded-3xl border border-secondary/10">
             <Table>
               <TableHeader>
-                <TableRow className="bg-cp-paper hover:bg-cp-paper">
+                <TableRow className="bg-background hover:bg-background">
                   <TableHead>Period</TableHead>
                   <TableHead>Allocated</TableHead>
                   <TableHead>Focus</TableHead>
@@ -63,16 +64,16 @@ export default async function GrassrootsPage() {
               <TableBody>
                 {grassrootsPage.rows.map((row) => (
                   <TableRow key={row.period}>
-                    <TableCell className="font-medium text-cp-ink">{row.period}</TableCell>
-                    <TableCell className="text-cp-primary">{row.allocated}</TableCell>
-                    <TableCell className="text-cp-navy/80">{row.focus}</TableCell>
-                    <TableCell className="text-cp-steel">{row.status}</TableCell>
+                    <TableCell className="font-medium text-foreground">{row.period}</TableCell>
+                    <TableCell className="text-primary">{row.allocated}</TableCell>
+                    <TableCell className="text-secondary/80">{row.focus}</TableCell>
+                    <TableCell className="text-muted-foreground">{row.status}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
           </SectionReveal>
-        </div>
+        </Container>
       </section>
       <PreFooterBanner
         className="my-10"

@@ -1,5 +1,8 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 
+import { Eyebrow } from "@/components/site/eyebrow"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card"
 import { cn } from "cn"
 
 export function AuthPanel({
@@ -18,13 +21,21 @@ export function AuthPanel({
   className?: string
 }) {
   return (
-    <section className={cn("cp-auth-panel", className)}>
-      {eyebrow ? <p className="cp-eyebrow">{eyebrow}</p> : null}
-      <h1 className="font-display mt-3 text-3xl font-semibold tracking-tight text-cp-navy sm:text-[2rem]">{title}</h1>
-      {description ? <div className="mt-2 text-sm leading-6 text-cp-navy/65">{description}</div> : null}
-      <div className="mt-8">{children}</div>
-      {footer ? <div className="mt-6 text-center text-sm text-cp-navy/60">{footer}</div> : null}
-    </section>
+    <Card className={cn("gap-0 rounded-3xl bg-card py-8 shadow-xl ring-secondary/10", className)}>
+      <CardHeader className="gap-2 px-8">
+        {eyebrow ? <Eyebrow rule={false}>{eyebrow}</Eyebrow> : null}
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-secondary sm:text-[2rem]">{title}</h1>
+        {description ? (
+          <CardDescription className="text-sm leading-6 text-secondary/65">{description}</CardDescription>
+        ) : null}
+      </CardHeader>
+      <CardContent className="mt-8 px-8">{children}</CardContent>
+      {footer ? (
+        <CardFooter className="mt-6 justify-center border-0 bg-transparent pb-8! px-8 pb-0 text-sm [px-8 pb-0 text-sm]:py-0 text-secondary/60">
+          {footer}
+        </CardFooter>
+      ) : null}
+    </Card>
   )
 }
 
@@ -34,19 +45,18 @@ export function AuthSubmitButton({
   className,
   disabled,
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & { busy?: boolean }) {
+}: Omit<ComponentProps<typeof Button>, "variant" | "size" | "asChild"> & { busy?: boolean }) {
   return (
-    <button
+    <Button
       type="submit"
+      variant="pill"
+      size="pill-lg"
+      glow
       disabled={busy || disabled}
-      className={cn(
-        "cp-pill cp-pill-primary cp-btn-glow mt-2 w-full min-h-12 text-[0.9375rem]",
-        (busy || disabled) && "pointer-events-none opacity-60",
-        className,
-      )}
+      className={cn("mt-2 w-full", className)}
       {...props}
     >
       {children}
-    </button>
+    </Button>
   )
 }

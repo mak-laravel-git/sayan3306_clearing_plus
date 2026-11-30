@@ -10,6 +10,7 @@ import { RouteReady } from "@/components/transitions/route-ready"
 import { clubsPage } from "@/content/pages/clubs"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
+import { Container } from "@/components/site/section"
 
 const PATH = "/clubs"
 
@@ -41,8 +42,8 @@ export default async function ClubsPage() {
           </>
         }
       />
-      <section className="bg-cp-paper">
-        <div className="cp-section">
+      <section className="bg-background">
+        <Container>
           <SectionHeading eyebrow="Tools" title={clubsPage.toolsHeading} />
           <FeatureCardGrid
             className="mt-10"
@@ -51,15 +52,15 @@ export default async function ClubsPage() {
               icon: (["search","badgeCheck","film","clipboardList","users","workflow"] as const)[index],
             }))}
           />
-        </div>
+        </Container>
       </section>
       <section className="bg-white">
-        <div className="cp-section">
+        <Container>
           <SectionHeading eyebrow="Fees" title={clubsPage.feesHeading} lead={clubsPage.feesLead} />
           <div className="mt-10">
             <FeeCalculator />
           </div>
-        </div>
+        </Container>
       </section>
       <PreFooterBanner
         className="my-10"

@@ -98,7 +98,7 @@ export default function VerifyEmailPage() {
   if (!email) {
     return (
       <AuthPanel eyebrow="Email verification" title="Check your email" description="Loading…">
-        <div className="h-40 animate-pulse rounded-2xl bg-cp-paper" />
+        <div className="h-40 animate-pulse rounded-2xl bg-background" />
       </AuthPanel>
     )
   }
@@ -109,7 +109,7 @@ export default function VerifyEmailPage() {
       title="Check your email"
       description={
         <>
-          We sent a 6-digit code to <strong className="font-semibold text-cp-navy">{email}</strong>. It
+          We sent a 6-digit code to <strong className="font-semibold text-secondary">{email}</strong>. It
           works for ten minutes.
         </>
       }
@@ -120,7 +120,7 @@ export default function VerifyEmailPage() {
             type="button"
             onClick={() => void resend()}
             disabled={wait > 0}
-            className="font-semibold text-cp-primary underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:opacity-60 disabled:no-underline"
+            className="font-semibold text-primary underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:opacity-60 disabled:no-underline"
           >
             {wait > 0 ? `Send a new code in ${wait}s` : "Send a new code"}
           </button>

@@ -32,7 +32,7 @@ export function HeroHighlightVideo({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-4 flex w-full items-center gap-3 rounded-xl border border-white/10 bg-black/25 p-2.5 text-left transition-colors hover:border-white/20 hover:bg-black/35 focus-visible:ring-2 focus-visible:ring-cp-primary/50 focus-visible:outline-none"
+        className="mt-4 flex w-full items-center gap-3 rounded-xl border border-white/10 bg-black/25 p-2.5 text-left transition-colors hover:border-white/20 hover:bg-black/35 focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
         aria-label={`Play ${title}`}
       >
         <span className="relative size-12 shrink-0 overflow-hidden rounded-lg">
@@ -44,7 +44,7 @@ export function HeroHighlightVideo({
             sizes="48px"
           />
           <span className="absolute inset-0 flex items-center justify-center bg-black/40">
-            <span className="flex size-7 items-center justify-center rounded-full bg-white/95 text-cp-navy shadow-sm">
+            <span className="flex size-7 items-center justify-center rounded-full bg-white/95 text-secondary shadow-sm">
               <Play className="size-3.5 fill-current" aria-hidden />
             </span>
           </span>

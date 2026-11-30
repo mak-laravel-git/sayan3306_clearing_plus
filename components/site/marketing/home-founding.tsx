@@ -5,13 +5,14 @@ import { Check, Crown } from "lucide-react"
 import { PillLink } from "@/components/site/marketing/pill-link"
 import { SectionReveal } from "@/components/site/marketing/section-reveal"
 import { homePage } from "@/content/pages/home"
+import { Container } from "@/components/site/section"
 
 export function HomeFounding() {
   const { founding } = homePage
 
   return (
     <section className="bg-white">
-      <div className="cp-section">
+      <Container>
         <SectionReveal>
           <div className="relative overflow-hidden rounded-[2rem] bg-[#3021C7] px-6 py-10 text-white md:px-10 md:py-12">
             <div
@@ -25,7 +26,7 @@ export function HomeFounding() {
 
             <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
               <div>
-                <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-cp-navy">
+                <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-secondary">
                   <Crown className="size-3.5 text-[#3021C7]" aria-hidden />
                   {founding.badge}
                 </p>
@@ -62,7 +63,7 @@ export function HomeFounding() {
             </div>
           </div>
         </SectionReveal>
-      </div>
+      </Container>
     </section>
   )
 }

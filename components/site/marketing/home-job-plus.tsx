@@ -6,13 +6,14 @@ import { ArrowUpRight, BadgeCheck, Check } from "lucide-react"
 import { SectionReveal } from "@/components/site/marketing/section-reveal"
 import { homePage } from "@/content/pages/home"
 import { jobPlusUrl } from "@/content/site"
+import { Container } from "@/components/site/section"
 
 export function HomeJobPlus() {
   const { jobPlus } = homePage
 
   return (
     <section className="bg-white">
-      <div className="cp-section">
+      <Container>
         <SectionReveal>
           <div className="relative overflow-hidden rounded-[2rem] bg-[#121417] text-white">
             <div className="grid lg:grid-cols-2">
@@ -63,14 +64,14 @@ export function HomeJobPlus() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#121417] via-[#121417]/55 to-transparent lg:via-[#121417]/2" />
-                <div className="absolute right-5 bottom-5 left-5 rounded-2xl bg-white p-4 text-cp-ink shadow-xl sm:left-auto sm:w-72">
+                <div className="absolute right-5 bottom-5 left-5 rounded-2xl bg-white p-4 text-foreground shadow-xl sm:left-auto sm:w-72">
                   <div className="flex items-center gap-3">
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-sm font-bold text-emerald-800">
                       MB
                     </span>
                     <div>
                       <p className="text-sm font-semibold">{jobPlus.profile.name}</p>
-                      <p className="text-xs text-cp-steel">{jobPlus.profile.role}</p>
+                      <p className="text-xs text-muted-foreground">{jobPlus.profile.role}</p>
                     </div>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -83,7 +84,7 @@ export function HomeJobPlus() {
                       </span>
                     ))}
                   </div>
-                  <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-cp-primary">
+                  <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">
                     <BadgeCheck className="size-3.5" aria-hidden />
                     {jobPlus.profile.note}
                   </p>
@@ -92,7 +93,7 @@ export function HomeJobPlus() {
             </div>
           </div>
         </SectionReveal>
-      </div>
+      </Container>
     </section>
   )
 }

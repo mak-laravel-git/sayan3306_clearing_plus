@@ -21,6 +21,8 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/forms/form"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client"
 import { safeNextFor } from "@/lib/auth/portals"
@@ -143,7 +145,7 @@ function LoginForm() {
               <FormItem>
                 <div className="flex items-center justify-between gap-3">
                   <FormLabel>Password</FormLabel>
-                  <TextLink href="/forgot-password" className="text-xs font-semibold text-cp-primary">
+                  <TextLink href="/forgot-password" className="text-xs font-semibold text-primary">
                     Forgot password?
                   </TextLink>
                 </div>
@@ -160,17 +162,19 @@ function LoginForm() {
             name="remember"
             render={({ field }) => (
               <FormItem>
-                <label className="cp-auth-check">
-                  <input
-                    type="checkbox"
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id="login-remember"
                     checked={field.value}
-                    onChange={(event) => field.onChange(event.target.checked)}
+                    onCheckedChange={(checked) => field.onChange(checked === true)}
                     onBlur={field.onBlur}
                     name={field.name}
                     ref={field.ref}
                   />
-                  Remember me on this device
-                </label>
+                  <Label htmlFor="login-remember" className="font-normal text-secondary/75">
+                    Remember me on this device
+                  </Label>
+                </div>
               </FormItem>
             )}
           />
@@ -189,7 +193,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <AuthPanel title="Welcome back" description="Loading…">
-          <div className="h-40 animate-pulse rounded-2xl bg-cp-paper" />
+          <div className="h-40 animate-pulse rounded-2xl bg-background" />
         </AuthPanel>
       }
     >

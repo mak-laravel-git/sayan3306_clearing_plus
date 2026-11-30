@@ -14,7 +14,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const brandName = site.name
 
   return (
-    <div className="cp-marketing light flex min-h-svh flex-1 flex-col">
+    <div className="bg-background text-foreground light flex min-h-svh flex-1 flex-col">
       <JsonLd data={siteStructuredData(home.identity, home.description)} />
       {home.identity.tracking_enabled ? <TrafficReporter /> : null}
       <SiteHeader brandName={brandName} />

@@ -5,10 +5,12 @@ import { ArrowRight, Lock, Play, Search, ShieldCheck, Users } from "lucide-react
 
 import { FadeIn, ScaleIn, SlideUp } from "@/components/animations"
 import { HeroHighlightVideo } from "@/components/site/marketing/hero-highlight-video"
+import { Badge } from "@/components/ui/badge"
 import { PillLink } from "@/components/site/marketing/pill-link"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
 import { homePage } from "@/content/pages/home"
 import type { Route } from "next"
+import { Container } from "@/components/site/section"
 
 const trustIcons = {
   shieldCheck: ShieldCheck,
@@ -19,9 +21,12 @@ const trustIcons = {
 
 export function HomeHero() {
   const profile = homePage.sampleProfile
+  const accent = "in Football"
+  const [headingStart, headingEnd] = homePage.heading.split(accent)
+  const headingAccent = accent
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#081526] text-white">
+    <section className="relative isolate min-h-[919px] overflow-hidden bg-secondary text-white">
       <Image
         src="/marketing/hero-stadium-full.jpg"
         alt=""
@@ -39,42 +44,40 @@ export function HomeHero() {
         aria-hidden
       />
 
-      <div className="cp-section relative z-10 grid gap-10 pb-8 pt-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center md:pb-10 md:pt-16 lg:gap-12">
-        <SlideUp className="max-w-xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md">
-            <span className="size-1.5 rounded-full bg-cp-primary" aria-hidden />
+      <Container className="relative z-10 grid gap-10 py-24 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-8 lg:py-40">
+        <SlideUp className="lg:col-span-7">
+          <Badge variant="glass" className="h-[30px] gap-2 px-3.5 text-xs font-medium tracking-[0.3px] text-white/80">
+            <span className="size-1.5 rounded-full bg-mist" aria-hidden />
             {homePage.eyebrow}
-          </p>
-          <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight text-balance md:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
-            {homePage.headingParts.before}
-            <span className="text-white">{homePage.headingParts.emphasize}</span>
-            {homePage.headingParts.middle}
-            <span className="text-white">{homePage.headingParts.emphasize2}</span>
-            {homePage.headingParts.after}
+          </Badge>
+          <h1 className="font-display mt-7 text-5xl leading-[0.96] font-extrabold tracking-[-0.045em] text-white sm:text-7xl lg:text-[88px]">
+            {headingStart}
+            <span className="text-mist">{headingAccent}</span>
+            {headingEnd}
           </h1>
           <FadeIn delay={0.08}>
-            <p className="mt-5 max-w-lg text-base leading-7 text-white/75 md:text-lg md:leading-8">
+            <p className="mt-7 max-w-xl text-lg leading-8 text-white/70 lg:text-xl lg:leading-[32.5px]">
               {homePage.lead}
             </p>
           </FadeIn>
           <FadeIn delay={0.14}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center gap-3">
               <PillLink
                 href={homePage.heroCtas[0].href}
                 variant="light"
-                className="min-h-11 shadow-[0_0_32px_rgba(255,255,255,0.35)]"
+                size="pill-xl"
               >
                 {homePage.heroCtas[0].label}
                 <ArrowRight className="size-4" aria-hidden />
               </PillLink>
-              <PillLink href={homePage.heroCtas[1].href} variant="outline" className="min-h-11">
+              <PillLink href={homePage.heroCtas[1].href} variant="glass" size="pill-xl">
                 {homePage.heroCtas[1].label}
               </PillLink>
               <Link
                 href={homePage.heroCtas[2].href as Route}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm font-semibold text-white/90 transition-colors hover:text-white"
+                className="inline-flex h-12 items-center gap-3 rounded-full pl-1 text-[15px] font-semibold text-white/80 transition-colors hover:text-white"
               >
-                <span className="flex size-9 items-center justify-center rounded-full border border-white/40 bg-white/10">
+                <span className="flex size-12 items-center justify-center rounded-full border border-white/25">
                   <Play className="size-3.5 fill-current" aria-hidden />
                 </span>
                 {homePage.heroCtas[2].label}
@@ -83,18 +86,18 @@ export function HomeHero() {
           </FadeIn>
         </SlideUp>
 
-        <ScaleIn delay={0.1} className="relative mx-auto w-full max-w-md lg:max-w-lg">
+        <ScaleIn delay={0.1} className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
           <div className="absolute -left-2 top-16 z-20 max-w-[14rem] rounded-2xl border border-white/15 bg-[#0b2646]/85 px-3 py-2 text-[0.7rem] leading-snug text-white/90 shadow-xl backdrop-blur-md sm:-left-6">
             {profile.claim}
           </div>
-          <div className="absolute -right-1 top-28 z-20 rounded-full bg-cp-primary px-3 py-1.5 text-[0.7rem] font-semibold text-white shadow-[0_8px_28px_rgba(50,34,194,0.55)] sm:-right-4">
+          <div className="absolute -right-1 top-28 z-20 rounded-full bg-primary px-3 py-1.5 text-[0.7rem] font-semibold text-white shadow-[0_8px_28px_rgba(50,34,194,0.55)] sm:-right-4">
             {profile.ppm}
           </div>
 
           <div className="relative overflow-hidden rounded-[1.75rem] border border-white/20 bg-white/10 p-4 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-medium tracking-wide text-white/70">{profile.badge}</p>
-              <span className="rounded-full bg-cp-primary/90 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-white">
+              <span className="rounded-full bg-primary/90 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-white">
                 {profile.verified}
               </span>
             </div>
@@ -144,10 +147,10 @@ export function HomeHero() {
             />
           </div>
         </ScaleIn>
-      </div>
+      </Container>
 
-      <div className="relative z-10 border-t border-white/10 bg-[#081526]/55 backdrop-blur-xl">
-        <ul className="cp-section grid gap-4 py-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:py-6">
+      <div className="relative z-10 border-t border-white/10 bg-secondary/55 backdrop-blur-xl lg:absolute lg:inset-x-0 lg:bottom-0">
+        <Container as="ul" className="grid gap-4 py-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:py-6">
           {homePage.trustBar.map((item) => {
             const Icon = trustIcons[item.icon]
             return (
@@ -162,7 +165,7 @@ export function HomeHero() {
               </li>
             )
           })}
-        </ul>
+        </Container>
       </div>
     </section>
   )
