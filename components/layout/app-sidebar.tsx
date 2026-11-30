@@ -33,8 +33,13 @@ export function AppSidebar({
   return (
     <Sidebar collapsible="icon" variant="sidebar">
       <SidebarHeader>
-        <div className="flex h-16 shrink-0 items-center border-b border-sidebar-border px-5">
-          <Link href={brand.href} onClick={closeSidebar} aria-label={brand.label} className="flex items-center">
+        <div className="flex h-16 shrink-0 items-center overflow-hidden border-b border-sidebar-border px-5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+          <Link
+            href={brand.href}
+            onClick={closeSidebar}
+            aria-label={brand.label}
+            className="flex items-center group-data-[collapsible=icon]:hidden"
+          >
             {brand.logo}
           </Link>
         </div>

@@ -49,7 +49,7 @@ export function NavUser({
               size="lg"
               className="h-[52px] rounded-lg bg-background p-2 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0!"
             >
-              <Avatar className="size-9">
+              <Avatar className="size-9 group-data-[collapsible=icon]:size-8">
                 {user.avatar ? <AvatarImage src={user.avatar} alt="" /> : null}
                 <AvatarFallback>{initials(user.name)}</AvatarFallback>
               </Avatar>

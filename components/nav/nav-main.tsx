@@ -220,7 +220,7 @@ export function NavMain({ groups }: { groups: NavGroup[] }) {
       {groups.map((group) => (
         <SidebarGroup
           key={group.label}
-          className="group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:py-1"
+          className="group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-1"
         >
           {iconMode ? (
             <SidebarSeparator className="mx-auto my-2 w-4" />
