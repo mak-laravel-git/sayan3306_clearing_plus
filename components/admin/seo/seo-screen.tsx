@@ -56,7 +56,7 @@ export function SeoScreen({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <ApplicationSectionHeader section="seo">
         <Button asChild variant="outline" size="sm">
           <Link href="/admin/application/seo-health">Open SEO health</Link>

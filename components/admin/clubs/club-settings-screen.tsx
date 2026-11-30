@@ -70,7 +70,7 @@ export function ClubSettingsScreen({ settings, leagues }: { settings: ClubSettin
   const missing = leagues.filter((league) => league.licence_fee_minor === null).length;
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <RouteReady />
 
       <header>

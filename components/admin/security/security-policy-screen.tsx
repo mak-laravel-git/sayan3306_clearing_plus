@@ -69,7 +69,7 @@ export function SecurityPolicyScreen({ initial }: { initial: SecurityPolicy }) {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <RouteReady />
       <header>
         <p className="text-sm text-muted-foreground">Application settings</p>

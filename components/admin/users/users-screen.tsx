@@ -14,6 +14,8 @@ import {
   suspendUserAction,
   type UsersResult,
 } from "@/app/(admin)/admin/users/actions";
+import { PageHeader } from "@/components/portal-ui/page-header";
+import { Panel } from "@/components/portal-ui/panel";
 import { RouteReady } from "@/components/transitions/route-ready";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -111,24 +113,22 @@ export function UsersScreen({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <RouteReady />
 
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-muted-foreground">Workspace</p>
-          <h1 className="mt-1 font-heading text-3xl font-semibold tracking-tight">Users &amp; roles</h1>
-          <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-            Create accounts, change roles and suspend access. Every change is in the audit log.
-          </p>
-        </div>
-        {canManage ? (
-          <Button onClick={() => setDialog({ kind: "create" })}>
-            <Plus data-icon="inline-start" aria-hidden />
-            New account
-          </Button>
-        ) : null}
-      </header>
+      <PageHeader
+        eyebrow="Workspace"
+        title="Users & roles"
+        description="Create accounts, change roles and suspend access. Every change is in the audit log."
+        actions={
+          canManage ? (
+            <Button onClick={() => setDialog({ kind: "create" })}>
+              <Plus data-icon="inline-start" aria-hidden />
+              New account
+            </Button>
+          ) : undefined
+        }
+      />
 
       <form
         className="flex flex-wrap items-center gap-3"
@@ -159,7 +159,7 @@ export function UsersScreen({
         </Button>
       </form>
 
-      <div className="overflow-x-auto rounded-2xl border border-border/70 bg-card/70 shadow-sm">
+      <Panel flush contentClassName="overflow-x-auto">
         <table className="w-full min-w-[44rem] text-sm">
           <thead>
             <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
@@ -238,7 +238,7 @@ export function UsersScreen({
             })}
           </tbody>
         </table>
-      </div>
+      </Panel>
 
       <div className="flex items-center justify-between text-sm text-muted-foreground">
         <span>

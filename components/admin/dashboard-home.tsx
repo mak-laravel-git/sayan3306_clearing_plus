@@ -62,7 +62,7 @@ export function DashboardHome({ user, stats }: { user: User | undefined; stats: 
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}

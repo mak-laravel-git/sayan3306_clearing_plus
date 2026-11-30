@@ -63,7 +63,7 @@ export function ClubDetail({ club, can }: { club: AdminClubDetail; can: Can }) {
   const admins = club.members.filter((member) => member.role === "club_admin" && member.status === "active").length;
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <RouteReady />
 
       <header className="flex flex-wrap items-start justify-between gap-4">

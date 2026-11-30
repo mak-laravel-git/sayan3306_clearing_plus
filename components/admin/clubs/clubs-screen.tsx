@@ -8,6 +8,7 @@ import { toast } from "sonner";
 
 import { sendActivationEmailsAction } from "@/app/(admin)/admin/clubs/actions";
 import { ClubStatusBadge, EmailStatusBadge } from "@/components/admin/clubs/badges";
+import { PageHeader } from "@/components/portal-ui/page-header";
 import { RouteReady } from "@/components/transitions/route-ready";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -109,24 +110,22 @@ export function ClubsScreen({
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <RouteReady />
 
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-muted-foreground">Workspace</p>
-          <h1 className="mt-1 font-heading text-3xl font-semibold tracking-tight">Clubs</h1>
-          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            The pre-registered clubs of the outreach list and the clubs that activated. Check every activation, fix missing emails and send the activation invitations.
-          </p>
-        </div>
-        <Button asChild variant="outline">
-          <a href={exportHref()}>
-            <Download data-icon="inline-start" aria-hidden />
-            Export CSV
-          </a>
-        </Button>
-      </header>
+      <PageHeader
+        eyebrow="Workspace"
+        title="Clubs"
+        description="The pre-registered clubs of the outreach list and the clubs that activated. Check every activation, fix missing emails and send the activation invitations."
+        actions={
+          <Button asChild variant="outline">
+            <a href={exportHref()}>
+              <Download data-icon="inline-start" aria-hidden />
+              Export CSV
+            </a>
+          </Button>
+        }
+      />
 
       {exportError ? <p className="text-sm text-destructive">{exportError}</p> : null}
 

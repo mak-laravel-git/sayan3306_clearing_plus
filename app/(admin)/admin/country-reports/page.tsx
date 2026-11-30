@@ -1,45 +1,46 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
-import { requirePortal } from "@/lib/auth/dal"
+import { Globe2 } from "lucide-react"
 
-const rows = [
-  ["Metric", "Value", "Trend"],
-  ["Open claims", "128", "+4"],
-  ["Pending videos", "17", "-2"],
-  ["Job+ hires (MTD)", "9", "+1"]
-]
+import { DataTable } from "@/components/portal-ui/data-table"
+import { Panel } from "@/components/portal-ui/panel"
+import { PageHeader } from "@/components/portal-ui/page-header"
+import { PreviewBadge } from "@/components/portal-ui/preview-badge"
+import { StatCard } from "@/components/portal-ui/stat-card"
+import { StatGrid } from "@/components/portal-ui/stat-grid"
+import { requirePortal } from "@/lib/auth/dal"
+import { countryReportsSample } from "@/lib/preview/admin"
 
 export default async function Page() {
   await requirePortal("admin")
 
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Platform Admin" title="Country Reports" subtitle="Players and clubs by market." />
-      <DashboardSectionCard title="Country Reports">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DashboardSectionCard>
+      <PageHeader
+        eyebrow="Platform Admin"
+        title="Country Reports"
+        description="Players and clubs by market, with growth trend."
+        actions={<PreviewBadge />}
+      />
+
+      <StatGrid>
+        <StatCard label="Markets live" value={countryReportsSample.length} icon={Globe2} />
+        <StatCard label="Fastest growing" value="Nigeria" note="+14.2% MoM" tone="success" />
+        <StatCard label="Total players" value={countryReportsSample.reduce((a, r) => a + r.players, 0)} />
+        <StatCard label="Total clubs" value={countryReportsSample.reduce((a, r) => a + r.clubs, 0)} />
+      </StatGrid>
+
+      <Panel title="Markets" flush>
+        <DataTable
+          rows={countryReportsSample}
+          rowKey={(row) => row.country}
+          columns={[
+            { key: "country", header: "Country", cell: (row) => <span className="font-medium">{row.country}</span> },
+            { key: "players", header: "Players", align: "right", cell: (row) => row.players },
+            { key: "clubs", header: "Clubs", align: "right", cell: (row) => row.clubs },
+            { key: "claims", header: "Active claims", align: "right", cell: (row) => row.claims },
+            { key: "growth", header: "Growth", align: "right", cell: (row) => <span className="font-semibold text-emerald-600">{row.growth}</span> },
+          ]}
+        />
+      </Panel>
     </div>
   )
 }

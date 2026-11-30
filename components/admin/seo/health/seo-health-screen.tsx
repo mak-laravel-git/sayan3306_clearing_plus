@@ -698,7 +698,7 @@ export function SeoHealthScreen({
   const progress = current && current.pages_total > 0 ? Math.round((current.pages_scanned / current.pages_total) * 100) : 0;
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <ApplicationSectionHeader section="seo-health">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">

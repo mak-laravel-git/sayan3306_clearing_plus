@@ -1,45 +1,54 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
-import { requirePortal } from "@/lib/auth/dal"
+import { Handshake } from "lucide-react"
 
-const rows = [
-  ["Metric", "Value", "Trend"],
-  ["Open claims", "128", "+4"],
-  ["Pending videos", "17", "-2"],
-  ["Job+ hires (MTD)", "9", "+1"]
-]
+import { DataTable } from "@/components/portal-ui/data-table"
+import { Panel } from "@/components/portal-ui/panel"
+import { PageHeader } from "@/components/portal-ui/page-header"
+import { PreviewBadge } from "@/components/portal-ui/preview-badge"
+import { StatCard } from "@/components/portal-ui/stat-card"
+import { StatGrid } from "@/components/portal-ui/stat-grid"
+import { Badge } from "@/components/ui/badge"
+import { requirePortal } from "@/lib/auth/dal"
+import { claimsSample } from "@/lib/preview/admin"
+
+const tone = { Open: "soft", Review: "warning", Closed: "success" } as const
 
 export default async function Page() {
   await requirePortal("admin")
 
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Platform Admin" title="Claims Management" subtitle="Platform-wide claim oversight." />
-      <DashboardSectionCard title="Claims Management">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DashboardSectionCard>
+      <PageHeader
+        eyebrow="Platform Admin"
+        title="Claims Management"
+        description="Platform-wide claim oversight across clubs and players."
+        actions={<PreviewBadge />}
+      />
+
+      <StatGrid>
+        <StatCard label="Open claims" value="128" note="▲ 4 this week" icon={Handshake} />
+        <StatCard label="Awaiting PPM review" value="17" note="-2 vs last week" tone="muted" />
+        <StatCard label="Approved (MTD)" value="34" note="▲ 6" tone="success" />
+        <StatCard label="Avg. time to placement" value="18d" note="▼ 2d" tone="muted" />
+      </StatGrid>
+
+      <Panel title="Recent claims" flush>
+        <DataTable
+          rows={claimsSample}
+          rowKey={(row) => row.id}
+          columns={[
+            { key: "id", header: "Claim", cell: (row) => <span className="font-medium">{row.id}</span> },
+            { key: "player", header: "Player", cell: (row) => row.player },
+            { key: "club", header: "Club", cell: (row) => row.club },
+            { key: "stage", header: "Stage", cell: (row) => row.stage },
+            { key: "opened", header: "Opened", cell: (row) => row.opened },
+            {
+              key: "status",
+              header: "Status",
+              cell: (row) => <Badge variant={tone[row.status]}>{row.status}</Badge>,
+            },
+          ]}
+        />
+      </Panel>
     </div>
   )
 }

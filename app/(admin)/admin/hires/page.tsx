@@ -1,45 +1,41 @@
-import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
-import { requirePortal } from "@/lib/auth/dal"
+import { Briefcase } from "lucide-react"
 
-const rows = [
-  ["Metric", "Value", "Trend"],
-  ["Open claims", "128", "+4"],
-  ["Pending videos", "17", "-2"],
-  ["Job+ hires (MTD)", "9", "+1"]
-]
+import { DataTable } from "@/components/portal-ui/data-table"
+import { Panel } from "@/components/portal-ui/panel"
+import { PageHeader } from "@/components/portal-ui/page-header"
+import { PreviewBadge } from "@/components/portal-ui/preview-badge"
+import { StatCard } from "@/components/portal-ui/stat-card"
+import { StatGrid } from "@/components/portal-ui/stat-grid"
+import { requirePortal } from "@/lib/auth/dal"
+import { hiresSample } from "@/lib/preview/admin"
 
 export default async function Page() {
   await requirePortal("admin")
 
   return (
     <div className="flex flex-col gap-6">
-      <PortalWelcomeBanner eyebrow="Platform Admin" title="Job+ Hires" subtitle="Reported Job+ hires." />
-      <DashboardSectionCard title="Job+ Hires">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
-              <tr>
-                <th className="py-3 font-medium">{rows[0][0]}</th>
-                <th className="py-3 font-medium">{rows[0][1]}</th>
-                <th className="py-3 font-medium">{rows[0][2]}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.slice(1).map((row) => (
-                <tr key={row[0]}>
-                  <td className="py-3 font-medium">{row[0]}</td>
-                  <td className="py-3">
-                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
-                      {row[1]}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted-foreground">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DashboardSectionCard>
+      <PageHeader eyebrow="Platform Admin" title="Job+ Hires" description="Reported Job+ hires and introduction fees." actions={<PreviewBadge />} />
+
+      <StatGrid>
+        <StatCard label="Hires (MTD)" value="9" note="▲ 1" icon={Briefcase} />
+        <StatCard label="Hires (12 months)" value={hiresSample.length * 9} />
+        <StatCard label="Introduction fees (MTD)" value="£3,650" tone="success" />
+        <StatCard label="Avg. fee" value="£912" tone="muted" />
+      </StatGrid>
+
+      <Panel title="Recent hires" flush>
+        <DataTable
+          rows={hiresSample}
+          rowKey={(row) => row.candidate}
+          columns={[
+            { key: "candidate", header: "Candidate", cell: (row) => <span className="font-medium">{row.candidate}</span> },
+            { key: "employer", header: "Employer", cell: (row) => row.employer },
+            { key: "role", header: "Role", cell: (row) => row.role },
+            { key: "placed", header: "Placed", cell: (row) => row.placed },
+            { key: "fee", header: "Fee", align: "right", cell: (row) => row.fee },
+          ]}
+        />
+      </Panel>
     </div>
   )
 }

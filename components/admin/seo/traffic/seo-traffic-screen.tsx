@@ -148,7 +148,7 @@ export function SeoTrafficScreen({ initial }: { initial: SeoTraffic }) {
   const verifiedHits = traffic.crawlers.bots.filter((bot) => bot.verification === "verified").reduce((sum, bot) => sum + bot.hits, 0);
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <ApplicationSectionHeader section="seo-traffic">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
