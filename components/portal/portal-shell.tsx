@@ -102,7 +102,12 @@ export function PortalShell({
               className="h-12 w-auto max-w-[223px] object-contain"
             />
           ),
+          icon: (
+            // eslint-disable-next-line @next/next/no-img-element -- brand file is served from this app
+            <img src="/images/brand/clearing-plus-icon.png" alt="" className="size-8 object-contain" />
+          ),
         }}
+        site={{ href: "/", label: "Visit public site" }}
         workspace={{ label: `${home.title} workspace`, detail: user.club?.name ?? (roleLabel(user.role) || brandLabel) }}
         groups={groups}
         user={summary}
