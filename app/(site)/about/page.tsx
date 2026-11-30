@@ -25,7 +25,13 @@ export default async function AboutPage() {
     <main id="content" tabIndex={-1} className="flex flex-1 flex-col">
       <RouteReady />
       <SeoJsonLd seo={seo} />
-      <MarketingHero eyebrow={aboutPage.eyebrow} title={aboutPage.heading} lead={aboutPage.lead} />
+      <MarketingHero
+        eyebrow={aboutPage.eyebrow}
+        title={aboutPage.heading}
+        lead={aboutPage.lead}
+        imageSrc="/marketing/audience-02-parents.jpg"
+        priority
+      />
       <section className="bg-cp-paper">
         <div className="cp-section grid gap-8 md:grid-cols-2">
           <SectionHeading eyebrow="Mission" title={aboutPage.missionHeading} />

@@ -28,6 +28,8 @@ export default async function FoundingClubsPage() {
         eyebrow={foundingClubsPage.eyebrow}
         title={foundingClubsPage.heading}
         lead={foundingClubsPage.lead}
+        imageSrc="/marketing/audience-03-clubs.jpg"
+        priority
       />
       <FoundingCounter className="border-b border-cp-navy/10 bg-white" />
       <section className="bg-cp-paper">

@@ -29,6 +29,8 @@ export default async function ParentsPage() {
         eyebrow={parentsPage.eyebrow}
         title={parentsPage.heading}
         lead={parentsPage.lead}
+        imageSrc="/marketing/audience-02-parents.jpg"
+        priority
         actions={
           <>
             <PillLink href="/register" variant="light">

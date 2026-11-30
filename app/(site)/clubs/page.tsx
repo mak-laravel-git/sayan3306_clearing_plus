@@ -28,6 +28,8 @@ export default async function ClubsPage() {
         eyebrow={clubsPage.eyebrow}
         title={clubsPage.heading}
         lead={clubsPage.lead}
+        imageSrc="/marketing/audience-03-clubs.jpg"
+        priority
         actions={
           <>
             <PillLink href="/register" variant="light">

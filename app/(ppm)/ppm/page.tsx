@@ -1,5 +1,6 @@
 import type { Route } from "next"
 import { ClipboardList, Handshake, MessageSquare, Timer } from "lucide-react"
+import Image from "next/image"
 
 import {
   ActivityFeed,
@@ -9,6 +10,7 @@ import {
   StatCardGrid,
 } from "@/components/portal/portal-dashboard"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
+import { peoplePortraits } from "@/content/images"
 import { requirePortal } from "@/lib/auth/dal"
 
 export default async function PpmDashboardPage() {
@@ -45,12 +47,22 @@ export default async function PpmDashboardPage() {
       >
         <ul className="space-y-3 text-sm">
           {[
-            "Jordan Ellis ← Ashford Rovers FC · CLM-2051 · Trial invitation",
-            "Noah Fischer ← SV Rheinau · CLM-2045 · Contract offer",
-            "Rhys Morgan ← Harbour Town FC · CLM-2042 · Trial invitation",
+            {
+              label: "Jordan Ellis ← Ashford Rovers FC · CLM-2051 · Trial invitation",
+              portrait: peoplePortraits.jordanEllis,
+            },
+            {
+              label: "Noah Fischer ← SV Rheinau · CLM-2045 · Contract offer",
+              portrait: peoplePortraits.noahFischer,
+            },
+            {
+              label: "Kai Mensah ← Harbour Town FC · CLM-2042 · Trial invitation",
+              portrait: peoplePortraits.kaiMensah,
+            },
           ].map((row) => (
-            <li key={row} className="rounded-xl border border-border/70 px-3 py-2">
-              {row}
+            <li key={row.label} className="flex items-center gap-3 rounded-xl border border-border/70 px-3 py-2">
+              <Image src={row.portrait} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
+              <span>{row.label}</span>
             </li>
           ))}
         </ul>

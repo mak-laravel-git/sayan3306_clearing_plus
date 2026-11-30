@@ -1,11 +1,42 @@
+import Image from "next/image"
+
 import { DashboardSectionCard, PortalWelcomeBanner } from "@/components/portal/portal-dashboard"
+import { peoplePortraits } from "@/content/images"
 import { requirePortal } from "@/lib/auth/dal"
 
 const players = [
-  { name: "Kai Mensah", age: 18, nation: "England", foot: "Left", positions: "CM / CAM" },
-  { name: "Liam O'Connor", age: 20, nation: "Ireland", foot: "Right", positions: "CB" },
-  { name: "Ethan Brooks", age: 17, nation: "England", foot: "Right", positions: "ST" },
-  { name: "Oskar Lindqvist", age: 19, nation: "Sweden", foot: "Left", positions: "LW / LM" },
+  {
+    name: "Kai Mensah",
+    age: 18,
+    nation: "England",
+    foot: "Left",
+    positions: "CM / CAM",
+    portrait: peoplePortraits.kaiMensah,
+  },
+  {
+    name: "Theo Asante",
+    age: 19,
+    nation: "England",
+    foot: "Right",
+    positions: "CB",
+    portrait: peoplePortraits.theoAsante,
+  },
+  {
+    name: "Noah Fischer",
+    age: 20,
+    nation: "Germany",
+    foot: "Left",
+    positions: "LW / LM",
+    portrait: peoplePortraits.noahFischer,
+  },
+  {
+    name: "Jordan Ellis",
+    age: 17,
+    nation: "England",
+    foot: "Right",
+    positions: "ST",
+    portrait: peoplePortraits.jordanEllis,
+  },
 ]
 
 export default async function ClubSearchPage() {
@@ -33,10 +64,21 @@ export default async function ClubSearchPage() {
         <ul className="grid gap-3 md:grid-cols-2">
           {players.map((p) => (
             <li key={p.name} className="rounded-2xl border border-border/70 p-4">
-              <p className="font-semibold">{p.name}</p>
-              <p className="text-sm text-muted-foreground">
-                {p.age} · {p.nation} · {p.foot} · {p.positions}
-              </p>
+              <div className="flex items-center gap-3">
+                <Image
+                  src={p.portrait}
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="size-12 rounded-full object-cover"
+                />
+                <div>
+                  <p className="font-semibold">{p.name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {p.age} · {p.nation} · {p.foot} · {p.positions}
+                  </p>
+                </div>
+              </div>
               <div className="mt-3 flex gap-2">
                 <button type="button" className="rounded-lg border px-3 py-1.5 text-xs font-medium">
                   Shortlist

@@ -33,6 +33,8 @@ export default async function HowItWorksPage() {
         eyebrow={howItWorksPage.eyebrow}
         title={howItWorksPage.heading}
         lead={howItWorksPage.lead}
+        imageSrc="/marketing/job-plus-panel.jpg"
+        priority
         actions={
           <>
             <PillLink href="/register" variant="light">

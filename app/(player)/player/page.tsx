@@ -1,5 +1,6 @@
 import type { Route } from "next"
 import { Eye, Handshake, ShieldCheck, Sparkles } from "lucide-react"
+import Image from "next/image"
 
 import {
   ActivityFeed,
@@ -9,6 +10,7 @@ import {
   StatCardGrid,
 } from "@/components/portal/portal-dashboard"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
+import { peoplePortraits } from "@/content/images"
 import { requirePortal } from "@/lib/auth/dal"
 
 export default async function PlayerDashboardPage() {
@@ -65,8 +67,19 @@ export default async function PlayerDashboardPage() {
         </DashboardSectionCard>
 
         <DashboardSectionCard title="Your Player Placement Manager">
-          <p className="font-semibold">Sarah Okafor</p>
-          <p className="text-sm text-muted-foreground">Senior PPM · North & Midlands</p>
+          <div className="flex items-center gap-3">
+            <Image
+              src={peoplePortraits.sarahOkafor}
+              alt=""
+              width={48}
+              height={48}
+              className="size-12 rounded-full object-cover"
+            />
+            <div>
+              <p className="font-semibold">Sarah Okafor</p>
+              <p className="text-sm text-muted-foreground">Senior PPM · North & Midlands</p>
+            </div>
+          </div>
           <Link href={"/player/messages" as Route} className="mt-4 inline-flex min-h-10 items-center rounded-full bg-cp-primary px-5 text-sm font-semibold text-white">
             Message Sarah
           </Link>

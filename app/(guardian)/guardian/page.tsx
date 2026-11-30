@@ -1,5 +1,6 @@
 import type { Route } from "next"
 import { Handshake, MessageSquare, ShieldCheck, UserRound } from "lucide-react"
+import Image from "next/image"
 
 import {
   ActivityFeed,
@@ -9,6 +10,7 @@ import {
   StatCardGrid,
 } from "@/components/portal/portal-dashboard"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
+import { peoplePortraits } from "@/content/images"
 import { requirePortal } from "@/lib/auth/dal"
 
 export default async function GuardianDashboardPage() {
@@ -42,8 +44,19 @@ export default async function GuardianDashboardPage() {
 
       <div className="grid gap-4 xl:grid-cols-2">
         <DashboardSectionCard title="Linked player">
-          <p className="font-semibold">Ethan Brooks (17)</p>
-          <p className="text-sm text-muted-foreground">Striker · Redbank Town Academy · In discussions</p>
+          <div className="flex items-center gap-3">
+            <Image
+              src={peoplePortraits.jordanEllis}
+              alt=""
+              width={48}
+              height={48}
+              className="size-12 rounded-full object-cover"
+            />
+            <div>
+              <p className="font-semibold">Jordan Ellis (17)</p>
+              <p className="text-sm text-muted-foreground">Striker · Redbank Town Academy · In discussions</p>
+            </div>
+          </div>
           <Link href={"/guardian/progress" as Route} className="mt-4 inline-flex text-sm font-semibold text-cp-primary hover:underline">
             View progress
           </Link>

@@ -1,5 +1,6 @@
 import type { Route } from "next"
 import { BadgeCheck, Handshake, Search, Users } from "lucide-react"
+import Image from "next/image"
 
 import {
   ActivityFeed,
@@ -9,6 +10,7 @@ import {
   StatCardGrid,
 } from "@/components/portal/portal-dashboard"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
+import { peoplePortraits } from "@/content/images"
 import { requirePortal } from "@/lib/auth/dal"
 
 export default async function ClubDashboardPage() {
@@ -50,9 +52,14 @@ export default async function ClubDashboardPage() {
           }
         >
           <ul className="space-y-3 text-sm">
-            {["Kai Mensah · 18 · England", "Liam O'Connor · 20 · Ireland", "Ethan Brooks · 17 · England"].map((row) => (
-              <li key={row} className="rounded-xl border border-border/70 px-3 py-2">
-                {row}
+            {[
+              { label: "Kai Mensah · 18 · England", portrait: peoplePortraits.kaiMensah },
+              { label: "Theo Asante · 19 · England", portrait: peoplePortraits.theoAsante },
+              { label: "Noah Fischer · 20 · Germany", portrait: peoplePortraits.noahFischer },
+            ].map((row) => (
+              <li key={row.label} className="flex items-center gap-3 rounded-xl border border-border/70 px-3 py-2">
+                <Image src={row.portrait} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
+                <span>{row.label}</span>
               </li>
             ))}
           </ul>

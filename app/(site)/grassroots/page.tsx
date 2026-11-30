@@ -34,7 +34,13 @@ export default async function GrassrootsPage() {
     <main id="content" tabIndex={-1} className="flex flex-1 flex-col">
       <RouteReady />
       <SeoJsonLd seo={seo} />
-      <MarketingHero eyebrow={grassrootsPage.eyebrow} title={grassrootsPage.heading} lead={grassrootsPage.lead} />
+      <MarketingHero
+        eyebrow={grassrootsPage.eyebrow}
+        title={grassrootsPage.heading}
+        lead={grassrootsPage.lead}
+        imageSrc="/marketing/safety-stadium.jpg"
+        priority
+      />
       <section className="bg-cp-paper">
         <div className="cp-section">
           <SectionHeading eyebrow="Principles" title={grassrootsPage.principlesHeading} />

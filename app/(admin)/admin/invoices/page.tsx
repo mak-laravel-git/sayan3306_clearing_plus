@@ -1,6 +1,13 @@
 import { PortalWelcomeBanner, DashboardSectionCard } from "@/components/portal/portal-dashboard"
 import { requirePortal } from "@/lib/auth/dal"
 
+const rows = [
+  ["Metric", "Value", "Trend"],
+  ["Open claims", "128", "+4"],
+  ["Pending videos", "17", "-2"],
+  ["Job+ hires (MTD)", "9", "+1"]
+]
+
 export default async function Page() {
   await requirePortal("admin")
 
@@ -8,9 +15,30 @@ export default async function Page() {
     <div className="flex flex-col gap-6">
       <PortalWelcomeBanner eyebrow="Platform Admin" title="Invoices" subtitle="Platform invoices." />
       <DashboardSectionCard title="Invoices">
-        <p className="text-sm text-muted-foreground">
-          Workspace screen ready for live data. Layout follows the Clearing+ portal design system.
-        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[520px] text-left text-sm">
+            <thead className="border-b text-xs tracking-wide text-muted-foreground uppercase">
+              <tr>
+                <th className="py-3 font-medium">{rows[0][0]}</th>
+                <th className="py-3 font-medium">{rows[0][1]}</th>
+                <th className="py-3 font-medium">{rows[0][2]}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y">
+              {rows.slice(1).map((row) => (
+                <tr key={row[0]}>
+                  <td className="py-3 font-medium">{row[0]}</td>
+                  <td className="py-3">
+                    <span className="rounded-full bg-cp-primary/15 px-2.5 py-1 text-xs font-semibold text-cp-navy">
+                      {row[1]}
+                    </span>
+                  </td>
+                  <td className="py-3 text-muted-foreground">{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </DashboardSectionCard>
     </div>
   )
