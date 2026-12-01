@@ -1,5 +1,7 @@
 import { ShieldAlert } from "lucide-react";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
 import {
   AccountPageHeader,
   AccountSection,
@@ -29,7 +31,7 @@ export default async function SecurityPage({
     : await listMyActivity({ perPage: 5 }).catch(() => null);
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       <RouteReady />
       <AccountPageHeader
         active="security"
@@ -38,13 +40,11 @@ export default async function SecurityPage({
       />
 
       {setupRequired ? (
-        <div role="alert" className="flex gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
-          <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />
-          <p>
-            Your account type must use two-factor authentication. Turn it on below to continue; until then the rest of
-            the site stays closed.
-          </p>
-        </div>
+        <Alert className="border-amber-500/40 bg-amber-500/10 text-amber-900">
+          <ShieldAlert aria-hidden />
+          <AlertTitle>Two-factor authentication required</AlertTitle>
+          <AlertDescription className="text-amber-900/80">Your account type must use two-factor authentication. Turn it on below to continue; until then the rest of the site stays closed.</AlertDescription>
+        </Alert>
       ) : null}
 
       <AccountSection

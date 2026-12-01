@@ -1,8 +1,11 @@
 import { ShieldAlert } from "lucide-react";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
 import { AccountSection } from "@/components/admin/account/account-chrome";
 import { TwoFactorSection } from "@/components/admin/profile/two-factor-section";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
+import { PageHeader } from "@/components/portal-ui/page-header";
 import { RouteReady } from "@/components/transitions/route-ready";
 import { Button } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/dal";
@@ -18,19 +21,21 @@ export default async function TwoFactorPage() {
   const setupRequired = Boolean(user.requirements?.two_factor_setup_needed);
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       <RouteReady />
 
-      <header className="space-y-1">
-        <h1 className="font-heading text-2xl font-semibold tracking-tight">Two-factor authentication</h1>
-        <p className="text-sm text-muted-foreground">An authenticator app gives a second step at every sign-in.</p>
-      </header>
+      <PageHeader
+        eyebrow="Account"
+        title="Two-factor authentication"
+        description="An authenticator app gives a second step at every sign-in."
+      />
 
       {setupRequired ? (
-        <div role="alert" className="flex gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
-          <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />
-          <p>Your account type must use two-factor authentication. Turn it on below; the rest of the site opens as soon as it is on.</p>
-        </div>
+        <Alert className="border-amber-500/40 bg-amber-500/10 text-amber-900">
+          <ShieldAlert aria-hidden />
+          <AlertTitle>Two-factor authentication required</AlertTitle>
+          <AlertDescription className="text-amber-900/80">Your account type must use two-factor authentication. Turn it on below; the rest of the site opens as soon as it is on.</AlertDescription>
+        </Alert>
       ) : (
         <Button asChild className="w-fit">
           <Link href={homeFor(user)}>Continue to your dashboard</Link>

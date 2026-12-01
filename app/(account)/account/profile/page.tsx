@@ -16,7 +16,7 @@ export default async function ProfilePage() {
   if (!session) redirect("/login");
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       <RouteReady />
       <AccountPageHeader
         active="profile"
