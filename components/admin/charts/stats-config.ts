@@ -9,6 +9,7 @@ export const categoryConfig = {
   security: { label: "Security", color: "var(--chart-5)" },
   account: { label: "Account", color: "var(--chart-2)" },
   users: { label: "Users", color: "var(--chart-3)" },
+  clubs: { label: "Clubs", color: soft("--chart-3") },
   media: { label: "Media", color: "var(--chart-4)" },
   settings: { label: "Settings", color: soft("--chart-1") },
   backups: { label: "Backups", color: soft("--chart-2") },

@@ -23,6 +23,7 @@ export type AuditCategoryKey =
   | "security"
   | "account"
   | "users"
+  | "clubs"
   | "media"
   | "settings"
   | "backups"

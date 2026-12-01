@@ -30,7 +30,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <div className="relative z-10 flex h-full flex-col justify-between px-10 py-12 xl:px-14">
             <Link href="/" className="inline-flex items-center gap-3">
               <Image
-                src="/brand/clearing-plus-mark.png"
+                src="/images/brand/clearing-plus-icon.png"
                 alt=""
                 width={44}
                 height={44}
@@ -83,7 +83,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <div className="relative mx-auto w-full max-w-[26rem]">
             <Link href="/" className="mb-8 inline-flex items-center gap-2.5 lg:hidden">
               <Image
-                src="/brand/clearing-plus-mark.png"
+                src="/images/brand/clearing-plus-icon.png"
                 alt=""
                 width={36}
                 height={36}
