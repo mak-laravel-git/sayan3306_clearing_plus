@@ -35,6 +35,8 @@ function refresh() {
 export async function saveGeneralAction(input: {
   name: string;
   short_name: string;
+  tagline: string | null;
+  logo_display_mode: import("@/lib/settings/public").LogoDisplayMode;
   registration_enabled: boolean;
   api_docs_enabled: boolean;
   api_docs_admin_enabled: boolean;

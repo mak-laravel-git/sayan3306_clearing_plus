@@ -1,7 +1,6 @@
+import { PlacementsTable } from "@/components/admin/sample-tables"
 import { Trophy } from "lucide-react"
 
-import { DataTable } from "@/components/portal-ui/data-table"
-import { Panel } from "@/components/portal-ui/panel"
 import { PageHeader } from "@/components/portal-ui/page-header"
 import { PreviewBadge } from "@/components/portal-ui/preview-badge"
 import { StatCard } from "@/components/portal-ui/stat-card"
@@ -23,19 +22,7 @@ export default async function Page() {
         <StatCard label="Avg. time to placement" value="18d" tone="muted" />
       </StatGrid>
 
-      <Panel title="Recent placements" flush>
-        <DataTable
-          rows={placementsSample}
-          rowKey={(row) => row.player}
-          columns={[
-            { key: "player", header: "Player", cell: (row) => <span className="font-medium">{row.player}</span> },
-            { key: "club", header: "Club", cell: (row) => row.club },
-            { key: "position", header: "Position", cell: (row) => row.position },
-            { key: "date", header: "Date", cell: (row) => row.date },
-            { key: "fee", header: "Fee", align: "right", cell: (row) => row.fee },
-          ]}
-        />
-      </Panel>
+      <PlacementsTable rows={placementsSample} />
     </div>
   )
 }

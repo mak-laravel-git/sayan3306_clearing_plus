@@ -1,23 +1,9 @@
-import { QueueTable } from "@/components/ppm/queue-table"
-import { PageHeader } from "@/components/portal-ui/page-header"
-import { Panel } from "@/components/portal-ui/panel"
+import { PpmClaimsScreen } from "@/components/ppm/ppm-lists"
 import { requirePortal } from "@/lib/auth/dal"
-
-const rows = [
-  { item: "Claim credibility check", priority: "High", age: "2h" },
-  { item: "AI CV draft review", priority: "Medium", age: "5h" },
-  { item: "Safeguarding follow-up", priority: "High", age: "1d" },
-]
+import { ppmClaimsSample } from "@/lib/preview/ppm"
 
 export default async function Page() {
   await requirePortal("ppm")
 
-  return (
-    <div className="flex flex-col gap-6">
-      <PageHeader eyebrow="Placement Manager" title="Assigned Claims" description="Claims assigned to you." />
-      <Panel title="Assigned Claims" flush>
-        <QueueTable rows={rows} />
-      </Panel>
-    </div>
-  )
+  return <PpmClaimsScreen rows={ppmClaimsSample} mine />
 }

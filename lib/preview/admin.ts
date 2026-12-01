@@ -3,6 +3,14 @@
  * Every screen using this file renders a `PreviewBadge` so it reads as illustrative, not live.
  */
 
+import type {
+  AdminDataRequest,
+  AdminEmployer,
+  AdminGuardianLink,
+  AdminSafeguarding,
+  PpmAssignmentRow,
+} from "@/lib/account/api"
+
 export type ClaimRow = { id: string; player: string; club: string; stage: string; opened: string; status: "Open" | "Review" | "Closed" }
 export const claimsSample: ClaimRow[] = [
   { id: "CLM-2051", player: "Jordan Michaels", club: "Ashford Rovers FC", stage: "Trial invitation", opened: "02 Nov 2026", status: "Open" },
@@ -109,3 +117,48 @@ export const videoModerationSample: VideoRow[] = [
 
 export const overviewRevenueTrendSample = revenueTrendSample.map((row) => ({ label: row.month, revenue: row.clearingPlus + row.jobPlus }))
 export const overviewMixSample = revenueMixSample
+
+/* ---- Typed fallbacks for the moderation queues: same shapes as the real API rows (lib/account/api.ts). ---- */
+
+export const guardianLinksSample: AdminGuardianLink[] = [
+  { id: 9001, status: "accepted", player: { id: 41, name: "Alicia Boateng", email: "alicia.boateng@example.com" }, guardian_email: "grace.boateng@example.com", guardian_verified: true, invited_at: "2026-11-02T09:15:00Z", accepted_at: "2026-11-02T18:40:00Z", expires_at: "2026-11-09T09:15:00Z" },
+  { id: 9002, status: "accepted", player: { id: 42, name: "Mason Whitfield", email: "mason.whitfield@example.com" }, guardian_email: "paula.whitfield@example.com", guardian_verified: false, invited_at: "2026-11-05T11:00:00Z", accepted_at: "2026-11-06T08:05:00Z", expires_at: "2026-11-12T11:00:00Z" },
+  { id: 9003, status: "pending", player: { id: 43, name: "Kai Mensah", email: "kai.mensah@example.com" }, guardian_email: "yaw.mensah@example.com", guardian_verified: false, invited_at: "2026-11-24T14:30:00Z", accepted_at: null, expires_at: "2026-12-01T14:30:00Z" },
+  { id: 9004, status: "expired", player: { id: 44, name: "Rhys Morgan", email: "rhys.morgan@example.com" }, guardian_email: "carys.morgan@example.com", guardian_verified: false, invited_at: "2026-10-12T10:00:00Z", accepted_at: null, expires_at: "2026-10-19T10:00:00Z" },
+  { id: 9005, status: "accepted", player: { id: 45, name: "Leo Hargreaves", email: "leo.hargreaves@example.com" }, guardian_email: "sam.hargreaves@example.com", guardian_verified: true, invited_at: "2026-10-28T16:20:00Z", accepted_at: "2026-10-29T07:45:00Z", expires_at: "2026-11-04T16:20:00Z" },
+  { id: 9006, status: "pending", player: { id: 46, name: "Amara Okoye", email: "amara.okoye@example.com" }, guardian_email: "ngozi.okoye@example.com", guardian_verified: false, invited_at: "2026-11-27T09:00:00Z", accepted_at: null, expires_at: "2026-12-04T09:00:00Z" },
+  { id: 9007, status: "accepted", player: { id: 47, name: "Ben Calloway", email: "ben.calloway@example.com" }, guardian_email: "ruth.calloway@example.com", guardian_verified: true, invited_at: "2026-09-30T12:10:00Z", accepted_at: "2026-10-01T09:00:00Z", expires_at: "2026-10-07T12:10:00Z" },
+]
+
+export const employersSample: AdminEmployer[] = [
+  { id: 7001, name: "Horizon Sports Media Ltd", company_number: "12894031", country: "GB", status: "pending", reject_reason: null, people: [{ name: "Naomi Fraser", email: "naomi@horizonsports.example", is_owner: true }], created_at: "2026-11-26T10:00:00Z" },
+  { id: 7002, name: "Pitchside Group", company_number: "09457712", country: "GB", status: "verified", reject_reason: null, people: [{ name: "Callum Reid", email: "callum@pitchside.example", is_owner: true }, { name: "Iris Gomez", email: "iris@pitchside.example", is_owner: false }], created_at: "2026-10-14T09:30:00Z" },
+  { id: 7003, name: "Northgate Physio Clinic", company_number: "SC601244", country: "GB", status: "pending", reject_reason: null, people: [{ name: "Dr Hannah Cole", email: "hannah@northgatephysio.example", is_owner: true }], created_at: "2026-11-22T15:45:00Z" },
+  { id: 7004, name: "Southpoint Kitwear", company_number: "11230987", country: "GB", status: "rejected", reject_reason: "Company number does not match Companies House records.", people: [{ name: "Joe Barton", email: "joe@southpointkit.example", is_owner: true }], created_at: "2026-10-02T13:05:00Z" },
+  { id: 7005, name: "Kingsmere Community Trust", company_number: "NI662301", country: "GB", status: "verified", reject_reason: null, people: [{ name: "Fiona Doyle", email: "fiona@kingsmeretrust.example", is_owner: true }], created_at: "2026-09-18T08:20:00Z" },
+  { id: 7006, name: "Ashford Analytics", company_number: "13320554", country: "GB", status: "suspended", reject_reason: "Repeated off-platform contact requests.", people: [{ name: "Tariq Hussain", email: "tariq@ashfordanalytics.example", is_owner: true }], created_at: "2026-08-07T11:10:00Z" },
+]
+
+export const dataRequestsSample: AdminDataRequest[] = [
+  { id: 6001, type: "export", status: "pending", person: { id: 41, name: "Alicia Boateng", email: "alicia.boateng@example.com" }, due_at: "2026-12-18T00:00:00Z", grace_until: null },
+  { id: 6002, type: "deletion", status: "pending", person: { id: 52, name: "Tom Baxter", email: "tom.baxter@example.com" }, due_at: "2026-12-05T00:00:00Z", grace_until: "2026-12-05T00:00:00Z" },
+  { id: 6003, type: "export", status: "pending", person: { id: 53, name: "Priya Shah", email: "priya.shah@example.com" }, due_at: "2026-12-22T00:00:00Z", grace_until: null },
+  { id: 6004, type: "export", status: "pending", person: { id: 54, name: "Dan Oyelaran", email: "dan.oyelaran@example.com" }, due_at: "2026-12-09T00:00:00Z", grace_until: null },
+  { id: 6005, type: "deletion", status: "pending", person: { id: 55, name: "Sam Whitlock", email: "sam.whitlock@example.com" }, due_at: "2026-12-08T00:00:00Z", grace_until: "2026-12-08T00:00:00Z" },
+]
+
+export const safeguardingSample: AdminSafeguarding[] = [
+  { id: 5001, status: "open", summary: "A club coach messaged a 16-year-old player outside the platform asking for a personal phone number.", reporter: { id: 61, name: "Grace Boateng", email: "grace.boateng@example.com" }, subject: { id: 62, name: "Marcus Hale", email: "marcus.hale@example.com" }, resolution: null, created_at: "2026-11-29T08:30:00Z" },
+  { id: 5002, status: "in_review", summary: "Profile photo of a minor appears to have been shared publicly by a third-party account.", reporter: { id: 63, name: "Paula Whitfield", email: "paula.whitfield@example.com" }, subject: null, resolution: null, created_at: "2026-11-26T17:10:00Z" },
+  { id: 5003, status: "closed", summary: "Guardian reports a trial invitation arrived without their consent being recorded.", reporter: { id: 64, name: "Ruth Calloway", email: "ruth.calloway@example.com" }, subject: { id: 65, name: "Kingsmere United", email: "office@kingsmere.example" }, resolution: "Consent record re-requested; club reminded of the guardian consent rule. Trial paused until confirmed.", created_at: "2026-11-12T09:45:00Z" },
+  { id: 5004, status: "open", summary: "Abusive language in a direct message thread between two players.", reporter: { id: 66, name: "Leo Hargreaves", email: "leo.hargreaves@example.com" }, subject: { id: 67, name: "Connor Wells", email: "connor.wells@example.com" }, resolution: null, created_at: "2026-11-28T20:05:00Z" },
+  { id: 5005, status: "closed", summary: "Suspected fake club account requesting player contact details.", reporter: { id: 68, name: "Fiona Doyle", email: "fiona@kingsmeretrust.example" }, subject: null, resolution: "Account suspended and reported to the platform trust team.", created_at: "2026-10-30T13:25:00Z" },
+]
+
+export const assignmentsSample: PpmAssignmentRow[] = [
+  { id: 4001, ppm: { id: 3, name: "Sarah Okafor", email: "sarah.okafor@clearingplus.example" }, subject_type: "player", subject_id: 41, created_at: "2026-11-03T09:00:00Z" },
+  { id: 4002, ppm: { id: 3, name: "Sarah Okafor", email: "sarah.okafor@clearingplus.example" }, subject_type: "club", subject_id: 12, created_at: "2026-11-03T09:05:00Z" },
+  { id: 4003, ppm: { id: 4, name: "Dele Osei", email: "dele.osei@clearingplus.example" }, subject_type: "player", subject_id: 44, created_at: "2026-11-10T14:20:00Z" },
+  { id: 4004, ppm: { id: 4, name: "Dele Osei", email: "dele.osei@clearingplus.example" }, subject_type: "player", subject_id: 46, created_at: "2026-11-18T10:45:00Z" },
+  { id: 4005, ppm: { id: 5, name: "Maya Lindqvist", email: "maya.lindqvist@clearingplus.example" }, subject_type: "club", subject_id: 27, created_at: "2026-11-21T16:00:00Z" },
+]

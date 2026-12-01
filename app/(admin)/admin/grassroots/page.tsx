@@ -1,7 +1,6 @@
+import { GrassrootsTable } from "@/components/admin/sample-tables"
 import { Sprout } from "lucide-react"
 
-import { DataTable } from "@/components/portal-ui/data-table"
-import { Panel } from "@/components/portal-ui/panel"
 import { PageHeader } from "@/components/portal-ui/page-header"
 import { PreviewBadge } from "@/components/portal-ui/preview-badge"
 import { StatCard } from "@/components/portal-ui/stat-card"
@@ -28,18 +27,7 @@ export default async function Page() {
         <StatCard label="Reinvestment rate" value="5.0%" tone="muted" />
       </StatGrid>
 
-      <Panel title="Quarterly reinvestment" flush>
-        <DataTable
-          rows={grassrootsSample}
-          rowKey={(row) => row.period}
-          columns={[
-            { key: "period", header: "Period", cell: (row) => <span className="font-medium">{row.period}</span> },
-            { key: "revenue", header: "Platform revenue", align: "right", cell: (row) => row.revenue },
-            { key: "reinvested", header: "Reinvested (5%)", align: "right", cell: (row) => row.reinvested },
-            { key: "recipient", header: "Recipient", cell: (row) => row.recipient },
-          ]}
-        />
-      </Panel>
+      <GrassrootsTable rows={grassrootsSample} />
     </div>
   )
 }

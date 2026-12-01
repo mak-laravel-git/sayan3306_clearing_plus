@@ -1,7 +1,6 @@
+import { CountryTable } from "@/components/admin/sample-tables"
 import { Globe2 } from "lucide-react"
 
-import { DataTable } from "@/components/portal-ui/data-table"
-import { Panel } from "@/components/portal-ui/panel"
 import { PageHeader } from "@/components/portal-ui/page-header"
 import { PreviewBadge } from "@/components/portal-ui/preview-badge"
 import { StatCard } from "@/components/portal-ui/stat-card"
@@ -28,19 +27,7 @@ export default async function Page() {
         <StatCard label="Total clubs" value={countryReportsSample.reduce((a, r) => a + r.clubs, 0)} />
       </StatGrid>
 
-      <Panel title="Markets" flush>
-        <DataTable
-          rows={countryReportsSample}
-          rowKey={(row) => row.country}
-          columns={[
-            { key: "country", header: "Country", cell: (row) => <span className="font-medium">{row.country}</span> },
-            { key: "players", header: "Players", align: "right", cell: (row) => row.players },
-            { key: "clubs", header: "Clubs", align: "right", cell: (row) => row.clubs },
-            { key: "claims", header: "Active claims", align: "right", cell: (row) => row.claims },
-            { key: "growth", header: "Growth", align: "right", cell: (row) => <span className="font-semibold text-emerald-600">{row.growth}</span> },
-          ]}
-        />
-      </Panel>
+      <CountryTable rows={countryReportsSample} />
     </div>
   )
 }

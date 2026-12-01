@@ -5,7 +5,10 @@ import { toast } from "sonner";
 
 import { saveGeneralAction, saveSmtpAction } from "@/app/(admin)/admin/application/actions";
 import { MediaChoiceField } from "@/components/media/media-choice";
+import { Panel } from "@/components/portal-ui/panel";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -17,11 +20,12 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import type { AdminSettings, SmtpEncryption } from "@/lib/settings/admin";
+import type { LogoDisplayMode } from "@/lib/settings/public";
 
 const sections = {
   general: {
     title: "General",
-    description: "Name, logo, favicon, and who can register.",
+    description: "Name, tagline, logo display, favicon, and who can register.",
   },
   smtp: {
     title: "SMTP",
@@ -115,6 +119,10 @@ function GeneralForm({
   const general = settings.general;
   const [name, setName] = useState(general.name);
   const [shortName, setShortName] = useState(general.short_name);
+  const [tagline, setTagline] = useState(general.tagline ?? "");
+  const [logoDisplayMode, setLogoDisplayMode] = useState<LogoDisplayMode>(
+    general.logo_display_mode ?? "logo_text",
+  );
   const [registration, setRegistration] = useState(general.registration_enabled);
   const [apiDocs, setApiDocs] = useState(general.api_docs_enabled ?? true);
   const [apiDocsAdmin, setApiDocsAdmin] = useState(general.api_docs_admin_enabled ?? false);
@@ -132,6 +140,8 @@ function GeneralForm({
       const result = await saveGeneralAction({
         name,
         short_name: shortName,
+        tagline: tagline.trim() === "" ? null : tagline.trim(),
+        logo_display_mode: logoDisplayMode,
         registration_enabled: registration,
         api_docs_enabled: apiDocs,
         api_docs_admin_enabled: apiDocsAdmin,
@@ -144,6 +154,8 @@ function GeneralForm({
         return;
       }
       onSaved(result.settings);
+      setTagline(result.settings.general.tagline ?? "");
+      setLogoDisplayMode(result.settings.general.logo_display_mode ?? "logo_text");
       setLogoUrl(result.settings.general.logo_url);
       setFaviconUrl(result.settings.general.favicon_url);
       toast.success(result.message);
@@ -160,6 +172,42 @@ function GeneralForm({
         <div className="space-y-2">
           <Label htmlFor="app-short-name">Short name</Label>
           <Input id="app-short-name" value={shortName} onChange={(event) => setShortName(event.target.value)} maxLength={40} />
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="app-tagline">Tagline</Label>
+          <Input
+            id="app-tagline"
+            value={tagline}
+            onChange={(event) => setTagline(event.target.value)}
+            maxLength={160}
+            placeholder="Short line under the site name"
+          />
+          <p className="text-xs text-muted-foreground">
+            Shown under the site name in the header and footer. Leave blank to hide it.
+          </p>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="logo-display-mode">Logo display</Label>
+          <Select
+            value={logoDisplayMode}
+            onValueChange={(value) => setLogoDisplayMode(value as LogoDisplayMode)}
+            disabled={pending}
+          >
+            <SelectTrigger id="logo-display-mode" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="logo">Only logo</SelectItem>
+              <SelectItem value="logo_text">Logo with text</SelectItem>
+              <SelectItem value="text">Only text</SelectItem>
+            </SelectContent>
+          </Select>
+          <p className="text-xs text-muted-foreground">
+            Default is logo with text: mark on the left, site name and tagline on the right.
+          </p>
         </div>
       </div>
 
@@ -283,72 +331,75 @@ function SmtpForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-6 rounded-xl border border-border/70 bg-card/70 p-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium">Use database SMTP</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Off means outgoing mail keeps the server environment. On replaces it for the next message.
-          </p>
+    <form onSubmit={onSubmit} className="flex flex-col gap-6">
+      <Panel title="Delivery" description="Choose whether the app sends mail through its own server settings or the server environment." action={<Badge variant={enabled ? "success" : "neutral"}>{enabled ? "Database SMTP" : "Server environment"}</Badge>}>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-sm font-medium">Use database SMTP</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Off means outgoing mail keeps the server environment. On replaces it for the next message.
+            </p>
+          </div>
+          <Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Enable SMTP" />
         </div>
-        <Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Enable SMTP" />
-      </div>
+      </Panel>
 
-      {enabled ? (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2 sm:col-span-2">
-            <Label htmlFor="smtp-host">Host</Label>
-            <Input id="smtp-host" value={host} onChange={(event) => setHost(event.target.value)} required />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="smtp-port">Port</Label>
-            <Input id="smtp-port" inputMode="numeric" value={port} onChange={(event) => setPort(event.target.value)} required />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="smtp-encryption">Encryption</Label>
-            <Select
-              value={encryption}
-              onValueChange={(value) => setEncryption(value as SmtpEncryption)}
-            >
-              <SelectTrigger id="smtp-encryption" className="w-full">
+      <Panel title="Mail server" description="Where messages are handed over. Your provider shows these values.">
+        <FieldGroup className="grid gap-4 sm:grid-cols-2">
+          <Field className="sm:col-span-2">
+            <FieldLabel htmlFor="smtp-host">Host</FieldLabel>
+            <Input id="smtp-host" placeholder="smtp.example.com" value={host} onChange={(event) => setHost(event.target.value)} required={enabled} disabled={!enabled} />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="smtp-port">Port</FieldLabel>
+            <Input id="smtp-port" inputMode="numeric" value={port} onChange={(event) => setPort(event.target.value)} required={enabled} disabled={!enabled} />
+            <FieldDescription>587 for STARTTLS, 465 for SSL.</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="smtp-encryption">Encryption</FieldLabel>
+            <Select value={encryption} onValueChange={(value) => setEncryption(value as SmtpEncryption)} disabled={!enabled}>
+              <SelectTrigger id="smtp-encryption">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="tls">TLS</SelectItem>
+                <SelectItem value="tls">TLS (STARTTLS)</SelectItem>
                 <SelectItem value="ssl">SSL</SelectItem>
                 <SelectItem value="none">None</SelectItem>
               </SelectContent>
             </Select>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="smtp-username">Username</Label>
-            <Input id="smtp-username" value={username} onChange={(event) => setUsername(event.target.value)} />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="smtp-password">Password</Label>
-            <Input
-              id="smtp-password"
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              placeholder={smtp.password_set ? "Saved. Leave blank to keep it." : "Password"}
-              autoComplete="new-password"
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="smtp-from">From address</Label>
-            <Input id="smtp-from" type="email" value={fromAddress} onChange={(event) => setFromAddress(event.target.value)} required />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="smtp-from-name">From name</Label>
-            <Input id="smtp-from-name" value={fromName} onChange={(event) => setFromName(event.target.value)} />
-          </div>
-        </div>
-      ) : null}
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="smtp-username">Username</FieldLabel>
+            <Input id="smtp-username" autoComplete="off" value={username} onChange={(event) => setUsername(event.target.value)} disabled={!enabled} />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="smtp-password">Password</FieldLabel>
+            <Input id="smtp-password" type="password" autoComplete="new-password" placeholder="Leave empty to keep the saved password" value={password} onChange={(event) => setPassword(event.target.value)} disabled={!enabled} />
+          </Field>
+        </FieldGroup>
+      </Panel>
 
-      <Button type="submit" disabled={pending} className="self-start">
-        {pending ? "Saving…" : "Save mail"}
-      </Button>
+      <Panel title="Sender" description="The name and address people see on every email.">
+        <FieldGroup className="grid gap-4 sm:grid-cols-2">
+          <Field>
+            <FieldLabel htmlFor="smtp-from-name">From name</FieldLabel>
+            <Input id="smtp-from-name" placeholder="Clearing+" value={fromName} onChange={(event) => setFromName(event.target.value)} disabled={!enabled} />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="smtp-from">From address</FieldLabel>
+            <Input id="smtp-from" type="email" placeholder="no-reply@clearingplus.example" value={fromAddress} onChange={(event) => setFromAddress(event.target.value)} disabled={!enabled} />
+          </Field>
+        </FieldGroup>
+      </Panel>
+
+      <div className="flex items-center gap-3">
+        <Button type="submit" disabled={pending}>
+          {pending ? "Saving…" : "Save mail"}
+        </Button>
+        <Button type="button" variant="outline" onClick={() => toast("Preview", { description: "Test emails will be available once the mail server is connected." })}>
+          Send test email
+        </Button>
+      </div>
     </form>
   );
 }

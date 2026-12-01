@@ -1,7 +1,6 @@
+import { HiresTable } from "@/components/admin/sample-tables"
 import { Briefcase } from "lucide-react"
 
-import { DataTable } from "@/components/portal-ui/data-table"
-import { Panel } from "@/components/portal-ui/panel"
 import { PageHeader } from "@/components/portal-ui/page-header"
 import { PreviewBadge } from "@/components/portal-ui/preview-badge"
 import { StatCard } from "@/components/portal-ui/stat-card"
@@ -23,19 +22,7 @@ export default async function Page() {
         <StatCard label="Avg. fee" value="£912" tone="muted" />
       </StatGrid>
 
-      <Panel title="Recent hires" flush>
-        <DataTable
-          rows={hiresSample}
-          rowKey={(row) => row.candidate}
-          columns={[
-            { key: "candidate", header: "Candidate", cell: (row) => <span className="font-medium">{row.candidate}</span> },
-            { key: "employer", header: "Employer", cell: (row) => row.employer },
-            { key: "role", header: "Role", cell: (row) => row.role },
-            { key: "placed", header: "Placed", cell: (row) => row.placed },
-            { key: "fee", header: "Fee", align: "right", cell: (row) => row.fee },
-          ]}
-        />
-      </Panel>
+      <HiresTable rows={hiresSample} />
     </div>
   )
 }
