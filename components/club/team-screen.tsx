@@ -1,8 +1,8 @@
 "use client";
 
-import { MoreHorizontal, Plus } from "lucide-react";
+import { MoreHorizontal, Plus, ShieldCheck, UserCheck, UserPlus, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import {
@@ -12,7 +12,15 @@ import {
   resendInvitationAction,
   transferOwnershipAction,
 } from "@/app/(club)/club/team/actions";
+import { formatDate } from "@/components/portal-ui/format";
+import { ListToolbar } from "@/components/portal-ui/list-toolbar";
 import { PageHeader } from "@/components/portal-ui/page-header";
+import { previewToast } from "@/components/portal-ui/preview-toast";
+import { SampleBadge } from "@/components/portal-ui/sample-badge";
+import { StatCard } from "@/components/portal-ui/stat-card";
+import { SplitGrid, StatGrid } from "@/components/portal-ui/stat-grid";
+import { TablePager, usePager } from "@/components/portal-ui/table-pager";
+import { sampleMembers, rolePermissions } from "@/lib/preview/club";
 import { Panel } from "@/components/portal-ui/panel";
 import { RouteReady } from "@/components/transitions/route-ready";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -46,7 +54,7 @@ const ROLE_LABEL: Record<Role, string> = { club_admin: "Club admin", club_user: 
  * only the owner takes admin rights away, removes an admin or hands the club over.
  */
 export function TeamScreen({
-  members,
+  members: realMembers,
   canManage,
   me,
   officialDomains,
@@ -60,8 +68,30 @@ export function TeamScreen({
   const [pending, startTransition] = useTransition();
   const [invite, setInvite] = useState(false);
   const [confirm, setConfirm] = useState<{ kind: "remove" | "owner"; member: ClubMember } | null>(null);
+  const [search, setSearch] = useState("");
+  const [tab, setTab] = useState("all");
+  const [role, setRole] = useState("all");
+
+  const sample = realMembers.length === 0;
+  const members = sample ? sampleMembers : realMembers;
+  const filtered = useMemo(
+    () =>
+      members.filter(
+        (member) =>
+          (tab === "all" || member.status === tab) &&
+          (role === "all" || member.role === role) &&
+          `${member.name} ${member.email}`.toLowerCase().includes(search.trim().toLowerCase()),
+      ),
+    [members, search, tab, role],
+  );
+  const pager = usePager(filtered, 6);
 
   function run(work: () => Promise<Result>, after?: () => void) {
+    if (sample) {
+      previewToast("Managing the team");
+      after?.();
+      return;
+    }
     startTransition(async () => {
       const result = await work();
 
@@ -92,27 +122,80 @@ export function TeamScreen({
         }
         actions={
           canManage ? (
-            <Button onClick={() => setInvite(true)}>
+            <>
+              {sample ? <SampleBadge /> : null}
+              <Button onClick={() => setInvite(true)}>
               <Plus data-icon="inline-start" aria-hidden />
               Invite someone
-            </Button>
+              </Button>
+            </>
+          ) : sample ? (
+            <SampleBadge />
           ) : undefined
         }
       />
 
+      <StatGrid>
+        <StatCard label="People" value={members.length} icon={Users} note="With access to the club" tone="muted" />
+        <StatCard label="Admins" value={admins} icon={ShieldCheck} note="Can manage the team" tone="primary" />
+        <StatCard label="Invitations open" value={members.filter((member) => member.status === "invited").length} icon={UserPlus} note="Waiting to accept" tone="muted" />
+        <StatCard label="Two-factor on" value={members.filter((member) => member.two_factor_enabled).length} icon={UserCheck} note={`of ${members.length} people`} tone="success" />
+      </StatGrid>
+
+      <SplitGrid>
       <Panel title="Club members" flush>
+        <div className="flex flex-col gap-4">
+        <div className="px-5">
+          <ListToolbar
+            search={search}
+            onSearchChange={(value) => {
+              setSearch(value);
+              pager.reset();
+            }}
+            placeholder="Search name or email"
+            tabs={{
+              value: tab,
+              onChange: (value) => {
+                setTab(value);
+                pager.reset();
+              },
+              items: [
+                { value: "all", label: "All", count: members.length },
+                { value: "active", label: "Active", count: members.filter((member) => member.status === "active").length },
+                { value: "invited", label: "Invited", count: members.filter((member) => member.status === "invited").length },
+              ],
+            }}
+            filters={[
+              {
+                id: "role",
+                label: "Role",
+                value: role,
+                onChange: (value) => {
+                  setRole(value);
+                  pager.reset();
+                },
+                options: [
+                  { value: "all", label: "All roles" },
+                  { value: "club_admin", label: "Club admin" },
+                  { value: "club_user", label: "Club user" },
+                ],
+              },
+            ]}
+          />
+        </div>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Person</TableHead>
+              <TableHead className="px-5">Person</TableHead>
               <TableHead>Role</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Two-factor</TableHead>
+              <TableHead>Joined</TableHead>
               <TableHead className="w-12" />
             </TableRow>
           </TableHeader>
           <TableBody>
-            {members.map((member) => {
+            {pager.slice.map((member) => {
               const mine = member.email === me.email;
               const target = member.role === "club_admin";
               // What this person (me) may do to this row; the API makes the final decision.
@@ -122,7 +205,7 @@ export function TeamScreen({
 
               return (
                 <TableRow key={member.id}>
-                  <TableCell>
+                  <TableCell className="px-5">
                     <div className="flex items-center gap-3">
                       <Avatar>
                         <AvatarFallback>{initials(member.name)}</AvatarFallback>
@@ -143,6 +226,7 @@ export function TeamScreen({
                     {member.status === "invited" ? <Badge variant="secondary">Invited</Badge> : <Badge variant="success">Active</Badge>}
                   </TableCell>
                   <TableCell className="text-muted-foreground">{member.two_factor_enabled ? "On" : "Off"}</TableCell>
+                  <TableCell className="text-muted-foreground">{formatDate(member.joined_at ?? member.invited_at)}</TableCell>
                   <TableCell className="text-right">
                     {canManage && (canRole || canRemove || canHandOver || member.status === "invited") ? (
                       <DropdownMenu>
@@ -177,7 +261,27 @@ export function TeamScreen({
             })}
           </TableBody>
         </Table>
+        <TablePager pager={pager} noun="people" />
+        </div>
       </Panel>
+
+      <Panel title="Roles and permissions" description="What each role can do on the platform.">
+        <ul className="flex flex-col gap-3 text-sm">
+          <li className="grid grid-cols-[1fr_auto_auto] gap-4 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <span>Permission</span>
+            <span className="w-12 text-center">Admin</span>
+            <span className="w-12 text-center">User</span>
+          </li>
+          {rolePermissions.map((row) => (
+            <li key={row.permission} className="grid grid-cols-[1fr_auto_auto] items-center gap-4 border-t border-slate-100 pt-3">
+              <span>{row.permission}</span>
+              <span className="w-12 text-center">{row.admin ? "✓" : "—"}</span>
+              <span className="w-12 text-center">{row.user ? "✓" : "—"}</span>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+      </SplitGrid>
 
       <InviteDialog
         open={invite}

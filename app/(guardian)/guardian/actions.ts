@@ -29,7 +29,9 @@ export async function grantConsentAction(playerId: number): Promise<ActionResult
 export async function reportConcernAction(_previous: ActionResult | null, formData: FormData): Promise<ActionResult> {
   try {
     await requirePortal("guardian");
-    await reportConcern(String(formData.get("summary") ?? ""));
+    const category = String(formData.get("category") ?? "").trim();
+    const summary = String(formData.get("summary") ?? "");
+    await reportConcern(category ? `[${category}] ${summary}` : summary);
     return { ok: true, message: "Thank you. Your report went to our safeguarding team." };
   } catch (error) {
     return toResult(error, "Unable to send the report.");

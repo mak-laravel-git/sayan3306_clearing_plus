@@ -1,3 +1,5 @@
+import type { ClubMember } from "@/lib/clubs/types";
+
 /**
  * Sample data for Club dashboard screens that have no backend yet. Every page
  * that reads from here must show a PreviewBadge — none of this is real.
@@ -134,3 +136,56 @@ export const previewMembershipRows: PreviewMembershipRow[] = [
   { item: "Claim credit (first approved Claim)", status: "Granted", updated: "Applied 05 Mar 2026" },
   { item: "League affiliation fee", status: "Current", updated: "Paid Feb 2026" },
 ];
+
+export const sampleMembers: ClubMember[] = [
+  { id: -1, name: "Priya Shah", email: "priya.shah@ashfordrovers.example", role: "club_admin", role_label: "Club admin", is_owner: true, status: "active", two_factor_enabled: true, joined_at: "2025-09-02T09:00:00Z", invited_at: null },
+  { id: -2, name: "Daniel Cole", email: "daniel.cole@ashfordrovers.example", role: "club_admin", role_label: "Club admin", is_owner: false, status: "active", two_factor_enabled: true, joined_at: "2025-09-10T09:00:00Z", invited_at: null },
+  { id: -3, name: "Mia Thornton", email: "mia.thornton@ashfordrovers.example", role: "club_user", role_label: "Club user", is_owner: false, status: "active", two_factor_enabled: false, joined_at: "2025-11-04T09:00:00Z", invited_at: null },
+  { id: -4, name: "Ben Osei", email: "ben.osei@ashfordrovers.example", role: "club_user", role_label: "Club user", is_owner: false, status: "invited", two_factor_enabled: false, joined_at: null, invited_at: "2026-03-08T09:00:00Z" },
+]
+
+export const rolePermissions: { permission: string; admin: boolean; user: boolean }[] = [
+  { permission: "Search players and shortlist", admin: true, user: true },
+  { permission: "Submit and track Claims", admin: true, user: true },
+  { permission: "Message the PPM", admin: true, user: true },
+  { permission: "Edit club profile", admin: true, user: false },
+  { permission: "Invite and remove people", admin: true, user: false },
+  { permission: "Accept Club Terms", admin: true, user: false },
+  { permission: "View invoices and credits", admin: true, user: false },
+]
+
+export type SearchPlayer = PreviewPlayer & { position: "Goalkeeper" | "Defender" | "Midfielder" | "Forward"; club: string; height: string; verified: boolean; goals: number; summary: string };
+
+export const searchPlayers: SearchPlayer[] = [
+  { ...previewPlayers[0], position: "Midfielder", club: "Riverside Youth FC", height: "176 cm", verified: true, goals: 9, summary: "Left-footed playmaker who sets the tempo and threads passes between the lines." },
+  { ...previewPlayers[1], position: "Defender", club: "Kingsmere United", height: "187 cm", verified: true, goals: 3, summary: "Commanding centre back, strong in the air and comfortable on the ball." },
+  { ...previewPlayers[2], position: "Forward", club: "Harford Albion", height: "179 cm", verified: true, goals: 14, summary: "Quick left winger who cuts inside and shoots early with either foot." },
+  { ...previewPlayers[3], position: "Forward", club: "Ashford Rovers FC", height: "181 cm", verified: true, goals: 22, summary: "Composed striker with sharp movement in the box and a clinical first touch." },
+  { id: "p5", name: "Luca Romano", age: 18, nation: "Italy", foot: "Right", positions: "RB / RWB", initials: "LR", position: "Defender", club: "Westbury Rangers", height: "174 cm", verified: true, goals: 2, summary: "Overlapping full back with the engine to cover the whole right flank." },
+  { id: "p6", name: "Josh Whitaker", age: 19, nation: "England", foot: "Right", positions: "GK", initials: "JW", position: "Goalkeeper", club: "Oakham Athletic", height: "192 cm", verified: false, goals: 0, summary: "Commanding shot-stopper who plays out from the back with confidence." },
+]
+
+export const verificationProgress = { done: 2, total: 4 }
+
+export type ClubThread = { id: string; name: string; role: string; unread: boolean; updatedAt: string; messages: { id: string; from: "me" | "ppm"; text: string; time: string }[] };
+
+export const clubThreads: ClubThread[] = [
+  {
+    id: "c1", name: "Sarah Okafor", role: "Senior PPM", unread: true, updatedAt: "09:14",
+    messages: [
+      { id: "a", from: "ppm", text: "Kai's trial is confirmed for the 19th. Can you send over kit sizes?", time: "09:14" },
+      { id: "b", from: "me", text: "Medium shirt and shorts, size 9 boots. We will have a welfare officer at the gate.", time: "09:28" },
+      { id: "c", from: "ppm", text: "Perfect, I will pass that to the family today.", time: "09:31" },
+    ],
+  },
+  {
+    id: "c2", name: "Sarah Okafor", role: "Senior PPM", unread: false, updatedAt: "Yesterday",
+    messages: [{ id: "a", from: "ppm", text: "Claim CLM-2050 has been approved, invoice is on its way.", time: "Yesterday 15:20" }],
+  },
+  {
+    id: "c3", name: "Clearing+ Team", role: "Platform", unread: false, updatedAt: "2 days ago",
+    messages: [{ id: "a", from: "ppm", text: "Your Founding Club credit has been applied to invoice INV-1032.", time: "Mon 11:05" }],
+  },
+];
+
+export const paymentSummary = { paidYear: "£950.00", trend: [2, 4, 3, 6, 5, 8, 9] };
