@@ -297,9 +297,9 @@ export function DataRequestQueue({ requests, preview }: { requests: AdminDataReq
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        eyebrow="Privacy"
+        eyebrow="Privacy · GDPR"
         title="Data requests"
-        description="Copies of data are prepared here within 30 days. Erasure requests run by themselves after their 7 days."
+        description="GDPR subject access and erasure. Copies of data are prepared here within 30 days. Erasure requests run by themselves after their 7-day grace."
         actions={preview ? <SampleBadge /> : undefined}
       />
       <StatGrid>

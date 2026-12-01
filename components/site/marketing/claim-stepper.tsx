@@ -7,7 +7,7 @@ const stages = [
   { label: "PPM Review", state: "done" },
   { label: "Approved / Rejected", state: "done" },
   { label: "Player Discussion", state: "done" },
-  { label: "Trial", state: "current" },
+  { label: "Trial & Club Negotiations", state: "current" },
   { label: "Placement", state: "todo" },
 ] as const
 
@@ -20,7 +20,7 @@ const notes = [
   {
     icon: Trophy,
     title: "Placement fee",
-    body: "The greater of £3,000 or 10% of the first-year contract value, on signing.",
+    body: "Clubs pay the Player Placement Fee to Clearing+, NOT the player.",
   },
   {
     icon: Lock,

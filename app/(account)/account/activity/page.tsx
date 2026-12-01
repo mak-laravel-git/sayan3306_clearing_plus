@@ -19,13 +19,17 @@ export default async function MyActivityPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   // First, so a person who still has to set up two-factor is sent there before this page asks the API for anything.
-  const user = await requireUser();
+  await requireUser();
   const session = await getSession();
   if (!session) redirect("/login");
 
   const params = await searchParams;
-  const page = Math.max(1, Number.parseInt(String(params.page ?? "1"), 10) || 1);
-  const rawCategory = typeof params.category === "string" ? params.category : "";
+  const page = Math.max(
+    1,
+    Number.parseInt(String(params.page ?? "1"), 10) || 1,
+  );
+  const rawCategory =
+    typeof params.category === "string" ? params.category : "";
   const category = CATEGORIES.has(rawCategory) ? rawCategory : "";
 
   const [result, stats] = await Promise.all([

@@ -66,7 +66,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
               </ul>
             </div>
 
-            <p className="text-xs tracking-wide text-white/45 uppercase">Version 1 · UK &amp; EU pathways</p>
+            <p className="text-xs tracking-wide text-white/45 uppercase">UK &amp; worldwide pathways</p>
           </div>
         </aside>
 

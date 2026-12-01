@@ -11,7 +11,7 @@ import { RouteReady } from "@/components/transitions/route-ready";
 
 export default async function SettingsPage() {
   // First, so a person who still has to set up two-factor is sent there before this page asks the API for anything.
-  const user = await requireUser();
+  await requireUser();
   const session = await getSession();
   if (!session) redirect("/login");
 

@@ -1,4 +1,4 @@
-import { Badge as BadgeIcon, CalendarClock, Download, RefreshCw, ShieldCheck } from "lucide-react"
+import { Badge as BadgeIcon, CalendarClock, Download, Mail, ShieldCheck } from "lucide-react"
 
 import { PageHeader } from "@/components/portal-ui/page-header"
 import { Panel } from "@/components/portal-ui/panel"
@@ -11,7 +11,11 @@ import { Progress } from "@/components/ui/progress"
 import { requirePortal } from "@/lib/auth/dal"
 import { registrationStatus } from "@/lib/preview/player"
 
-const STATUS_LABEL: Record<typeof registrationStatus.membershipStatus, string> = { active: "Active", pending: "Pending", expired: "Expired" }
+const STATUS_LABEL: Record<typeof registrationStatus.membershipStatus, string> = {
+  active: "Active",
+  pending: "Pending",
+  expired: "Expired",
+}
 
 export default async function Page() {
   await requirePortal("player")
@@ -21,7 +25,7 @@ export default async function Page() {
       <PageHeader
         eyebrow="Player"
         title="Registration & Renewal"
-        description="Membership status, renewal date and history."
+        description="Annual Player Registration Admin Fee (valid 12 months). Renewals are by Player Invitation to Renew only — no auto-renew."
         actions={
           <>
             <PreviewBadge />
@@ -33,13 +37,31 @@ export default async function Page() {
       />
 
       <StatGrid className="xl:grid-cols-3">
-        <StatCard label="Membership status" value={STATUS_LABEL[registrationStatus.membershipStatus]} icon={ShieldCheck} tone="success" note="In good standing" />
-        <StatCard label="Membership tier" value={registrationStatus.membershipTier} icon={BadgeIcon} tone="muted" note="Includes video hosting" />
-        <StatCard label="Renewal date" value={registrationStatus.renewalDate} icon={CalendarClock} tone="primary" note={`Member since ${registrationStatus.memberSince}`} />
+        <StatCard
+          label="Registration status"
+          value={STATUS_LABEL[registrationStatus.membershipStatus]}
+          icon={ShieldCheck}
+          tone="success"
+          note="In good standing"
+        />
+        <StatCard
+          label="Fee tier"
+          value={registrationStatus.membershipTier}
+          icon={BadgeIcon}
+          tone="muted"
+          note="Annual Player Registration Admin Fee"
+        />
+        <StatCard
+          label="Valid until"
+          value={registrationStatus.renewalDate}
+          icon={CalendarClock}
+          tone="primary"
+          note={`Registered since ${registrationStatus.memberSince}`}
+        />
       </StatGrid>
 
       <SplitGrid>
-        <Panel title="Registration history" description="Every step of your membership." flush>
+        <Panel title="Registration history" description="Every step of your registration." flush>
           <ul className="divide-y divide-slate-100">
             {registrationStatus.history.map((entry) => (
               <li key={entry.label} className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
@@ -47,13 +69,18 @@ export default async function Page() {
                   <p className="text-sm font-semibold text-foreground">{entry.label}</p>
                   <p className="text-sm text-muted-foreground">{entry.date}</p>
                 </div>
-                <Badge variant={entry.status === "complete" ? "success" : "warning"}>{entry.status === "complete" ? "Complete" : "Pending"}</Badge>
+                <Badge variant={entry.status === "complete" ? "success" : "warning"}>
+                  {entry.status === "complete" ? "Complete" : "Pending"}
+                </Badge>
               </li>
             ))}
           </ul>
         </Panel>
 
-        <Panel title="Renewal" description="Your 2025/26 membership runs to 1 Sep 2026.">
+        <Panel
+          title="Manual renewal"
+          description="Reminders are sent 30 days before expiry via Player Invitation to Renew. Reminders stop once you sign for a club."
+        >
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">Year elapsed</span>
             <span className="font-semibold">74%</span>
@@ -70,12 +97,13 @@ export default async function Page() {
             </div>
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Auto-renew</dt>
-              <dd className="font-medium">On</dd>
+              <dd className="font-medium">Off — invitation only</dd>
             </div>
           </dl>
-          <Button className="mt-5 w-full">
-            <RefreshCw data-icon="inline-start" aria-hidden /> Renew early
+          <Button className="mt-5 w-full" variant="outline" disabled>
+            <Mail data-icon="inline-start" aria-hidden /> Await invitation to renew
           </Button>
+          <p className="mt-2 text-xs text-muted-foreground">Preview: renewals are invitation-only. Reminders stop once you sign for a club.</p>
         </Panel>
       </SplitGrid>
     </div>

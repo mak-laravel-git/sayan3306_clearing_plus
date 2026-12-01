@@ -102,9 +102,9 @@ export const termsOfService: LegalPage = {
       ],
     },
     {
-      heading: "Fees",
+      heading: "Player registration & fees",
       paragraphs: [
-        "Player membership fees, club licensing and placement fees, and Job+ employer success fees are described on product pages and confirmed at checkout or contract. Candidates never pay Job+ placement fees.",
+        "Annual Player Registration Admin Fees, club licensing and placement fees, and Job+ employer success fees are described on product pages and confirmed at checkout or contract. Candidates never pay Job+ placement fees. Clubs pay the Player Placement Fee to Clearing+, NOT the player.",
       ],
     },
     {

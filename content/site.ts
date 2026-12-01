@@ -42,13 +42,13 @@ export const site = {
   role: "Football recruitment clearing for released academy players" as string | undefined,
   tagline: brand.tagline ?? "Global Youth Talent, Verified.",
   summary:
-    "The football recruitment platform connecting released academy players with verified clubs — with professional placement support at every step." as
+    "The global football recruitment platform connecting released academy players with verified clubs worldwide — with professional placement support at every step." as
     | string
     | undefined,
   location: "United Kingdom" as string | undefined,
-  availability: "Register interest to join the founding cohort.",
+  availability: "Find your pre-registered club or register interest.",
   about: [
-    "Clearing+ exists for the moment football says “not this time.” We give released academy players a controlled path to verified clubs — without exposing private contact details or documents.",
+    "Clearing+ exists for the moment football says “not this time.” We connect players with verified club opportunities worldwide — without exposing private contact details or documents.",
     "Job+ is our related career pathway for non-football work in the UK. Players opt in from Clearing+; employers operate on Job+.",
   ] as readonly string[],
   skills: [] as readonly string[],

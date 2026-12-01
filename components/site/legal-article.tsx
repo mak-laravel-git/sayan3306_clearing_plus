@@ -17,7 +17,7 @@ const figmaLegal: Record<string, { heading: string; audience: string; sections: 
     sections: [
       "Introduction",
       "Eligibility & accounts",
-      "Player memberships & fees",
+      "Player registration & fees",
       "Club licences, Claims & placement fees",
       "Messaging & conduct",
       "Safeguarding",

@@ -1,27 +1,36 @@
-"use client"
+"use client";
 
-import { useActionState, useEffect, useState } from "react"
-import { toast } from "sonner"
+import { useActionState, useEffect, useState } from "react";
+import { toast } from "sonner";
 
-import { reportConcernAction } from "@/app/(guardian)/guardian/actions"
-import { Button } from "@/components/ui/button"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { safeguardingCategories } from "@/lib/preview/guardian"
+import { reportConcernAction } from "@/app/(guardian)/guardian/actions";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { safeguardingCategories } from "@/lib/preview/guardian";
 
 export function SafeguardingForm() {
-  const [state, formAction, pending] = useActionState(reportConcernAction, null)
-  const [category, setCategory] = useState(safeguardingCategories[0])
+  const [state, formAction, pending] = useActionState(
+    reportConcernAction,
+    null,
+  );
+  const [category, setCategory] = useState(safeguardingCategories[0]);
 
   useEffect(() => {
-    if (!state) return
+    if (!state) return;
     if (state.ok) {
-      toast.success(state.message)
+      toast.success(state.message);
     } else {
-      toast.error(state.message)
+      toast.error(state.message);
     }
-  }, [state])
+  }, [state]);
 
   return (
     <form action={formAction} className="space-y-4">
@@ -47,11 +56,12 @@ export function SafeguardingForm() {
           id="concern-summary"
           name="summary"
           required
-          minLength={10}
+          minLength={12}
           maxLength={4000}
           rows={6}
           placeholder="Include names, dates and where it happened if you can."
         />
+        <p className="text-xs text-muted-foreground">At least 12 characters.</p>
       </div>
       <div className="flex justify-end">
         <Button type="submit" disabled={pending}>
@@ -59,5 +69,5 @@ export function SafeguardingForm() {
         </Button>
       </div>
     </form>
-  )
+  );
 }

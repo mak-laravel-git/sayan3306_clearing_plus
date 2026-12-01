@@ -4,8 +4,8 @@ export const aboutPage = {
   lead: "Clearing+ is a private, welfare-first football recruitment clearing platform for released academy players aged 16+.",
   missionHeading: "Our mission",
   mission: [
+    "We connect players with verified club opportunities worldwide and with careers beyond the pitch through Job+.",
     "Help eligible young footballers be discovered by manually verified clubs — without exposing personal contact details or documents, and without letting clubs bypass the placement service.",
-    "Pair that football pathway with Job+ for voluntary non-football careers in the UK, so talent is never treated as disposable.",
   ],
   valuesHeading: "What we stand for",
   values: [
@@ -23,6 +23,8 @@ export const aboutPage = {
     { title: "Safeguarding leads", description: "Escalation paths and children’s-code practice." },
     { title: "Platform ops", description: "Keep search, messaging and audit systems reliable." },
   ],
+  grassrootsNote:
+    "5% of each paid Player Placement Fee goes to the grassroots club the player nominated when registering — once the Placement Fee has been paid.",
   cta: {
     title: "Join the community",
     lead: "Register interest whether you are a player, parent, club or founding partner.",

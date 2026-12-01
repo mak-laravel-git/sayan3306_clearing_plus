@@ -1,22 +1,36 @@
 export const foundingClubsPage = {
-  eyebrow: "Founding Clubs programme",
-  heading: "Shape the platform. Lead the way.",
-  lead: "A limited cohort of verified clubs helping define Clearing+ recruitment workflows from the start.",
-  benefitsHeading: "Why founding clubs join early",
+  eyebrow: "Founding Clubs",
+  heading: "835 clubs are pre-registered. Find your club and activate your licence credit.",
+  lead: "Activate by 28 January 2027 via a secure, single-use link sent to your club’s official email.",
+  benefitsHeading: "Activate by 28 January 2027 and receive:",
   benefits: [
-    { title: "Priority access", description: "Early access to the verified talent pool as it opens." },
-    { title: "Shape the product", description: "Feedback loops that influence search, Claims and reporting." },
-    { title: "Trusted search", description: "Consented profiles with welfare controls built in." },
-    { title: "PPM partnership", description: "Work with placement managers on every Claim." },
-    { title: "Staff tooling", description: "Invites, roles and club administration from day one." },
-    { title: "Safeguarding posture", description: "Recruit without collecting unnecessary personal data." },
+    {
+      title: "First-year licence credit",
+      description: "A licence credit covering your first-year league licence fee.",
+    },
+    {
+      title: "£100 Claim credit",
+      description: "A £100 Claim credit, valid for 60 days from activation.",
+    },
+    {
+      title: "Product input sessions",
+      description: "Regular sessions with our product and placement teams.",
+    },
+    {
+      title: "Dedicated PPM contact",
+      description: "A named Player Placement Manager for your club.",
+    },
+    {
+      title: "Trusted search",
+      description: "Consented profiles with welfare controls built in.",
+    },
+    {
+      title: "Safeguarding posture",
+      description: "Recruit without collecting unnecessary personal data.",
+    },
   ],
-  applyHeading: "Apply to the programme",
-  applySteps: [
-    "Tell us about your club and league tier.",
-    "Share a work email we can verify.",
-    "Describe how you intend to use Clearing+.",
-    "Our team reviews and responds.",
-  ],
-  formNote: "This form opens your email client for now. A full application pipeline will replace it.",
+  finderHeading: "Find your club",
+  finderLead:
+    "Activation links are sent to your club's official email address. Each link is single-use.",
+  finderHint: "Use Continent → Country → League → Club, or search for the closest match.",
 }

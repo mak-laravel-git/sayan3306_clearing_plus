@@ -46,7 +46,7 @@ export function JobsScreen() {
       <PageHeader
         eyebrow="Player"
         title="Available Jobs"
-        description="Opted-in Clearing+ players can explore roles here. Every interest goes through your PPM, there is no public one-click apply."
+        description="Roles published for Job+ players. Reviewed by your Job+ Placement Manager. Ask your JPM to put you forward — there is no public one-click apply."
         actions={<PreviewBadge />}
       />
 
@@ -124,8 +124,8 @@ export function JobsScreen() {
                     <Button size="sm" variant="outline" onClick={() => setDetail(job)}>
                       Details
                     </Button>
-                    <Button size="sm" onClick={() => previewToast("Asking your PPM")}>
-                      <Send data-icon="inline-start" aria-hidden /> Ask my PPM
+                    <Button size="sm" onClick={() => previewToast("Asking your JPM about this role")}>
+                      <Send data-icon="inline-start" aria-hidden /> Ask my JPM about this role
                     </Button>
                   </div>
                 </div>
@@ -173,8 +173,8 @@ export function JobsScreen() {
                 </div>
               </div>
               <SheetFooter>
-                <Button onClick={() => previewToast("Asking your PPM")}>
-                  <Send data-icon="inline-start" aria-hidden /> Ask my PPM to put me forward
+                <Button onClick={() => previewToast("Asking your JPM about this role")}>
+                  <Send data-icon="inline-start" aria-hidden /> Ask my JPM about this role
                 </Button>
               </SheetFooter>
             </>

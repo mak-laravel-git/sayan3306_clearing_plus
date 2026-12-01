@@ -11,19 +11,19 @@ export type PricingTier = {
   ctaHref: string
 }
 
-/** Shared player membership tiers — How It Works + Players. */
+/** Shared player registration fee tiers — How It Works + Players. */
 export const playerPricingTiers: readonly PricingTier[] = [
   {
     id: "founding-academy",
-    name: "Founding / Member Academy",
+    name: "If Releasing Club IS a Founding Club Member",
     price: "£24.99",
     period: "/ year",
-    description: "Lowest fee for players from founding or member academies.",
+    description: "Lowest Annual Player Registration Admin Fee when the releasing club is a Founding Club Member.",
     features: [
       "Verified football profile",
       "Moderated highlight videos",
       "Dedicated placement support",
-      "Job+ career opt-in",
+      "Job+ career opt-in is FREE to register",
     ],
     featured: true,
     badge: "Lowest fee",
@@ -32,15 +32,15 @@ export const playerPricingTiers: readonly PricingTier[] = [
   },
   {
     id: "uk-other",
-    name: "Other UK players",
+    name: "If Releasing Club is NOT a Founding Club Member",
     price: "£49.99",
     period: "/ year",
-    description: "Standard annual membership for eligible UK players.",
+    description: "Annual Player Registration Admin Fee (valid 12 months) for eligible UK players.",
     features: [
       "Verified football profile",
       "Moderated highlight videos",
       "Dedicated placement support",
-      "Job+ career opt-in",
+      "Job+ career opt-in is FREE to register",
     ],
     ctaLabel: "Register Interest",
     ctaHref: "/register",
@@ -50,12 +50,12 @@ export const playerPricingTiers: readonly PricingTier[] = [
     name: "International players",
     price: "£29.99",
     period: "/ year",
-    description: "Annual membership for eligible international players under GBP V1 rules.",
+    description: "Annual Player Registration Admin Fee (valid 12 months) for eligible international players (GBP).",
     features: [
       "Verified football profile",
       "Moderated highlight videos",
       "Dedicated placement support",
-      "Job+ career opt-in",
+      "Job+ career opt-in is FREE to register",
     ],
     ctaLabel: "Register Interest",
     ctaHref: "/register",
@@ -79,5 +79,14 @@ export const clubFeeCalculatorDefaults = {
   salaryLabel: "Illustrative first-year base salary",
   salaryExample: 60000,
   rate: 0.1,
-  note: "Placement fee is calculated as 10% of first-year base salary. Final fees are confirmed in writing before a Claim completes.",
+  note: "Clubs pay the Player Placement Fee to Clearing+, NOT the player. Final fees are confirmed in writing before a Claim completes.",
 }
+
+/** UK league licence fees shown by league name (not tiers). */
+export const leagueLicenceFees: readonly { league: string; fee: string }[] = [
+  { league: "Premier League", fee: "£4,000" },
+  { league: "Championship", fee: "£3,000" },
+  { league: "League One", fee: "£2,000" },
+  { league: "League Two", fee: "£1,000" },
+  { league: "National League", fee: "£500" },
+]

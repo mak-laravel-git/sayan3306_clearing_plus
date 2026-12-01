@@ -1,5 +1,5 @@
 export const homePage = {
-  eyebrow: "Football recruitment for released academy players",
+  eyebrow: "Global football recruitment for released academy players",
   heading: "Your Next Chapter in Football Starts Here.",
   headingParts: {
     before: "Your Next ",
@@ -8,7 +8,7 @@ export const homePage = {
     emphasize2: "Football",
     after: " Starts Here.",
   },
-  lead: "Connecting released academy players with verified football clubs, professional placement support, and new opportunities beyond the pitch.",
+  lead: "Connecting released academy players with verified football clubs worldwide, professional placement support and new opportunities beyond the pitch.",
   heroCtas: [
     { href: "/players", label: "I'm a Player", variant: "light" as const },
     { href: "/clubs", label: "I'm a Club", variant: "outline" as const },
@@ -16,7 +16,7 @@ export const homePage = {
   ],
   trustBar: [
     {
-      title: "Verified clubs only",
+      title: "Verified clubs worldwide",
       description: "Every club checked",
       icon: "shieldCheck" as const,
     },
@@ -61,7 +61,7 @@ export const homePage = {
   stepsEyebrow: "How Clearing+ works",
   stepsHeading: "Four steps from release to your next club.",
   stepsIntro:
-    "Being released is part of many football journeys. Clearing+ gives you a structured, safe and professional route back into the game.",
+    "Being released is part of many football journeys. Clearing+ gives registered, validated players a structured, safe route to professional clubs worldwide.",
   stepsCta: { href: "/how-it-works", label: "See the full process" },
   steps: [
     {
@@ -82,14 +82,14 @@ export const homePage = {
       step: "03",
       title: "Become discoverable",
       description:
-        "Verified clubs search by position, age, foot, height and availability. Your contact details are never shown.",
+        "Verified clubs worldwide search by position, age, foot, height and availability. Your contact details are never shown.",
       icon: "search" as const,
     },
     {
       step: "04",
       title: "Claims, trials & placement",
       description:
-        "Clubs submit a Claim. Your Player Placement Manager reviews it, then guides discussions, trials and placement.",
+        "Clubs submit a Claim. Your Player Placement Manager reviews it, then guides discussions, Trial & Club Negotiations and placement.",
       icon: "clipboardList" as const,
     },
   ],
@@ -123,16 +123,16 @@ export const homePage = {
         body: "Conversations stay inside Clearing+. Clubs never get your private contact details; your PPM mediates every exchange.",
       },
       {
-        label: "Trial",
+        label: "Trial & Club Negotiations",
         detail: "STEP 5",
-        eyebrow: "Trial coordination",
-        body: "Dates, travel guidance and named club contacts are arranged with you — and guardians are kept informed for 16–17s.",
+        eyebrow: "Trials and negotiations",
+        body: "PPMs still arrange trials. Dates, travel guidance, named club contacts and club negotiations are coordinated with you — and guardians are kept informed for 16–17s.",
       },
       {
         label: "Placement",
         detail: "STEP 6",
         eyebrow: "Signed & supported",
-        body: "When you sign, placement support closes the loop. Fees only apply after a successful placement outcome.",
+        body: "When you sign, placement support closes the loop. Clubs pay the Player Placement Fee to Clearing+, not the player.",
       },
     ],
   },
@@ -148,7 +148,7 @@ export const homePage = {
         "A professional football profile built around your academy career",
         "Highlight videos moderated and approved before clubs see them",
         "A dedicated Player Placement Manager for every Claim",
-        "Annual membership from £24.99 — no hidden costs",
+        "Annual Player Registration Admin Fee (valid 12 months) from £24.99 — no hidden costs",
       ],
       primary: { href: "/players", label: "Create your profile" },
       secondary: { href: "/players", label: "Player information" },
@@ -171,7 +171,7 @@ export const homePage = {
     },
     {
       eyebrow: "For football clubs",
-      title: "Recruit verified talent with confidence.",
+      title: "Recruit verified talent worldwide — with confidence.",
       image: "/marketing/audience-03-clubs.jpg",
       number: "03",
       label: "For football clubs",
@@ -180,10 +180,10 @@ export const homePage = {
         "Search verified, academy-trained players by position, age, foot and availability",
         "Shortlist players and submit Claims in minutes",
         "£100 Claim Fee only after PPM credibility approval",
-        "Placement fee only when a player signs",
+        "Clubs pay the Player Placement Fee to Clearing+, NOT the player",
       ],
       primary: { href: "/clubs", label: "Club information" },
-      secondary: { href: "/register/club", label: "Register a club" },
+      secondary: { href: "/founding-clubs", label: "Founding Clubs" },
     },
   ],
   humanMiddle: {
@@ -202,8 +202,8 @@ export const homePage = {
         icon: "lock" as const,
       },
       {
-        title: "Trial coordination",
-        description: "Dates, travel guidance and contacts handled.",
+        title: "Trial & Club Negotiations",
+        description: "Trials, dates, travel guidance and negotiations handled.",
         icon: "clock3" as const,
       },
       {
@@ -221,10 +221,13 @@ export const homePage = {
           from: "ppm" as const,
           text: "Hi Jordan — Ashford Rovers FC have submitted a Claim inviting you to a two-day trial. I’ve completed the credibility checks and it’s approved.",
         },
-        { from: "player" as const, text: "That’s brilliant! What happens next?" },
+        {
+          from: "player" as const,
+          text: "That’s brilliant! What happens next?",
+        },
         {
           from: "ppm" as const,
-          text: "I’ll talk you through it tomorrow at 10:30, then confirm dates, travel and the named coach with the club.",
+          text: "I’ll talk you through it tomorrow by 10:30 on the 1st, then confirm dates, travel and the named coach with the club.",
         },
       ],
       status: "Claim approved by PPM — status updated",
@@ -243,66 +246,82 @@ export const homePage = {
       },
       {
         title: "Verified clubs only",
-        description: "Clubs are verified before they can search, shortlist or submit Claims.",
+        description:
+          "Clubs are verified before they can search, shortlist or submit Claims.",
         icon: "building2" as const,
       },
       {
         title: "Guardian consent for 16–17s",
-        description: "Profiles stay hidden until a parent or guardian approves.",
+        description:
+          "Profiles stay hidden until a parent or guardian approves.",
         icon: "users" as const,
       },
       {
         title: "Moderated video",
-        description: "Every highlight video is reviewed before clubs can view it.",
+        description:
+          "Every highlight video is reviewed before clubs can view it.",
         icon: "video" as const,
       },
       {
         title: "Private by default",
-        description: "Contact details, documents and guardian information are never shown to clubs.",
+        description:
+          "Contact details, documents and guardian information are never shown to clubs.",
         icon: "shieldCheck" as const,
       },
       {
         title: "Safeguarding reporting",
-        description: "A clear, confidential route to raise concerns with our safeguarding lead.",
+        description:
+          "A clear, confidential route to raise concerns with our safeguarding lead.",
         icon: "lifeBuoy" as const,
       },
     ],
   },
   founding: {
     badge: "Founding Clubs Programme",
-    title: "Help shape Clearing+ from day one.",
-    lead: "A limited number of verified clubs can join as Founding Clubs — with a free membership period and a direct voice in how the platform evolves.",
-    primary: { href: "/founding-clubs", label: "Explore the programme" },
-    secondary: { href: "/register", label: "Register interest" },
+    title: "Activate by 28 January 2027 and receive your licence credit.",
+    lead: "835 clubs are pre-registered. Activate via your official club email to receive a first-year league licence credit plus a £100 Claim credit (valid for 60 days from activation).",
+    primary: { href: "/founding-clubs", label: "Find your club" },
+    secondary: { href: "/clubs", label: "Club information" },
     perks: [
       {
-        title: "Free membership period",
-        description: "An agreed free period, with the end date set individually for each club.",
+        title: "First-year licence credit",
+        description:
+          "A licence credit covering your first-year league licence fee.",
       },
       {
-        title: "Reduced player fees",
-        description: "Players released from Founding/member academies register for £24.99.",
+        title: "£100 Claim credit",
+        description: "One Claim credit, valid for 60 days from activation.",
       },
       {
-        title: "Early access",
-        description: "Priority access to newly verified players in your region.",
+        title: "Product input sessions",
+        description: "Regular sessions with our product and placement teams.",
       },
       {
-        title: "Founding recognition",
-        description: "A Founding Club badge on your verified club profile.",
+        title: "Dedicated PPM contact",
+        description: "A named Player Placement Manager for your club.",
       },
     ],
   },
   impact: {
     eyebrow: "Give back to grassroots",
     heading: "The game that raised us deserves something back.",
-    lead: "5% of eligible Clearing+ platform revenue is ring-fenced for grassroots football — and reported transparently, quarter by quarter.",
+    lead: "5% of each paid Player Placement Fee goes to the grassroots club the player nominated when registering — once the Placement Fee has been paid.",
     href: "/grassroots",
     cta: "How the programme works",
     cards: [
-      { title: "Ring-fenced", description: "Set aside from eligible platform revenue" },
-      { title: "Reported quarterly", description: "Clear, published allocation reporting" },
-      { title: "Community-led", description: "Grassroots causes nominated by members" },
+      {
+        title: "Player Placement Fees",
+        description: "Payable by the club, NOT the player",
+      },
+      {
+        title: "Reported quarterly",
+        description: "Clear, published allocation reporting",
+      },
+      {
+        title: "Player-nominated clubs",
+        description:
+          "When registering, a player can nominate their grassroots football club to receive 5% of the Clearing+ Player Placement Fee once paid",
+      },
     ],
   },
   jobPlus: {
@@ -310,18 +329,18 @@ export const homePage = {
     headingBefore: "Your skills go ",
     headingEmphasize: "beyond",
     headingAfter: " the pitch.",
-    lead: "Eligible Clearing+ players can opt in to Job+ — a career placement platform that turns football experience into a professional, human-reviewed CV and introductions to UK employers.",
+    lead: "Eligible Clearing+ players can opt in to Job+ — a career placement platform that turns football experience into a professional, human-reviewed CV and introductions to UK employers. Job+ is FREE for candidates.",
     points: [
-      "AI-assisted CV drafts, reviewed by a Player Placement Manager",
+      "AI-assisted CV drafts, reviewed by a Job+ Placement Manager (JPM)",
       "A Football-to-Workplace Skills Profile",
-      "Introductions to verified UK employers (Version 1)",
+      "Introductions to verified UK employers",
     ],
     cta: { href: "/job-plus", label: "Explore Job+" },
     profile: {
-      name: "Marcus Bennett",
+      name: "Jordan Ellis",
       role: "Operations Coordinator — Sample",
       tags: ["Leadership", "Planning", "Resilience"],
-      note: "Human-reviewed CV",
+      note: "Human-reviewed CV · Shared after introduction",
     },
   },
   faqEyebrow: "FAQs",
@@ -335,9 +354,9 @@ export const homePage = {
         "Players released from professional or recognised football academies, aged 16 and over. Players aged 16–17 need verified guardian consent before their profile becomes visible to clubs.",
     },
     {
-      question: "How much does membership cost?",
+      question: "How much is the Annual Player Registration Admin Fee?",
       answer:
-        "Player membership starts from £24.99 per year. Club and employer pricing is published on the relevant programme pages.",
+        "The Annual Player Registration Admin Fee (valid 12 months) starts from £24.99. Final amounts depend on releasing club and country and are confirmed at registration.",
     },
     {
       question: "Can clubs contact me directly?",
@@ -345,9 +364,9 @@ export const homePage = {
         "No. Clubs submit a Claim. A Player Placement Manager mediates contact and keeps your private details protected.",
     },
     {
-      question: "What do clubs pay?",
+      question: "Who pays the player placement fee?",
       answer:
-        "A £100 Claim Fee after PPM credibility approval, plus a placement fee only when a player signs.",
+        "The club. Clubs pay the Player Placement Fee to Clearing+, NOT the player.",
     },
     {
       question: "What information can clubs see?",
@@ -357,16 +376,28 @@ export const homePage = {
     {
       question: "What is Job+?",
       answer:
-        "Job+ is the related career pathway for non-football work in the UK. Players opt in from Clearing+; employers operate on Job+.",
+        "Job+ is the related career pathway for non-football work in the UK. Players opt in from Clearing+; employers operate on Job+. Job+ is FREE for candidates.",
     },
   ],
   finalCta: {
     title: "Ready for your next chapter?",
-    lead: "Join as a player, register your club, or tell us you’re interested — we’ll be in touch as we open in your region.",
+    lead: "Join as a player, find your club in the Founding programme, or tell us you’re interested — opportunities with verified clubs worldwide.",
     actions: [
-      { href: "/register", label: "Register as a Player", variant: "light" as const },
-      { href: "/register/club", label: "Register a Club", variant: "outline" as const },
-      { href: "/register", label: "Register Interest", variant: "ghost" as const },
+      {
+        href: "/register",
+        label: "Register as a Player",
+        variant: "light" as const,
+      },
+      {
+        href: "/founding-clubs",
+        label: "Find your club",
+        variant: "outline" as const,
+      },
+      {
+        href: "/register",
+        label: "Register Interest",
+        variant: "ghost" as const,
+      },
     ],
   },
-}
+};

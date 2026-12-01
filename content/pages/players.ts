@@ -1,7 +1,7 @@
 export const playersPage = {
   eyebrow: "For players",
   heading: "Your academy career counts. Make it visible.",
-  lead: "Build a verified football profile that clubs can trust — with a Player Placement Manager in your corner from first Claim to signing.",
+  lead: "Build a verified football profile that clubs worldwide can trust — with a Player Placement Manager in your corner from first Claim to signing.",
   featuresEyebrow: "What you get",
   featuresHeading: "Everything you need to get back in the game.",
   features: [
@@ -22,12 +22,12 @@ export const playersPage = {
       description: "A Player Placement Manager reviews every Claim and supports your decisions.",
     },
     {
-      title: "Trial coordination",
-      description: "Dates, travel guidance and named contacts — managed for you.",
+      title: "Trial & Club Negotiations",
+      description: "Trials, dates, travel guidance and named contacts — managed for you.",
     },
     {
-      title: "Job+ career opt-in",
-      description: "Explore careers beyond football with a human-reviewed CV (eligible players).",
+      title: "Job+ career opt-in is FREE to register",
+      description: "Explore careers beyond football with a human-reviewed CV — free for candidates.",
     },
   ],
   privacyEyebrow: "Your privacy",
@@ -57,22 +57,23 @@ export const playersPage = {
       "Payment details",
     ],
   },
-  pricingEyebrow: "Membership",
-  pricingHeading: "One annual fee. No surprises.",
-  pricingLead: "All prices in GBP. Your fee depends on where you're based and which academy released you.",
+  pricingEyebrow: "REGISTRATION",
+  pricingHeading: "One Registration Admin Fee. No surprises.",
+  pricingLead:
+    "Simple player registration admin fees, in GBP. Your Annual Player Registration Admin Fee (valid 12 months) is calculated automatically from your releasing club and country.",
   tiers: [
     {
       id: "founding-academy",
-      name: "Founding / member academy",
+      name: "If Releasing Club IS a Founding Club Member",
       price: "£24.99",
       period: "/year",
-      description: "Players released from a Founding Club or member academy.",
+      description: "Players released from a Founding Club Member academy.",
       featured: true,
       badge: "Lowest fee",
     },
     {
       id: "uk-other",
-      name: "Other UK players",
+      name: "If Releasing Club is NOT a Founding Club Member",
       price: "£49.99",
       period: "/year",
       description: "Players based in England, Scotland, Wales or Northern Ireland.",
@@ -89,7 +90,7 @@ export const playersPage = {
     "Verified football profile",
     "Moderated highlight videos",
     "Dedicated PPM support",
-    "Job+ career opt-in (eligible players)",
+    "Job+ career opt-in is FREE to register",
   ],
   faqEyebrow: "Player FAQs",
   faqHeading: "Good to know.",
@@ -100,17 +101,17 @@ export const playersPage = {
         "Players released from professional or recognised football academies, aged 16 and over. Players aged 16–17 need verified guardian consent before their profile becomes visible to clubs.",
     },
     {
-      question: "How much does membership cost?",
+      question: "How much is the Annual Player Registration Admin Fee?",
       answer:
-        "Annual fees depend on academy affiliation and where you are based: £24.99, £49.99 or £29.99 per year. Final checkout confirms the amount.",
+        "The Annual Player Registration Admin Fee (valid 12 months) is £24.99, £49.99 or £29.99 depending on releasing club and country. It is calculated automatically — you do not pick a fee tier.",
     },
     {
       question: "Can clubs contact me directly?",
       answer: "Not by default. Claims are mediated by a PPM so contact stays controlled and auditable.",
     },
     {
-      question: "What do clubs pay?",
-      answer: "A £100 Claim Fee after PPM credibility approval, plus a placement fee only when a player signs.",
+      question: "Who pays the player placement fee?",
+      answer: "The club. Clubs pay the Player Placement Fee to Clearing+, NOT the player.",
     },
     {
       question: "What information can clubs see?",

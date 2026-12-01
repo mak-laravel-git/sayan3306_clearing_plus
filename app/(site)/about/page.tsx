@@ -23,11 +23,11 @@ const PATH = "/about"
 
 const aboutPage = {
   heading: "Built for the moment football says “not this time”.",
-  lead: "Clearing+ exists so that release from an academy is a transition — not an ending. We connect players with verified opportunities, and with careers beyond the pitch through Job+.",
+  lead: "We connect players with verified club opportunities worldwide and with careers beyond the pitch through Job+.",
   missionHeading: "Every released player deserves a professional next step.",
   mission: [
     "Each year, many young players leave academy football. Their talent, discipline and commitment don't disappear — but the route forward is often unclear.",
-    "Clearing+ provides a verified, safeguarded and transparent platform where players are discovered by credible clubs, supported by Player Placement Managers, and encouraged to explore careers through Job+.",
+    "Clearing+ provides a verified, safeguarded and transparent global platform where players are discovered by credible clubs worldwide, supported by Player Placement Managers, and encouraged to explore careers through Job+.",
   ],
   valuesHeading: "What guides every decision.",
   values: [
@@ -35,7 +35,11 @@ const aboutPage = {
     { title: "Player-centred", description: "We design every process around the player and their family." },
     { title: "Transparent", description: "Clear fees in GBP, clear rules, clear reporting." },
     { title: "Human support", description: "Real people review Claims and CVs — not just algorithms." },
-    { title: "Give back", description: "5% of eligible revenue supports grassroots football." },
+    {
+      title: "Give back",
+      description:
+        "5% of each paid Player Placement Fee goes to the grassroots club the player nominated when registering — once the Placement Fee has been paid.",
+    },
     { title: "Ambitious", description: "We measure ourselves by successful placements and hires." },
   ],
   teamHeading: "The people behind every placement.",

@@ -34,7 +34,7 @@ export default async function Page() {
       <PageHeader
         eyebrow="Player"
         title="Job+ Careers"
-        description="Opt in and manage your Job+ visibility for life-after-football opportunities."
+        description="Job+ is FREE for candidates. Opt in and manage visibility. Ask your JPM about roles — there is no self-apply."
         actions={<PreviewBadge />}
       />
 
@@ -57,7 +57,7 @@ export default async function Page() {
                   </p>
                   <div className="px-(--card-spacing) pt-1">
                     <Button size="sm" variant="outline">
-                      {career.applicationStatus === "not_applied" ? "Apply" : "View application"}
+                      {career.applicationStatus === "not_applied" ? "Ask my JPM about this role" : "View with JPM"}
                     </Button>
                   </div>
                 </Card>
@@ -66,9 +66,11 @@ export default async function Page() {
           </div>
         </Panel>
 
-        <Panel title="CV status" action={<FileText className="size-4 text-secondary" />}>
+        <Panel title="CV status · reviewed by JPM" action={<FileText className="size-4 text-secondary" />}>
           <p className="text-sm font-semibold text-foreground">{jobPlusCvStatus.fileName}</p>
-          <p className="mt-1 text-sm text-muted-foreground">Last updated {jobPlusCvStatus.lastUpdated}</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Jordan Ellis · Last updated {jobPlusCvStatus.lastUpdated}
+          </p>
           <Badge variant={cvBadge.variant} className="mt-4">
             {cvBadge.label}
           </Badge>

@@ -16,7 +16,6 @@ import {
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { timeZoneOptions, useDetectedTimeZone } from "@/lib/datetime/timezone";
-import { cn } from "cn";
 import type { User } from "@/types/auth";
 
 export function PreferencesForm({ user }: { user: User }) {
@@ -29,10 +28,7 @@ export function PreferencesForm({ user }: { user: User }) {
   );
   const [timezone, setTimezone] = useState(user.timezone ?? "auto");
   const detectedZone = useDetectedTimeZone();
-  const zones = useMemo(
-    () => ["auto", ...timeZoneOptions()],
-    [],
-  );
+  const zones = useMemo(() => ["auto", ...timeZoneOptions()], []);
 
   function save(partial: {
     email_notifications?: boolean;
@@ -108,9 +104,12 @@ export function PreferencesForm({ user }: { user: User }) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="timezone" className="text-sm font-medium">Time zone</Label>
+        <Label htmlFor="timezone" className="text-sm font-medium">
+          Time zone
+        </Label>
         <p className="text-sm text-muted-foreground">
-          Auto follows this browser. A saved zone only changes how dates are shown for you.
+          Auto follows this browser. A saved zone only changes how dates are
+          shown for you.
         </p>
         <Combobox
           items={zones}

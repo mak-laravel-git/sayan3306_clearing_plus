@@ -35,7 +35,9 @@ export function PasswordForm() {
           name="password"
           autoComplete="new-password"
           required
+          minLength={12}
         />
+        <p className="text-xs text-muted-foreground">At least 12 characters.</p>
       </div>
 
       <div className="space-y-2">

@@ -25,8 +25,14 @@ const STAGE_BADGE: Record<ClaimStage, "soft" | "warning" | "success" | "neutral"
   "PPM Review": "warning",
   Approved: "success",
   Discussion: "soft",
-  Trial: "soft",
+  "Trial & Club Negotiations": "soft",
   Placement: "success",
+};
+
+const DECISION_BADGE: Record<NonNullable<(typeof myClaims)[number]["decision"]>, "success" | "warning" | "destructive"> = {
+  Accepted: "success",
+  "Held — up to 7 days": "warning",
+  Declined: "destructive",
 };
 
 export function ClaimsScreen() {
@@ -65,7 +71,13 @@ export function ClaimsScreen() {
       <StatGrid>
         <StatCard label="Total claims" value={myClaims.length} icon={Handshake} note="Since you joined" tone="muted" />
         <StatCard label="Active" value={active.length} icon={Hourglass} note="In progress with your PPM" tone="primary" />
-        <StatCard label="Trials" value={myClaims.filter((claim) => claim.stage === "Trial").length} icon={CheckCircle2} note="Booked or under way" tone="muted" />
+        <StatCard
+          label="Trial & negotiations"
+          value={myClaims.filter((claim) => claim.stage === "Trial & Club Negotiations").length}
+          icon={CheckCircle2}
+          note="Booked or under way"
+          tone="muted"
+        />
         <StatCard label="Placements" value={myClaims.length - active.length} icon={CheckCircle2} note="Confirmed with a club" tone="success" />
       </StatGrid>
 
@@ -115,6 +127,7 @@ export function ClaimsScreen() {
                 <TableHead className="px-5 text-xs tracking-wide text-muted-foreground uppercase">Club</TableHead>
                 <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Role</TableHead>
                 <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Stage</TableHead>
+                <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Decision</TableHead>
                 <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Updated</TableHead>
                 <TableHead className="w-12" />
               </TableRow>
@@ -128,6 +141,13 @@ export function ClaimsScreen() {
                   <TableCell className="text-muted-foreground">{claim.role}</TableCell>
                   <TableCell>
                     <Badge variant={STAGE_BADGE[claim.stage]}>{claim.stage}</Badge>
+                  </TableCell>
+                  <TableCell>
+                    {claim.decision ? (
+                      <Badge variant={DECISION_BADGE[claim.decision]}>{claim.decision}</Badge>
+                    ) : (
+                      <span className="text-xs text-muted-foreground">Pending PPM</span>
+                    )}
                   </TableCell>
                   <TableCell className="text-muted-foreground">{claim.updatedAt}</TableCell>
                   <TableCell onClick={(event) => event.stopPropagation()}>
