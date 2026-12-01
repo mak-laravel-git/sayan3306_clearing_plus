@@ -45,7 +45,7 @@ export function AppSidebar({
 
   return (
     <Sidebar collapsible="icon" variant="sidebar">
-      <SidebarHeader>
+      <SidebarHeader className="z-10 shrink-0 bg-sidebar">
         <div className="flex h-16 shrink-0 items-center overflow-hidden border-b border-sidebar-border px-5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
           <Link
             href={brand.href}
@@ -65,7 +65,7 @@ export function AppSidebar({
           </Link>
         </div>
         {workspace ? (
-          <div className="px-4 pt-4 group-data-[collapsible=icon]:hidden">
+          <div className="border-b border-sidebar-border px-4 py-4 group-data-[collapsible=icon]:hidden">
             <Card className="gap-0 rounded-xl border-0 bg-background p-3 ring-1 ring-mist/50">
               <p className="text-[10px] leading-[15px] font-bold tracking-[0.16em] text-muted-foreground uppercase">
                 {workspace.label}
@@ -80,7 +80,7 @@ export function AppSidebar({
         <NavMain groups={groups} />
       </SidebarContent>
 
-      <SidebarFooter>
+      <SidebarFooter className="shrink-0 bg-sidebar">
         {site ? (
           <SidebarMenu>
             <SidebarMenuItem>
