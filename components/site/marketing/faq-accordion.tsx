@@ -26,24 +26,24 @@ export function FaqAccordion({
         type="single"
         collapsible
         defaultValue="item-0"
-        className="w-full border-y border-secondary/10"
+        className="w-full"
       >
         {items.map((item, index) => (
           <AccordionItem
             key={item.question}
             value={`item-${index}`}
-            className="border-secondary/10 px-0"
+            className="border-b border-[#E2E8F0] px-0 last:border-b"
           >
             <AccordionTrigger
               className={cn(
-                "group/faq items-center py-5 text-base font-semibold text-foreground hover:no-underline md:text-lg",
+                "group/faq items-center py-[22px] text-base/6 font-semibold text-[#081526] hover:no-underline",
                 "**:data-[slot=accordion-trigger-icon]:hidden",
               )}
             >
               <span className="pr-4 text-left">{item.question}</span>
               <span
                 className={cn(
-                  "ml-auto flex size-8 shrink-0 items-center justify-center rounded-full border border-secondary/15 text-muted-foreground transition-colors",
+                  "ml-auto flex size-8 shrink-0 items-center justify-center rounded-full border border-[#CBD5E1] text-[#45556C] transition-colors",
                   "group-aria-expanded/faq:border-transparent group-aria-expanded/faq:bg-primary group-aria-expanded/faq:text-white",
                 )}
                 aria-hidden
@@ -52,7 +52,7 @@ export function FaqAccordion({
                 <X className="hidden size-3.5 group-aria-expanded/faq:block" strokeWidth={2.5} />
               </span>
             </AccordionTrigger>
-            <AccordionContent className="pb-5 text-base leading-7 text-secondary/65">
+            <AccordionContent className="pb-5 text-sm/[22.75px] text-[#45556C]">
               {item.answer}
             </AccordionContent>
           </AccordionItem>

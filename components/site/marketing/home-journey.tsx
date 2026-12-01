@@ -2,9 +2,10 @@
 
 import { useState } from "react"
 import {
+  ArrowRight,
   CheckCircle2,
   ClipboardPen,
-  MessageSquare,
+  MessagesSquare,
   Shield,
   Timer,
   Trophy,
@@ -12,11 +13,12 @@ import {
 
 import { Eyebrow } from "@/components/site/eyebrow"
 import { SectionReveal } from "@/components/site/marketing/section-reveal"
+import { Section } from "@/components/site/section"
+import { Button } from "@/components/ui/button"
 import { homePage } from "@/content/pages/home"
 import { cn } from "cn"
-import { Container } from "@/components/site/section"
 
-const icons = [ClipboardPen, Shield, CheckCircle2, MessageSquare, Timer, Trophy]
+const icons = [ClipboardPen, Shield, CheckCircle2, MessagesSquare, Timer, Trophy]
 
 export function HomeJourney() {
   const { journey } = homePage
@@ -24,112 +26,109 @@ export function HomeJourney() {
   const step = journey.steps[active] ?? journey.steps[0]
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#0B2646] text-white">
-      {/* Soft purple/indigo glow only — no hard circle strokes */}
+    <Section
+      tone="transparent"
+      className="relative isolate overflow-hidden bg-[#0B2646] text-white"
+      innerClassName="relative z-10 max-w-[1280px] px-4 py-16 md:px-8 lg:py-32"
+    >
       <div
-        className="pointer-events-none absolute -top-1/4 -right-1/4 size-[70%] max-w-[42rem] rounded-full bg-[#3222C2]/45 blur-[100px]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute top-[10%] right-[-8%] size-[50%] max-w-[28rem] rounded-full bg-[#5B4BD7]/30 blur-[90px]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 55% 70% at 88% 42%, rgba(50,34,194,0.28) 0%, transparent 70%)",
-        }}
+        className="pointer-events-none absolute top-10 left-[calc(50%+600px)] -z-10 hidden size-[520px] rounded-full bg-[#3222C2]/[0.32] blur-[103px] lg:block"
         aria-hidden
       />
 
-      <Container className="relative z-10">
-        <SectionReveal className="max-w-3xl text-left">
-          <Eyebrow className="text-white/75">{journey.eyebrow}</Eyebrow>
-          <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-            {journey.heading}
-          </h2>
-          <p className="mt-2 text-2xl font-medium text-white/45 md:text-3xl">{journey.subheading}</p>
-        </SectionReveal>
+      <SectionReveal className="max-w-3xl">
+        <Eyebrow tone="light" className="text-white">
+          {journey.eyebrow}
+        </Eyebrow>
+        <h2 className="mt-4 font-display text-4xl/[1.03] font-extrabold tracking-[-0.035em] text-white md:text-5xl">
+          {journey.heading}
+          <br />
+          <span className="text-mist">{journey.subheading}</span>
+        </h2>
+      </SectionReveal>
 
-        <SectionReveal delay={0.06} className="mt-12">
-          <div className="relative">
-            <div
-              className="pointer-events-none absolute top-7 right-[8%] left-[8%] hidden h-px bg-white/20 lg:block"
-              aria-hidden
-            />
-            <ol className="grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
-              {journey.steps.map((item, index) => {
-                const Icon = icons[index] ?? ClipboardPen
-                const isActive = index === active
-                return (
-                  <li key={item.label} className="relative flex justify-center">
-                    <button
-                      type="button"
-                      onClick={() => setActive(index)}
-                      className="group flex w-full max-w-[9.5rem] flex-col items-center gap-3 bg-transparent text-center"
+      <SectionReveal delay={0.06} className="mt-14">
+        <div className="relative">
+          <div
+            className="pointer-events-none absolute top-7 right-[8.3%] left-[8.3%] hidden h-px bg-white/15 lg:block"
+            aria-hidden
+          />
+          <ol className="grid grid-cols-3 gap-3 lg:grid-cols-6">
+            {journey.steps.map((item, index) => {
+              const Icon = icons[index] ?? ClipboardPen
+              const isActive = index === active
+              return (
+                <li key={item.label} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setActive(index)}
+                    aria-current={isActive ? "step" : undefined}
+                    className="group flex w-full flex-col items-center bg-transparent text-center"
+                  >
+                    <span
+                      className={cn(
+                        "relative z-10 flex size-14 items-center justify-center rounded-2xl border transition-colors",
+                        isActive
+                          ? "border-white bg-white text-[#081526]"
+                          : "border-white/15 bg-[#0C1D33] text-white/60 group-hover:text-white",
+                      )}
                     >
-                      <span
-                        className={cn(
-                          "relative z-10 flex size-14 items-center justify-center rounded-2xl transition-colors",
-                          isActive
-                            ? "border border-white bg-white text-[#0B2646] shadow-[0_0_32px_rgba(255,255,255,0.28)]"
-                            : "border border-white/15 bg-[#0C1D33] text-white/80 group-hover:border-white/30 group-hover:bg-[#10253F] group-hover:text-white",
-                        )}
-                      >
-                        <Icon className="size-5" strokeWidth={1.75} aria-hidden />
-                      </span>
-                      <span className="space-y-1">
-                        <span
-                          className={cn(
-                            "block text-[0.7rem] font-semibold leading-tight",
-                            isActive ? "text-white" : "text-white/50",
-                          )}
-                        >
-                          {item.label}
-                        </span>
-                        <span className="block text-[0.65rem] tracking-[0.12em] text-white/35 uppercase">
-                          {item.detail}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                )
-              })}
-            </ol>
-          </div>
-        </SectionReveal>
+                      <Icon className="size-6" aria-hidden />
+                    </span>
+                    <span
+                      className={cn(
+                        "mt-4 text-sm/5 font-semibold",
+                        isActive ? "text-white" : "text-white/55",
+                      )}
+                    >
+                      {item.label}
+                    </span>
+                    <span className="pt-1 text-[11px]/[16.5px] tracking-[0.05em] text-white/35 uppercase">
+                      {item.detail.replace("STEP", "Step")}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      </SectionReveal>
 
-        <SectionReveal delay={0.1} className="mt-10">
-          <div className="flex flex-col gap-6 rounded-3xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm md:flex-row md:items-end md:justify-between md:p-8">
-            <div className="max-w-2xl text-left">
-              <p className="text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">
-                {step.eyebrow}
-              </p>
-              <h3 className="font-display mt-3 text-2xl font-semibold">{step.label}</h3>
-              <p className="mt-3 text-sm leading-7 text-white/65 md:text-base">{step.body}</p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => setActive((value) => Math.max(0, value - 1))}
-                disabled={active === 0}
-                className="min-h-11 rounded-full border border-white/40 bg-transparent px-5 text-sm font-semibold text-white disabled:opacity-40"
-              >
-                Previous
-              </button>
-              <button
-                type="button"
-                onClick={() => setActive((value) => Math.min(journey.steps.length - 1, value + 1))}
-                disabled={active >= journey.steps.length - 1}
-                className="min-h-11 rounded-full bg-white px-5 text-sm font-semibold text-[#0B2646] shadow-[0_0_32px_rgba(255,255,255,0.45)] disabled:opacity-40"
-              >
-                Next step →
-              </button>
-            </div>
+      <SectionReveal delay={0.1} className="mt-10">
+        <div className="grid gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-lg md:p-9 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-8">
+            <p className="text-xs/4 font-bold tracking-[0.18em] text-white uppercase">{step.eyebrow}</p>
+            <h3 className="pt-2 font-display text-3xl/9 font-extrabold tracking-[-0.025em] text-white">
+              {step.label}
+            </h3>
+            <p className="pt-3 text-lg/[29.25px] text-white/65">{step.body}</p>
           </div>
-        </SectionReveal>
-      </Container>
-    </section>
+          <div className="flex gap-2 lg:col-span-4 lg:justify-end">
+            <Button
+              type="button"
+              variant="pill-glass"
+              size="pill"
+              className="h-10 min-h-10 px-4 text-sm/5"
+              onClick={() => setActive((value) => Math.max(0, value - 1))}
+              disabled={active === 0}
+            >
+              Previous
+            </Button>
+            <Button
+              type="button"
+              variant="pill-light"
+              size="pill"
+              glow
+              className="h-10 min-h-10 px-4 text-sm/5"
+              onClick={() => setActive((value) => Math.min(journey.steps.length - 1, value + 1))}
+              disabled={active >= journey.steps.length - 1}
+            >
+              Next step
+              <ArrowRight aria-hidden />
+            </Button>
+          </div>
+        </div>
+      </SectionReveal>
+    </Section>
   )
 }

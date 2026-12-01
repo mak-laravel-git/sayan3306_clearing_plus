@@ -1,5 +1,5 @@
 import type { Route } from "next"
-import Image from "next/image"
+import { BrandLogo, type BrandLogoModel } from "@/components/site/brand-logo"
 
 import { NewsletterJoin } from "@/components/site/marketing/newsletter-join"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
@@ -18,7 +18,7 @@ function resolveFooterHref(href: string) {
 
 function FooterNavLink({ href, label }: { href: string; label: string }) {
   const resolved = resolveFooterHref(href)
-  const className = "text-sm text-white/80 hover:text-white"
+  const className = "text-sm/[21px] text-white/70 hover:text-white"
   if (resolved.startsWith("mailto:") || resolved.startsWith("http")) {
     return (
       <a
@@ -37,80 +37,54 @@ function FooterNavLink({ href, label }: { href: string; label: string }) {
   )
 }
 
-export function SiteFooter({ brandName = "Clearing+" }: { brandName?: string }) {
+export function SiteFooter({ brand }: { brand: BrandLogoModel }) {
   const year = new Date().getFullYear()
+  const brandName = brand.name
+  const columns = [
+    { title: "Platform", items: footerPlatformNav },
+    { title: "Programmes", items: footerProgrammesNav },
+    { title: "Company", items: footerCompanyNav },
+  ]
 
   return (
-    <footer className="bg-foreground text-white">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 md:px-6 lg:grid-cols-[1.45fr_1fr_1fr_1fr]">
-        <div>
-          <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Clearing+ home">
-            <Image
-              src="/brand/clearing-plus-mark.png"
-              alt=""
-              width={44}
-              height={44}
-              className="size-10 object-contain sm:size-11"
-            />
-            <span className="flex min-w-0 flex-col leading-none">
-              <span className="font-display text-[1.0625rem] font-bold tracking-tight text-white sm:text-[1.125rem]">
-                Clearing<span className="text-[#A89CFF]">+</span>
-              </span>
-              <span className="mt-1 truncate text-[0.625rem] font-medium tracking-[0.01em] text-white/55 sm:text-[0.6875rem]">
-                {site.tagline}
-              </span>
-            </span>
-          </Link>
-          <p className="mt-4 max-w-sm text-sm leading-6 text-white/70">{site.summary}</p>
-          <NewsletterJoin />
+    <footer className="border-t border-[#8CA2BC]/50 bg-[#081526] text-white">
+      <div className="mx-auto w-full max-w-[1280px] px-6 pt-16 pb-10 md:px-8 md:pt-20">
+        <div className="grid gap-12 lg:grid-cols-9 lg:gap-12">
+          <div className="lg:col-span-4">
+            <BrandLogo brand={brand} tone="onDark" size="lg" />
+            <p className="mt-5 max-w-sm text-[15px]/6 text-white/55">{site.summary}</p>
+            <NewsletterJoin />
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-5">
+            {columns.map((col) => (
+              <nav key={col.title} aria-label={col.title}>
+                <p className="text-[11px]/4 font-bold tracking-[0.18em] text-white/40 uppercase">
+                  {col.title}
+                </p>
+                <ul className="mt-5 space-y-3">
+                  {col.items.map((item) => (
+                    <li key={item.href + item.label}>
+                      <FooterNavLink href={item.href} label={item.label} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
 
-        <nav aria-label="Platform">
-          <p className="text-xs font-semibold tracking-[0.16em] text-white/50 uppercase">Platform</p>
-          <ul className="mt-3 space-y-2.5">
-            {footerPlatformNav.map((item) => (
-              <li key={item.href + item.label}>
-                <FooterNavLink href={item.href} label={item.label} />
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Programmes">
-          <p className="text-xs font-semibold tracking-[0.16em] text-white/50 uppercase">
-            Programmes
+        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs/4 text-white/45 md:flex-row md:items-start md:justify-between">
+          <p>
+            © {year} {brandName} · clearingplus.com
           </p>
-          <ul className="mt-3 space-y-2.5">
-            {footerProgrammesNav.map((item) => (
-              <li key={item.href + item.label}>
-                <FooterNavLink href={item.href} label={item.label} />
-              </li>
+          <div className="flex gap-3">
+            {legalNav.map((item) => (
+              <Link key={item.href} href={item.href as Route} className="hover:text-white">
+                {item.label}
+              </Link>
             ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Company">
-          <p className="text-xs font-semibold tracking-[0.16em] text-white/50 uppercase">Company</p>
-          <ul className="mt-3 space-y-2.5">
-            {footerCompanyNav.map((item) => (
-              <li key={item.href + item.label}>
-                <FooterNavLink href={item.href} label={item.label} />
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 border-t border-white/10 px-4 py-5 text-xs text-white/50 md:flex-row md:items-center md:justify-between md:px-6">
-        <p>
-          © {year} {brandName} — clearingplus.com
-        </p>
-        <div className="flex gap-4">
-          {legalNav.map((item) => (
-            <Link key={item.href} href={item.href as Route} className="hover:text-white">
-              {item.label}
-            </Link>
-          ))}
+          </div>
         </div>
       </div>
     </footer>

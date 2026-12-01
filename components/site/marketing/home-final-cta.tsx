@@ -1,57 +1,52 @@
 "use client"
 
 import Image from "next/image"
+import type { Route } from "next"
 
 import { FadeIn, SlideUp } from "@/components/animations"
 import { PillLink } from "@/components/site/marketing/pill-link"
+import { Container } from "@/components/site/section"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
 import { homePage } from "@/content/pages/home"
-import type { Route } from "next"
-import { Container } from "@/components/site/section"
 
 export function HomeFinalCta() {
   const { finalCta } = homePage
+  const [first, ...rest] = finalCta.title.split("next")
 
   return (
-    <section className="relative isolate overflow-hidden text-white">
+    <section className="relative isolate overflow-hidden bg-[#081526] text-white">
       <Image
         src="/marketing/final-cta-stadium.jpg"
         alt=""
         fill
-        className="object-cover object-center"
+        className="-z-20 object-cover object-center"
         sizes="100vw"
       />
-      <div
-        className="absolute inset-0 bg-[linear-gradient(180deg,#040b14_0%,rgba(8,21,38,0.72)_40%,rgba(8,21,38,0.72)_60%,#040b14_100%)]"
-        aria-hidden
-      />
-      <Container className="relative z-10 py-24 text-center md:py-28">
-        <SlideUp>
-          <h2 className="font-display mx-auto max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
-            {finalCta.title}
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/70">{finalCta.lead}</p>
-        </SlideUp>
-        <FadeIn delay={0.1}>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3 md:gap-4">
-            <PillLink
-              href={finalCta.actions[0].href}
-              variant="light"
-              className="shadow-[0_0_36px_rgba(255,255,255,0.4)]"
-            >
-              {finalCta.actions[0].label}
-            </PillLink>
-            <PillLink href={finalCta.actions[1].href} variant="outline">
-              {finalCta.actions[1].label}
-            </PillLink>
-            <Link
-              href={finalCta.actions[2].href as Route}
-              className="min-h-11 px-3 text-sm font-semibold text-white hover:underline"
-            >
-              {finalCta.actions[2].label}
-            </Link>
-          </div>
-        </FadeIn>
+      <div className="absolute inset-0 -z-10 bg-[#081526]/80" aria-hidden />
+      <Container size="sm" className="max-w-[1280px] py-24 text-center md:px-8 lg:py-[200px]">
+      <SlideUp>
+        <h2 className="mx-auto max-w-3xl font-display text-5xl/[1] font-extrabold tracking-[-0.04em] md:text-[72px]/[72px]">
+          {first}
+          <span className="text-mist">next{rest.join("next")}</span>
+        </h2>
+        <p className="mx-auto mt-6 max-w-lg text-base/6 text-white/70">{finalCta.lead}</p>
+      </SlideUp>
+      <FadeIn delay={0.1}>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <PillLink href={finalCta.actions[0].href} variant="light" size="pill-lg">
+            {finalCta.actions[0].label}
+          </PillLink>
+          <PillLink href={finalCta.actions[1].href} variant="glass" size="pill-lg">
+            {finalCta.actions[1].label}
+          </PillLink>
+          <Link
+            href={finalCta.actions[2].href as Route}
+            className="inline-flex h-12 items-center px-6 text-[15px]/[22.5px] font-semibold text-white hover:underline"
+          >
+            {finalCta.actions[2].label}
+          </Link>
+        </div>
+      </FadeIn>
       </Container>
     </section>
   )

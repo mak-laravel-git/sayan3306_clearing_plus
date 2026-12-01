@@ -24,14 +24,14 @@ export function SectionHeading({
       ) : null}
       <h2
         className={cn(
-          "font-display mt-3 text-3xl font-semibold tracking-tight md:text-4xl",
-          light ? "text-white" : "text-foreground",
+          "font-display mt-4 text-4xl/[1.03] font-extrabold tracking-[-0.035em] md:text-5xl",
+          light ? "text-white" : "text-[#081526]",
         )}
       >
         {title}
       </h2>
       {lead ? (
-        <p className={cn("mt-3 text-base leading-7", light ? "text-white/75" : "text-secondary/70")}>{lead}</p>
+        <p className={cn("mt-5 text-base/6", light ? "text-white/75" : "text-[#45556C]")}>{lead}</p>
       ) : null}
     </SectionReveal>
   )

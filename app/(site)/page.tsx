@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { SeoJsonLd } from "@/components/seo/json-ld"
 import { FaqAccordion } from "@/components/site/marketing/faq-accordion"
-import { FoundingCounter } from "@/components/site/marketing/founding-counter"
 import { HomeAudiences } from "@/components/site/marketing/home-audiences"
 import { HomeFinalCta } from "@/components/site/marketing/home-final-cta"
 import { HomeFounding } from "@/components/site/marketing/home-founding"
@@ -19,7 +18,8 @@ import { RouteReady } from "@/components/transitions/route-ready"
 import { homePage } from "@/content/pages/home"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
-import { Container } from "@/components/site/section"
+import { Section } from "@/components/site/section"
+import { ArrowRight } from "lucide-react"
 
 export async function generateMetadata(): Promise<Metadata> {
   return toMetadata(await fetchPageSeo("/"))
@@ -34,7 +34,6 @@ export default async function Home() {
       <SeoJsonLd seo={seo} />
 
       <HomeHero />
-      <FoundingCounter className="border-b border-secondary/10 bg-white" />
       <HomeSteps />
       <HomeJourney />
       <HomeAudiences />
@@ -44,23 +43,26 @@ export default async function Home() {
       <HomeImpact />
       <HomeJobPlus />
 
-      <section className="bg-white">
-        <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
-          <div>
-            <SectionHeading
-              eyebrow={homePage.faqEyebrow}
-              title={homePage.faqHeading}
-              lead={homePage.faqLead}
-            />
-            <SectionReveal delay={0.08}>
-              <PillLink href={homePage.faqContactHref} variant="primary" className="mt-6" external>
-                Contact us →
-              </PillLink>
-            </SectionReveal>
-          </div>
-          <FaqAccordion items={homePage.faq} />
-        </Container>
-      </section>
+      <Section
+        tone="transparent"
+        className="bg-[#F5F7FA]"
+        innerClassName="grid max-w-[1280px] gap-10 px-4 py-16 md:px-8 lg:grid-cols-12 lg:items-start lg:gap-8 lg:py-32"
+      >
+        <div className="lg:col-span-4">
+          <SectionHeading
+            eyebrow={homePage.faqEyebrow}
+            title={homePage.faqHeading}
+            lead={homePage.faqLead}
+          />
+          <SectionReveal delay={0.08}>
+            <PillLink href={homePage.faqContactHref} variant="primary" size="pill-lg" className="mt-8" external>
+              Contact us
+              <ArrowRight className="size-4" aria-hidden />
+            </PillLink>
+          </SectionReveal>
+        </div>
+        <FaqAccordion items={homePage.faq} className="lg:col-span-8" />
+      </Section>
 
       <HomeFinalCta />
     </main>

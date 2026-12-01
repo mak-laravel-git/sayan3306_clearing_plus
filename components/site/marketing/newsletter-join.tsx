@@ -24,7 +24,7 @@ export function NewsletterJoin() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-6 flex max-w-md flex-col gap-3 sm:flex-row sm:items-center">
+    <form onSubmit={onSubmit} className="mt-7 flex max-w-sm gap-2">
       <div className="relative flex-1">
         <Label htmlFor="cp-newsletter-email" className="sr-only">
           Email for updates
@@ -40,12 +40,12 @@ export function NewsletterJoin() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="Email for updates"
-          className="min-h-11 rounded-full border-white/15 bg-white/5 pl-10 text-white placeholder:text-white/45"
+          className="h-11 rounded-xl border-white/15 bg-white/[0.06] pl-10 text-sm text-white placeholder:text-white/45"
         />
       </div>
       <Button
         type="submit"
-        className="min-h-11 rounded-full bg-white px-6 font-semibold text-secondary shadow-[0_0_28px_rgba(255,255,255,0.35)] hover:bg-white/90"
+        className="h-11 rounded-xl bg-white px-4 text-sm font-semibold text-[#081526] shadow-[0_10px_30px_-12px_#fff] hover:bg-white/90"
       >
         Join
       </Button>

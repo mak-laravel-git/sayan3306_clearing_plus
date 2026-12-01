@@ -1,16 +1,16 @@
 "use client"
 
 import Image from "next/image"
-import { ArrowRight, Lock, Play, Search, ShieldCheck, Users } from "lucide-react"
+import { ArrowRight, MessagesSquare, Play, ShieldCheck } from "lucide-react"
+import type { Route } from "next"
 
 import { FadeIn, ScaleIn, SlideUp } from "@/components/animations"
 import { HeroHighlightVideo } from "@/components/site/marketing/hero-highlight-video"
-import { Badge } from "@/components/ui/badge"
 import { PillLink } from "@/components/site/marketing/pill-link"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
+import { Badge } from "@/components/ui/badge"
 import { homePage } from "@/content/pages/home"
-import type { Route } from "next"
-import { Container } from "@/components/site/section"
+import { Lock, Search, Users } from "lucide-react"
 
 const trustIcons = {
   shieldCheck: ShieldCheck,
@@ -23,10 +23,9 @@ export function HomeHero() {
   const profile = homePage.sampleProfile
   const accent = "in Football"
   const [headingStart, headingEnd] = homePage.heading.split(accent)
-  const headingAccent = accent
 
   return (
-    <section className="relative isolate min-h-[919px] overflow-hidden bg-secondary text-white">
+    <section className="relative isolate overflow-hidden bg-[#081526] text-white lg:min-h-[919px]">
       <Image
         src="/marketing/hero-stadium-full.jpg"
         alt=""
@@ -44,29 +43,28 @@ export function HomeHero() {
         aria-hidden
       />
 
-      <Container className="relative z-10 grid gap-10 py-24 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-8 lg:py-40">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1280px] gap-14 px-4 pt-20 pb-12 md:px-8 lg:grid-cols-12 lg:items-center lg:py-40">
         <SlideUp className="lg:col-span-7">
-          <Badge variant="glass" className="h-[30px] gap-2 px-3.5 text-xs font-medium tracking-[0.3px] text-white/80">
+          <Badge
+            variant="glass"
+            className="h-[30px] gap-2 px-3.5 text-xs/4 font-medium tracking-[0.3px] text-white/80"
+          >
             <span className="size-1.5 rounded-full bg-mist" aria-hidden />
             {homePage.eyebrow}
           </Badge>
-          <h1 className="font-display mt-7 text-5xl leading-[0.96] font-extrabold tracking-[-0.045em] text-white sm:text-7xl lg:text-[88px]">
+          <h1 className="mt-7 font-display text-[44px]/[0.96] font-extrabold tracking-[-0.045em] text-white sm:text-7xl lg:text-[88px]/[84.48px]">
             {headingStart}
-            <span className="text-mist">{headingAccent}</span>
+            <span className="text-mist">{accent}</span>
             {headingEnd}
           </h1>
           <FadeIn delay={0.08}>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-white/70 lg:text-xl lg:leading-[32.5px]">
+            <p className="mt-7 max-w-xl text-lg/8 text-white/70 lg:text-xl/[32.5px]">
               {homePage.lead}
             </p>
           </FadeIn>
           <FadeIn delay={0.14}>
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <PillLink
-                href={homePage.heroCtas[0].href}
-                variant="light"
-                size="pill-xl"
-              >
+              <PillLink href={homePage.heroCtas[0].href} variant="light" size="pill-xl">
                 {homePage.heroCtas[0].label}
                 <ArrowRight className="size-4" aria-hidden />
               </PillLink>
@@ -75,10 +73,10 @@ export function HomeHero() {
               </PillLink>
               <Link
                 href={homePage.heroCtas[2].href as Route}
-                className="inline-flex h-12 items-center gap-3 rounded-full pl-1 text-[15px] font-semibold text-white/80 transition-colors hover:text-white"
+                className="inline-flex h-12 items-center gap-3 rounded-full pl-1 text-[15px]/[22.5px] font-semibold text-white/80 transition-colors hover:text-white"
               >
                 <span className="flex size-12 items-center justify-center rounded-full border border-white/25">
-                  <Play className="size-3.5 fill-current" aria-hidden />
+                  <Play className="size-4" aria-hidden />
                 </span>
                 {homePage.heroCtas[2].label}
               </Link>
@@ -86,54 +84,56 @@ export function HomeHero() {
           </FadeIn>
         </SlideUp>
 
-        <ScaleIn delay={0.1} className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-          <div className="absolute -left-2 top-16 z-20 max-w-[14rem] rounded-2xl border border-white/15 bg-[#0b2646]/85 px-3 py-2 text-[0.7rem] leading-snug text-white/90 shadow-xl backdrop-blur-md sm:-left-6">
-            {profile.claim}
-          </div>
-          <div className="absolute -right-1 top-28 z-20 rounded-full bg-primary px-3 py-1.5 text-[0.7rem] font-semibold text-white shadow-[0_8px_28px_rgba(50,34,194,0.55)] sm:-right-4">
-            {profile.ppm}
-          </div>
-
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-white/20 bg-white/10 p-4 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-5">
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-medium tracking-wide text-white/70">{profile.badge}</p>
-              <span className="rounded-full bg-primary/90 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-white">
-                {profile.verified}
-              </span>
-            </div>
-
-            <div className="relative mt-3 overflow-hidden rounded-2xl">
+        <ScaleIn delay={0.1} className="relative mx-auto w-full max-w-[474px] lg:col-span-5 lg:max-w-none">
+          <div
+            className="absolute -inset-8 rounded-[48px] bg-[#B6F24B]/10 blur-[55px]"
+            aria-hidden
+          />
+          <div className="relative rounded-[30px] border border-white/15 bg-white/[0.07] p-3 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] backdrop-blur-3xl">
+            <div className="relative h-[330px] overflow-hidden rounded-[22px]">
               <Image
                 src="/marketing/hero-player.jpg"
                 alt=""
-                width={500}
-                height={640}
+                fill
                 priority
-                className="aspect-[5/4] w-full object-cover object-top"
+                className="object-cover object-top"
+                sizes="474px"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081526]/70 via-transparent to-transparent" />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#081526] via-[#081526]/30 to-transparent"
+                aria-hidden
+              />
+              <span className="absolute top-4 left-4 rounded-full bg-[#081526]/70 px-2.5 py-1 text-[11px]/[16.5px] font-semibold text-white/80 backdrop-blur-lg">
+                {profile.badge}
+              </span>
+              <span className="absolute top-4 right-4 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[11px]/[16.5px] font-bold text-white">
+                <ShieldCheck className="size-3.5" aria-hidden />
+                {profile.verified}
+              </span>
+              <div className="absolute inset-x-5 bottom-4">
+                <p className="text-[11px]/[16.5px] font-bold tracking-[2.2px] text-mist uppercase">
+                  {profile.position}
+                </p>
+                <p className="pt-1 font-display text-[28px]/[42px] font-extrabold tracking-[-0.7px] text-white">
+                  {profile.name}
+                </p>
+                <p className="pt-0.5 text-sm/5 text-white/70">
+                  {profile.age} · {profile.club}
+                </p>
+              </div>
             </div>
 
-            <div className="mt-4">
-              <p className="font-display text-xl font-semibold tracking-tight">{profile.name}</p>
-              <p className="mt-1 text-sm text-white/75">
-                {profile.position} · {profile.age}
-              </p>
-              <p className="mt-0.5 text-sm text-white/55">{profile.club}</p>
-            </div>
-
-            <div className="mt-4 grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2 px-2 pt-3 pb-2">
               {[
                 ["Height", profile.height],
                 ["Foot", profile.foot],
                 ["Level", profile.level],
               ].map(([label, value]) => (
-                <div
-                  key={label}
-                  className="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2 text-center"
-                >
-                  <p className="text-[0.65rem] uppercase tracking-wide text-white/45">{label}</p>
-                  <p className="mt-0.5 text-sm font-semibold text-white">{value}</p>
+                <div key={label} className="rounded-xl bg-white/[0.07] px-3 py-2.5">
+                  <p className="text-[10px]/[15px] font-semibold tracking-[0.5px] text-white/45 uppercase">
+                    {label}
+                  </p>
+                  <p className="pt-0.5 text-sm/5 font-semibold text-white">{value}</p>
                 </div>
               ))}
             </div>
@@ -145,27 +145,47 @@ export function HomeHero() {
               videoSrc={profile.highlightVideo}
               videoType={profile.highlightVideoType}
             />
+
+            <div className="absolute top-20 -left-12 z-10 hidden w-max min-w-[196px] rounded-2xl border border-white/10 bg-[#081526]/90 p-3.5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] backdrop-blur-lg lg:block">
+              <p className="text-[10px]/[15px] font-semibold tracking-[0.5px] text-white/45 uppercase">
+                {profile.claimLabel}
+              </p>
+              <p className="flex items-center gap-2 pt-1 text-sm/5 font-semibold text-white">
+                <span className="size-2 shrink-0 rounded-full bg-mist" aria-hidden />
+                {profile.claimText}
+              </p>
+            </div>
+            <div className="absolute top-[338px] -right-6 z-10 hidden w-[139px] rounded-2xl bg-primary p-3.5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] lg:block">
+              <p className="text-[10px]/[15px] font-bold tracking-[0.5px] text-white/60 uppercase">
+                {profile.ppmLabel}
+              </p>
+              <p className="flex items-center gap-2 pt-1 text-sm/5 font-bold whitespace-nowrap text-white">
+                <MessagesSquare className="size-4 shrink-0" aria-hidden />
+                {profile.ppmText}
+              </p>
+            </div>
           </div>
         </ScaleIn>
-      </Container>
+      </div>
 
-      <div className="relative z-10 border-t border-white/10 bg-secondary/55 backdrop-blur-xl lg:absolute lg:inset-x-0 lg:bottom-0">
-        <Container as="ul" className="grid gap-4 py-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:py-6">
-          {homePage.trustBar.map((item) => {
+      <div className="relative z-10 border-t border-white/10 bg-[#081526]/60 backdrop-blur-xl lg:absolute lg:inset-x-0 lg:bottom-0">
+        <ul className="mx-auto grid w-full max-w-[1280px] px-4 sm:grid-cols-2 md:px-8 lg:grid-cols-4">
+          {homePage.trustBar.map((item, i) => {
             const Icon = trustIcons[item.icon]
             return (
-              <li key={item.title} className="flex items-start gap-3">
-                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#8CA2BC]">
-                  <Icon className="size-4" aria-hidden />
-                </span>
+              <li
+                key={item.title}
+                className={`flex items-center gap-3 py-5 ${i > 0 ? "lg:border-l lg:border-white/10 lg:pl-6" : ""}`}
+              >
+                <Icon className="size-5 shrink-0 text-mist" aria-hidden />
                 <div>
-                  <p className="text-sm font-semibold text-white">{item.title}</p>
-                  <p className="mt-0.5 text-xs text-white/55">{item.description}</p>
+                  <p className="text-sm/5 font-semibold text-white">{item.title}</p>
+                  <p className="text-xs/4 text-white/55">{item.description}</p>
                 </div>
               </li>
             )
           })}
-        </Container>
+        </ul>
       </div>
     </section>
   )

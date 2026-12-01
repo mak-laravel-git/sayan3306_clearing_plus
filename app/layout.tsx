@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import {
+  Hanken_Grotesk,
+  Instrument_Serif,
+  Inter,
+  Manrope,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { AnimationProvider } from "@/components/animations/providers/animation-provider";
 import { AppToaster } from "@/components/app-toaster";
 import { SectionErrorBoundary } from "@/components/site/section-error-boundary";
@@ -18,6 +25,29 @@ const inter = Inter({
 const manrope = Manrope({
   variable: "--font-display",
   subsets: ["latin"],
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+});
+
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
+  subsets: ["latin"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["italic", "normal"],
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  style: ["italic", "normal"],
 });
 
 /** Browser chrome follows the light and dark backgrounds in globals.css. */
@@ -61,7 +91,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang={home.identity.locale.replace("_", "-") || "en"}
       suppressHydrationWarning
       style={{ colorScheme: "light" }}
-      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
+      className={`${inter.variable} ${manrope.variable} ${jakarta.variable} ${hanken.variable} ${instrumentSerif.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="flex min-h-svh flex-col">
         <AnimationProvider>

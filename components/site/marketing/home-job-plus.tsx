@@ -6,32 +6,36 @@ import { ArrowUpRight, BadgeCheck, Check } from "lucide-react"
 import { SectionReveal } from "@/components/site/marketing/section-reveal"
 import { homePage } from "@/content/pages/home"
 import { jobPlusUrl } from "@/content/site"
-import { Container } from "@/components/site/section"
+import { Section } from "@/components/site/section"
+import { PillLink } from "@/components/site/marketing/pill-link"
 
 export function HomeJobPlus() {
   const { jobPlus } = homePage
 
   return (
-    <section className="bg-white">
-      <Container>
+    <Section
+      tone="transparent"
+      className="bg-white"
+      innerClassName="max-w-[1280px] px-4 py-16 md:px-8 lg:py-32"
+    >
         <SectionReveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#121417] text-white">
+          <div className="relative overflow-hidden rounded-[32px] bg-[#0F1216] text-white">
             <div className="grid lg:grid-cols-2">
-              <div className="relative z-10 px-6 py-10 md:px-10 md:py-12">
+              <div className="relative z-10 px-6 py-12 md:px-16 md:py-16">
                 <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/85">
                   <span className="flex size-5 items-center justify-center rounded-full bg-emerald-400/20 text-[0.65rem] font-bold text-emerald-300">
                     J+
                   </span>
                   {jobPlus.badge}
                 </p>
-                <h2 className="font-display mt-5 text-3xl font-semibold tracking-tight md:text-4xl">
+                <h2 className="mt-5 font-display text-4xl/[1.03] font-extrabold tracking-[-0.035em] md:text-5xl">
                   {jobPlus.headingBefore}
-                  <em className="font-serif font-medium text-emerald-300 italic">
+                  <em className="font-[family-name:var(--font-instrument-serif)] text-[1.1em] font-normal text-[#34D399] italic">
                     {jobPlus.headingEmphasize}
                   </em>
                   {jobPlus.headingAfter}
                 </h2>
-                <p className="mt-4 max-w-md text-sm leading-7 text-white/65 md:text-base">
+                <p className="mt-5 max-w-md text-base/[26px] text-white/60">
                   {jobPlus.lead}
                 </p>
                 <ul className="mt-6 space-y-3">
@@ -44,20 +48,15 @@ export function HomeJobPlus() {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={jobPlusUrl()}
-                  target="_blank"
-                  rel="noopener"
-                  className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[#3B2AD4] to-[#6B5CFF] px-5 text-sm font-semibold text-white shadow-[0_10px_28px_-4px_rgba(50,34,194,0.55),0_0_40px_-8px_rgba(50,34,194,0.45)] transition-opacity hover:opacity-95"
-                >
+                <PillLink href={jobPlusUrl()} variant="primary" className="mt-8" external>
                   {jobPlus.cta.label}
                   <ArrowUpRight className="size-4" aria-hidden />
-                </a>
+                </PillLink>
               </div>
 
               <div className="relative min-h-[22rem]">
                 <Image
-                  src="/marketing/job-plus-panel.jpg"
+                  src="/marketing/job-plus-team.jpg"
                   alt=""
                   fill
                   className="object-cover object-center"
@@ -66,9 +65,13 @@ export function HomeJobPlus() {
                 <div className="absolute inset-0 bg-gradient-to-r from-[#121417] via-[#121417]/55 to-transparent lg:via-[#121417]/2" />
                 <div className="absolute right-5 bottom-5 left-5 rounded-2xl bg-white p-4 text-foreground shadow-xl sm:left-auto sm:w-72">
                   <div className="flex items-center gap-3">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-sm font-bold text-emerald-800">
-                      MB
-                    </span>
+                    <Image
+                      src="/images/people/marcus-bennett.jpg"
+                      alt=""
+                      width={44}
+                      height={44}
+                      className="size-11 shrink-0 rounded-full object-cover"
+                    />
                     <div>
                       <p className="text-sm font-semibold">{jobPlus.profile.name}</p>
                       <p className="text-xs text-muted-foreground">{jobPlus.profile.role}</p>
@@ -93,7 +96,6 @@ export function HomeJobPlus() {
             </div>
           </div>
         </SectionReveal>
-      </Container>
-    </section>
+    </Section>
   )
 }

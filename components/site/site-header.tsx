@@ -6,7 +6,7 @@ import { m, useReducedMotion } from "motion/react"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 
-import { BrandLogo } from "@/components/site/brand-logo"
+import { BrandLogo, type BrandLogoModel } from "@/components/site/brand-logo"
 import { SiteHeaderAccount } from "@/components/site/site-header-account"
 import { logoutAction } from "@/lib/actions/logout"
 import { homeFor } from "@/lib/auth/portals"
@@ -25,17 +25,18 @@ import {
 import { jobPlusUrl, primaryNav } from "@/content/site"
 import { cn } from "cn"
 
-export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) {
+export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
   const pathname = usePathname()
   const jobPlus = jobPlusUrl()
   const [open, setOpen] = useState(false)
   const reduce = useReducedMotion()
   const viewer = useViewer()
+  const brandName = brand.name
 
   return (
     <m.header
       id="top"
-      className="sticky top-0 z-40 border-b border-secondary/10 bg-white"
+      className="sticky top-0 z-40 bg-background/95 backdrop-blur"
       initial={reduce ? false : { y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
@@ -44,8 +45,8 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
         Skip to content
       </a>
 
-      <div className="mx-auto flex w-full max-w-7xl items-center px-4 py-3.5 md:px-6 md:py-4">
-        <BrandLogo priority className="mr-5 shrink-0 xl:mr-6" />
+      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-6 px-4 py-3 md:px-6 md:py-5 2xl:px-0">
+        <BrandLogo brand={brand} priority />
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
           {primaryNav.map((item, index) => {
@@ -59,7 +60,7 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
               >
                 <Link
                   href={item.href as Route}
-                  className={cn("inline-flex h-9 items-center whitespace-nowrap rounded-md px-2.5 text-[0.8125rem] font-medium tracking-tight text-secondary outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40", active && "text-primary")}
+                  className={cn("inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm/5 font-medium text-[#1D3557] outline-none transition-colors hover:bg-primary/5 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40", active && "text-primary")}
                   data-active={active}
                 >
                   {item.label}
@@ -69,17 +70,17 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
           })}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <m.a
             href={jobPlus}
-            className="hidden items-center gap-1 rounded-full border border-primary/45 bg-white px-3.5 py-1.5 text-xs font-semibold text-secondary transition-colors hover:border-primary hover:text-primary xl:inline-flex"
+            className="mr-2 hidden items-center gap-1.5 rounded-full border border-primary px-3 py-1.5 text-[13px]/5 font-semibold text-[#1D3557] transition-colors hover:text-primary xl:inline-flex"
             rel="noopener"
             target="_blank"
             whileHover={reduce ? undefined : { y: -1 }}
             transition={{ type: "spring", stiffness: 400, damping: 24 }}
           >
             Job+
-            <ArrowUpRight className="size-3.5 opacity-70" aria-hidden />
+            <ArrowUpRight className="size-3.5" aria-hidden />
           </m.a>
 
           {viewer.status === "user" ? (
@@ -91,7 +92,7 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
               <Button
                 asChild
                 variant="ghost"
-                className="hidden h-9 rounded-full px-3 text-sm font-medium text-secondary hover:bg-background hover:text-primary sm:inline-flex"
+                className="hidden h-auto rounded-full p-3 text-[13.5px]/5 font-semibold text-[#1D3557] hover:bg-primary/5 hover:text-primary sm:inline-flex"
               >
                 <Link href={"/login" as Route}>Log in</Link>
               </Button>
@@ -104,7 +105,7 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
                 <PillLink
                   href="/register"
                   variant="primary"
-                  className="h-9 min-h-9 px-4 text-xs shadow-[0_8px_28px_rgba(50,34,194,0.4)]"
+                  className="h-11 min-h-11 gap-1.5 px-4 text-[13px]/5 shadow-[0_10px_30px_-12px_#3222C2CC]"
                 >
                   Register Interest
                 </PillLink>
@@ -126,7 +127,7 @@ export function SiteHeader({ brandName = "Clearing+" }: { brandName?: string }) 
             <SheetContent side="right" className="w-[min(100%,20rem)]">
               <SheetHeader>
                 <SheetTitle className="sr-only">{brandName} menu</SheetTitle>
-                <BrandLogo showTagline={false} />
+                <BrandLogo brand={brand} showTagline={false} />
               </SheetHeader>
               <nav aria-label="Primary" className="mt-2 flex flex-col gap-1 px-4 pb-6">
                 {primaryNav.map((item) => (

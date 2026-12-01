@@ -1,20 +1,22 @@
 "use client"
 
 import {
+  ArrowRight,
   ClipboardList,
   Fingerprint,
   Search,
   UserRoundPlus,
   type LucideIcon,
 } from "lucide-react"
+import type { Route } from "next"
 
+import { StaggerContainer, StaggerItem } from "@/components/animations"
 import { Eyebrow } from "@/components/site/eyebrow"
 import { SectionReveal } from "@/components/site/marketing/section-reveal"
+import { Section } from "@/components/site/section"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
+import { Card } from "@/components/ui/card"
 import { homePage } from "@/content/pages/home"
-import type { Route } from "next"
-import { StaggerContainer, StaggerItem } from "@/components/animations"
-import { Container } from "@/components/site/section"
 
 const icons = {
   userRound: UserRoundPlus,
@@ -26,48 +28,48 @@ const icons = {
 
 export function HomeSteps() {
   return (
-    <section className="bg-[#F5F7FA]">
-      <Container>
-        <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
-          <SectionReveal>
-            <Eyebrow>{homePage.stepsEyebrow}</Eyebrow>
-            <h2 className="font-display mt-3 max-w-xl text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-              {homePage.stepsHeading}
-            </h2>
-          </SectionReveal>
-          <SectionReveal delay={0.05} className="lg:pb-1">
-            <p className="text-sm leading-7 text-secondary/65 md:text-base">{homePage.stepsIntro}</p>
-            <Link
-              href={homePage.stepsCta.href as Route}
-              className="mt-4 inline-flex text-sm font-semibold text-foreground hover:underline"
-            >
-              {homePage.stepsCta.label} →
-            </Link>
-          </SectionReveal>
-        </div>
+    <Section tone="transparent" className="bg-[#F5F7FA]" innerClassName="max-w-[1280px] px-4 py-16 md:px-8 lg:py-[120px]">
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <SectionReveal className="lg:col-span-7">
+          <Eyebrow>{homePage.stepsEyebrow}</Eyebrow>
+          <h2 className="mt-4 font-display text-4xl/[1.03] font-extrabold tracking-[-0.035em] text-[#081526] md:text-5xl">
+            Four steps from release <br className="hidden md:block" />
+            to your next club.
+          </h2>
+        </SectionReveal>
+        <SectionReveal delay={0.05} className="lg:col-span-5">
+          <p className="text-lg/[29.25px] text-[#45556C]">{homePage.stepsIntro}</p>
+          <Link
+            href={homePage.stepsCta.href as Route}
+            className="mt-5 inline-flex items-center gap-2 text-base/6 font-semibold text-[#081526] hover:underline"
+          >
+            {homePage.stepsCta.label}
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </SectionReveal>
+      </div>
 
-        <StaggerContainer className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {homePage.steps.map((step) => {
-            const Icon = icons[step.icon] ?? Search
-            return (
-              <StaggerItem key={step.step}>
-                <article className="flex h-full flex-col rounded-[1.5rem] border border-secondary/8 bg-white p-5 shadow-[0_8px_24px_rgba(8,21,38,0.04)]">
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="font-display text-[1.75rem] leading-none font-bold text-primary">
-                      {step.step}
-                    </p>
-                    <span className="flex size-10 items-center justify-center rounded-full bg-[#EEF1F6] text-secondary/70">
-                      <Icon className="size-4" strokeWidth={1.75} aria-hidden />
-                    </span>
-                  </div>
-                  <h3 className="font-display mt-6 text-lg font-semibold text-foreground">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-secondary/65">{step.description}</p>
-                </article>
-              </StaggerItem>
-            )
-          })}
-        </StaggerContainer>
-      </Container>
-    </section>
+      <StaggerContainer className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {homePage.steps.map((step) => {
+          const Icon = icons[step.icon] ?? Search
+          return (
+            <StaggerItem key={step.step}>
+              <Card className="h-full gap-0 rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-none ring-0">
+                <div className="flex items-center justify-between">
+                  <p className="font-display text-5xl/[48px] font-extrabold tracking-[-0.025em] text-primary">
+                    {step.step}
+                  </p>
+                  <span className="flex size-11 items-center justify-center rounded-2xl bg-[#F5F7FA] text-[#081526]">
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+                </div>
+                <h3 className="pt-10 font-display text-xl/7 font-bold text-[#081526]">{step.title}</h3>
+                <p className="pt-3 text-[15px]/[24.375px] text-[#457B9C]">{step.description}</p>
+              </Card>
+            </StaggerItem>
+          )
+        })}
+      </StaggerContainer>
+    </Section>
   )
 }

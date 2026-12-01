@@ -12,10 +12,35 @@ export type NavItem = {
   label: string
 }
 
-export const site = {
+/** Header/footer brand lockup: logo only, logo + site name, or site name only. */
+export type LogoDisplayMode = "logo" | "logo_text" | "text"
+
+export type BrandLockup = {
+  /** Site name shown beside / instead of the mark. */
+  name: string
+  /**
+   * Short brand line under the site name (optional).
+   * Prefer `tagline` over “slogan” — same term used in SEO/identity.
+   */
+  tagline?: string | null
+  /** Circular mark / icon. Leave empty for a typographic wordmark. */
+  logoSrc?: string | null
+  /** Default is logo + site name. */
+  displayMode?: LogoDisplayMode
+}
+
+/** Offline fallback only — live values come from System Settings → General. */
+export const brand: BrandLockup = {
   name: "Clearing+",
+  tagline: "Global Youth Talent, Verified.",
+  logoSrc: "/images/brand/clearing-plus-icon.png",
+  displayMode: "logo_text",
+}
+
+export const site = {
+  name: brand.name,
   role: "Football recruitment clearing for released academy players" as string | undefined,
-  tagline: "Global Youth Talent, Verified",
+  tagline: brand.tagline ?? "Global Youth Talent, Verified.",
   summary:
     "The football recruitment platform connecting released academy players with verified clubs — with professional placement support at every step." as
     | string

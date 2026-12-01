@@ -21,6 +21,7 @@ const innerVariants = cva("mx-auto w-full px-4 md:px-6", {
       default: "max-w-7xl py-16 md:py-24",
       sm: "max-w-7xl py-10 md:py-14",
       narrow: "max-w-3xl py-12 md:py-16",
+      figma: "max-w-[1280px] py-16 md:px-8 md:py-28",
     },
   },
   defaultVariants: { size: "default" },

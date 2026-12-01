@@ -1,20 +1,25 @@
 import type { Metadata } from "next"
+import { ArrowRight, BadgeCheck, Briefcase, Eye, EyeOff, ShieldCheck, Timer, User, Video } from "lucide-react"
+
 import { SeoJsonLd } from "@/components/seo/json-ld"
-import { FaqAccordion } from "@/components/site/marketing/faq-accordion"
-import { FeatureCardGrid } from "@/components/site/marketing/feature-card-grid"
-import { MarketingHero } from "@/components/site/marketing/marketing-hero"
+import {
+  Band,
+  BandHeading,
+  FaqSplit,
+  FeatureTileGrid,
+  MembershipCards,
+  PageHero,
+  PrivacyPanels,
+} from "@/components/site/marketing/figma-blocks"
 import { PillLink } from "@/components/site/marketing/pill-link"
-import { PricingTiers } from "@/components/site/marketing/pricing-tiers"
-import { PrivacyCompare } from "@/components/site/marketing/privacy-compare"
-import { SectionHeading } from "@/components/site/marketing/section-heading"
 import { RouteReady } from "@/components/transitions/route-ready"
 import { playersPage } from "@/content/pages/players"
-import { playerPricingTiers } from "@/content/pricing"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
-import { Container } from "@/components/site/section"
 
 const PATH = "/players"
+
+const featureIcons = [User, Video, BadgeCheck, ShieldCheck, Timer, Briefcase]
 
 export async function generateMetadata(): Promise<Metadata> {
   return toMetadata(await fetchPageSeo(PATH))
@@ -22,62 +27,65 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PlayersPage() {
   const seo = await fetchPageSeo(PATH)
+  const tiers = playersPage.tiers.map((tier) => ({
+    ...tier,
+    features: playersPage.tierFeatures,
+    ctaLabel: "Register",
+    ctaHref: "/register",
+  }))
 
   return (
     <main id="content" tabIndex={-1} className="flex flex-1 flex-col">
       <RouteReady />
       <SeoJsonLd seo={seo} />
-      <MarketingHero
+      <PageHero
         eyebrow={playersPage.eyebrow}
         title={playersPage.heading}
         lead={playersPage.lead}
-        imageSrc="/marketing/audience-01-players.jpg"
-        priority
+        imageSrc="/images/marketing/players-hero.jpg"
         actions={
           <>
-            <PillLink href="/register" variant="light">
+            <PillLink href="/register" variant="light" size="pill-lg">
               Create your profile
+              <ArrowRight aria-hidden />
             </PillLink>
-            <PillLink href="/how-it-works" variant="outline">
+            <PillLink href="/how-it-works" variant="glass" size="pill-lg">
               How it works
             </PillLink>
           </>
         }
       />
-      <section className="bg-background">
-        <Container>
-          <SectionHeading eyebrow="What you get" title={playersPage.featuresHeading} />
-          <FeatureCardGrid
-            className="mt-10"
-            items={playersPage.features.map((item, index) => ({
-              ...item,
-              icon: (["userRound", "video", "shield", "messageSquare", "calendar", "briefcase"] as const)[index],
-            }))}
+      <Band>
+        <BandHeading eyebrow={playersPage.featuresEyebrow} title={playersPage.featuresHeading} />
+        <FeatureTileGrid
+          className="mt-12"
+          items={playersPage.features.map((item, index) => ({ ...item, icon: featureIcons[index] }))}
+        />
+      </Band>
+      <Band tone="mist">
+        <BandHeading eyebrow={playersPage.privacyEyebrow} title={playersPage.privacyHeading} />
+        <div className="mt-12">
+          <PrivacyPanels
+            visible={playersPage.visible}
+            hidden={playersPage.hidden}
+            visibleIcon={Eye}
+            hiddenIcon={EyeOff}
           />
-        </Container>
-      </section>
-      <section className="bg-white">
-        <Container>
-          <SectionHeading eyebrow="Privacy" title={playersPage.privacyHeading} />
-          <div className="mt-10">
-            <PrivacyCompare visible={playersPage.visible} hidden={playersPage.hidden} />
-          </div>
-        </Container>
-      </section>
-      <section className="bg-background">
-        <Container>
-          <SectionHeading eyebrow="Membership" title={playersPage.pricingHeading} lead={playersPage.pricingLead} />
-          <div className="mt-10">
-            <PricingTiers tiers={playerPricingTiers} />
-          </div>
-        </Container>
-      </section>
-      <section className="bg-white">
-        <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading eyebrow="FAQ" title={playersPage.faqHeading} />
-          <FaqAccordion items={playersPage.faq} />
-        </Container>
-      </section>
+        </div>
+      </Band>
+      <Band>
+        <BandHeading
+          eyebrow={playersPage.pricingEyebrow}
+          title={playersPage.pricingHeading}
+          lead={playersPage.pricingLead}
+        />
+        <div className="mt-12">
+          <MembershipCards tiers={tiers} />
+        </div>
+      </Band>
+      <Band tone="mist">
+        <FaqSplit eyebrow={playersPage.faqEyebrow} title={playersPage.faqHeading} items={playersPage.faq} />
+      </Band>
     </main>
   )
 }

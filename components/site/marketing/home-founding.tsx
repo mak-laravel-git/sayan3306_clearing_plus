@@ -1,69 +1,66 @@
 "use client"
 
-import { Check, Crown } from "lucide-react"
+import { ArrowRight, Check, Crown } from "lucide-react"
 
 import { PillLink } from "@/components/site/marketing/pill-link"
 import { SectionReveal } from "@/components/site/marketing/section-reveal"
+import { Section } from "@/components/site/section"
+import { Badge } from "@/components/ui/badge"
+import { Card } from "@/components/ui/card"
 import { homePage } from "@/content/pages/home"
-import { Container } from "@/components/site/section"
 
 export function HomeFounding() {
   const { founding } = homePage
 
   return (
-    <section className="bg-white">
-      <Container>
-        <SectionReveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#3021C7] px-6 py-10 text-white md:px-10 md:py-12">
-            <div
-              className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full border border-white/10 md:size-[28rem]"
-              aria-hidden
-            />
-            <div
-              className="pointer-events-none absolute top-8 -right-8 size-48 rounded-full border border-white/10 md:size-72"
-              aria-hidden
-            />
-
-            <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
-              <div>
-                <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-secondary">
-                  <Crown className="size-3.5 text-[#3021C7]" aria-hidden />
-                  {founding.badge}
-                </p>
-                <h2 className="font-display mt-5 text-3xl font-semibold tracking-tight md:text-4xl">
-                  {founding.title}
-                </h2>
-                <p className="mt-3 max-w-xl text-base leading-7 text-white/80">{founding.lead}</p>
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <PillLink href={founding.primary.href} variant="light">
-                    {founding.primary.label} →
-                  </PillLink>
-                  <PillLink href={founding.secondary.href} variant="outline">
-                    {founding.secondary.label}
-                  </PillLink>
-                </div>
+    <Section
+      tone="transparent"
+      className="bg-white"
+      innerClassName="max-w-[1280px] px-4 py-16 md:px-8 lg:py-32"
+    >
+      <SectionReveal>
+        <div className="relative overflow-hidden rounded-[40px] bg-primary px-6 py-12 text-white md:px-16 md:py-16">
+          <div
+            className="pointer-events-none absolute -top-24 right-[-140px] hidden size-[420px] rounded-full border-[48px] border-white/[0.06] lg:block"
+            aria-hidden
+          />
+          <div className="relative grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center lg:gap-14">
+            <div>
+              <Badge className="h-7 gap-1.5 bg-white px-3 text-[11px]/[16.5px] font-semibold text-[#0B2646]">
+                <Crown className="size-3.5" aria-hidden />
+                {founding.badge}
+              </Badge>
+              <h2 className="pt-5 font-display text-5xl/[1.03] font-extrabold tracking-[-0.035em] text-white md:text-[56px]/[57.6px]">
+                {founding.title}
+              </h2>
+              <p className="pt-5 text-base/[26px] text-white/70">{founding.lead}</p>
+              <div className="flex flex-wrap gap-3 pt-8">
+                <PillLink href={founding.primary.href} variant="light" size="pill-lg">
+                  {founding.primary.label}
+                  <ArrowRight className="size-4" aria-hidden />
+                </PillLink>
+                <PillLink href={founding.secondary.href} variant="glass" size="pill-lg" className="border-white/30 bg-transparent">
+                  {founding.secondary.label}
+                </PillLink>
               </div>
-
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {founding.perks.map((perk) => (
-                  <li
-                    key={perk.title}
-                    className="rounded-2xl border border-white/10 bg-[#1A148A]/45 p-4 backdrop-blur-sm"
-                  >
-                    <p className="flex items-center gap-2 text-sm font-semibold">
-                      <span className="flex size-5 items-center justify-center rounded-full bg-white/15">
-                        <Check className="size-3" strokeWidth={2.5} aria-hidden />
-                      </span>
-                      {perk.title}
-                    </p>
-                    <p className="mt-2 text-xs leading-5 text-white/70">{perk.description}</p>
-                  </li>
-                ))}
-              </ul>
             </div>
+
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {founding.perks.map((perk) => (
+                <li key={perk.title}>
+                  <Card className="h-full gap-0 rounded-2xl border-0 bg-[#081526]/30 p-5 text-white shadow-none ring-0">
+                    <span className="flex size-6 items-center justify-center rounded-full bg-white text-primary">
+                      <Check className="size-3.5" strokeWidth={2.5} aria-hidden />
+                    </span>
+                    <p className="pt-5 font-display text-[15px]/6 font-bold">{perk.title}</p>
+                    <p className="pt-1 text-xs/[18px] text-white/60">{perk.description}</p>
+                  </Card>
+                </li>
+              ))}
+            </ul>
           </div>
-        </SectionReveal>
-      </Container>
-    </section>
+        </div>
+      </SectionReveal>
+    </Section>
   )
 }
