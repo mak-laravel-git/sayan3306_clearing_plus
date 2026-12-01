@@ -1,8 +1,11 @@
 "use client"
 
-import * as React from "react"
-import { OTPInput, OTPInputContext } from "input-otp"
-
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from "@/components/ui/input-otp"
 import { cn } from "cn"
 
 type AuthOtpFieldProps = {
@@ -15,31 +18,7 @@ type AuthOtpFieldProps = {
   autoFocus?: boolean
 }
 
-function AuthOtpSlot({ index }: { index: number }) {
-  const ctx = React.useContext(OTPInputContext)
-  const { char, hasFakeCaret, isActive } = ctx?.slots[index] ?? {}
-
-  return (
-    <div
-      data-active={isActive || undefined}
-      className={cn(
-        "relative flex size-12 items-center justify-center rounded-2xl border border-secondary/12 bg-background font-display text-lg font-bold text-secondary sm:size-[3.25rem] sm:text-xl",
-        "shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] transition-[border-color,box-shadow,background-color,transform] duration-150",
-        isActive &&
-          "z-10 scale-[1.04] border-primary bg-white shadow-[0_0_0_4px_rgba(50,34,194,0.16),0_12px_28px_-14px_rgba(50,34,194,0.5)]",
-      )}
-    >
-      {char}
-      {hasFakeCaret ? (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-5 w-px animate-caret-blink bg-primary duration-1000" />
-        </div>
-      ) : null}
-    </div>
-  )
-}
-
-/** Branded 6-digit OTP field for Clearing+ auth flows. */
+/** 6-digit one-time code field for the auth flows, built on the shadcn InputOTP. */
 export function AuthOtpField({
   value,
   onChange,
@@ -50,7 +29,7 @@ export function AuthOtpField({
   autoFocus,
 }: AuthOtpFieldProps) {
   return (
-    <OTPInput
+    <InputOTP
       maxLength={6}
       value={value}
       onChange={onChange}
@@ -58,26 +37,21 @@ export function AuthOtpField({
       name={name}
       disabled={disabled}
       autoFocus={autoFocus}
-      spellCheck={false}
-      containerClassName={cn(
-        "flex w-full items-center justify-center gap-2 has-disabled:opacity-50",
-        className,
-      )}
-      className="disabled:cursor-not-allowed"
+      inputMode="numeric"
+      autoComplete="one-time-code"
+      containerClassName={cn("w-full justify-center gap-2", className)}
     >
-      <div className="flex items-center gap-2">
-        <AuthOtpSlot index={0} />
-        <AuthOtpSlot index={1} />
-        <AuthOtpSlot index={2} />
-      </div>
-      <span className="select-none px-0.5 font-display text-xl font-bold text-primary/35" aria-hidden>
-        ·
-      </span>
-      <div className="flex items-center gap-2">
-        <AuthOtpSlot index={3} />
-        <AuthOtpSlot index={4} />
-        <AuthOtpSlot index={5} />
-      </div>
-    </OTPInput>
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+      </InputOTPGroup>
+      <InputOTPSeparator />
+      <InputOTPGroup>
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
   )
 }

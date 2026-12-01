@@ -31,7 +31,7 @@ export function AuthPanel({
       </CardHeader>
       <CardContent className="mt-8 px-8">{children}</CardContent>
       {footer ? (
-        <CardFooter className="mt-6 justify-center border-0 bg-transparent pb-8! px-8 pb-0 text-sm [px-8 pb-0 text-sm]:py-0 text-secondary/60">
+        <CardFooter className="mt-6 justify-center border-0 bg-transparent px-8 pb-0 text-sm text-secondary/60">
           {footer}
         </CardFooter>
       ) : null}

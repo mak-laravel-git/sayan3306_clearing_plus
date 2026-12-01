@@ -10,9 +10,15 @@ import {
   requestDeletionAction,
   requestExportAction,
 } from "@/app/(account)/account/privacy/actions";
-import { PageShell } from "@/components/portal/page-shell";
+import { AccountSection } from "@/components/admin/account/account-chrome";
+import { PageHeader } from "@/components/portal-ui/page-header";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { TriangleAlert } from "lucide-react";
 import type { DataRequestRow } from "@/lib/account/api";
 
 function useToastOnResult(state: { ok: boolean; message: string } | null, refresh?: () => void) {
@@ -39,16 +45,26 @@ export function PrivacyScreen({ requests, passwordConfirmed = false }: { request
   useToastOnResult(reportState);
 
   return (
-    <PageShell title="Privacy and data" intro="Ask for a copy of your data, ask for your account to be erased, or tell us about a safety concern.">
-      <section className="space-y-3 rounded-lg border p-4">
-        <h2 className="font-medium">Your requests</h2>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+      <PageHeader
+        eyebrow="Account"
+        title="Privacy and data"
+        description="Ask for a copy of your data, ask for your account to be erased, or tell us about a safety concern."
+      />
+
+      <AccountSection title="Your requests" description="Copies of your data and erasure requests, newest first.">
         <ul className="divide-y text-sm">
           {requests.length === 0 ? <li className="py-2 text-muted-foreground">No requests.</li> : null}
           {requests.map((request) => (
-            <li key={request.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-              <span>
-                {request.type === "export" ? "Copy of my data" : "Erase my account"} · {request.status}
-                {request.erased_on ? ` · erased on ${new Date(request.erased_on).toLocaleDateString()}` : ""}
+            <li key={request.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+              <span className="flex flex-wrap items-center gap-2">
+                <span className="font-medium">{request.type === "export" ? "Copy of my data" : "Erase my account"}</span>
+                <Badge variant={request.status === "pending" ? "warning" : request.status === "completed" ? "success" : "neutral"} className="capitalize">
+                  {request.status}
+                </Badge>
+                {request.erased_on ? (
+                  <span className="text-muted-foreground">Erased on {new Date(request.erased_on).toLocaleDateString()}</span>
+                ) : null}
               </span>
               <span className="flex gap-2">
                 {request.export_ready ? (
@@ -80,48 +96,65 @@ export function PrivacyScreen({ requests, passwordConfirmed = false }: { request
             </li>
           ))}
         </ul>
-      </section>
+      </AccountSection>
 
-      <form action={exportAction} className="flex flex-col gap-2 rounded-lg border p-4 sm:flex-row sm:items-end">
-        <div className="flex-1 space-y-1">
-          <h2 className="font-medium">Get a copy of my data</h2>
-          {passwordConfirmed ? (
-            <p className="text-sm text-muted-foreground">You confirmed your password a few minutes ago, so it is not needed again.</p>
-          ) : (
-            <Input name="current_password" type="password" required autoComplete="current-password" placeholder="Your password" />
-          )}
-        </div>
-        <Button type="submit" disabled={exporting}>
-          Request a copy
-        </Button>
-      </form>
+      <AccountSection title="Get a copy of my data" description="We prepare a download of everything held on your account.">
+        <form action={exportAction} className="flex flex-col gap-4 sm:flex-row sm:items-end">
+          <div className="flex-1">
+            {passwordConfirmed ? (
+              <p className="text-sm text-muted-foreground">You confirmed your password a few minutes ago, so it is not needed again.</p>
+            ) : (
+              <Field>
+                <FieldLabel htmlFor="export_current_password">Confirm your password</FieldLabel>
+                <Input id="export_current_password" name="current_password" type="password" required autoComplete="current-password" />
+              </Field>
+            )}
+          </div>
+          <Button type="submit" disabled={exporting}>
+            {exporting ? "Requesting…" : "Request a copy"}
+          </Button>
+        </form>
+      </AccountSection>
 
-      <form action={deleteAction} className="flex flex-col gap-2 rounded-lg border border-destructive/40 p-4 sm:flex-row sm:items-end">
-        <div className="flex-1 space-y-1">
-          <h2 className="font-medium">Erase my account</h2>
-          <p className="text-sm text-muted-foreground">You are signed out everywhere. Your account is erased after 7 days; sign in before then to take it back.</p>
-          <Input name="current_password" type="password" required autoComplete="current-password" placeholder="Your password" />
-        </div>
-        <Button type="submit" variant="destructive" disabled={deleting}>
-          Erase my account
-        </Button>
-      </form>
+      <AccountSection title="Report a safety concern" description="Goes straight to the safeguarding team.">
+        <form action={reportAction} className="space-y-4">
+          <Field>
+            <FieldLabel htmlFor="privacy_summary">What happened?</FieldLabel>
+            <Textarea
+              id="privacy_summary"
+              name="summary"
+              required
+              minLength={10}
+              maxLength={4000}
+              rows={4}
+              placeholder="Include names and dates if you can."
+            />
+            <FieldDescription>At least 10 characters.</FieldDescription>
+          </Field>
+          <Button type="submit" disabled={reporting}>
+            {reporting ? "Sending…" : "Send to the safeguarding team"}
+          </Button>
+        </form>
+      </AccountSection>
 
-      <form action={reportAction} className="space-y-2 rounded-lg border p-4">
-        <h2 className="font-medium">Report a safety concern</h2>
-        <textarea
-          name="summary"
-          required
-          minLength={10}
-          maxLength={4000}
-          rows={4}
-          className="w-full rounded-md border bg-background p-2 text-sm"
-          placeholder="What happened? Include names and dates if you can."
-        />
-        <Button type="submit" disabled={reporting}>
-          Send to the safeguarding team
-        </Button>
-      </form>
-    </PageShell>
+      <AccountSection title="Erase my account" description="Permanently remove your account and its data." danger>
+        <form action={deleteAction} className="space-y-4">
+          <Alert className="border-destructive/30 bg-destructive/5 text-destructive">
+            <TriangleAlert aria-hidden />
+            <AlertTitle>You will be signed out everywhere</AlertTitle>
+            <AlertDescription className="text-destructive/80">
+              Your account is erased after 7 days; sign in before then to take it back.
+            </AlertDescription>
+          </Alert>
+          <Field>
+            <FieldLabel htmlFor="erase_current_password">Confirm your password</FieldLabel>
+            <Input id="erase_current_password" name="current_password" type="password" required autoComplete="current-password" />
+          </Field>
+          <Button type="submit" variant="destructive" disabled={deleting}>
+            {deleting ? "Erasing…" : "Erase my account"}
+          </Button>
+        </form>
+      </AccountSection>
+    </div>
   );
 }
