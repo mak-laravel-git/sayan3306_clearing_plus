@@ -1,26 +1,29 @@
-"use client"
+"use client";
 
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
-} from "@/components/ui/input-otp"
-import { REGEXP_ONLY_DIGITS } from "input-otp"
-import { cn } from "cn"
+} from "@/components/ui/input-otp";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { cn } from "cn";
 
 type AuthOtpFieldProps = {
-  value: string
-  onChange: (value: string) => void
-  onBlur?: () => void
-  name?: string
-  disabled?: boolean
-  className?: string
-  autoFocus?: boolean
-  id?: string
-  "aria-describedby"?: string
-  "aria-invalid"?: React.AriaAttributes["aria-invalid"]
-}
+  value: string;
+  onChange: (value: string) => void;
+  onBlur?: () => void;
+  name?: string;
+  disabled?: boolean;
+  className?: string;
+  autoFocus?: boolean;
+  id?: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
+};
+
+const slotClass =
+  "size-8 min-[380px]:size-10 sm:size-12 lg:size-14 lg:rounded-xl lg:border-border lg:bg-muted lg:text-xl";
 
 /** 6-digit one-time code field for the auth flows, built on the shadcn InputOTP. */
 export function AuthOtpField({
@@ -48,19 +51,19 @@ export function AuthOtpField({
       autoFocus={autoFocus}
       inputMode="numeric"
       autoComplete="one-time-code"
-      containerClassName={cn("w-full justify-center gap-2", className)}
+      containerClassName={cn("w-full justify-start gap-2 lg:gap-3", className)}
     >
-      <InputOTPGroup>
-        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={0} />
-        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={1} />
-        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={2} />
+      <InputOTPGroup className="lg:gap-2.5">
+        <InputOTPSlot className={slotClass} index={0} />
+        <InputOTPSlot className={slotClass} index={1} />
+        <InputOTPSlot className={slotClass} index={2} />
       </InputOTPGroup>
       <InputOTPSeparator aria-hidden className="hidden min-[380px]:flex" />
-      <InputOTPGroup>
-        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={3} />
-        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={4} />
-        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={5} />
+      <InputOTPGroup className="lg:gap-2.5">
+        <InputOTPSlot className={slotClass} index={3} />
+        <InputOTPSlot className={slotClass} index={4} />
+        <InputOTPSlot className={slotClass} index={5} />
       </InputOTPGroup>
     </InputOTP>
-  )
+  );
 }
