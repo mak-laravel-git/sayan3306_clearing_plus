@@ -40,7 +40,7 @@ export function HomeAudiences() {
                 <div
                   className={cn(
                     "absolute -bottom-6 z-10 rounded-2xl bg-[#0B2646] p-5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]",
-                    reverse ? "-left-3 lg:-left-6" : "-right-3 lg:-right-6",
+                    reverse ? "left-3 lg:-left-6" : "right-3 lg:-right-6",
                   )}
                 >
                   <p className="font-display text-3xl/9 font-extrabold text-white">{audience.number}</p>

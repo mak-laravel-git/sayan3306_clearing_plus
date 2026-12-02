@@ -43,11 +43,11 @@ export function HomeHero() {
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1280px] gap-14 px-4 pt-20 pb-12 md:px-8 lg:grid-cols-12 lg:items-center lg:py-40">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-[minmax(0,1fr)] gap-14 px-4 pt-20 pb-12 md:px-8 lg:grid-cols-12 lg:items-center lg:py-40">
         <SlideUp className="lg:col-span-7">
           <Badge
             variant="glass"
-            className="h-[30px] gap-2 px-3.5 text-xs/4 font-medium tracking-[0.3px] text-white/80"
+            className="h-auto min-h-[30px] gap-2 whitespace-normal px-3.5 py-1.5 text-left text-xs/4 font-medium tracking-[0.3px] text-white/80"
           >
             <span className="size-1.5 rounded-full bg-mist" aria-hidden />
             {homePage.eyebrow}

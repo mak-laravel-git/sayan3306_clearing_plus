@@ -32,7 +32,7 @@ export function HomeFinalCta() {
         <p className="mx-auto mt-6 max-w-lg text-base/6 text-white/70">{finalCta.lead}</p>
       </SlideUp>
       <FadeIn delay={0.1}>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <PillLink href={finalCta.actions[0].href} variant="light" size="pill-lg">
             {finalCta.actions[0].label}
           </PillLink>
@@ -41,7 +41,7 @@ export function HomeFinalCta() {
           </PillLink>
           <Link
             href={finalCta.actions[2].href as Route}
-            className="inline-flex h-12 items-center px-6 text-[15px]/[22.5px] font-semibold text-white hover:underline"
+            className="inline-flex h-12 items-center justify-center px-6 text-[15px]/[22.5px] font-semibold text-white hover:underline"
           >
             {finalCta.actions[2].label}
           </Link>
