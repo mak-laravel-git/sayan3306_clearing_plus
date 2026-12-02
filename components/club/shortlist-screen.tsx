@@ -81,8 +81,8 @@ export function ShortlistScreen() {
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead className="px-5 text-xs tracking-wide text-muted-foreground uppercase">Player</TableHead>
-                <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Positions</TableHead>
-                <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Added</TableHead>
+                <TableHead className="hidden md:table-cell text-xs tracking-wide text-muted-foreground uppercase">Positions</TableHead>
+                <TableHead className="hidden md:table-cell text-xs tracking-wide text-muted-foreground uppercase">Added</TableHead>
                 <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Status</TableHead>
                 <TableHead className="w-12" />
               </TableRow>
@@ -93,8 +93,8 @@ export function ShortlistScreen() {
                   <TableCell className="px-5">
                     <PersonCell name={row.name} subtitle={`${row.age} · ${row.nation}`} />
                   </TableCell>
-                  <TableCell className="text-muted-foreground">{row.positions}</TableCell>
-                  <TableCell className="text-muted-foreground">{row.addedOn}</TableCell>
+                  <TableCell className="hidden md:table-cell text-muted-foreground">{row.positions}</TableCell>
+                  <TableCell className="hidden md:table-cell text-muted-foreground">{row.addedOn}</TableCell>
                   <TableCell>
                     <Badge variant={row.note.includes("Trial") ? "success" : row.note.includes("PPM") ? "warning" : "neutral"}>{row.note}</Badge>
                   </TableCell>

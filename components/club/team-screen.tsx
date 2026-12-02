@@ -268,8 +268,8 @@ export function TeamScreen({
                   <TableHead className="px-5">Person</TableHead>
                   <TableHead>Role</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead>Two-factor</TableHead>
-                  <TableHead>Joined</TableHead>
+                  <TableHead className="hidden md:table-cell">Two-factor</TableHead>
+                  <TableHead className="hidden md:table-cell">Joined</TableHead>
                   <TableHead className="w-12" />
                 </TableRow>
               </TableHeader>
@@ -331,10 +331,10 @@ export function TeamScreen({
                           <Badge variant="success">Active</Badge>
                         )}
                       </TableCell>
-                      <TableCell className="text-muted-foreground">
+                      <TableCell className="hidden md:table-cell text-muted-foreground">
                         {member.two_factor_enabled ? "On" : "Off"}
                       </TableCell>
-                      <TableCell className="text-muted-foreground">
+                      <TableCell className="hidden md:table-cell text-muted-foreground">
                         {formatDate(member.joined_at ?? member.invited_at)}
                       </TableCell>
                       <TableCell className="text-right">

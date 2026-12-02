@@ -141,10 +141,10 @@ export function ClaimsScreen() {
                 <TableRow>
                   <TableHead>Claim</TableHead>
                   <TableHead>Player</TableHead>
-                  <TableHead>Contract</TableHead>
+                  <TableHead className="hidden md:table-cell">Contract</TableHead>
                   <TableHead>Stage</TableHead>
-                  <TableHead>Player decision</TableHead>
-                  <TableHead>Updated</TableHead>
+                  <TableHead className="hidden md:table-cell">Player decision</TableHead>
+                  <TableHead className="hidden md:table-cell">Updated</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -152,7 +152,7 @@ export function ClaimsScreen() {
                   <TableRow key={claim.id}>
                     <TableCell className="font-medium">{claim.id}</TableCell>
                     <TableCell>{claim.player}</TableCell>
-                    <TableCell className="text-muted-foreground">
+                    <TableCell className="hidden md:table-cell text-muted-foreground">
                       {claim.contractType}
                       <span className="block text-xs">
                         {claim.proposedLength} · {claim.proposedValue}
@@ -161,12 +161,12 @@ export function ClaimsScreen() {
                     <TableCell>
                       <Badge variant="soft">{claim.stage}</Badge>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="hidden md:table-cell">
                       <Badge variant={decisionVariant[claim.decision]}>
                         {claim.decision}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-muted-foreground">
+                    <TableCell className="hidden md:table-cell text-muted-foreground">
                       {claim.updated}
                     </TableCell>
                   </TableRow>
