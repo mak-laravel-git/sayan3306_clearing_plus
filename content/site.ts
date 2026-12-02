@@ -95,6 +95,8 @@ export const footerCompanyNav: readonly NavItem[] = [
 export const legalNav: readonly NavItem[] = [
   { href: "/terms", label: "Terms of Use" },
   { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/cookie-policy", label: "Cookie Policy" },
+  { href: "/safeguarding", label: "Safeguarding" },
 ]
 
 export function jobPlusUrl() {

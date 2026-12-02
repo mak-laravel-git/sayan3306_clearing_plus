@@ -1,4 +1,5 @@
 import type { Route } from "next"
+import { Mail, MapPin } from "lucide-react"
 import { BrandLogo, type BrandLogoModel } from "@/components/site/brand-logo"
 
 import { NewsletterJoin } from "@/components/site/marketing/newsletter-join"
@@ -44,6 +45,7 @@ export function SiteFooter({ brand }: { brand: BrandLogoModel }) {
     { title: "Platform", items: footerPlatformNav },
     { title: "Programmes", items: footerProgrammesNav },
     { title: "Company", items: footerCompanyNav },
+    { title: "Legal", items: legalNav },
   ]
 
   return (
@@ -53,10 +55,26 @@ export function SiteFooter({ brand }: { brand: BrandLogoModel }) {
           <div className="lg:col-span-4">
             <BrandLogo brand={brand} tone="onDark" size="lg" />
             <p className="mt-5 max-w-sm text-[15px]/6 text-white/55">{site.summary}</p>
+            <ul className="mt-6 space-y-2 text-sm/6 text-white/70">
+              {site.email ? (
+                <li className="flex items-center gap-2.5">
+                  <Mail className="size-4 shrink-0 text-mist" aria-hidden />
+                  <a href={`mailto:${site.email}`} className="hover:text-white">
+                    {site.email}
+                  </a>
+                </li>
+              ) : null}
+              {site.location ? (
+                <li className="flex items-center gap-2.5">
+                  <MapPin className="size-4 shrink-0 text-mist" aria-hidden />
+                  {site.location}
+                </li>
+              ) : null}
+            </ul>
             <NewsletterJoin />
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-5">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-5">
             {columns.map((col) => (
               <nav key={col.title} aria-label={col.title}>
                 <p className="text-[11px]/4 font-bold tracking-[0.18em] text-white/40 uppercase">
@@ -78,7 +96,7 @@ export function SiteFooter({ brand }: { brand: BrandLogoModel }) {
           <p>
             © {year} {brandName} · clearingplus.com
           </p>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
             {legalNav.map((item) => (
               <Link key={item.href} href={item.href as Route} className="hover:text-white">
                 {item.label}

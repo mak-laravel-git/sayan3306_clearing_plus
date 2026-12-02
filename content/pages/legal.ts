@@ -127,3 +127,36 @@ export const termsOfService: LegalPage = {
     },
   ],
 }
+
+export const cookiePolicy: LegalPage = {
+  heading: "Cookie Policy",
+  updated: "2026-12-02",
+  intro:
+    "This prototype policy explains the cookies and similar technologies Clearing+ uses. Final legal wording will replace this page before public launch.",
+  sections: [
+    {
+      heading: "Essential cookies",
+      paragraphs: [
+        "We use a small number of strictly necessary cookies to keep you signed in, protect your session and remember a security step such as a two-factor challenge. The service cannot work without them and they are not used for advertising.",
+      ],
+    },
+    {
+      heading: "Preferences",
+      paragraphs: [
+        "A preference cookie remembers choices such as whether the dashboard sidebar is open. It stores no personal information.",
+      ],
+    },
+    {
+      heading: "Analytics",
+      paragraphs: [
+        "We measure how public pages are used with aggregated counts only. No IP address, user agent or visitor identifier is stored, and the figures are never sold or used to build advertising profiles.",
+      ],
+    },
+    {
+      heading: "Managing cookies",
+      paragraphs: [
+        "You can block or delete cookies in your browser settings. Blocking essential cookies will stop sign-in from working.",
+      ],
+    },
+  ],
+}
