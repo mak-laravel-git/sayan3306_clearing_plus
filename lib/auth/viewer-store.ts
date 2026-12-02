@@ -1,109 +1,116 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useSyncExternalStore } from "react";
+import { useLayoutEffect, useSyncExternalStore } from "react";
 
+import { readViewerHint, VIEWER_HINT_COOKIE } from "@/lib/auth/viewer-hint";
 import type { UserSummary } from "@/lib/nav";
 
-/**
- * Who is signed in, as far as the browser can tell, for the public header.
- *
- * Public pages are static, so the page itself never knows. The header asks
- * `/api/auth/me` and keeps the answer here - one shared copy, so the desktop
- * bar and the mobile menu cannot disagree. The answer is asked again whenever
- * it could have gone stale: a page change, the tab coming back into view, a
- * page restored from the back/forward cache. Asking only once on mount left a
- * header that still showed "Sign in" after logging in, or a profile menu after
- * the session had ended.
- */
-export type Viewer =
+type Viewer =
   | { status: "loading" }
   | { status: "guest" }
   | { status: "user"; user: UserSummary };
 
+const GUEST: Viewer = { status: "guest" };
 const LOADING: Viewer = { status: "loading" };
-/** A burst of page changes or focus events asks the server once. */
-const MIN_INTERVAL_MS = 5_000;
+const FRESH_FOR_MS = 120_000;
+const RETRY_AFTER_MS = 30_000;
 
-let state: Viewer = LOADING;
+let state: Viewer = GUEST;
+let activeHint: string | null = null;
+let rejectedHint: string | null = null;
+let nextCheckAt = 0;
 let inflight: AbortController | null = null;
-let lastAskedAt = 0;
-let listening = false;
 const listeners = new Set<() => void>();
 
 function publish(next: Viewer) {
-  const same =
-    state.status === next.status &&
-    (next.status !== "user" || (state.status === "user" && JSON.stringify(state.user) === JSON.stringify(next.user)));
-
-  if (same) return;
-
+  if (state === next) return;
   state = next;
   listeners.forEach((listener) => listener());
 }
 
-/** Ask the server who is signed in. `force` skips the burst guard (after login, back/forward restore). */
-export async function refreshViewer(force = false): Promise<void> {
-  if (typeof window === "undefined") return;
-  if (!force && Date.now() - lastAskedAt < MIN_INTERVAL_MS) return;
+async function refreshViewer(): Promise<void> {
+  const hint = readViewerHint(document.cookie);
+  if (hint !== activeHint) {
+    activeHint = hint;
+    rejectedHint = null;
+    nextCheckAt = 0;
+    inflight?.abort();
+    inflight = null;
+    publish(hint ? LOADING : GUEST);
+  }
 
-  lastAskedAt = Date.now();
-  inflight?.abort();
-  const controller = new AbortController();
-  inflight = controller;
+  if (!hint || rejectedHint === hint || inflight || Date.now() < nextCheckAt) return;
+
+  const request = new AbortController();
+  inflight = request;
+  if (state.status === "guest") publish(LOADING);
 
   try {
-    const response = await fetch("/api/auth/me", { cache: "no-store", signal: controller.signal });
+    const response = await fetch("/api/auth/viewer", {
+      cache: "no-store",
+      mode: "same-origin",
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(10_000)]),
+    });
+    const body = response.ok ? (await response.json()) as { user?: UserSummary } : null;
+    if (request.signal.aborted || hint !== readViewerHint(document.cookie)) return;
 
-    if (response.ok) {
-      const body = (await response.json()) as { user?: UserSummary };
-      publish(body.user ? { status: "user", user: body.user } : { status: "guest" });
+    if (body?.user) {
+      nextCheckAt = Date.now() + FRESH_FOR_MS;
+      publish({ status: "user", user: body.user });
     } else if (response.status === 401) {
-      publish({ status: "guest" });
-    } else if (state.status === "loading") {
-      // The API could not answer (5xx). Never claim a person is signed in on a guess;
-      // keep what is shown, and fall back to the guest bar if nothing is shown yet.
-      publish({ status: "guest" });
+      rejectedHint = hint;
+      publish(GUEST);
+    } else {
+      nextCheckAt = Date.now() + RETRY_AFTER_MS;
+      publish(GUEST);
     }
   } catch {
-    if (!controller.signal.aborted && state.status === "loading") publish({ status: "guest" });
+    if (!request.signal.aborted && hint === readViewerHint(document.cookie)) {
+      nextCheckAt = Date.now() + RETRY_AFTER_MS;
+      publish(GUEST);
+    }
   } finally {
-    if (inflight === controller) inflight = null;
+    if (inflight === request) {
+      inflight = null;
+      // A login or logout in another tab may have changed the cookie during this request.
+      if (hint !== readViewerHint(document.cookie) && listeners.size > 0) void refreshViewer();
+    }
   }
 }
 
-function listenForStaleness() {
-  if (listening || typeof window === "undefined") return;
-  listening = true;
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") void refreshViewer();
-  });
-  window.addEventListener("focus", () => void refreshViewer());
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) void refreshViewer(true);
-  });
-}
+const sync = () => { void refreshViewer(); };
+const syncWhenVisible = () => { if (document.visibilityState === "visible") sync(); };
+const syncCookie = (event: CookieChangeEvent) => {
+  if ([...event.changed, ...event.deleted].some(({ name }) => name === VIEWER_HINT_COOKIE)) sync();
+};
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  listenForStaleness();
+  if (listeners.size === 1) {
+    document.addEventListener("visibilitychange", syncWhenVisible);
+    window.addEventListener("focus", sync);
+    window.addEventListener("pageshow", sync);
+    window.cookieStore?.addEventListener("change", syncCookie);
+  }
+
   return () => {
     listeners.delete(listener);
+    if (listeners.size === 0) {
+      document.removeEventListener("visibilitychange", syncWhenVisible);
+      window.removeEventListener("focus", sync);
+      window.removeEventListener("pageshow", sync);
+      window.cookieStore?.removeEventListener("change", syncCookie);
+    }
   };
 }
 
 export function useViewer(): Viewer {
   const pathname = usePathname();
 
-  // Every page change asks again (throttled): the session may have ended or begun since.
-  useEffect(() => {
-    void refreshViewer();
+  useLayoutEffect(() => {
+    sync();
   }, [pathname]);
 
-  return useSyncExternalStore(
-    subscribe,
-    () => state,
-    () => LOADING,
-  );
+  return useSyncExternalStore(subscribe, () => state, () => GUEST);
 }

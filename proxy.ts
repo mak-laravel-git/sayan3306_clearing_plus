@@ -5,7 +5,9 @@ import {
   SESSION_COOKIE,
   decrypt,
   sessionLooksAuthenticated,
+  viewerHint,
 } from "@/lib/auth/session";
+import { VIEWER_HINT_COOKIE, viewerHintCookieOptions } from "@/lib/auth/viewer-hint";
 import { SESSION_EXPIRED_REASON } from "@/lib/auth/session-expired";
 import { runWithFrontendOrigin } from "@/lib/auth/frontend-origin-store";
 import {
@@ -93,6 +95,9 @@ async function handleProxy(request: NextRequest) {
     if (clearedSession) {
       redirectResponse.cookies.delete(SESSION_COOKIE);
     }
+    if (request.cookies.has(VIEWER_HINT_COOKIE)) {
+      redirectResponse.cookies.set(VIEWER_HINT_COOKIE, "", viewerHintCookieOptions(0));
+    }
     return redirectResponse;
   }
 
@@ -142,6 +147,10 @@ async function handleProxy(request: NextRequest) {
   }
   if (clearedSession) {
     response.cookies.delete(SESSION_COOKIE);
+    response.cookies.set(VIEWER_HINT_COOKIE, "", viewerHintCookieOptions(0));
+  } else if (authenticated && session && !request.cookies.has(VIEWER_HINT_COOKIE)) {
+    // Sessions issued before the header hint was introduced migrate on a private visit.
+    response.cookies.set(VIEWER_HINT_COOKIE, viewerHint(session.accessToken), viewerHintCookieOptions(session.sessionEndsAt));
   }
 
   return response;

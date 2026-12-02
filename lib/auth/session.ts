@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { EncryptJWT, jwtDecrypt } from "jose";
 import type { SessionPayload } from "@/types/auth";
 
@@ -21,6 +21,15 @@ function getEncryptionKey(): Uint8Array {
   // SHA-256 guarantees exactly 32 bytes regardless of the configured secret's
   // raw length, which is what A256GCM requires as a content-encryption key.
   return new Uint8Array(createHash("sha256").update(secret).digest());
+}
+
+/** Stable across profile updates, different for each sign-in. It carries no authority. */
+export function viewerHint(accessToken: string): string {
+  return createHmac("sha256", getEncryptionKey())
+    .update("public-viewer:")
+    .update(accessToken)
+    .digest("hex")
+    .slice(0, 32);
 }
 
 function tryGetEncryptionKey(): Uint8Array | null {
