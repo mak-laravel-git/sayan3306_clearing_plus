@@ -70,7 +70,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </div>
         </aside>
 
-        <div className="relative flex flex-col justify-center px-5 py-12 sm:px-8 lg:px-12 xl:px-16">
+        <div className="relative flex min-h-svh flex-col justify-center px-5 py-12 max-sm:justify-start max-sm:bg-card max-sm:py-0 sm:px-8 lg:min-h-0 lg:px-12 xl:px-16">
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.35]"
             style={{
@@ -80,8 +80,8 @@ export function AuthShell({ children }: { children: ReactNode }) {
             aria-hidden
           />
 
-          <div className="relative mx-auto w-full max-w-[26rem]">
-            <Link href="/" className="mb-8 inline-flex items-center gap-2.5 lg:hidden">
+          <div className="relative mx-auto w-full max-w-[26rem] max-sm:pb-10">
+            <Link href="/" className="-mx-5 mb-8 flex items-center gap-2.5 border-b border-secondary/10 px-5 py-4 sm:mx-0 sm:inline-flex sm:border-0 sm:p-0 lg:hidden">
               <Image
                 src="/images/brand/clearing-plus-icon.png"
                 alt=""
