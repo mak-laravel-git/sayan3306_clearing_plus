@@ -14,7 +14,20 @@ const pillars = [
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div className="relative min-h-svh bg-background">
-      <div className="grid min-h-svh lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)]">
+      <div className="grid min-h-svh grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:grid-rows-1">
+        {/* Phones and tablets: a short brand band, with the form on a sheet that slides over it. */}
+        <header className="relative isolate overflow-hidden bg-secondary px-5 pt-7 pb-16 text-white sm:px-8 lg:hidden">
+          <Image src="/marketing/hero-stadium-full.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#081526]/95 via-[#0b2646]/88 to-[#3222c2]/60" />
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <Image src="/images/brand/clearing-plus-icon.png" alt="" width={40} height={40} className="size-10 object-contain" priority />
+            <span className="font-display text-xl font-bold tracking-tight">
+              Clearing<span className="text-white/90">+</span>
+            </span>
+          </Link>
+          <p className="mt-6 max-w-xs font-display text-[1.65rem] leading-tight font-semibold tracking-tight">Global youth talent, verified.</p>
+        </header>
+
         <aside className="relative hidden overflow-hidden lg:block">
           <Image
             src="/marketing/hero-stadium-full.jpg"
@@ -70,7 +83,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </div>
         </aside>
 
-        <div className="relative flex min-h-svh flex-col justify-center px-5 py-12 max-sm:justify-start max-sm:bg-card max-sm:py-0 sm:px-8 lg:min-h-0 lg:px-12 xl:px-16">
+        <div className="relative -mt-8 flex flex-col justify-center rounded-t-[2rem] bg-card px-5 py-8 sm:px-8 lg:mt-0 lg:rounded-none lg:bg-transparent lg:px-12 lg:py-12 xl:px-16">
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.35]"
             style={{
@@ -81,19 +94,6 @@ export function AuthShell({ children }: { children: ReactNode }) {
           />
 
           <div className="relative mx-auto w-full max-w-[26rem] max-sm:pb-10">
-            <Link href="/" className="-mx-5 mb-8 flex items-center gap-2.5 border-b border-secondary/10 px-5 py-4 sm:mx-0 sm:inline-flex sm:border-0 sm:p-0 lg:hidden">
-              <Image
-                src="/images/brand/clearing-plus-icon.png"
-                alt=""
-                width={36}
-                height={36}
-                className="size-9 object-contain"
-                priority
-              />
-              <span className="font-display text-lg font-bold tracking-tight text-secondary">
-                Clearing<span className="text-primary">+</span>
-              </span>
-            </Link>
             {children}
           </div>
         </div>

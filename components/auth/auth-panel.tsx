@@ -29,7 +29,7 @@ export function AuthPanel({
         className,
       )}
     >
-      <CardHeader className="gap-2 px-8 max-sm:px-0 max-sm:pt-8">
+      <CardHeader className="gap-2 px-8 max-sm:px-0 max-sm:pt-0">
         {eyebrow ? <Eyebrow rule={false}>{eyebrow}</Eyebrow> : null}
         <h1 className="font-display text-3xl font-semibold tracking-tight text-secondary sm:text-[2rem]">{title}</h1>
         {description ? (
