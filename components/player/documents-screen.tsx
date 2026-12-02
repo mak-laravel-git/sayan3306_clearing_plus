@@ -161,8 +161,8 @@ export function DocumentsScreen({ documents }: { documents: DocumentRow[] }) {
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="px-5 text-xs tracking-wide text-muted-foreground uppercase">Document</TableHead>
                   <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Status</TableHead>
-                  <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Uploaded</TableHead>
-                  <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Kept until</TableHead>
+                  <TableHead className="hidden md:table-cell text-xs tracking-wide text-muted-foreground uppercase">Uploaded</TableHead>
+                  <TableHead className="hidden md:table-cell text-xs tracking-wide text-muted-foreground uppercase">Kept until</TableHead>
                   <TableHead className="w-12" />
                 </TableRow>
               </TableHeader>
@@ -192,8 +192,8 @@ export function DocumentsScreen({ documents }: { documents: DocumentRow[] }) {
                     <TableCell>
                       <Badge variant={STATUS_VARIANT[row.status]}>{STATUS_LABEL[row.status]}</Badge>
                     </TableCell>
-                    <TableCell className="text-muted-foreground">{formatDate(row.uploaded_at)}</TableCell>
-                    <TableCell className="text-muted-foreground">{formatDate(row.keep_until)}</TableCell>
+                    <TableCell className="hidden md:table-cell text-muted-foreground">{formatDate(row.uploaded_at)}</TableCell>
+                    <TableCell className="hidden md:table-cell text-muted-foreground">{formatDate(row.keep_until)}</TableCell>
                     <TableCell onClick={(event) => event.stopPropagation()}>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>

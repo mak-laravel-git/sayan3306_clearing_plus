@@ -28,21 +28,21 @@ export function StatCard({
   className?: string
 }) {
   return (
-    <Card size="sm" className={cn("min-h-40 gap-0", className)}>
+    <Card size="sm" className={cn("gap-0 sm:min-h-40", className)}>
       <div className="flex items-start justify-between gap-3 px-(--card-spacing)">
-        <p className="text-[13px] leading-[19.5px] font-medium text-muted-foreground">{label}</p>
+        <p className="min-w-0 text-xs leading-4 font-medium text-muted-foreground sm:text-[13px] sm:leading-[19.5px]">{label}</p>
         {Icon ? (
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <span className="hidden size-9 shrink-0 sm:flex items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Icon className="size-[18px]" />
           </span>
         ) : null}
       </div>
-      <p className="px-(--card-spacing) pt-2 font-display text-[28px] leading-[42px] font-extrabold tracking-[-0.025em] text-foreground">{value}</p>
-      <div className="flex items-end justify-between gap-2 px-(--card-spacing) pt-1">
+      <p className="px-(--card-spacing) pt-1 font-display text-2xl leading-8 sm:pt-2 sm:text-[28px] sm:leading-[42px] font-extrabold tracking-[-0.025em] text-foreground">{value}</p>
+      <div className="flex items-end justify-between gap-2 px-(--card-spacing) pt-0 sm:pt-1">
         {note ? (
           <p
             className={cn(
-              "pt-1 text-xs leading-4 font-semibold",
+              "pt-1 text-[11px] leading-4 font-semibold sm:text-xs",
               tone === "primary" && "text-primary",
               tone === "success" && "text-emerald-600",
               tone === "muted" && "font-normal text-muted-foreground",
@@ -53,7 +53,7 @@ export function StatCard({
         ) : (
           <span />
         )}
-        {trend ? <Sparkline values={trend} /> : null}
+        {trend ? <Sparkline values={trend} className="hidden sm:block" /> : null}
       </div>
     </Card>
   )
