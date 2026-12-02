@@ -49,7 +49,7 @@ export function MembershipCards({ tiers }: { tiers: readonly PricingTier[] }) {
             )}
           >
             {tier.badge ? (
-              <Badge className="absolute top-5 right-5 h-auto rounded-full bg-white px-2.5 py-1 text-[11px]/[16.5px] font-bold text-primary hover:bg-white">
+              <Badge className="mb-3 w-fit self-start h-auto sm:absolute sm:top-5 sm:right-5 sm:mb-0 rounded-full bg-white px-2.5 py-1 text-[11px]/[16.5px] font-bold text-primary hover:bg-white">
                 {tier.badge}
               </Badge>
             ) : null}
