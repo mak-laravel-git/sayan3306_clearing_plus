@@ -25,10 +25,10 @@ export function Panel({
   return (
     <Card className={cn("gap-5", className)}>
       {title || action ? (
-        <CardHeader>
+        <CardHeader className="max-sm:has-data-[slot=card-action]:grid-cols-1">
           {title ? <CardTitle className="text-[15px]">{title}</CardTitle> : null}
           {description ? <CardDescription>{description}</CardDescription> : null}
-          {action ? <CardAction>{action}</CardAction> : null}
+          {action ? <CardAction className="max-sm:col-start-1 max-sm:row-span-1 max-sm:row-start-auto max-sm:mt-1 max-sm:justify-self-start">{action}</CardAction> : null}
         </CardHeader>
       ) : null}
       <CardContent className={cn(flush && "px-0", contentClassName)}>{children}</CardContent>
