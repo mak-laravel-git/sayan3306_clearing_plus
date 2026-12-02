@@ -164,9 +164,9 @@ export function UsersScreen({
           <thead>
             <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
               <th className="px-4 py-3 font-medium">Person</th>
-              <th className="px-4 py-3 font-medium">Role</th>
+              <th className="hidden px-4 py-3 font-medium md:table-cell">Role</th>
               <th className="px-4 py-3 font-medium">Status</th>
-              <th className="px-4 py-3 font-medium">Two-factor</th>
+              <th className="hidden px-4 py-3 font-medium md:table-cell">Two-factor</th>
               <th className="w-12 px-4 py-3" />
             </tr>
           </thead>
@@ -191,15 +191,16 @@ export function UsersScreen({
                       {user.name} {mine ? <span className="text-xs font-normal text-muted-foreground">(you)</span> : null}
                     </div>
                     <div className="text-xs text-muted-foreground">{user.email}</div>
+                    <div className="text-xs text-muted-foreground md:hidden">{roleLabel(user.role)}</div>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="hidden px-4 py-3 md:table-cell">
                     {roleLabel(user.role)}
                     {alsoPpm ? <Badge variant="outline" className="ml-2">also PPM</Badge> : null}
                   </td>
                   <td className="px-4 py-3">
                     <StatusBadge status={user.status} />
                   </td>
-                  <td className="px-4 py-3 text-muted-foreground">{user.two_factor_enabled ? "On" : "Off"}</td>
+                  <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">{user.two_factor_enabled ? "On" : "Off"}</td>
                   <td className="px-4 py-3 text-right">
                     {canManage || canAssign ? (
                       <DropdownMenu>
