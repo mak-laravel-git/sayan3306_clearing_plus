@@ -85,10 +85,10 @@ export default async function GrassrootsPage() {
               <TableBody>
                 {grassrootsPage.rows.map((row) => (
                   <TableRow key={row.period} className="hover:bg-transparent">
-                    <TableCell className="px-6 py-4 font-semibold">{row.period}</TableCell>
-                    <TableCell className="px-6 py-4 text-[#45556C]">{row.focus}</TableCell>
-                    <TableCell className="px-6 py-4 font-bold">{row.allocated}</TableCell>
-                    <TableCell className="px-6 py-4">
+                    <TableCell className="px-4 sm:px-6 py-4 font-semibold">{row.period}</TableCell>
+                    <TableCell className="hidden px-6 py-4 text-[#45556C] sm:table-cell">{row.focus}</TableCell>
+                    <TableCell className="px-4 sm:px-6 py-4 font-bold">{row.allocated}</TableCell>
+                    <TableCell className="px-4 sm:px-6 py-4">
                       <Badge variant="secondary">{row.status}</Badge>
                     </TableCell>
                   </TableRow>

@@ -69,11 +69,7 @@ export default async function FoundingClubsPage() {
             </h2>
             <p className="mt-5 text-lg/[29.25px] text-[#45556C]">{foundingClubsPage.finderLead}</p>
             <p className="mt-3 text-[15px]/[22.5px] text-[#314158]">{foundingClubsPage.finderHint}</p>
-            <ul className="mt-8 space-y-3 text-[15px]/[22.5px] text-[#314158]">
-              <li>Continent → Country → League → Club</li>
-              <li>Or search for the closest match</li>
-              <li>Deadline: 28 January 2027</li>
-            </ul>
+            <p className="mt-8 inline-flex rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">Deadline: 28 January 2027</p>
           </div>
           <div className="lg:col-span-7">
             <FoundingClubsForm />
