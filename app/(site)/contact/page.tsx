@@ -49,7 +49,7 @@ export default async function ContactPage() {
 
       <section className="bg-[#F5F7FA]">
         <Container size="figma" className="grid gap-8 py-16 md:py-28 lg:grid-cols-12">
-          <div className="flex flex-col gap-4 lg:col-span-4">
+          <div className="flex min-w-0 flex-col gap-4 lg:col-span-4">
             {details.map(({ icon: Icon, label, value, href }) => (
               <Card key={label} className="gap-0 rounded-3xl border border-[#E2E8F0] bg-white py-0 shadow-none ring-0">
                 <CardContent className="flex items-center gap-4 p-5">
