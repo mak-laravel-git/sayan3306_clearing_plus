@@ -1,75 +1,110 @@
 import type { Route } from "next"
+import { Mail, MapPin } from "lucide-react"
+import { BrandLogo, type BrandLogoModel } from "@/components/site/brand-logo"
 
+import { NewsletterJoin } from "@/components/site/marketing/newsletter-join"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
-import { legalNav, primaryNav, site } from "@/content/site"
-import { fetchSiteIdentity } from "@/lib/seo/public"
+import {
+  footerCompanyNav,
+  footerPlatformNav,
+  footerProgrammesNav,
+  jobPlusUrl,
+  legalNav,
+  site,
+} from "@/content/site"
 
-export async function SiteFooter() {
-  const identity = await fetchSiteIdentity()
+function resolveFooterHref(href: string) {
+  return href === "job-plus-external" ? jobPlusUrl() : href
+}
+
+function FooterNavLink({ href, label }: { href: string; label: string }) {
+  const resolved = resolveFooterHref(href)
+  const className = "text-sm/[21px] text-white/70 hover:text-white"
+  if (resolved.startsWith("mailto:") || resolved.startsWith("http")) {
+    return (
+      <a
+        href={resolved}
+        className={className}
+        {...(resolved.startsWith("http") ? { rel: "noopener", target: "_blank" } : {})}
+      >
+        {label}
+      </a>
+    )
+  }
+  return (
+    <Link href={resolved as Route} className={className}>
+      {label}
+    </Link>
+  )
+}
+
+export function SiteFooter({ brand }: { brand: BrandLogoModel }) {
   const year = new Date().getFullYear()
+  const brandName = brand.name
+  const columns = [
+    { title: "Platform", items: footerPlatformNav },
+    { title: "Programmes", items: footerProgrammesNav },
+    { title: "Company", items: footerCompanyNav },
+    { title: "Legal", items: legalNav },
+  ]
 
   return (
-    <footer className="border-t border-border/70">
-      <div className="site-footer-grid">
-        <div>
-          <p className="text-sm font-semibold">{identity.name}</p>
-          <p className="site-small mt-3 max-w-sm">
-            {site.summary} {site.location ? `${site.location}. ` : null}
-            {site.availability}
-          </p>
+    <footer className="border-t border-[#8CA2BC]/50 bg-[#081526] text-white">
+      <div className="mx-auto w-full max-w-[1280px] px-6 pt-16 pb-10 md:px-8 md:pt-20">
+        <div className="grid gap-12 lg:grid-cols-9 lg:gap-12">
+          <div className="lg:col-span-4">
+            <BrandLogo brand={brand} tone="onDark" size="lg" />
+            <p className="mt-5 max-w-sm text-[15px]/6 text-white/55">{site.summary}</p>
+            <ul className="mt-6 space-y-2 text-sm/6 text-white/70">
+              {site.email ? (
+                <li className="flex items-center gap-2.5">
+                  <Mail className="size-4 shrink-0 text-mist" aria-hidden />
+                  <a href={`mailto:${site.email}`} className="hover:text-white">
+                    {site.email}
+                  </a>
+                </li>
+              ) : null}
+              {site.location ? (
+                <li className="flex items-center gap-2.5">
+                  <MapPin className="size-4 shrink-0 text-mist" aria-hidden />
+                  {site.location}
+                </li>
+              ) : null}
+            </ul>
+            <NewsletterJoin />
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-5">
+            {columns.map((col) => (
+              <nav key={col.title} aria-label={col.title}>
+                <p className="text-[11px]/4 font-bold tracking-[0.18em] text-white/40 uppercase">
+                  {col.title}
+                </p>
+                <ul className="mt-5 space-y-3">
+                  {col.items.map((item) => (
+                    <li key={item.href + item.label}>
+                      <FooterNavLink href={item.href} label={item.label} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
-        <nav aria-label="Site">
-          <p className="text-sm font-medium">Pages</p>
-          <ul className="mt-2">
-            <li>
-              <Link href="/" className="site-foot">
-                Home
-              </Link>
-            </li>
-            {primaryNav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href as Route} className="site-foot">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Legal">
-          <p className="text-sm font-medium">Legal</p>
-          <ul className="mt-2">
+
+        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs/4 text-white/45 md:flex-row md:items-start md:justify-between">
+          <p>
+            © {year} {brandName} · clearingplus.com
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
             {legalNav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href as Route} className="site-foot">
-                  {item.label}
-                </Link>
-              </li>
+              <Link key={item.href} href={item.href as Route} className="hover:text-white">
+                {item.label}
+              </Link>
             ))}
-          </ul>
-        </nav>
-        <div>
-          <p className="text-sm font-medium">Elsewhere</p>
-          <ul className="mt-2">
-            {site.email ? (
-              <li>
-                <a href={`mailto:${site.email}`} className="site-foot">
-                  Email
-                </a>
-              </li>
-            ) : null}
-            {site.profiles.map((profile) => (
-              <li key={profile.href}>
-                <a href={profile.href} className="site-foot" rel="me noopener" target="_blank">
-                  {profile.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          </div>
         </div>
       </div>
-      <p className="site-footer-note">
-        © {year} {identity.name}. All rights reserved.
-      </p>
     </footer>
   )
 }

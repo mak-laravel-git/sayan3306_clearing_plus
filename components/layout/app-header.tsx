@@ -1,12 +1,13 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import { Bell, Search } from "lucide-react";
+import type { ReactNode } from "react";
+import { useSyncExternalStore } from "react";
 
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import type { BreadcrumbItem } from "@/lib/nav";
 
 function useModifierLabel() {
   return useSyncExternalStore(
@@ -16,35 +17,59 @@ function useModifierLabel() {
   );
 }
 
+/**
+ * The dashboard header: sidebar toggle, the area (eyebrow) and the page title,
+ * then search, notifications and the account menu on the right.
+ */
 export function AppHeader({
-  breadcrumbs,
+  eyebrow,
+  title,
+  unread = 0,
   actions,
 }: {
-  breadcrumbs: BreadcrumbItem[];
+  eyebrow: string;
+  title: string;
+  unread?: number;
   actions?: ReactNode;
 }) {
   const modifier = useModifierLabel();
 
   return (
-    <header className="z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border/70 bg-background/70 px-3 backdrop-blur-md md:px-4">
+    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b border-slate-200/70 bg-white/90 px-4 backdrop-blur-xl md:px-6">
       <Tooltip>
         <TooltipTrigger asChild>
-          <SidebarTrigger />
+          <SidebarTrigger className="size-10 rounded-lg text-slate-500" />
         </TooltipTrigger>
         <TooltipContent side="bottom" className="flex items-center gap-2">
           Toggle sidebar
-          <kbd className="rounded border bg-muted px-1 font-sans text-[10px] text-muted-foreground">
-            {modifier} B
-          </kbd>
+          <kbd className="rounded border bg-muted px-1 font-sans text-[10px] text-muted-foreground">{modifier} B</kbd>
         </TooltipContent>
       </Tooltip>
-      <Separator orientation="vertical" className="h-4" />
+
       <div className="min-w-0">
-        <Breadcrumbs breadcrumbs={breadcrumbs} />
+        <p className="truncate text-[10.5px] leading-[15.75px] font-bold tracking-[0.14em] text-slate-400 uppercase">{eyebrow}</p>
+        <h1 className="truncate font-heading text-[15px] leading-[22.5px] font-bold text-slate-900">{title}</h1>
       </div>
-      {actions ? (
-        <div className="ml-auto flex items-center gap-2">{actions}</div>
-      ) : null}
+
+      <div className="ml-auto flex items-center gap-2">
+        <InputGroup className="hidden h-10 w-64 rounded-full border-slate-200 bg-slate-50 md:flex">
+          <InputGroupAddon>
+            <Search className="size-4 text-slate-500" />
+          </InputGroupAddon>
+          <InputGroupInput placeholder="Search..." aria-label="Search" />
+        </InputGroup>
+
+        <Button variant="ghost" size="icon" className="relative size-10 rounded-full text-slate-500" aria-label="Notifications">
+          <Bell className="size-5" />
+          {unread > 0 ? (
+            <span className="absolute top-1.5 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-none font-bold text-primary-foreground">
+              {unread}
+            </span>
+          ) : null}
+        </Button>
+
+        {actions}
+      </div>
     </header>
   );
 }

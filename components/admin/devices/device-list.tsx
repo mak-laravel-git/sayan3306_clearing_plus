@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import { revokeDeviceAction } from "@/app/(admin)/admin/devices/actions";
+import { revokeDeviceAction } from "@/app/(account)/account/devices/actions";
 import {
   DeviceIcon,
   deviceLabel,
@@ -54,7 +54,7 @@ export function DeviceList({ devices }: { devices: UserDevice[] }) {
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="truncate text-sm font-medium">{deviceLabel(device)}</p>
-                  {device.is_current ? <Badge>This device</Badge> : null}
+                  {device.is_current ? <Badge variant="success">This device</Badge> : null}
                 </div>
                 <p className="text-xs leading-5 text-muted-foreground">
                   {device.ip_address ?? "Unknown IP"} · Signed in{" "}

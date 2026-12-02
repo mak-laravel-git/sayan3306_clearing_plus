@@ -1,11 +1,10 @@
 "use client";
 
-import { Bell, Mail, Monitor, Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
-import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
+import { Bell, Mail } from "lucide-react";
+import { useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import { updatePreferencesAction } from "@/app/(admin)/admin/profile/actions";
+import { updatePreferencesAction } from "@/app/(account)/account/profile/actions";
 import {
   Combobox,
   ComboboxContent,
@@ -17,27 +16,9 @@ import {
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { timeZoneOptions, useDetectedTimeZone } from "@/lib/datetime/timezone";
-import { applyThemePreference } from "@/lib/theme/persist-theme";
-import { cn } from "cn";
-import type { ThemePreference, User } from "@/types/auth";
-
-const themes = [
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
-  { value: "system", label: "System", icon: Monitor },
-] as const;
-
-function useMounted() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
-}
+import type { User } from "@/types/auth";
 
 export function PreferencesForm({ user }: { user: User }) {
-  const { theme, setTheme } = useTheme();
-  const mounted = useMounted();
   const [pending, startTransition] = useTransition();
   const [emailNotifications, setEmailNotifications] = useState(
     user.email_notifications ?? true,
@@ -47,16 +28,11 @@ export function PreferencesForm({ user }: { user: User }) {
   );
   const [timezone, setTimezone] = useState(user.timezone ?? "auto");
   const detectedZone = useDetectedTimeZone();
-  const zones = useMemo(
-    () => ["auto", ...timeZoneOptions()],
-    [],
-  );
-  const active = mounted ? theme : undefined;
+  const zones = useMemo(() => ["auto", ...timeZoneOptions()], []);
 
   function save(partial: {
     email_notifications?: boolean;
     push_notifications?: boolean;
-    theme?: ThemePreference;
     timezone?: string | null;
   }) {
     startTransition(async () => {
@@ -68,38 +44,6 @@ export function PreferencesForm({ user }: { user: User }) {
 
   return (
     <div className="space-y-8">
-      <div>
-        <Label className="text-sm font-medium">Theme</Label>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Choose how the workspace looks. Saved to your account.
-        </p>
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          {themes.map(({ value, label, icon: Icon }) => {
-            const selected = active === value;
-            return (
-              <button
-                key={value}
-                type="button"
-                onClick={() =>
-                  applyThemePreference(setTheme, value, {
-                    persistAccount: true,
-                  })
-                }
-                className={cn(
-                  "flex flex-col items-center gap-2 rounded-xl border px-3 py-4 text-sm transition-colors disabled:opacity-60",
-                  selected
-                    ? "border-foreground/20 bg-background shadow-sm"
-                    : "border-border/70 bg-muted/40 text-muted-foreground hover:text-foreground",
-                )}
-              >
-                <Icon className="size-4" />
-                {label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
       <div className="space-y-3">
         <div>
           <Label className="text-sm font-medium">Notifications</Label>
@@ -160,9 +104,12 @@ export function PreferencesForm({ user }: { user: User }) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="timezone" className="text-sm font-medium">Time zone</Label>
+        <Label htmlFor="timezone" className="text-sm font-medium">
+          Time zone
+        </Label>
         <p className="text-sm text-muted-foreground">
-          Auto follows this browser. A saved zone only changes how dates are shown for you.
+          Auto follows this browser. A saved zone only changes how dates are
+          shown for you.
         </p>
         <Combobox
           items={zones}

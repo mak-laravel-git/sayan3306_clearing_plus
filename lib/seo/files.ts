@@ -1,6 +1,5 @@
 import "server-only";
 
-import { primaryNav } from "@/content/site";
 import { SeoFetchError, seoFetch, seoPrimaryOrigin } from "@/lib/seo/api";
 
 const PUBLIC_CACHE = "public, max-age=300";
@@ -21,7 +20,7 @@ type ProxyOptions = {
  */
 export async function proxySeoFile(file: string, { contentType, fallback }: ProxyOptions): Promise<Response> {
   try {
-    const upstream = await seoFetch(`/seo/${file}`, {
+    const upstream = await seoFetch(`/public/seo/files/${file}`, {
       headers: { Accept: "*/*" },
       next: { tags: [FILE_TAG], revalidate: FILE_REVALIDATE_SECONDS },
     });
@@ -47,9 +46,21 @@ export async function proxySeoFile(file: string, { contentType, fallback }: Prox
   }
 }
 
-const FALLBACK_PAGES = [{ href: "/", label: "Home" }, ...primaryNav];
+/** Marketing IA fallbacks when the API is down. */
+const FALLBACK_PAGES = [
+  { href: "/", label: "Home" },
+  { href: "/how-it-works", label: "How it Works" },
+  { href: "/players", label: "Players" },
+  { href: "/parents", label: "Parents" },
+  { href: "/clubs", label: "Clubs" },
+  { href: "/founding-clubs", label: "Founding Clubs" },
+  { href: "/grassroots", label: "Grassroots" },
+  { href: "/about", label: "About" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Use" },
+];
 
-/** Sitemap for API outages: only the fixed top-level pages, so crawlers never see an error body. */
+/** Sitemap for API outages: the home page only, so crawlers never see an error body or a guessed URL. */
 export function fallbackSitemap(): string {
   const origin = seoPrimaryOrigin();
   const urls = FALLBACK_PAGES.map(({ href }) => `  <url><loc>${origin}${href}</loc></url>`);
@@ -63,7 +74,7 @@ export function fallbackSitemap(): string {
   ].join("\n");
 }
 
-/** llms.txt for API outages: a plain list of the fixed top-level pages. */
+/** llms.txt for API outages: the home page only. */
 export function fallbackLlms(): string {
   const origin = seoPrimaryOrigin();
 

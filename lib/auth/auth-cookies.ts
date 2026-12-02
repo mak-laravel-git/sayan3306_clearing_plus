@@ -9,13 +9,19 @@ import {
   SESSION_COOKIE,
   sessionCookieOptions,
   sessionHasEnded,
+  viewerHint,
 } from "@/lib/auth/session";
+import { VIEWER_HINT_COOKIE, viewerHintCookieOptions } from "@/lib/auth/viewer-hint";
 import type { SessionPayload } from "@/types/auth";
 
-async function tryWriteSessionCookie(value: string, sessionEndsAt: number): Promise<boolean> {
+async function tryWriteSessionCookie(value: string, { accessToken, sessionEndsAt }: SessionPayload): Promise<boolean> {
   try {
     const cookieStore = await cookies();
     cookieStore.set(SESSION_COOKIE, value, sessionCookieOptions(sessionEndsAt));
+    const hint = viewerHint(accessToken);
+    if (cookieStore.get(VIEWER_HINT_COOKIE)?.value !== hint) {
+      cookieStore.set(VIEWER_HINT_COOKIE, hint, viewerHintCookieOptions(sessionEndsAt));
+    }
     return true;
   } catch {
     // Cookie writes are only allowed in Route Handlers / Server Actions.
@@ -27,6 +33,7 @@ async function tryDeleteSessionCookie(): Promise<void> {
   try {
     const cookieStore = await cookies();
     cookieStore.delete(SESSION_COOKIE);
+    cookieStore.set(VIEWER_HINT_COOKIE, "", viewerHintCookieOptions(0));
   } catch {
     // Ignore when called from a Server Component render.
   }
@@ -34,7 +41,7 @@ async function tryDeleteSessionCookie(): Promise<void> {
 
 export async function createSession(payload: SessionPayload): Promise<void> {
   const session = await encrypt(payload);
-  const written = await tryWriteSessionCookie(session, payload.sessionEndsAt);
+  const written = await tryWriteSessionCookie(session, payload);
   if (!written) {
     throw new Error(
       "Unable to write session cookie outside a mutable request context",

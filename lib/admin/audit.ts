@@ -86,7 +86,7 @@ export function listMyActivity(
   if (options.page && options.page > 1) params.set("page", String(options.page));
   if (options.category) params.set("category", options.category);
 
-  return authedRequest<AuditListResult>("get", `/profile/activity?${params.toString()}`, undefined, {
+  return authedRequest<AuditListResult>("get", `/me/activity?${params.toString()}`, undefined, {
     onSessionExpired,
   });
 }

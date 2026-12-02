@@ -79,7 +79,7 @@ export function BackupScreen({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <ApplicationSectionHeader section="backup">
         <Button onClick={backupNow} disabled={pending || busy || !summary.backup_supported}>
           <DatabaseBackup aria-hidden />

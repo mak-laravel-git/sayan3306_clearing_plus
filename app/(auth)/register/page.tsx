@@ -26,9 +26,11 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/forms/form";
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input";
 import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client";
-import { syncStoredThemeToAccount } from "@/lib/theme/persist-theme";
+import { homeFor } from "@/lib/auth/portals";
 import type { User } from "@/types/auth";
 
 const registerSchema = z
@@ -38,8 +40,12 @@ const registerSchema = z
       .string()
       .min(1, "Email is required")
       .email("Enter a valid email address"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
+    password: z.string().min(12, "Password must be at least 12 characters"),
     password_confirmation: z.string().min(1, "Please confirm your password"),
+    date_of_birth: z.string().min(1, "Enter your date of birth"),
+    accept_terms: z.boolean().refine((value) => value, {
+      message: "You need to agree to the terms and privacy notice.",
+    }),
   })
   .refine((data) => data.password === data.password_confirmation, {
     message: "Passwords do not match.",
@@ -67,11 +73,13 @@ export default function RegisterPage() {
       email: "",
       password: "",
       password_confirmation: "",
+      date_of_birth: "",
+      accept_terms: false,
     },
   });
 
   async function onSubmit(values: RegisterValues) {
-    const result = await postAuthApi<{ user: User }>(
+    const result = await postAuthApi<{ user: User } | { verification_required: true; email: string }>(
       "/api/auth/register",
       values,
     );
@@ -81,9 +89,16 @@ export default function RegisterPage() {
       return;
     }
 
-    await syncStoredThemeToAccount(result.data.user.theme);
+    // The email has to be confirmed with a code before a session exists.
+    if ("verification_required" in result.data) {
+      sessionStorage.setItem("verify_email", result.data.email);
+      toast.success("Account created. Check your email for the code.");
+      router.push("/verify-email");
+      return;
+    }
+
     toast.success("Account created");
-    router.push("/admin");
+    router.push(homeFor(result.data.user));
     router.refresh();
   }
 
@@ -148,6 +163,41 @@ export default function RegisterPage() {
                   <FormControl>
                     <PasswordInput autoComplete="new-password" {...field} />
                   </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="date_of_birth"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Date of birth</FormLabel>
+                  <FormControl>
+                    <Input type="date" autoComplete="bday" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="accept_terms"
+              render={({ field }) => (
+                <FormItem>
+                  <div className="flex items-start gap-2">
+                    <Checkbox
+                      id="register-terms"
+                      className="mt-0.5"
+                      checked={field.value}
+                      onCheckedChange={(checked) => field.onChange(checked === true)}
+                    />
+                    <Label htmlFor="register-terms" className="font-normal">
+                      I agree to the terms and the privacy notice.
+                    </Label>
+                  </div>
                   <FormMessage />
                 </FormItem>
               )}

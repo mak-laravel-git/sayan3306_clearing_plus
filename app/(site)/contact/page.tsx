@@ -1,16 +1,24 @@
 import type { Metadata } from "next"
+import { Building2, Mail, Phone, ShieldCheck, type LucideIcon } from "lucide-react"
 
 import { SeoJsonLd } from "@/components/seo/json-ld"
-import { Breadcrumbs } from "@/components/site/breadcrumbs"
 import { ContactForm } from "@/components/site/contact-form"
+import { Eyebrow } from "@/components/site/eyebrow"
+import { Container } from "@/components/site/section"
+import { Card, CardContent } from "@/components/ui/card"
 import { RouteReady } from "@/components/transitions/route-ready"
-import { TransitionLink as Link } from "@/components/transitions/transition-link"
-import { contactPage } from "@/content/pages/contact"
 import { site } from "@/content/site"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
 
 const PATH = "/contact"
+
+const details: { icon: LucideIcon; label: string; value: string; href?: string }[] = [
+  { icon: Mail, label: "General enquiries", value: "hello@clearingplus.com", href: "mailto:hello@clearingplus.com" },
+  { icon: Building2, label: "Clubs & partnerships", value: "clubs@clearingplus.com", href: "mailto:clubs@clearingplus.com" },
+  { icon: ShieldCheck, label: "Safeguarding", value: "safeguarding@clearingplus.com", href: "mailto:safeguarding@clearingplus.com" },
+  { icon: Phone, label: "Office hours", value: "Mon–Fri, 9:00–17:30 (UK)" },
+]
 
 export async function generateMetadata(): Promise<Metadata> {
   return toMetadata(await fetchPageSeo(PATH))
@@ -20,84 +28,56 @@ export default async function ContactPage() {
   const seo = await fetchPageSeo(PATH)
 
   return (
-    <main id="content" tabIndex={-1} className="site-main">
+    <main id="content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
       <RouteReady />
       <SeoJsonLd seo={seo} />
 
-      <header className="flex max-w-3xl flex-col gap-5">
-        <Breadcrumbs identity={seo.identity} items={[{ name: "Contact", path: PATH }]} />
-        <h1 className="site-h1">{contactPage.heading}</h1>
-        <p className="site-lead">{contactPage.lead}</p>
-      </header>
-
-      <div className="grid gap-12 md:grid-cols-[1.2fr_1fr]">
-        <section aria-labelledby="message-heading" className="site-card md:p-8">
-          <h2 id="message-heading" className="site-h2s mb-4">
-            Send a message
-          </h2>
-          {site.email ? <ContactForm email={site.email} /> : null}
-        </section>
-
-        <section aria-labelledby="next-heading" className="site-copy site-prose">
-          <h2 id="next-heading">{contactPage.next.heading}</h2>
-          <ol className="site-copy border-l border-border/70 pl-6">
-            {contactPage.next.steps.map((step) => (
-              <li key={step.title}>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
-
-      <section aria-labelledby="prepare-heading" className="site-copy site-prose max-w-3xl">
-        <h2 id="prepare-heading">{contactPage.prepare.heading}</h2>
-        <p>{contactPage.prepare.intro}</p>
-        <ul>
-          {contactPage.prepare.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+      <section className="bg-secondary text-white">
+        <Container size="figma" className="py-20 md:py-[143px]">
+          <Eyebrow size="figma" tone="mist">
+            Contact
+          </Eyebrow>
+          <h1 className="font-display mt-5 max-w-4xl text-[clamp(2.5rem,1.2rem+4.5vw,4.5rem)]/[1.02] font-extrabold tracking-[-0.035em]">
+            Let&apos;s talk.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg/[29px] text-white/65">
+            Questions from players, families, clubs, employers and media are all welcome. We aim to reply within two
+            working days.
+          </p>
+        </Container>
       </section>
 
-      <section aria-labelledby="details-heading" className="site-copy site-prose max-w-3xl">
-        <h2 id="details-heading">{contactPage.details.heading}</h2>
-        <p>{contactPage.details.paragraph}</p>
-        <p>{contactPage.details.availability}</p>
-        <ul className="list-none pl-0">
-          {site.email ? (
-            <li>
-              Email:{" "}
-              <a href={`mailto:${site.email}`} className="site-a">
-                {site.email}
-              </a>
-            </li>
-          ) : null}
-          {site.profiles.map((profile) => (
-            <li key={profile.href}>
-              {profile.label}:{" "}
-              <a href={profile.href} rel="me noopener" target="_blank" className="site-a">
-                {profile.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="site-small">
-          Before you write, you might want to look at the{" "}
-          <Link href="/services" className="site-a">
-            services we offer
-          </Link>{" "}
-          or a few{" "}
-          <Link href="/projects" className="site-a">
-            recent projects
-          </Link>
-          . Your message is handled as described in the{" "}
-          <Link href="/privacy-policy" className="site-a">
-            privacy policy
-          </Link>
-          .
-        </p>
+      <section className="bg-[#F5F7FA]">
+        <Container size="figma" className="grid gap-8 py-16 md:py-28 lg:grid-cols-12">
+          <div className="flex min-w-0 flex-col gap-4 lg:col-span-4">
+            {details.map(({ icon: Icon, label, value, href }) => (
+              <Card key={label} className="gap-0 rounded-3xl border border-[#E2E8F0] bg-white py-0 shadow-none ring-0">
+                <CardContent className="flex items-center gap-4 p-5">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary text-white">
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm/5 font-semibold text-[#62748E]">{label}</p>
+                    {href ? (
+                      <a href={href} className="block text-base/6 font-semibold break-words text-[#081526] hover:text-primary">
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="text-base/6 font-semibold text-[#081526]">{value}</p>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+            <p className="px-1 text-xs/4 text-[#62748E]">In the UK, call <a href="tel:999" className="font-semibold underline">999</a> if someone is in immediate danger.</p>
+          </div>
+
+          <Card className="gap-0 rounded-3xl border border-[#E2E8F0] bg-white py-0 shadow-none ring-0 lg:col-span-8">
+            <CardContent className="p-6 md:p-8">
+              <ContactForm email={site.email ?? "hello@clearingplus.com"} />
+            </CardContent>
+          </Card>
+        </Container>
       </section>
     </main>
   )

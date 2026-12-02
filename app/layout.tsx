@@ -1,28 +1,60 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import {
+  Hanken_Grotesk,
+  Instrument_Serif,
+  Inter,
+  Manrope,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { AnimationProvider } from "@/components/animations/providers/animation-provider";
 import { AppToaster } from "@/components/app-toaster";
-import { JsonLd } from "@/components/seo/json-ld";
 import { SectionErrorBoundary } from "@/components/site/section-error-boundary";
-import { ThemeProvider } from "@/components/theme-provider";
 import { TransitionProvider } from "@/components/transitions/transition-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { fetchBrandIcons } from "@/lib/brand/icons";
 import { fetchPageSeo } from "@/lib/seo/public";
-import { siteStructuredData } from "@/lib/structured-data";
 
 import "./globals.css";
 
-const geistSans = Geist({
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
+});
+
+const manrope = Manrope({
+  variable: "--font-display",
+  subsets: ["latin"],
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+});
+
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
+  subsets: ["latin"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["italic", "normal"],
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  style: ["italic", "normal"],
 });
 
 /** Browser chrome follows the light and dark backgrounds in globals.css. */
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#F8F6F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B2646" },
   ],
   colorScheme: "light dark",
 };
@@ -58,27 +90,20 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={home.identity.locale.replace("_", "-") || "en"}
       suppressHydrationWarning
-      className={`${geistSans.variable} h-full antialiased`}
+      style={{ colorScheme: "light" }}
+      className={`${inter.variable} ${manrope.variable} ${jakarta.variable} ${hanken.variable} ${instrumentSerif.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="flex min-h-svh flex-col">
-        <JsonLd data={siteStructuredData(home.identity, home.description)} />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <AnimationProvider>
-            <TransitionProvider>
-              <TooltipProvider>
-                <div className="flex min-h-svh flex-1 flex-col">
-                  <SectionErrorBoundary>{children}</SectionErrorBoundary>
-                </div>
-                <AppToaster />
-              </TooltipProvider>
-            </TransitionProvider>
-          </AnimationProvider>
-        </ThemeProvider>
+        <AnimationProvider>
+          <TransitionProvider>
+            <TooltipProvider>
+              <div className="flex min-h-svh flex-1 flex-col">
+                <SectionErrorBoundary>{children}</SectionErrorBoundary>
+              </div>
+              <AppToaster />
+            </TooltipProvider>
+          </TransitionProvider>
+        </AnimationProvider>
       </body>
     </html>
   );

@@ -3,19 +3,11 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 
+import { AuthPanel, AuthSubmitButton } from "@/components/auth/auth-panel";
 import TextLink from "@/components/forms/text-link";
 import { RouteReady } from "@/components/transitions/route-ready";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import {
   Form,
   FormControl,
@@ -25,11 +17,12 @@ import {
   FormMessage,
 } from "@/components/forms/form";
 import { Input } from "@/components/ui/input";
-import { postAuthApi } from "@/lib/auth/client";
+import { firstAuthErrorMessage, postAuthApi, recoveryRetryMessage } from "@/lib/auth/client";
 
 const schema = z.object({
   email: z
     .string()
+    .trim()
     .min(1, "Email is required")
     .email("Enter a valid email address"),
 });
@@ -45,62 +38,71 @@ export default function ForgotPasswordPage() {
   });
 
   async function onSubmit(values: Values) {
-    // Always show the same success state, win or lose - the API already
-    // responds identically either way so account existence is never leaked.
-    await postAuthApi("/api/auth/forgot-password", values);
+    form.clearErrors("root");
+    const result = await postAuthApi("/api/auth/forgot-password", values);
+    if (!result.ok) {
+      form.setError("root", {
+        message:
+          result.error.status === 429
+            ? recoveryRetryMessage(result.error.retryAfter)
+            : firstAuthErrorMessage(result.error),
+      });
+      return;
+    }
     setSent(true);
-    toast.success(
-      "If an account exists for that email, a password reset link has been sent.",
-      { duration: 4000 },
-    );
   }
 
   return (
-    <Card>
-      <RouteReady />
-      <CardHeader>
-        <CardTitle className="text-2xl">Forgot your password?</CardTitle>
-        <CardDescription>
-          Enter your email and we&apos;ll send you a link to reset it.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        {sent ? (
-          <p className="text-center text-sm text-muted-foreground">
-            Check your inbox for the reset link.
-          </p>
-        ) : (
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input type="email" autoComplete="email" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <Button
-                type="submit"
-                className="w-full"
-                disabled={form.formState.isSubmitting}
-              >
-                {form.formState.isSubmitting ? "Sending…" : "Send reset link"}
-              </Button>
-            </form>
-          </Form>
-        )}
-
-        <p className="text-center text-sm text-muted-foreground">
+    <AuthPanel
+      eyebrow="Account recovery"
+      title={sent ? "Check your email" : "Reset your password"}
+      description={
+        sent
+          ? "If an account exists for that email, we sent a link to reset the password."
+          : "Enter the email address for your Clearing+ account."
+      }
+      footer={
+        <p>
           <TextLink href="/login">Back to sign in</TextLink>
         </p>
-      </CardContent>
-    </Card>
+      }
+    >
+      <RouteReady />
+      {sent ? (
+        <div
+          role="status"
+          className="rounded-2xl border border-border bg-muted/40 px-4 py-4 text-sm leading-6 text-muted-foreground lg:px-5 lg:py-5"
+        >
+          The email may take a minute to arrive. Check your spam folder if you
+          cannot find it.
+        </div>
+      ) : (
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email</FormLabel>
+                  <FormControl>
+                    <Input type="email" autoComplete="email" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            {form.formState.errors.root?.message ? (
+              <p role="alert" className="text-sm text-destructive">
+                {form.formState.errors.root.message}
+              </p>
+            ) : null}
+            <AuthSubmitButton busy={form.formState.isSubmitting}>
+              {form.formState.isSubmitting ? "Sending…" : "Send reset link"}
+            </AuthSubmitButton>
+          </form>
+        </Form>
+      )}
+    </AuthPanel>
   );
 }

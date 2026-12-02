@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 
-import { updatePasswordAction } from "@/app/(admin)/admin/profile/actions";
+import { updatePasswordAction } from "@/app/(account)/account/profile/actions";
 import PasswordInput from "@/components/forms/password-input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -35,7 +35,9 @@ export function PasswordForm() {
           name="password"
           autoComplete="new-password"
           required
+          minLength={12}
         />
+        <p className="text-xs text-muted-foreground">At least 12 characters.</p>
       </div>
 
       <div className="space-y-2">

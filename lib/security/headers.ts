@@ -46,7 +46,7 @@ export function cspEnforced(): boolean {
   return process.env.CSP_MODE === "enforce";
 }
 
-export function buildCsp(): string {
+export function buildCsp({ report = true }: { report?: boolean } = {}): string {
   const dev = process.env.NODE_ENV === "development";
   const preview = process.env.VERCEL_ENV === "preview";
   const https = process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://") ?? false;
@@ -77,7 +77,7 @@ export function buildCsp(): string {
   // Browsers ignore this directive in a Report-Only policy, and on plain-http hosts it would break requests.
   if (cspEnforced() && https) directives["upgrade-insecure-requests"] = [];
 
-  if (sentry) {
+  if (sentry && report) {
     directives["report-uri"] = [sentry.report];
     directives["report-to"] = [REPORT_GROUP];
   }
@@ -87,19 +87,24 @@ export function buildCsp(): string {
     .join("; ");
 }
 
-export function securityHeaders(): Header[] {
+export function securityHeaders({ privateRecovery = false }: { privateRecovery?: boolean } = {}): Header[] {
   const sentry = sentryEndpoints();
 
   return [
     {
       key: cspEnforced() ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only",
-      value: buildCsp(),
+      value: buildCsp({ report: !privateRecovery }),
     },
     ...(sentry ? [{ key: "Reporting-Endpoints", value: `${REPORT_GROUP}="${sentry.report}"` }] : []),
     // Sent separately because frame-ancestors has no effect while the CSP is Report-Only.
     { key: "X-Frame-Options", value: "DENY" },
     { key: "X-Content-Type-Options", value: "nosniff" },
-    { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+    // Off by default: the reverse proxy may already send it. Set HSTS_ENABLED=true on an https-only site.
+    ...(process.env.HSTS_ENABLED === "true"
+      ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }]
+      : []),
+    { key: "Referrer-Policy", value: privateRecovery ? "no-referrer" : "strict-origin-when-cross-origin" },
+    ...(privateRecovery ? [{ key: "Cache-Control", value: "private, no-store" }] : []),
     { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
   ];
 }

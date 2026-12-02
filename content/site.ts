@@ -1,6 +1,6 @@
 /**
- * Portfolio profile. This is demo copy; replace it with real details.
- * Projects and blog posts come from the API, not from this file.
+ * Clearing+ public marketing profile and navigation.
+ * Audience and legal copy live in content/pages/*; pricing in content/pricing.ts.
  */
 export type SiteProfile = {
   label: string
@@ -12,37 +12,48 @@ export type NavItem = {
   label: string
 }
 
+/** Header/footer brand lockup: logo only, logo + site name, or site name only. */
+export type LogoDisplayMode = "logo" | "logo_text" | "text"
+
+export type BrandLockup = {
+  /** Site name shown beside / instead of the mark. */
+  name: string
+  /**
+   * Short brand line under the site name (optional).
+   * Prefer `tagline` over “slogan” — same term used in SEO/identity.
+   */
+  tagline?: string | null
+  /** Circular mark / icon. Leave empty for a typographic wordmark. */
+  logoSrc?: string | null
+  /** Default is logo + site name. */
+  displayMode?: LogoDisplayMode
+}
+
+/** Offline fallback only — live values come from System Settings → General. */
+export const brand: BrandLockup = {
+  name: "Clearing+",
+  tagline: "Global Youth Talent, Verified.",
+  logoSrc: "/images/brand/clearing-plus-icon.png",
+  displayMode: "logo_text",
+}
+
 export const site = {
-  name: "Next Template",
-  role: "Next.js and Laravel web studio" as string | undefined,
+  name: brand.name,
+  role: "Football recruitment clearing for released academy players" as string | undefined,
+  tagline: brand.tagline ?? "Global Youth Talent, Verified.",
   summary:
-    "A small web studio building fast, accessible web apps with Next.js and Laravel, from first sketch to production support." as
-      | string
-      | undefined,
-  location: "Remote-first team" as string | undefined,
-  availability: "Taking on new projects for the next quarter.",
+    "The global football recruitment platform connecting released academy players with verified clubs worldwide — with professional placement support at every step." as
+    | string
+    | undefined,
+  location: "United Kingdom" as string | undefined,
+  availability: "Find your pre-registered club or register interest.",
   about: [
-    "We design and build web applications for small teams that need software to remove friction from their day: dashboards that replace spreadsheets, booking systems that cut phone calls, and portals that make information easy to find.",
-    "Most of our work pairs a Next.js front end with a Laravel API. We care about the parts users never notice until they go wrong: fast first loads, clear errors, accessible controls and data that is never lost.",
+    "Clearing+ exists for the moment football says “not this time.” We connect players with verified club opportunities worldwide — without exposing private contact details or documents.",
+    "Job+ is our related career pathway for non-football work in the UK. Players opt in from Clearing+; employers operate on Job+.",
   ] as readonly string[],
-  skills: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Laravel",
-    "PHP",
-    "PostgreSQL",
-    "MySQL",
-    "Redis",
-    "Tailwind CSS",
-    "Accessibility",
-    "Technical SEO",
-  ] as readonly string[],
-  email: "hello@example.com" as string | undefined,
-  profiles: [
-    { label: "GitHub", href: "https://github.com/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
-  ] as readonly SiteProfile[],
+  skills: [] as readonly string[],
+  email: "hello@clearingplus.com" as string | undefined,
+  profiles: [] as readonly SiteProfile[],
   resumeHref: undefined as string | undefined,
 }
 
@@ -51,17 +62,46 @@ export function siteDescription() {
 }
 
 export const primaryNav: readonly NavItem[] = [
+  { href: "/how-it-works", label: "How It Works" },
+  { href: "/players", label: "Players" },
+  { href: "/parents", label: "Parents" },
+  { href: "/clubs", label: "Clubs" },
+  { href: "/founding-clubs", label: "Founding Clubs" },
+  { href: "/grassroots", label: "Grassroots" },
   { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
+]
+
+export const footerPlatformNav: readonly NavItem[] = [
+  { href: "/how-it-works", label: "How It Works" },
+  { href: "/players", label: "For Players" },
+  { href: "/parents", label: "For Parents & Guardians" },
+  { href: "/clubs", label: "For Clubs" },
+  { href: "job-plus-external", label: "For Employers" },
+]
+
+export const footerProgrammesNav: readonly NavItem[] = [
+  { href: "/founding-clubs", label: "Founding Clubs" },
+  { href: "/grassroots", label: "Give Back to Grassroots" },
+  { href: "job-plus-external", label: "Job+ Careers" },
+]
+
+export const footerCompanyNav: readonly NavItem[] = [
+  { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
+  { href: "/register", label: "Register Interest" },
+  { href: "/login", label: "Log in" },
 ]
 
 export const legalNav: readonly NavItem[] = [
-  { href: "/privacy-policy", label: "Privacy policy" },
-  { href: "/terms", label: "Terms of service" },
+  { href: "/terms", label: "Terms of Use" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/cookie-policy", label: "Cookie Policy" },
+  { href: "/safeguarding", label: "Safeguarding" },
 ]
+
+export function jobPlusUrl() {
+  return process.env.NEXT_PUBLIC_JOB_PLUS_URL || "https://jobplus.maktechlaravel.cloud"
+}
 
 export function hasContact() {
   return Boolean(site.email || site.resumeHref || site.profiles.length > 0)

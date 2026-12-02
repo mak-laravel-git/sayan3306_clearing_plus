@@ -1,36 +1,43 @@
-import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { authErrorResponse } from "@/lib/auth/route-error";
-import { requestResetPassword } from "@/lib/auth/laravel-auth";
+import { deleteSession, getSession } from "@/lib/auth/auth-cookies";
+import { callPasswordRecovery, invalidResetLink, recoveryResponse } from "@/lib/auth/password-recovery";
 
-const schema = z
-  .object({
-    token: z.string().min(1),
-    email: z.string().email(),
-    password: z.string().min(8),
-    password_confirmation: z.string().min(8),
-  })
-  .refine((data) => data.password === data.password_confirmation, {
-    message: "Passwords do not match.",
-    path: ["password_confirmation"],
-  });
+const link = z.object({
+  token: z.string().min(1).max(255),
+  email: z.string().trim().email().max(254),
+});
+
+const passwords = z.object({
+  password: z.string().min(12, "Password must be at least 12 characters."),
+  password_confirmation: z.string().min(1, "Confirm your new password."),
+}).refine((data) => data.password === data.password_confirmation, {
+  message: "Passwords do not match.",
+  path: ["password_confirmation"],
+});
 
 export async function POST(request: Request) {
-  try {
-    const json = await request.json();
-    const parsed = schema.safeParse(json);
+  const json = await request.json().catch(() => null);
+  const parsedLink = link.safeParse(json);
+  if (!parsedLink.success) return recoveryResponse({ message: invalidResetLink }, 422);
 
-    if (!parsed.success) {
-      return NextResponse.json(
-        { message: "Invalid payload", errors: parsed.error.flatten() },
-        { status: 422 },
-      );
-    }
-
-    const result = await requestResetPassword(parsed.data);
-    return NextResponse.json({ message: result.message });
-  } catch (error) {
-    return authErrorResponse(error, "Unable to reset password");
+  const parsedPasswords = passwords.safeParse(json);
+  if (!parsedPasswords.success) {
+    return recoveryResponse({ message: "Check your new password.", errors: parsedPasswords.error.flatten() }, 422);
   }
+
+  const result = await callPasswordRecovery("reset-password", { ...parsedLink.data, ...parsedPasswords.data });
+  if (!result.ok) return result.response;
+
+  const session = await getSession();
+  const sameAccount = session && (result.userId !== undefined
+    ? String(session.user.id) === String(result.userId)
+    : session.user.email.trim().toLowerCase() === parsedLink.data.email.toLowerCase());
+
+  if (sameAccount) await deleteSession();
+
+  return recoveryResponse({
+    message: "Password has been reset successfully.",
+    accountSwitchRequired: Boolean(session && !sameAccount),
+  });
 }

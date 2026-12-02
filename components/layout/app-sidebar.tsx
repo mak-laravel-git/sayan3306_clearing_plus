@@ -1,12 +1,13 @@
 "use client";
 
+import { Globe } from "lucide-react";
 import type { ReactNode } from "react";
-import { TransitionLink as Link } from "@/components/transitions/transition-link";
 
 import { NavMain } from "@/components/nav/nav-main";
 import { NavUser } from "@/components/nav/nav-user";
-import { ThemeSwitch } from "@/components/nav/theme-switch";
 import { useCloseSidebar } from "@/components/nav/use-close-sidebar";
+import { TransitionLink as Link } from "@/components/transitions/transition-link";
+import { Card } from "@/components/ui/card";
 import {
   Sidebar,
   SidebarContent,
@@ -15,59 +16,85 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarRail,
 } from "@/components/ui/sidebar";
 import type { NavGroup, UserMenuGroup, UserSummary } from "@/lib/nav";
 
-const iconFit =
-  "group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:[&>span:last-child]:hidden";
-
+/**
+ * The dashboard sidebar: logo row, the workspace card, grouped navigation, a
+ * way back to the public site and the signed-in person. Sizes and colours come
+ * from the sidebar tokens and the `components/ui/sidebar` primitives. When the
+ * sidebar is collapsed the full logo gives way to the square `icon`.
+ */
 export function AppSidebar({
   brand,
+  workspace,
   groups,
-  promo,
   user,
   menu,
+  site,
 }: {
-  brand: { href: string; label: string; icon: ReactNode };
+  brand: { href: string; label: string; logo: ReactNode; icon: ReactNode };
+  workspace?: { label: string; detail: string };
   groups: NavGroup[];
-  promo?: ReactNode;
   user: UserSummary;
   menu: UserMenuGroup[];
+  /** The public site this dashboard belongs to. */
+  site?: { href: string; label: string };
 }) {
   const closeSidebar = useCloseSidebar();
 
   return (
-    <Sidebar
-      collapsible="icon"
-      variant="inset"
-      className="**:data-[sidebar=sidebar]:rounded-2xl **:data-[sidebar=sidebar]:border **:data-[sidebar=sidebar]:border-sidebar-border/80 **:data-[sidebar=sidebar]:bg-sidebar/90 **:data-[sidebar=sidebar]:shadow-sm **:data-[sidebar=sidebar]:backdrop-blur-md"
-    >
-      <SidebarHeader className="p-2">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip={brand.label} className={iconFit}>
-              <Link href={brand.href} onClick={closeSidebar}>
-                <span className="flex size-4 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                  {brand.icon}
-                </span>
-                <span className="font-heading font-semibold">{brand.label}</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+    <Sidebar collapsible="icon" variant="sidebar">
+      <SidebarHeader className="z-10 shrink-0 bg-sidebar">
+        <div className="flex h-16 shrink-0 items-center overflow-hidden border-b border-sidebar-border px-5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+          <Link
+            href={brand.href}
+            onClick={closeSidebar}
+            aria-label={brand.label}
+            className="flex items-center group-data-[collapsible=icon]:hidden"
+          >
+            {brand.logo}
+          </Link>
+          <Link
+            href={brand.href}
+            onClick={closeSidebar}
+            aria-label={brand.label}
+            className="hidden size-9 items-center justify-center group-data-[collapsible=icon]:flex"
+          >
+            {brand.icon}
+          </Link>
+        </div>
+        {workspace ? (
+          <div className="border-b border-sidebar-border px-4 py-4 group-data-[collapsible=icon]:hidden">
+            <Card className="gap-0 rounded-xl border-0 bg-background p-3 ring-1 ring-mist/50">
+              <p className="text-[10px] leading-[15px] font-bold tracking-[0.16em] text-muted-foreground uppercase">
+                {workspace.label}
+              </p>
+              <p className="truncate pt-0.5 text-sm leading-5 font-semibold text-foreground">{workspace.detail}</p>
+            </Card>
+          </div>
+        ) : null}
       </SidebarHeader>
 
       <SidebarContent>
         <NavMain groups={groups} />
       </SidebarContent>
 
-      <SidebarFooter>
-        {promo}
-        <ThemeSwitch />
+      <SidebarFooter className="shrink-0 bg-sidebar">
+        {site ? (
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild tooltip={site.label}>
+                <Link href={site.href} onClick={closeSidebar}>
+                  <Globe />
+                  <span>{site.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        ) : null}
         <NavUser user={user} groups={menu} />
       </SidebarFooter>
-      <SidebarRail />
     </Sidebar>
   );
 }

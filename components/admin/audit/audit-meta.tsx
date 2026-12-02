@@ -1,5 +1,6 @@
 import {
   Activity,
+  Building2,
   DatabaseBackup,
   Images,
   KeyRound,
@@ -20,6 +21,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   security: ShieldCheck,
   account: UserRound,
   users: UsersRound,
+  clubs: Building2,
   media: Images,
   settings: Settings2,
   backups: DatabaseBackup,

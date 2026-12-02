@@ -1,17 +1,54 @@
-export type UserRole = "admin" | "user";
+/**
+ * The roles of the platform. A user works as one of them. Platform staff are a
+ * super admin (settings, security, fees, other admins) or an admin (operations:
+ * clubs, people, audit). A club person is a club admin or a club user.
+ */
+export type UserRole =
+  | "platform_super_admin"
+  | "platform_admin"
+  | "ppm"
+  | "player"
+  | "guardian"
+  | "club_admin"
+  | "club_user"
+  | "employer";
 
-export type ThemePreference = "light" | "dark" | "system";
+/** The dashboard a role works in; it is also the URL prefix. */
+export type PortalKey = "admin" | "ppm" | "player" | "guardian" | "club" | "employer";
+
+/** The club a club person works for. Always the one of their own membership. */
+export type ClubSummary = {
+  code: string;
+  name: string;
+  status: "pre_registered" | "active" | "suspended";
+  role: "club_admin" | "club_user";
+  is_owner: boolean;
+};
 
 export type User = {
   id: string | number;
   name: string;
   email: string;
   avatar?: string | null;
-  role: UserRole;
+  /** The role this account works as (null only for an account with no role). */
+  role: UserRole | null;
+  roles: UserRole[];
+  /** What the role may do; used to show or hide menu items. The API decides on every call. */
+  permissions: string[];
+  portal: PortalKey | null;
+  /** The club of a club admin or club user; null for everybody else. */
+  club?: ClubSummary | null;
+  requirements?: {
+    two_factor_setup_needed: boolean;
+    idle_minutes: number;
+    /** True for a few minutes after the password was typed in this browser: sensitive forms then skip asking again. */
+    password_confirmed?: boolean;
+  };
+  status?: "active" | "unverified" | "suspended";
+  email_verified_at?: string | null;
   two_factor_enabled: boolean;
   email_notifications?: boolean;
   push_notifications?: boolean;
-  theme?: ThemePreference;
   timezone?: string | null;
 };
 
@@ -38,7 +75,8 @@ export type DeviceRevokedReason =
   | "revoked"
   | "signed_out_everywhere"
   | "password_changed"
-  | "password_reset";
+  | "password_reset"
+  | "idle_timeout";
 
 export type UserDevice = {
   id: number;
@@ -66,5 +104,12 @@ export type PaginationMeta = {
 /** Returned by /auth/login when the account has 2FA enabled, instead of a token pair. */
 export type TwoFactorChallengeResponse = {
   two_factor: true;
+  challenge_token: string;
+};
+
+/** Returned by /auth/login and /auth/register while the email address still has to be verified. */
+export type VerificationChallengeResponse = {
+  verification_required: true;
+  email: string;
   challenge_token: string;
 };

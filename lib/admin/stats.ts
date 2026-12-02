@@ -15,7 +15,7 @@ const STATS_PATHS: Record<StatsKind, string> = {
   audit: "/admin/audit/trend",
   media: "/admin/media/stats",
   backups: "/admin/backups/history",
-  profile: "/profile/activity/stats",
+  profile: "/me/activity/stats",
 };
 
 export function isStatRange(value: unknown): value is StatRange {

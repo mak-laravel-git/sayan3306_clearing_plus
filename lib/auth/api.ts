@@ -1,6 +1,7 @@
 import "server-only";
 
 import { redirect } from "next/navigation";
+import { scopeToSite } from "@/lib/admin/site";
 import { getSession } from "@/lib/auth/auth-cookies";
 import { ApiError } from "@/lib/auth/api-error";
 import { laravelHttp, toApiError, unwrapOrThrow } from "@/lib/auth/http";
@@ -47,7 +48,7 @@ function endSession(behavior: SessionExpiredBehavior): never {
   throw new SessionExpiredError();
 }
 
-/** Authenticated request to the Laravel API's `/profile/*` resources. */
+/** Authenticated request to the Laravel API's `/me/*` resources. */
 export async function authedRequest<T>(
   method: "get" | "post" | "put" | "patch" | "delete",
   path: string,
@@ -61,13 +62,15 @@ export async function authedRequest<T>(
     endSession(onSessionExpired);
   }
 
+  const url = await scopeToSite(path);
+
   const send = (accessToken: string) => {
     const isFormData =
       typeof FormData !== "undefined" && body instanceof FormData;
 
     return laravelHttp.request({
       method,
-      url: path,
+      url,
       data: body,
       headers: { Authorization: `Bearer ${accessToken}` },
       // Let axios set multipart boundary for FormData; JSON stays default.
@@ -97,6 +100,44 @@ export async function authedRequest<T>(
     response.status,
     response.data,
   );
+}
+
+/**
+ * Fetches a file the API hands out through a signed link. The link is the
+ * relative URL the API gave (`/api/v1/...`); the signed-in person's token goes
+ * with it, and the API checks both again.
+ */
+export async function authedDownload(
+  signedPath: string,
+): Promise<{ data: ArrayBuffer; contentType: string; disposition: string | null }> {
+  const session = await getSession();
+  if (!session?.accessToken) {
+    endSession("throw");
+  }
+
+  const url = signedPath.replace(/^\/api\/v1/, "");
+
+  let response;
+  try {
+    response = await laravelHttp.get(url, {
+      responseType: "arraybuffer",
+      headers: { Authorization: `Bearer ${session.accessToken}` },
+      timeout: 30_000,
+    });
+  } catch (error) {
+    throw toApiError(error, "Unable to reach the API.");
+  }
+
+  if (response.status === 401) endSession("throw");
+  if (response.status < 200 || response.status >= 300) {
+    throw new ApiError("The file could not be opened.", response.status, null);
+  }
+
+  return {
+    data: response.data as ArrayBuffer,
+    contentType: String(response.headers["content-type"] ?? "application/octet-stream"),
+    disposition: (response.headers["content-disposition"] as string | undefined) ?? null,
+  };
 }
 
 export { ApiError } from "@/lib/auth/api-error";

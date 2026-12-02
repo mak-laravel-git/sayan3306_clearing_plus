@@ -118,7 +118,7 @@ export function AuditScreen({
   const { stats } = overview;
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <ApplicationSectionHeader section="audit">
         <div className="flex items-center gap-2">
           <Button variant="outline" onClick={reload} disabled={pending}>
@@ -141,7 +141,7 @@ export function AuditScreen({
         </div>
       </ApplicationSectionHeader>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat icon={Activity} label="Last 24 hours" value={stats.last_24_hours.toLocaleString()}>
           {stats.last_7_days.toLocaleString()} in the last 7 days
         </Stat>

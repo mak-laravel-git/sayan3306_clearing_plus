@@ -24,7 +24,7 @@ const architecture = [
   },
   {
     title: "Role checks",
-    body: "auth:sanctum proves who you are. The role middleware decides what you can do.",
+    body: "auth:sanctum proves who you are. Roles and permissions decide what you can do.",
   },
 ];
 
@@ -45,7 +45,7 @@ export function DashboardHome({ user, stats }: { user: User | undefined; stats: 
     },
     {
       label: "Role",
-      value: user?.role ?? "—",
+      value: user?.role ? user.role.replace(/_/g, " ") : "—",
       hint: "Assigned by the API",
       icon: ShieldCheck,
       featured: false,
@@ -62,7 +62,7 @@ export function DashboardHome({ user, stats }: { user: User | undefined; stats: 
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -121,7 +121,7 @@ export function DashboardHome({ user, stats }: { user: User | undefined; stats: 
         ))}
       </div>
 
-      {user?.role === "admin" ? (
+      {(user?.role === "platform_super_admin" || user?.role === "platform_admin") ? (
         <AdminDashboardCharts audit={stats.audit} media={stats.media} />
       ) : (
         <PersonalDashboardChart stats={stats.personal} />

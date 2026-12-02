@@ -3,33 +3,32 @@
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 import type { ReactNode } from "react";
 
+import { PageHeader } from "@/components/portal-ui/page-header";
+import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { accountTabs, type AccountTab } from "@/lib/admin/account";
 import { cn } from "cn";
 
 export function AccountNav({ active }: { active: AccountTab }) {
   return (
-    <nav
-      aria-label="Account"
-      className="flex gap-1 overflow-x-auto rounded-xl border border-border/70 bg-card/70 p-1 shadow-sm backdrop-blur-md"
-    >
-      {accountTabs.map((tab) => {
-        const isActive = tab.id === active;
-        return (
-          <Link
+    <Tabs value={active} className="max-w-full">
+      <TabsList
+        variant="line"
+        aria-label="Account"
+        className="h-auto w-full justify-start gap-1 overflow-x-auto overflow-y-hidden border-b border-border p-0"
+      >
+        {accountTabs.map((tab) => (
+          <TabsTrigger
             key={tab.id}
-            href={tab.href}
-            className={cn(
-              "min-w-0 flex-1 rounded-lg px-3 py-2.5 text-center text-sm font-medium transition-colors",
-              isActive
-                ? "bg-background text-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            value={tab.id}
+            asChild
+            className="h-10 flex-none rounded-none px-3.5 text-sm after:bottom-0 data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:after:opacity-100"
           >
-            {tab.title}
-          </Link>
-        );
-      })}
-    </nav>
+            <Link href={tab.href}>{tab.title}</Link>
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 }
 
@@ -44,20 +43,16 @@ export function AccountPageHeader({
 }) {
   return (
     <div className="flex flex-col gap-5">
-      <div>
-        <p className="text-sm text-muted-foreground">Account</p>
-        <h2 className="mt-1 font-heading text-3xl font-semibold tracking-tight">
-          {title}
-        </h2>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-          {description}
-        </p>
-      </div>
+      <PageHeader eyebrow="Account" title={title} description={description} />
       <AccountNav active={active} />
     </div>
   );
 }
 
+/**
+ * One settings section: title and description on the left, the form or list
+ * in a card on the right. Stacks on small screens.
+ */
 export function AccountSection({
   title,
   description,
@@ -70,28 +65,23 @@ export function AccountSection({
   danger?: boolean;
 }) {
   return (
-    <section
-      className={cn(
-        "rounded-2xl border bg-card/80 p-5 shadow-sm backdrop-blur-md sm:p-6",
-        danger ? "border-destructive/30" : "border-border/70",
-      )}
-    >
-      <div className="mb-5">
+    <section className="grid gap-4 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-10">
+      <div className="space-y-1">
         <h3
           className={cn(
-            "font-heading text-lg font-semibold",
+            "font-display text-[15px] font-bold tracking-tight text-slate-900",
             danger && "text-destructive",
           )}
         >
           {title}
         </h3>
         {description ? (
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">
-            {description}
-          </p>
+          <p className="text-sm leading-6 text-muted-foreground">{description}</p>
         ) : null}
       </div>
-      {children}
+      <Card className={cn(danger && "border-destructive/30")}>
+        <CardContent>{children}</CardContent>
+      </Card>
     </section>
   );
 }
