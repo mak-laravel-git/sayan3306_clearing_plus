@@ -125,10 +125,10 @@ export function ClaimsScreen() {
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead className="px-5 text-xs tracking-wide text-muted-foreground uppercase">Club</TableHead>
-                <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Role</TableHead>
+                <TableHead className="hidden text-xs tracking-wide text-muted-foreground uppercase md:table-cell">Role</TableHead>
                 <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Stage</TableHead>
-                <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Decision</TableHead>
-                <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Updated</TableHead>
+                <TableHead className="hidden text-xs tracking-wide text-muted-foreground uppercase md:table-cell">Decision</TableHead>
+                <TableHead className="hidden text-xs tracking-wide text-muted-foreground uppercase md:table-cell">Updated</TableHead>
                 <TableHead className="w-12" />
               </TableRow>
             </TableHeader>
@@ -138,18 +138,18 @@ export function ClaimsScreen() {
                   <TableCell className="px-5">
                     <PersonCell name={claim.club} subtitle={claim.id} />
                   </TableCell>
-                  <TableCell className="text-muted-foreground">{claim.role}</TableCell>
+                  <TableCell className="hidden text-muted-foreground md:table-cell">{claim.role}</TableCell>
                   <TableCell>
                     <Badge variant={STAGE_BADGE[claim.stage]}>{claim.stage}</Badge>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden md:table-cell">
                     {claim.decision ? (
                       <Badge variant={DECISION_BADGE[claim.decision]}>{claim.decision}</Badge>
                     ) : (
                       <span className="text-xs text-muted-foreground">Pending PPM</span>
                     )}
                   </TableCell>
-                  <TableCell className="text-muted-foreground">{claim.updatedAt}</TableCell>
+                  <TableCell className="hidden text-muted-foreground md:table-cell">{claim.updatedAt}</TableCell>
                   <TableCell onClick={(event) => event.stopPropagation()}>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
