@@ -33,7 +33,38 @@ const notes = [
 export function ClaimStepper() {
   return (
     <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 md:p-10">
-      <ol className="flex overflow-x-auto pb-2">
+      {/* Phones: the six stages run down the page instead of squeezing into one row. */}
+      <ol className="md:hidden">
+        {stages.map((stage, index) => (
+          <li key={stage.label} className="flex gap-4">
+            <div className="flex flex-col items-center">
+              <span
+                className={cn(
+                  "grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold",
+                  stage.state === "done" && "bg-primary text-white",
+                  stage.state === "current" && "bg-secondary text-white shadow-[0_0_0_4px_rgba(50,34,194,0.35)]",
+                  stage.state === "todo" && "bg-[#F1F5F9] text-[#457B9C]",
+                )}
+              >
+                {stage.state === "done" ? <Check className="size-4" strokeWidth={2.5} aria-hidden /> : index + 1}
+              </span>
+              {index < stages.length - 1 ? <span className={cn("my-1 w-0.5 flex-1", index < 4 ? "bg-primary" : "bg-[#E2E8F0]")} aria-hidden /> : null}
+            </div>
+            <span
+              className={cn(
+                "pt-1.5 pb-5 text-sm/5 font-semibold",
+                stage.state === "current" && "text-secondary",
+                stage.state === "done" && "text-[#45556C]",
+                stage.state === "todo" && "text-[#457B9C]",
+              )}
+            >
+              {stage.label}
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      <ol className="hidden overflow-x-auto pb-2 md:flex">
         {stages.map((stage, index) => {
           const last = index === stages.length - 1
           const nextDone = index < 4
