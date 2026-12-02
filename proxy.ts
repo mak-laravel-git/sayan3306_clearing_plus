@@ -32,8 +32,6 @@ import { BOT_UA, reportBotHit } from "@/lib/seo/bot-hit";
 const AUTH_ONLY_PATHS = [
   "/login",
   "/register",
-  "/forgot-password",
-  "/reset-password",
   "/two-factor-challenge",
   "/verify-email",
   "/activate",
@@ -54,6 +52,13 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 
 async function handleProxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === "/reset-password" && request.nextUrl.search) {
+    // Render without credentials in the server-side routing payload. The browser retains the email URL until hydration.
+    const cleanUrl = request.nextUrl.clone();
+    cleanUrl.search = "";
+    return NextResponse.rewrite(cleanUrl);
+  }
 
   // Crawlers want a 200 ICO at /favicon.ico, not a redirect to a PNG.
   if (pathname === "/favicon.ico") {

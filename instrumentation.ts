@@ -1,3 +1,5 @@
+import { isRecoveryPath } from "@/lib/security/recovery-telemetry";
+
 export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs") {
     const { validateEnv } = await import("@/lib/env");
@@ -27,6 +29,8 @@ export async function onRequestError(
   if (process.env.NODE_ENV !== "production" || !process.env.SENTRY_DSN) {
     return;
   }
+
+  if (isRecoveryPath(request.path)) return;
 
   const Sentry = await import("@sentry/nextjs");
   Sentry.captureRequestError(error, request, context);

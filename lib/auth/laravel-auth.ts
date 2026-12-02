@@ -121,33 +121,6 @@ export async function requestActivate(input: {
   }
 }
 
-export async function requestForgotPassword(input: {
-  email: string;
-}): Promise<{ message: string }> {
-  try {
-    const response = await laravelHttp.post("/auth/forgot-password", input);
-    unwrapOrThrow<null>(response);
-    return { message: response.data?.message ?? "Reset link sent." };
-  } catch (error) {
-    throw toApiError(error, "Unable to send password reset link");
-  }
-}
-
-export async function requestResetPassword(input: {
-  token: string;
-  email: string;
-  password: string;
-  password_confirmation: string;
-}): Promise<{ message: string }> {
-  try {
-    const response = await laravelHttp.post("/auth/reset-password", input);
-    unwrapOrThrow<null>(response);
-    return { message: response.data?.message ?? "Password reset." };
-  } catch (error) {
-    throw toApiError(error, "Unable to reset password");
-  }
-}
-
 /** The invitation a guardian opens from an emailed link: who asks, and for which address. */
 export async function requestGuardianInvitation(token: string): Promise<{
   player_first_name: string;

@@ -36,7 +36,13 @@ const nextConfig: NextConfig = {
     }));
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders() }];
+    return [
+      { source: "/:path*", headers: securityHeaders() },
+      ...["/reset-password", "/api/auth/reset-password", "/api/auth/forgot-password"].map((source) => ({
+        source,
+        headers: securityHeaders({ privateRecovery: true }),
+      })),
+    ];
   },
 };
 

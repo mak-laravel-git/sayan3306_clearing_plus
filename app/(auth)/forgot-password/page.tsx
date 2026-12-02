@@ -17,11 +17,12 @@ import {
   FormMessage,
 } from "@/components/forms/form";
 import { Input } from "@/components/ui/input";
-import { postAuthApi } from "@/lib/auth/client";
+import { firstAuthErrorMessage, postAuthApi, recoveryRetryMessage } from "@/lib/auth/client";
 
 const schema = z.object({
   email: z
     .string()
+    .trim()
     .min(1, "Email is required")
     .email("Enter a valid email address"),
 });
@@ -39,15 +40,12 @@ export default function ForgotPasswordPage() {
   async function onSubmit(values: Values) {
     form.clearErrors("root");
     const result = await postAuthApi("/api/auth/forgot-password", values);
-    if (
-      !result.ok &&
-      (result.error.status === 429 || (result.error.status ?? 500) >= 500)
-    ) {
+    if (!result.ok) {
       form.setError("root", {
         message:
           result.error.status === 429
-            ? "Too many attempts. Wait a moment and try again."
-            : "We could not request a reset link. Try again shortly.",
+            ? recoveryRetryMessage(result.error.retryAfter)
+            : firstAuthErrorMessage(result.error),
       });
       return;
     }

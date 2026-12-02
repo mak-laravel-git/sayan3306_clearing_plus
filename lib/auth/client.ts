@@ -4,6 +4,7 @@ export type AuthApiError = {
   errors?: { fieldErrors?: Record<string, string[]>; formErrors?: string[] };
   details?: { message?: string };
   status?: number;
+  retryAfter?: number;
 };
 
 export async function postAuthApi<T>(
@@ -29,6 +30,7 @@ export async function postAuthApi<T>(
         error: {
           ...((json as AuthApiError) ?? { message: "Request failed" }),
           status: response.status,
+          retryAfter: Number(response.headers.get("Retry-After")) || undefined,
         },
       };
     }
@@ -57,4 +59,12 @@ export function firstAuthErrorMessage(error: AuthApiError): string {
     error.details?.message ?? fieldMessage ?? formMessage ?? error.message;
 
   return FRIENDLY_AUTH_MESSAGES[raw] ?? raw;
+}
+
+export function recoveryRetryMessage(retryAfter?: number): string {
+  if (!retryAfter) return "Too many attempts. Wait a moment and try again.";
+  const minutes = Math.ceil(retryAfter / 60);
+  return minutes === 1
+    ? "Too many attempts. Try again in about a minute."
+    : `Too many attempts. Try again in about ${minutes} minutes.`;
 }
