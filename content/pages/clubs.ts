@@ -36,12 +36,12 @@ export const clubFeesPage = {
   claim: {
     title: "£100 Claim Fee",
     description:
-      "Applies only after a PPM approves your Claim as credible. Rejected and withdrawn Claims are never charged. Founding Clubs may apply one £100 Claim credit automatically.",
+      "We charge £100 when the PPM approves a Claim and include it on your consolidated monthly invoice. Eligible Founding Clubs can use their Claim credit.",
   },
   directContact: {
     title: "No direct player contact",
     description:
-      "Clubs must not approach players directly. All contact goes through the Player Placement Manager. Direct approaches breach the Club Terms.",
+      "Clubs must not approach players directly. The Player Placement Manager handles contact. Going directly to a player breaches the Club Terms and may lead to a circumvention fee or suspension.",
   },
 }
 

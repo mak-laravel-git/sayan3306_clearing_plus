@@ -1,5 +1,5 @@
 import type { Route } from "next"
-import { BadgeCheck, Handshake, Search, Users } from "lucide-react"
+import { Handshake, Search, Users } from "lucide-react"
 
 import { ClubOverview } from "@/components/club/club-overview"
 import { PageHeader } from "@/components/portal-ui/page-header"
@@ -48,7 +48,6 @@ export default async function ClubDashboardPage() {
         <StatCard label="Active Claims" value="3" icon={Handshake} note="1 awaiting PPM review" />
         <StatCard label="Shortlisted players" value="3" icon={Users} note="▲ 2 this week" />
         <StatCard label="Trials scheduled" value="1" icon={Search} note="Next: 19 Mar 2026" tone="muted" />
-        <StatCard label="Founding credit" value="£100" icon={BadgeCheck} note="Claim credit" tone="success" />
       </StatGrid>
 
       <SplitGrid>

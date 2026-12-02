@@ -47,10 +47,11 @@ function readChallengeNext() {
 export default function TwoFactorChallengePage() {
   const router = useTransitionRouter()
   const challengeNext = useSyncExternalStore(subscribeSession, readChallengeNext, () => null)
+  const [error, setError] = useState("")
   const [useRecoveryCode, setUseRecoveryCode] = useState(false)
 
   useEffect(() => {
-    if (!challengeNext) {
+    if (!readChallengeNext()) {
       router.replace("/login")
     }
   }, [challengeNext, router])
@@ -66,10 +67,11 @@ export default function TwoFactorChallengePage() {
   })
 
   async function completeChallenge(body: Record<string, string>) {
+    setError("")
     const result = await postAuthApi<{ user: User }>("/api/auth/two-factor-challenge", body)
 
     if (!result.ok) {
-      toast.error(firstAuthErrorMessage(result.error), { duration: 4000 })
+      setError(firstAuthErrorMessage(result.error))
       if (result.error.status === 401) {
         sessionStorage.removeItem("challenge_next")
         router.replace("/login")
@@ -106,7 +108,8 @@ export default function TwoFactorChallengePage() {
         <div className="space-y-3">
           <button
             type="button"
-            onClick={() => setUseRecoveryCode((prev) => !prev)}
+            disabled={codeForm.formState.isSubmitting || recoveryForm.formState.isSubmitting}
+            onClick={() => { setError(""); setUseRecoveryCode((prev) => !prev) }}
             className="font-semibold text-primary underline-offset-4 hover:underline"
           >
             {useRecoveryCode ? "Use an authenticator code instead" : "Use a recovery code instead"}
@@ -118,6 +121,7 @@ export default function TwoFactorChallengePage() {
       }
     >
       <RouteReady />
+      {error ? <p role="alert" className="mb-4 text-sm text-destructive">{error}</p> : null}
       {useRecoveryCode ? (
         <Form {...recoveryForm}>
           <form
@@ -154,8 +158,8 @@ export default function TwoFactorChallengePage() {
               control={codeForm.control}
               name="code"
               render={({ field }) => (
-                <FormItem className="items-center">
-                  <FormLabel className="sr-only">Authentication code</FormLabel>
+                <FormItem>
+                  <FormLabel>Authentication code</FormLabel>
                   <FormControl>
                     <AuthOtpField
                       value={field.value}

@@ -8,7 +8,6 @@ import type {
   AdminEmployer,
   AdminGuardianLink,
   AdminSafeguarding,
-  PpmAssignmentRow,
 } from "@/lib/account/api";
 
 export type ClaimRow = {
@@ -841,55 +840,5 @@ export const safeguardingSample: AdminSafeguarding[] = [
     subject: null,
     resolution: "Account suspended and reported to the platform trust team.",
     created_at: "2026-10-30T13:25:00Z",
-  },
-];
-
-export const assignmentsSample: PpmAssignmentRow[] = [
-  {
-    id: 4001,
-    ppm: {
-      id: 3,
-      name: "Sarah Okafor",
-      email: "sarah.okafor@clearingplus.example",
-    },
-    subject_type: "player",
-    subject_id: 41,
-    created_at: "2026-11-03T09:00:00Z",
-  },
-  {
-    id: 4002,
-    ppm: {
-      id: 3,
-      name: "Sarah Okafor",
-      email: "sarah.okafor@clearingplus.example",
-    },
-    subject_type: "club",
-    subject_id: 12,
-    created_at: "2026-11-03T09:05:00Z",
-  },
-  {
-    id: 4003,
-    ppm: { id: 4, name: "Dele Osei", email: "dele.osei@clearingplus.example" },
-    subject_type: "player",
-    subject_id: 44,
-    created_at: "2026-11-10T14:20:00Z",
-  },
-  {
-    id: 4004,
-    ppm: { id: 4, name: "Dele Osei", email: "dele.osei@clearingplus.example" },
-    subject_type: "player",
-    subject_id: 46,
-    created_at: "2026-11-18T10:45:00Z",
-  },
-  {
-    id: 4005,
-    ppm: {
-      id: 5,
-      name: "Maya Lindqvist",
-      email: "maya.lindqvist@clearingplus.example",
-    },
-    subject_type: "club",
-    subject_id: 27,
-    created_at: "2026-11-21T16:00:00Z",
   },
 ];

@@ -135,7 +135,7 @@ export type PreviewShortlistEntry = PreviewPlayer & {
 };
 
 export const previewShortlist: PreviewShortlistEntry[] = [
-  { ...previewPlayers[0], addedOn: "02 Mar 2026", note: "Trial invite sent" },
+  { ...previewPlayers[0], addedOn: "02 Mar 2026", note: "Claim submitted" },
   { ...previewPlayers[1], addedOn: "24 Feb 2026", note: "Awaiting PPM review" },
   {
     ...previewPlayers[2],
@@ -211,7 +211,7 @@ export const previewMessages: PreviewMessage[] = [
     id: "m2",
     from: "Sarah Okafor",
     role: "Senior PPM",
-    preview: "Claim CLM-2050 has been approved, invoice is on its way.",
+    preview: "Claim CLM-2050 has been approved. The £100 Claim Fee will appear on your monthly invoice.",
     time: "Yesterday",
     unread: false,
   },
@@ -269,7 +269,7 @@ export const previewVerification: PreviewVerificationItem[] = [
   {
     label: "National association affiliation number",
     status: "Verified",
-    detail: "Confirmed with the national association registry",
+    detail: "Confirmed with the national football association",
   },
   {
     label: "Official email domain",
@@ -280,11 +280,6 @@ export const previewVerification: PreviewVerificationItem[] = [
     label: "Safeguarding policy",
     status: "In review",
     detail: "Submitted 2 Mar 2026, awaiting review",
-  },
-  {
-    label: "Facilities check",
-    status: "Action needed",
-    detail: "Upload latest ground safety certificate",
   },
 ];
 
@@ -299,16 +294,6 @@ export const previewSettings: PreviewSettingEntry[] = [
     label: "Email notifications",
     description: "Claim updates, trial confirmations and invoices",
     enabled: true,
-  },
-  {
-    label: "SMS alerts for new Claims",
-    description: "Text the primary contact when a Claim is submitted",
-    enabled: false,
-  },
-  {
-    label: "Public shortlist visibility",
-    description: "Let your PPM see shortlist notes from other clubs",
-    enabled: false,
   },
   {
     label: "Weekly digest",
@@ -348,11 +333,6 @@ export const previewMembershipRows: PreviewMembershipRow[] = [
     item: "Claim credit (first approved Claim)",
     status: "Granted",
     updated: "Applied 05 Mar 2026",
-  },
-  {
-    item: "League affiliation fee",
-    status: "Current",
-    updated: "Paid Feb 2026",
   },
 ];
 
@@ -554,7 +534,7 @@ export const clubThreads: ClubThread[] = [
       {
         id: "a",
         from: "ppm",
-        text: "Claim CLM-2050 has been approved, invoice is on its way.",
+        text: "Claim CLM-2050 has been approved. The £100 Claim Fee will appear on your monthly invoice.",
         time: "Yesterday 15:20",
       },
     ],

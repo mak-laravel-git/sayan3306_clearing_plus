@@ -1,8 +1,8 @@
 import { ClubPaymentsScreen } from "@/components/club/payments-screen"
-import { requirePortal } from "@/lib/auth/dal"
+import { requirePermission } from "@/lib/auth/dal"
 
 export default async function ClubPaymentsPage() {
-  await requirePortal("club")
+  await requirePermission("club.terms.accept", "club")
 
   return <ClubPaymentsScreen />
 }

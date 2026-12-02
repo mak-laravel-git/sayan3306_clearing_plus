@@ -69,7 +69,7 @@ export default async function ContactPage() {
                 </CardContent>
               </Card>
             ))}
-            <p className="px-1 text-xs/4 text-[#62748E]">Contact details are placeholders for this prototype.</p>
+            <p className="px-1 text-xs/4 text-[#62748E]">In the UK, call <a href="tel:999" className="font-semibold underline">999</a> if someone is in immediate danger.</p>
           </div>
 
           <Card className="gap-0 rounded-3xl border border-[#E2E8F0] bg-white py-0 shadow-none ring-0 lg:col-span-8">

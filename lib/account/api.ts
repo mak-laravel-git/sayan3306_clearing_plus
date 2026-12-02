@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { SafeguardingCategory, SafeguardingStatus } from "@/lib/account/safeguarding";
 import { authedRequest } from "@/lib/auth/api";
 
 /**
@@ -60,7 +61,19 @@ export const createDataRequest = (type: "export" | "deletion", currentPassword: 
 export const cancelDataRequest = (id: number) => authedRequest<null>("delete", `/me/data-requests/${id}`);
 export const exportLink = async (id: number) => (await authedRequest<{ url: string }>("post", `/me/data-requests/${id}/link`)).url;
 
-export const reportConcern = (summary: string) => authedRequest<unknown>("post", "/safeguarding-reports", { summary });
+export type OwnSafeguardingReport = {
+  id: number;
+  category: SafeguardingCategory;
+  summary: string;
+  status: SafeguardingStatus;
+  created_at: string;
+};
+
+export const getOwnSafeguardingReports = async () =>
+  (await authedRequest<{ reports: OwnSafeguardingReport[] }>("get", "/safeguarding-reports")).reports;
+
+export const reportConcern = (summary: string, category?: string) =>
+  authedRequest<unknown>("post", "/safeguarding-reports", { summary, ...(category ? { category } : {}) });
 
 export type Meta = { current_page: number; per_page: number; total: number; last_page: number };
 
@@ -107,6 +120,7 @@ export const adminDataRequests = async () => (await authedRequest<{ requests: Ad
 export const completeExport = (id: number) => authedRequest<unknown>("post", `/admin/data-requests/${id}/complete`);
 
 export type AdminSafeguarding = {
+  category?: SafeguardingCategory;
   id: number;
   status: "open" | "in_review" | "closed";
   summary: string;
@@ -116,11 +130,20 @@ export type AdminSafeguarding = {
   created_at: string;
 };
 
-export const adminSafeguarding = async () => (await authedRequest<{ reports: AdminSafeguarding[] }>("get", "/admin/safeguarding-reports")).reports;
+export const adminSafeguarding = async (category?: SafeguardingCategory) =>
+  (await authedRequest<{ reports: AdminSafeguarding[] }>("get", `/admin/safeguarding-reports${category ? `?category=${category}` : ""}`)).reports;
 export const updateSafeguarding = (id: number, status: string, resolution?: string) =>
   authedRequest<unknown>("put", `/admin/safeguarding-reports/${id}`, { status, resolution });
 
-export type PpmAssignmentRow = { id: number; ppm: { id: number; name: string; email: string }; subject_type: "player" | "club"; subject_id: number; created_at: string };
+export type PpmAssignmentRow = { id: number; ppm: { id: number; name: string; email: string }; subject_type: "player" | "club"; subject_id: number; subject_name: string | null; created_at: string };
+
+export type AssignmentOption = { id: number; name: string; detail: string };
+export type AssignmentKind = "ppm" | "player" | "club";
+
+export async function findAssignmentOptions(kind: AssignmentKind, q: string): Promise<AssignmentOption[]> {
+  const query = new URLSearchParams({ kind, q });
+  return (await authedRequest<{ options: AssignmentOption[] }>("get", `/admin/ppm-assignments/options?${query}`)).options;
+}
 
 export const adminAssignments = async () => (await authedRequest<{ assignments: PpmAssignmentRow[] }>("get", "/admin/ppm-assignments")).assignments;
 export const addAssignment = (input: { ppm_user_id: number; subject_type: string; subject_id: number }) => authedRequest<unknown>("post", "/admin/ppm-assignments", input);

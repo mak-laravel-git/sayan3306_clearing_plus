@@ -74,6 +74,10 @@ export type OwnClub = {
   key_contact_role: string | null;
   phone: string | null;
   website: string | null;
+  safeguarding_officer_name: string | null;
+  safeguarding_officer_email: string | null;
+  crest_url: string | null;
+  league_fee_minor: number | null;
   official_email: string | null;
   membership: { role: "club_admin" | "club_user"; is_owner: boolean } | null;
   terms: {

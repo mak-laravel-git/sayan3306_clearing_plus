@@ -237,7 +237,7 @@ export const homePage = {
     eyebrow: "Verification & safeguarding",
     heading: "Safety built in — not bolted on.",
     lead: "Young players deserve a recruitment process that protects them. Every part of Clearing+ is designed around verification, consent and controlled communication.",
-    cta: { href: "/about", label: "Our safeguarding approach" },
+    cta: { href: "/safeguarding", label: "Our safeguarding approach" },
     items: [
       {
         title: "Identity & eligibility checks",
@@ -346,7 +346,7 @@ export const homePage = {
   faqEyebrow: "FAQs",
   faqHeading: "Questions, answered.",
   faqLead: "Can't find what you're looking for? Our team is happy to help.",
-  faqContactHref: "mailto:hello@clearingplus.maktechlaravel.cloud",
+  faqContactHref: "mailto:hello@clearingplus.com",
   faq: [
     {
       question: "Who can register as a player?",

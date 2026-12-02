@@ -17,7 +17,7 @@ import { formatMoney, type ClubSettingsValues, type LeagueFee } from "@/lib/club
  * emails go out, the Founding Club deadline, the Claim credit, and the yearly
  * licence fee of every league (the Founding Club licence credit follows it).
  */
-export function ClubSettingsScreen({ settings, leagues }: { settings: ClubSettingsValues; leagues: LeagueFee[] }) {
+export function ClubSettingsScreen({ settings, leagues, canManage }: { settings: ClubSettingsValues; leagues: LeagueFee[]; canManage: boolean }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [values, setValues] = useState({
@@ -32,6 +32,7 @@ export function ClubSettingsScreen({ settings, leagues }: { settings: ClubSettin
 
   function save(event: React.FormEvent) {
     event.preventDefault();
+    if (!canManage) return;
 
     startTransition(async () => {
       const result = await saveClubSettingsAction({
@@ -53,6 +54,7 @@ export function ClubSettingsScreen({ settings, leagues }: { settings: ClubSettin
   }
 
   function saveFee(league: LeagueFee) {
+    if (!canManage) return;
     startTransition(async () => {
       const result = await saveLeagueFeeAction(league.id, fees[league.id] ?? "");
 
@@ -77,6 +79,7 @@ export function ClubSettingsScreen({ settings, leagues }: { settings: ClubSettin
         <p className="text-sm text-muted-foreground">Clubs</p>
         <h1 className="mt-1 font-heading text-3xl font-semibold tracking-tight">Club settings</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">The offer to Founding Clubs and the switch for activation emails. Changes are in the audit log.</p>
+        {!canManage ? <p className="mt-2 text-sm text-muted-foreground">A Super Admin can change these settings and fees.</p> : null}
       </header>
 
       <form onSubmit={save} className="space-y-6 rounded-2xl border border-border/70 bg-card/70 p-5 shadow-sm">
@@ -89,27 +92,27 @@ export function ClubSettingsScreen({ settings, leagues }: { settings: ClubSettin
               Off until the mail server is set up (Application settings, SMTP). While it is off, no club is emailed, whatever is selected on the Clubs screen.
             </p>
           </div>
-          <Switch id="emails-on" checked={values.activation_emails_enabled} onCheckedChange={(on) => setValues((current) => ({ ...current, activation_emails_enabled: on }))} />
+          <Switch id="emails-on" disabled={!canManage} checked={values.activation_emails_enabled} onCheckedChange={(on) => setValues((current) => ({ ...current, activation_emails_enabled: on }))} />
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <Labeled id="deadline" label="Founding Club deadline" hint="A club that activates by the end of this day gets the credits.">
-            <Input id="deadline" type="date" value={values.founding_deadline} onChange={(event) => setValues((current) => ({ ...current, founding_deadline: event.target.value }))} required />
+            <Input id="deadline" type="date" readOnly={!canManage} value={values.founding_deadline} onChange={(event) => setValues((current) => ({ ...current, founding_deadline: event.target.value }))} required />
           </Labeled>
-          <Labeled id="launch" label="Official launch date" hint="The Claim credit runs out some days after it. Leave empty until it is known.">
-            <Input id="launch" type="date" value={values.official_launch_date} onChange={(event) => setValues((current) => ({ ...current, official_launch_date: event.target.value }))} />
+          <Labeled id="launch" label="Official launch date" hint="Leave empty until the launch date is confirmed.">
+            <Input id="launch" type="date" readOnly={!canManage} value={values.official_launch_date} onChange={(event) => setValues((current) => ({ ...current, official_launch_date: event.target.value }))} />
           </Labeled>
           <Labeled id="claim" label="Claim credit (£)" hint="One approved Claim, applied to the first monthly invoice.">
-            <Input id="claim" type="number" min="0" step="1" value={values.claim_credit_pounds} onChange={(event) => setValues((current) => ({ ...current, claim_credit_pounds: event.target.value }))} required />
+            <Input id="claim" type="number" readOnly={!canManage} min="0" step="0.01" value={values.claim_credit_pounds} onChange={(event) => setValues((current) => ({ ...current, claim_credit_pounds: event.target.value }))} required />
           </Labeled>
-          <Labeled id="days" label="Claim credit valid for (days after launch)" hint="">
-            <Input id="days" type="number" min="1" step="1" value={values.claim_credit_valid_days} onChange={(event) => setValues((current) => ({ ...current, claim_credit_valid_days: event.target.value }))} required />
+          <Labeled id="days" label="Claim credit validity (days from activation)" hint="Applies to new Founding Club activations.">
+            <Input id="days" type="number" readOnly={!canManage} min="1" step="1" value={values.claim_credit_valid_days} onChange={(event) => setValues((current) => ({ ...current, claim_credit_valid_days: event.target.value }))} required />
           </Labeled>
         </div>
 
-        <Button type="submit" disabled={pending}>
+        {canManage ? <Button type="submit" disabled={pending}>
           {pending ? "Saving…" : "Save settings"}
-        </Button>
+        </Button> : null}
       </form>
 
       <section className="space-y-4 rounded-2xl border border-border/70 bg-card/70 p-5 shadow-sm" aria-labelledby="fees">
@@ -119,7 +122,7 @@ export function ClubSettingsScreen({ settings, leagues }: { settings: ClubSettin
               Yearly licence fee by league
             </h2>
             <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-              The Founding Club licence credit equals the fee of the club&apos;s league on the day it activates. A league without a fee gives a credit without an amount until one is set.
+              The Founding Club licence credit equals the fee of the club&apos;s league on the day it activates. For leagues with fees yet to be agreed, the initial credit amount is listed as TBC.
             </p>
           </div>
           <label className="flex items-center gap-2 text-sm">
@@ -128,14 +131,14 @@ export function ClubSettingsScreen({ settings, leagues }: { settings: ClubSettin
           </label>
         </div>
 
-        <div className="max-h-[32rem] overflow-y-auto rounded-xl border border-border/70">
+        <div className="max-h-[32rem] overflow-auto rounded-xl border border-border/70">
           <table className="w-full text-sm">
             <thead className="sticky top-0 bg-card text-left text-xs uppercase tracking-wide text-muted-foreground">
               <tr className="border-b">
                 <th className="px-3 py-2 font-medium">League</th>
                 <th className="px-3 py-2 font-medium">Clubs</th>
                 <th className="px-3 py-2 font-medium">Fee (£)</th>
-                <th className="w-20 px-3 py-2" />
+                {canManage ? <th scope="col" className="w-20 px-3 py-2"><span className="sr-only">Actions</span></th> : null}
               </tr>
             </thead>
             <tbody>
@@ -150,22 +153,22 @@ export function ClubSettingsScreen({ settings, leagues }: { settings: ClubSettin
                     </td>
                     <td className="px-3 py-2 text-muted-foreground">{league.clubs}</td>
                     <td className="px-3 py-2">
-                      <Input
+                      {canManage ? <Input
                         aria-label={`Licence fee of ${league.name}, ${league.country}`}
                         type="number"
                         min="0"
-                        step="1"
+                        step="0.01"
                         className="w-32"
                         value={fees[league.id] ?? ""}
                         placeholder={formatMoney(null)}
                         onChange={(event) => setFees((current) => ({ ...current, [league.id]: event.target.value }))}
-                      />
+                      /> : formatMoney(league.licence_fee_minor)}
                     </td>
-                    <td className="px-3 py-2 text-right">
+                    {canManage ? <td className="px-3 py-2 text-right">
                       <Button size="sm" variant="outline" disabled={pending || !edited} onClick={() => saveFee(league)}>
                         Save
                       </Button>
-                    </td>
+                    </td> : null}
                   </tr>
                 );
               })}

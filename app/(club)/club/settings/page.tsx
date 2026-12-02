@@ -2,11 +2,11 @@ import { PageHeader } from "@/components/portal-ui/page-header";
 import { Panel } from "@/components/portal-ui/panel";
 import { PreviewBadge } from "@/components/portal-ui/preview-badge";
 import { Switch } from "@/components/ui/switch";
-import { requirePortal } from "@/lib/auth/dal";
+import { requirePermission } from "@/lib/auth/dal";
 import { previewSettings } from "@/lib/preview/club";
 
 export default async function ClubSettingsPage() {
-  await requirePortal("club");
+  await requirePermission("club.profile.update", "club");
 
   return (
     <div className="flex flex-col gap-6">

@@ -14,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { TransitionLink as Link } from "@/components/transitions/transition-link";
 
 import {
   ManagedList,
@@ -197,7 +198,7 @@ export function PpmClaimsScreen({
           {
             key: "id",
             header: "Claim",
-            cell: (r) => <span className="font-medium">{r.id}</span>,
+            cell: (r) => <Link href={`/ppm/claims/${r.id}`} className="font-semibold text-primary underline-offset-4 hover:underline">{r.id}</Link>,
           },
           {
             key: "player",
@@ -236,7 +237,6 @@ export function PpmClaimsScreen({
           },
         ]}
         actions={() => [
-          { label: "Review claim" },
           { label: "Assign to me" },
           { label: "Decline", destructive: true, separatorBefore: true },
         ]}
@@ -255,6 +255,7 @@ export function PpmClaimsScreen({
           ],
           footer: (
             <div className="flex flex-col gap-3">
+              <Button asChild variant="outline"><Link href={`/ppm/claims/${r.id}`}>Open Claim review</Link></Button>
               <p className="text-xs text-muted-foreground">
                 Record the player&apos;s decision (local preview state).
               </p>

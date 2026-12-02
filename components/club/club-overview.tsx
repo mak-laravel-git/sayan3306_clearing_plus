@@ -108,7 +108,7 @@ function CreditCard({ credit }: { credit: ClubCredit }) {
             ? "The licence fee of your league is still being agreed; the credit will match it."
             : "Covers your first-year licence."
           : "Covers one approved Claim, applied to your first monthly Claim invoice."}
-        {expires ? ` Valid until ${expires}.` : credit.type === "founding_claim" ? " The end date is set when the platform launches." : ""}
+        {expires ? ` Valid until ${expires}.` : credit.type === "founding_claim" ? " Valid from the date your club activated." : ""}
       </p>
     </Card>
   );

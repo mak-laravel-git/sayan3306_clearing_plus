@@ -1,7 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
-import { toast } from "sonner";
+import { useActionState, useState } from "react";
 
 import { reportConcernAction } from "@/app/(guardian)/guardian/actions";
 import { Button } from "@/components/ui/button";
@@ -14,37 +13,28 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { safeguardingCategories } from "@/lib/preview/guardian";
+import { safeguardingCategories, type SafeguardingCategory } from "@/lib/account/safeguarding";
 
 export function SafeguardingForm() {
   const [state, formAction, pending] = useActionState(
     reportConcernAction,
     null,
   );
-  const [category, setCategory] = useState(safeguardingCategories[0]);
-
-  useEffect(() => {
-    if (!state) return;
-    if (state.ok) {
-      toast.success(state.message);
-    } else {
-      toast.error(state.message);
-    }
-  }, [state]);
+  const [category, setCategory] = useState<SafeguardingCategory | "">("");
 
   return (
     <form action={formAction} className="space-y-4">
       <input type="hidden" name="category" value={category} />
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="concern-category">What is this about?</Label>
-        <Select value={category} onValueChange={setCategory}>
+        <Select value={category} onValueChange={(value) => setCategory(value as SafeguardingCategory)} disabled={pending}>
           <SelectTrigger id="concern-category" className="w-full">
-            <SelectValue />
+            <SelectValue placeholder="Choose a concern type" />
           </SelectTrigger>
           <SelectContent>
-            {safeguardingCategories.map((item) => (
-              <SelectItem key={item} value={item}>
-                {item}
+            {Object.entries(safeguardingCategories).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
               </SelectItem>
             ))}
           </SelectContent>
@@ -63,8 +53,9 @@ export function SafeguardingForm() {
         />
         <p className="text-xs text-muted-foreground">At least 12 characters.</p>
       </div>
+      {state ? <p role={state.ok ? "status" : "alert"} className={state.ok ? "text-sm text-foreground" : "text-sm text-destructive"}>{state.message}</p> : null}
       <div className="flex justify-end">
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending || !category}>
           {pending ? "Sending…" : "Send to the safeguarding team"}
         </Button>
       </div>

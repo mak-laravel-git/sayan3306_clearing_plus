@@ -9,16 +9,17 @@ import { SplitGrid, StatGrid } from "@/components/portal-ui/stat-grid"
 import { WelcomeBanner } from "@/components/portal-ui/welcome-banner"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
 import { requirePortal } from "@/lib/auth/dal"
+import { ppmClaimsSample } from "@/lib/preview/ppm"
 
 export default async function PpmDashboardPage() {
   const user = await requirePortal("ppm")
-  const firstName = user.name.split(" ")[0] ?? user.name
+  const firstName = user.name.trim().split(/\s+/)[0] || user.name
 
   return (
     <div className="flex flex-col gap-6">
       <WelcomeBanner
         eyebrow="Player Placement Manager"
-        title={`Morning, ${firstName}`}
+        title={`Welcome, ${firstName}`}
         description="Credibility checks, Claim decisions, Job+ CV review and safeguarding — one workspace."
         actions={
           <Button asChild variant="pill-light" size="pill">
@@ -43,11 +44,11 @@ export default async function PpmDashboardPage() {
         }
       >
         <ClaimsList
-          items={[
-            { id: "CLM-2051", player: "Jordan Ellis", club: "Ashford Rovers FC", meta: "Trial invitation", status: "PPM Review" },
-            { id: "CLM-2045", player: "Noah Fischer", club: "SV Rheinau", meta: "Contract offer", status: "PPM Review" },
-            { id: "CLM-2042", player: "Kai Mensah", club: "Harbour Town FC", meta: "Trial invitation", status: "PPM Review" },
-          ]}
+          items={ppmClaimsSample.slice(0, 3).map((claim) => ({
+            ...claim,
+            meta: claim.stage,
+            reviewHref: `/ppm/claims/${claim.id}`,
+          }))}
         />
       </Panel>
 

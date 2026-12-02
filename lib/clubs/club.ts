@@ -17,6 +17,9 @@ export type ProfileInput = {
   key_contact_role: string | null;
   phone: string | null;
   website: string | null;
+  safeguarding_officer_name: string | null;
+  safeguarding_officer_email: string | null;
+  crest_url: string | null;
 };
 
 export async function updateOwnClub(input: ProfileInput): Promise<OwnClub> {

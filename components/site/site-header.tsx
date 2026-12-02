@@ -36,8 +36,8 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
   return (
     <m.header
       id="top"
-      className="sticky top-0 z-40 bg-background/95 backdrop-blur"
-      initial={reduce ? false : { y: -12, opacity: 0 }}
+      className="sticky top-0 z-40 bg-background shadow-sm"
+      initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
     >
@@ -46,7 +46,7 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
       </a>
 
       <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-6 px-4 py-3 md:px-6 md:py-5 2xl:px-0">
-        <BrandLogo brand={brand} priority />
+        <BrandLogo brand={brand} priority showTagline={false} className="shrink-0" />
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
           {primaryNav.map((item, index) => {
@@ -54,7 +54,7 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
             return (
               <m.div
                 key={item.href}
-                initial={reduce ? false : { opacity: 0, y: -4 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.04 + index * 0.025, duration: 0.3 }}
               >

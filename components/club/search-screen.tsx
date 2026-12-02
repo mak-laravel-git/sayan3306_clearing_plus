@@ -31,7 +31,13 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { searchPlayers, type SearchPlayer } from "@/lib/preview/club";
+import { searchPlayers as previewSearchPlayers, type SearchPlayer } from "@/lib/preview/club";
+
+const searchPlayers = previewSearchPlayers.filter((player) => player.verified).map((player) => {
+  const names = player.name.trim().split(/\s+/);
+  const surname = names.length > 1 ? names.at(-1) : undefined;
+  return { ...player, name: surname ? `${names[0]} ${surname[0]}.` : names[0] };
+});
 
 export function SearchScreen() {
   const [search, setSearch] = useState("");
@@ -74,7 +80,7 @@ export function SearchScreen() {
       <PageHeader
         eyebrow="Club · Player Search"
         title="Player Search"
-        description="Verified, consented profiles only. Submit a Claim to involve the PPM, contact details stay hidden."
+        description="Club staff must go through the assigned PPM. Do not approach players directly."
         actions={<PreviewBadge />}
       />
 

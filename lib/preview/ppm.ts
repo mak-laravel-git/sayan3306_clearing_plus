@@ -14,7 +14,7 @@ export const previewThreads: PreviewThread[] = [
     id: "thr-1",
     name: "Jordan Ellis",
     role: "Player",
-    lastMessage: "Thanks, I'll send the medical form today.",
+    lastMessage: "Thanks, I'll send the club release letter today.",
     time: "09:42",
     unread: true,
   },

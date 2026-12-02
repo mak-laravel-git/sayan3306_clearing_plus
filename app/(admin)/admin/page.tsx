@@ -57,7 +57,7 @@ export default async function AdminDashboardPage() {
   const canAudit =
     user !== null && hasPermission(user, "application.audit.view");
   const canMedia = user !== null && hasPermission(user, "media.manage");
-  const firstName = user?.name?.split(" ")[0] ?? "Admin";
+  const firstName = user?.name.trim().split(/\s+/)[0] || "Admin";
 
   const [audit, media] = await Promise.all([
     canAudit ? getStatsOrNull("audit") : null,
@@ -69,7 +69,7 @@ export default async function AdminDashboardPage() {
       <RouteReady />
       <WelcomeBanner
         eyebrow="Platform Admin · KPI Overview"
-        title={`Good afternoon, ${firstName}`}
+        title={`Welcome, ${firstName}`}
         description="Players, clubs, claims, Job+ hires and revenue — the operating picture for Clearing+ HQ."
       />
 

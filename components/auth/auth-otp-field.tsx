@@ -6,6 +6,7 @@ import {
   InputOTPSeparator,
   InputOTPSlot,
 } from "@/components/ui/input-otp"
+import { REGEXP_ONLY_DIGITS } from "input-otp"
 import { cn } from "cn"
 
 type AuthOtpFieldProps = {
@@ -16,6 +17,9 @@ type AuthOtpFieldProps = {
   disabled?: boolean
   className?: string
   autoFocus?: boolean
+  id?: string
+  "aria-describedby"?: string
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"]
 }
 
 /** 6-digit one-time code field for the auth flows, built on the shadcn InputOTP. */
@@ -27,10 +31,15 @@ export function AuthOtpField({
   disabled,
   className,
   autoFocus,
+  ...inputProps
 }: AuthOtpFieldProps) {
   return (
     <InputOTP
+      {...inputProps}
+      aria-label="6-digit verification code"
       maxLength={6}
+      pattern={REGEXP_ONLY_DIGITS}
+      pasteTransformer={(text) => text.replace(/\D/g, "")}
       value={value}
       onChange={onChange}
       onBlur={onBlur}
@@ -42,15 +51,15 @@ export function AuthOtpField({
       containerClassName={cn("w-full justify-center gap-2", className)}
     >
       <InputOTPGroup>
-        <InputOTPSlot index={0} />
-        <InputOTPSlot index={1} />
-        <InputOTPSlot index={2} />
+        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={0} />
+        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={1} />
+        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={2} />
       </InputOTPGroup>
-      <InputOTPSeparator />
+      <InputOTPSeparator aria-hidden className="hidden min-[380px]:flex" />
       <InputOTPGroup>
-        <InputOTPSlot index={3} />
-        <InputOTPSlot index={4} />
-        <InputOTPSlot index={5} />
+        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={3} />
+        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={4} />
+        <InputOTPSlot className="size-8 min-[380px]:size-10 sm:size-12" index={5} />
       </InputOTPGroup>
     </InputOTP>
   )

@@ -1,71 +1,48 @@
-import { LifeBuoy, ShieldAlert, ShieldCheck, Timer } from "lucide-react"
+import { ShieldAlert } from "lucide-react"
 
 import { SafeguardingForm } from "@/components/guardian/safeguarding-form"
-import { DataTable } from "@/components/portal-ui/data-table"
+import { formatDate } from "@/components/portal-ui/format"
 import { PageHeader } from "@/components/portal-ui/page-header"
 import { Panel } from "@/components/portal-ui/panel"
-import { PreviewBadge } from "@/components/portal-ui/preview-badge"
-import { StatCard } from "@/components/portal-ui/stat-card"
-import { SplitGrid, StatGrid } from "@/components/portal-ui/stat-grid"
+import { RouteReady } from "@/components/transitions/route-ready"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
+import { getOwnSafeguardingReports } from "@/lib/account/api"
+import { safeguardingCategories, safeguardingStatusLabels } from "@/lib/account/safeguarding"
 import { requirePortal } from "@/lib/auth/dal"
-import { pastReports, safeguardingContacts } from "@/lib/preview/guardian"
 
 export default async function Page() {
   await requirePortal("guardian")
+  const reports = await getOwnSafeguardingReports()
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        eyebrow="Guardian"
-        title="Report a Concern"
-        description="Raise a safeguarding concern. Our safeguarding lead reads every report in confidence."
-        actions={<PreviewBadge />}
-      />
-
-      <StatGrid>
-        <StatCard label="Reports sent" value={pastReports.length} icon={ShieldAlert} note="Since you joined" tone="muted" />
-        <StatCard label="Resolved" value={1} icon={ShieldCheck} note="Closed with an outcome" tone="success" />
-        <StatCard label="Reply time" value="24h" icon={Timer} note="Typical first response" tone="muted" />
-        <StatCard label="Support lines" value={safeguardingContacts.length} icon={LifeBuoy} note="Available any time" tone="primary" />
-      </StatGrid>
-
+    <div className="space-y-6">
+      <RouteReady />
+      <PageHeader title="Report a Concern" description="Send a private report about a concern to the Clearing+ safeguarding team." />
       <Alert>
         <ShieldAlert aria-hidden />
-        <AlertTitle>If a child is in immediate danger, call 999</AlertTitle>
-        <AlertDescription>Use this form for concerns about contact, messages or club conduct. It is not monitored around the clock.</AlertDescription>
+        <AlertTitle>In the UK, call 999 if a child is in immediate danger</AlertTitle>
+        <AlertDescription>The safeguarding team does not monitor this form around the clock.</AlertDescription>
       </Alert>
-
-      <SplitGrid>
-        <Panel title="Tell us what happened" description="Your report goes only to the safeguarding team.">
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Panel title="Tell us what happened">
           <SafeguardingForm />
         </Panel>
-
-        <Panel title="Get help now">
-          <ul className="flex flex-col gap-4">
-            {safeguardingContacts.map((contact) => (
-              <li key={contact.name} className="border-b border-slate-100 pb-4 last:border-0 last:pb-0">
-                <p className="text-sm font-semibold">{contact.name}</p>
-                <p className="text-sm text-muted-foreground">{contact.detail}</p>
+        <Panel title="Your reports" description="Up to 100 of your most recent reports.">
+          {reports.length ? <ul className="divide-y">
+            {reports.map((report) => (
+              <li key={report.id} className="space-y-2 py-3 first:pt-0 last:pb-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-medium">{safeguardingCategories[report.category] ?? "Concern"}</p>
+                  <Badge variant="outline">{safeguardingStatusLabels[report.status]}</Badge>
+                </div>
+                <p className="text-xs text-muted-foreground">Report #{report.id} · {formatDate(report.created_at)}</p>
+                <p className="whitespace-pre-wrap wrap-anywhere text-sm">{report.summary}</p>
               </li>
             ))}
-          </ul>
+          </ul> : <p className="text-sm text-muted-foreground">You have no reports.</p>}
         </Panel>
-      </SplitGrid>
-
-      <Panel title="Your previous reports" flush>
-        <DataTable
-          columns={[
-            { key: "id", header: "Reference", cell: (row) => <span className="font-medium">{row.id}</span> },
-            { key: "date", header: "Date", cell: (row) => <span className="text-muted-foreground">{row.date}</span> },
-            { key: "summary", header: "Summary", cell: (row) => row.summary },
-            { key: "status", header: "Status", align: "right", cell: (row) => <Badge variant={row.status === "Resolved" ? "success" : "warning"}>{row.status}</Badge> },
-          ]}
-          rows={pastReports}
-          rowKey={(row) => row.id}
-        />
-      </Panel>
+      </div>
     </div>
   )
 }

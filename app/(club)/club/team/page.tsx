@@ -3,7 +3,7 @@ import { hasPermission, requirePermission } from "@/lib/auth/dal";
 import { getOwnClub, listClubMembers } from "@/lib/clubs/club";
 
 export default async function ClubTeamPage() {
-  const user = await requirePermission("club.staff.view", "club");
+  const user = await requirePermission("club.staff.manage", "club");
   const [members, club] = await Promise.all([listClubMembers(), getOwnClub()]);
 
   // The domains new people must use: those of the club's official email. The API enforces it.

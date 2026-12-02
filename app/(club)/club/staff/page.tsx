@@ -1,8 +1,8 @@
-import { StaffScreen } from "@/components/club/staff-screen"
-import { requirePortal } from "@/lib/auth/dal"
+import { redirect } from "next/navigation";
+
+import { requirePermission } from "@/lib/auth/dal";
 
 export default async function ClubStaffPage() {
-  await requirePortal("club")
-
-  return <StaffScreen />
+  await requirePermission("club.staff.manage", "club");
+  redirect("/club/team");
 }

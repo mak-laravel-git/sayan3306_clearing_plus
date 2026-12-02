@@ -1,8 +1,8 @@
 import { ClubVerificationScreen } from "@/components/club/verification-screen"
-import { requirePortal } from "@/lib/auth/dal"
+import { hasPermission, requirePortal } from "@/lib/auth/dal"
 
 export default async function ClubVerificationPage() {
-  await requirePortal("club")
+  const user = await requirePortal("club")
 
-  return <ClubVerificationScreen />
+  return <ClubVerificationScreen canUpload={hasPermission(user, "club.profile.update")} />
 }

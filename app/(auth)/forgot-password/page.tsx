@@ -3,7 +3,6 @@
 import { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import { toast } from "sonner"
 import { z } from "zod"
 
 import { AuthPanel, AuthSubmitButton } from "@/components/auth/auth-panel"
@@ -35,18 +34,22 @@ export default function ForgotPasswordPage() {
   })
 
   async function onSubmit(values: Values) {
-    await postAuthApi("/api/auth/forgot-password", values)
+    form.clearErrors("root")
+    const result = await postAuthApi("/api/auth/forgot-password", values)
+    if (!result.ok && (result.error.status === 429 || (result.error.status ?? 500) >= 500)) {
+      form.setError("root", { message: result.error.status === 429
+        ? "Too many attempts. Wait a moment and try again."
+        : "We could not request a reset link. Try again shortly." })
+      return
+    }
     setSent(true)
-    toast.success("If an account exists for that email, a password reset link has been sent.", {
-      duration: 4000,
-    })
   }
 
   return (
     <AuthPanel
       eyebrow="Account recovery"
-      title="Forgot your password?"
-      description="Enter the email on your Clearing+ account and we will send a secure reset link."
+      title={sent ? "Check your email" : "Reset your password"}
+      description={sent ? "If an account exists for that email, we sent a link to reset the password." : "Enter the email address for your Clearing+ account."}
       footer={
         <p>
           <TextLink href="/login">Back to sign in</TextLink>
@@ -55,9 +58,8 @@ export default function ForgotPasswordPage() {
     >
       <RouteReady />
       {sent ? (
-        <div className="rounded-2xl border border-primary/15 bg-primary/5 px-4 py-5 text-sm leading-6 text-secondary/80">
-          Check your inbox for the reset link. It may take a minute to arrive — and spam folders are
-          worth a glance.
+        <div role="status" className="rounded-xl border border-border bg-muted/40 px-4 py-4 text-sm leading-6 text-muted-foreground">
+          The email may take a minute to arrive. Check your spam folder if you cannot find it.
         </div>
       ) : (
         <Form {...form}>
@@ -75,6 +77,7 @@ export default function ForgotPasswordPage() {
                 </FormItem>
               )}
             />
+            {form.formState.errors.root?.message ? <p role="alert" className="text-sm text-destructive">{form.formState.errors.root.message}</p> : null}
             <AuthSubmitButton busy={form.formState.isSubmitting}>
               {form.formState.isSubmitting ? "Sending…" : "Send reset link"}
             </AuthSubmitButton>

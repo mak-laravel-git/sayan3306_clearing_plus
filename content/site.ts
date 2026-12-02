@@ -52,7 +52,7 @@ export const site = {
     "Job+ is our related career pathway for non-football work in the UK. Players opt in from Clearing+; employers operate on Job+.",
   ] as readonly string[],
   skills: [] as readonly string[],
-  email: "hello@clearingplus.maktechlaravel.cloud" as string | undefined,
+  email: "hello@clearingplus.com" as string | undefined,
   profiles: [] as readonly SiteProfile[],
   resumeHref: undefined as string | undefined,
 }

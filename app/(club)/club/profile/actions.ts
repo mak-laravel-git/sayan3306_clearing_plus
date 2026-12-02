@@ -13,6 +13,9 @@ export async function saveClubProfileAction(input: {
   key_contact_role: string;
   phone: string;
   website: string;
+  safeguarding_officer_name: string;
+  safeguarding_officer_email: string;
+  crest_url: string;
 }): Promise<ActionResult> {
   try {
     await requirePermission("club.profile.update", "club");
@@ -21,6 +24,9 @@ export async function saveClubProfileAction(input: {
       key_contact_role: clean(input.key_contact_role),
       phone: clean(input.phone),
       website: clean(input.website),
+      safeguarding_officer_name: clean(input.safeguarding_officer_name),
+      safeguarding_officer_email: clean(input.safeguarding_officer_email),
+      crest_url: clean(input.crest_url),
     });
     revalidatePath("/club", "layout");
 

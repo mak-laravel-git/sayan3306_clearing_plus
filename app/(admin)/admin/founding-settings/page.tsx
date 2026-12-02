@@ -1,8 +1,5 @@
-import { FoundingSettingsScreen } from "@/components/admin/founding-settings-screen";
-import { requirePortal } from "@/lib/auth/dal";
+import { redirect } from "next/navigation";
 
-export default async function Page() {
-  await requirePortal("admin");
-
-  return <FoundingSettingsScreen />;
+export default function FoundingSettingsPage() {
+  redirect("/admin/clubs/settings");
 }

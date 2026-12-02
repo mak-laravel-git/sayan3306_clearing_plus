@@ -19,7 +19,7 @@ import { leagueLicenceFees } from "@/content/pricing"
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 })
 
-/** Placement fee = 10% of first-year base, never below the platform minimum. */
+/** Placement fee = 10% of first-year contract value, never below the platform minimum. */
 function placementFee(contract: number) {
   return Math.max(clubFeesPage.minimumFee, Math.round(contract * clubFeesPage.rate))
 }
@@ -53,7 +53,7 @@ export function ClubFees() {
       <div className="overflow-hidden rounded-[24px] border border-[#E2E8F0] bg-white">
         <div className="border-b border-[#E2E8F0] bg-[#F5F7FA] px-6 py-4">
           <p className="text-xs/4 font-bold tracking-[0.05em] text-[#62748E] uppercase">League licence fees (by name)</p>
-          <p className="mt-1 text-sm text-[#45556C]">Admin sets fees for all other leagues. No “Tier” labels.</p>
+          <p className="mt-1 text-sm text-[#45556C]">International league fees are to be confirmed.</p>
         </div>
         <Table className="sm:table-fixed">
           <TableHeader className="bg-white [&_tr]:border-0">
@@ -79,7 +79,7 @@ export function ClubFees() {
 
       <Card className="gap-0 rounded-[24px] border-0 bg-primary p-8 text-white shadow-none">
         <p className="text-xs/4 font-bold tracking-[0.16em] uppercase">{clubFeesPage.calculatorTitle}</p>
-        <p className="mt-2 text-sm text-white/70">Clubs pay the Player Placement Fee to Clearing+, NOT the player.</p>
+        <p className="mt-2 text-sm text-white/70">The club pays Clearing+ on signing. We allocate 5% to the grassroots club nominated by the player.</p>
         <div className="mt-6 flex items-end justify-between gap-4">
           <div>
             <p className="text-sm/5 text-white/55">{clubFeesPage.calculatorValueLabel}</p>
@@ -105,7 +105,7 @@ export function ClubFees() {
         <p className="mt-3 text-xs/4 text-white/50" aria-live="polite">
           {minimumApplies
             ? `The ${gbp.format(clubFeesPage.minimumFee)} minimum applies (10% would be ${gbp.format(tenPercent)}).`
-            : `Placement fee is ${gbp.format(fee)} (10% of first-year base).`}
+            : `Placement fee is ${gbp.format(fee)} (10% of first-year contract value).`}
         </p>
       </Card>
 

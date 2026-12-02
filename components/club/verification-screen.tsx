@@ -32,7 +32,7 @@ const variant: Record<
   "success" | "neutral" | "warning"
 > = { Verified: "success", "In review": "neutral", "Action needed": "warning" };
 
-export function ClubVerificationScreen() {
+export function ClubVerificationScreen({ canUpload }: { canUpload: boolean }) {
   const done = previewVerification.filter(
     (item) => item.status === "Verified",
   ).length;
@@ -108,7 +108,7 @@ export function ClubVerificationScreen() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant={variant[item.status]}>{item.status}</Badge>
-                    {item.status === "Action needed" ? (
+                    {canUpload && item.status === "Action needed" ? (
                       <Button
                         size="sm"
                         onClick={() => previewToast("Uploading evidence")}

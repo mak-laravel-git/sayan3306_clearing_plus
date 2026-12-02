@@ -8,6 +8,9 @@ import {
   completeExport,
   decideEmployer,
   endAssignment,
+  findAssignmentOptions,
+  type AssignmentKind,
+  type AssignmentOption,
   updateSafeguarding,
 } from "@/lib/account/api";
 import { requirePermission } from "@/lib/auth/dal";
@@ -43,4 +46,15 @@ export async function addAssignmentAction(input: { ppm_user_id: number; subject_
 
 export async function endAssignmentAction(id: number): Promise<ActionResult> {
   return run("ppm.assignments.manage", "/admin/ppm", "Unable to end the assignment.", "Assignment ended.", () => endAssignment(id));
+}
+
+export async function findAssignmentOptionsAction(kind: AssignmentKind, query: string): Promise<
+  { ok: true; options: AssignmentOption[] } | { ok: false; message: string }
+> {
+  await requirePermission("ppm.assignments.manage", "admin");
+  try {
+    return { ok: true, options: await findAssignmentOptions(kind, query.trim()) };
+  } catch {
+    return { ok: false, message: "Search is temporarily unavailable. Try again." };
+  }
 }

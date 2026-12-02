@@ -16,6 +16,7 @@ import {
   Form,
   FormControl,
   FormField,
+  FormDescription,
   FormItem,
   FormLabel,
   FormMessage,
@@ -46,6 +47,7 @@ function ResetPasswordForm() {
   })
 
   async function onSubmit(values: Values) {
+    form.clearErrors("root")
     const result = await postAuthApi<{ message: string }>("/api/auth/reset-password", {
       token,
       email,
@@ -53,7 +55,7 @@ function ResetPasswordForm() {
     })
 
     if (!result.ok) {
-      toast.error(firstAuthErrorMessage(result.error), { duration: 4000 })
+      form.setError("root", { message: firstAuthErrorMessage(result.error) })
       return
     }
 
@@ -73,9 +75,7 @@ function ResetPasswordForm() {
           </p>
         }
       >
-        <div className="rounded-2xl border border-secondary/10 bg-background/80 px-4 py-4 text-sm text-secondary/70">
-          Links expire for security. A fresh email will get you back into your workspace.
-        </div>
+        <RouteReady />
       </AuthPanel>
     )
   }
@@ -107,6 +107,7 @@ function ResetPasswordForm() {
                 <FormControl>
                   <PasswordInput autoComplete="new-password" {...field} />
                 </FormControl>
+                <FormDescription>Use at least 12 characters.</FormDescription>
                 <FormMessage />
               </FormItem>
             )}
@@ -126,6 +127,12 @@ function ResetPasswordForm() {
             )}
           />
 
+          {form.formState.errors.root?.message ? (
+            <div role="alert" className="space-y-2 text-sm">
+              <p className="text-destructive">{form.formState.errors.root.message}</p>
+              <TextLink href="/forgot-password">Request a new reset link</TextLink>
+            </div>
+          ) : null}
           <AuthSubmitButton busy={form.formState.isSubmitting}>
             {form.formState.isSubmitting ? "Resetting…" : "Reset password"}
           </AuthSubmitButton>

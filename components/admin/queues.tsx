@@ -10,6 +10,7 @@ import {
   completeExportAction,
   decideEmployerAction,
   endAssignmentAction,
+  findAssignmentOptionsAction,
   updateSafeguardingAction,
 } from "@/app/(admin)/admin/queue-actions";
 import { ManagedList, StatusPill, type RowAction } from "@/components/portal-ui/managed-list";
@@ -27,7 +28,8 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import type { AdminDataRequest, AdminEmployer, AdminGuardianLink, AdminSafeguarding, PpmAssignmentRow } from "@/lib/account/api";
+import { safeguardingCategories } from "@/lib/account/safeguarding";
+import type { AdminDataRequest, AdminEmployer, AdminGuardianLink, AdminSafeguarding, AssignmentKind, AssignmentOption, PpmAssignmentRow } from "@/lib/account/api";
 
 type Result = { ok: boolean; message: string };
 
@@ -348,13 +350,12 @@ export function DataRequestQueue({ requests, preview }: { requests: AdminDataReq
 
 const SAFEGUARDING_TONES = { Open: "destructive", "In review": "warning", Closed: "success" } as const;
 
-export function SafeguardingQueue({ reports, preview }: { reports: AdminSafeguarding[]; preview: boolean }) {
+export function SafeguardingQueue({ reports, title = "Safeguarding" }: { reports: AdminSafeguarding[]; title?: string }) {
   const { run } = useRun();
   const [closing, setClosing] = useState<number | null>(null);
   const count = (status: string) => reports.filter((report) => report.status === status).length;
 
   function update(id: number, status: string, resolution?: string) {
-    if (preview) return previewToast("Safeguarding update");
     run(() => updateSafeguardingAction(id, status, resolution));
   }
 
@@ -362,9 +363,8 @@ export function SafeguardingQueue({ reports, preview }: { reports: AdminSafeguar
     <div className="flex flex-col gap-6">
       <PageHeader
         eyebrow="People & verification"
-        title="Safeguarding"
-        description="Concerns raised by anyone signed in. Handle them promptly and record what was done."
-        actions={preview ? <SampleBadge /> : undefined}
+        title={title}
+        description="Review reports and record the outcome."
       />
       <StatGrid>
         <StatCard label="Reports" value={reports.length} note="All time" icon={ShieldAlert} tone="muted" />
@@ -403,6 +403,7 @@ export function SafeguardingQueue({ reports, preview }: { reports: AdminSafeguar
           title: `Report #${report.id}`,
           description: report.summary,
           fields: [
+            { label: "Category", value: safeguardingCategories[report.category ?? "general"] },
             { label: "Raised", value: fmt(report.created_at) },
             { label: "From", value: report.reporter ? `${report.reporter.name} (${report.reporter.email})` : "Unknown" },
             { label: "About", value: report.subject ? `${report.subject.name} (${report.subject.email})` : "—" },
@@ -428,15 +429,14 @@ export function SafeguardingQueue({ reports, preview }: { reports: AdminSafeguar
   );
 }
 
-export function AssignmentManager({ assignments, preview }: { assignments: PpmAssignmentRow[]; preview: boolean }) {
+export function AssignmentManager({ assignments }: { assignments: PpmAssignmentRow[] }) {
   const { pending, run } = useRun();
-  const [ppm, setPpm] = useState("");
-  const [type, setType] = useState("player");
-  const [subject, setSubject] = useState("");
+  const [ppm, setPpm] = useState<number | null>(null);
+  const [type, setType] = useState<"player" | "club">("player");
+  const [subject, setSubject] = useState<number | null>(null);
   const managers = new Set(assignments.map((assignment) => assignment.ppm.id)).size;
 
   function end(id: number) {
-    if (preview) return previewToast("End assignment");
     run(() => endAssignmentAction(id));
   }
 
@@ -445,8 +445,7 @@ export function AssignmentManager({ assignments, preview }: { assignments: PpmAs
       <PageHeader
         eyebrow="Operations"
         title="Placement manager assignments"
-        description="A placement manager sees only the players and clubs assigned here. Use the numeric id of the person (from Users) or of the club."
-        actions={preview ? <SampleBadge /> : undefined}
+        description="Choose which players and clubs each placement manager looks after."
       />
       <StatGrid>
         <StatCard label="Open assignments" value={assignments.length} note="Active now" icon={Users} />
@@ -460,33 +459,28 @@ export function AssignmentManager({ assignments, preview }: { assignments: PpmAs
           className="flex flex-wrap items-end gap-4"
           onSubmit={(event) => {
             event.preventDefault();
-            if (preview) return previewToast("Assign");
-            run(() => addAssignmentAction({ ppm_user_id: Number(ppm), subject_type: type, subject_id: Number(subject) }));
+            if (ppm === null || subject === null) return;
+            run(() => addAssignmentAction({ ppm_user_id: ppm, subject_type: type, subject_id: subject }));
           }}
         >
-          <FieldGroup className="flex-row flex-wrap items-end">
-            <Field className="w-40">
-              <FieldLabel htmlFor="ppm-id">PPM user id</FieldLabel>
-              <Input id="ppm-id" inputMode="numeric" required placeholder="e.g. 3" value={ppm} onChange={(event) => setPpm(event.target.value)} />
-            </Field>
-            <Field className="w-56">
-              <FieldLabel>Assign</FieldLabel>
-              <Select value={type} onValueChange={setType}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
+          <FieldGroup className="grid w-full max-w-3xl items-start gap-4 sm:grid-cols-3">
+            <AssignmentPicker kind="ppm" label="Placement manager" onSelect={setPpm} />
+            <Field>
+              <FieldLabel>Assign a</FieldLabel>
+              <Select value={type} onValueChange={(value) => {
+                setType(value === "club" ? "club" : "player");
+                setSubject(null);
+              }}>
+                <SelectTrigger aria-label="Assignment type"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="player">Player (user id)</SelectItem>
-                  <SelectItem value="club">Club (id)</SelectItem>
+                  <SelectItem value="player">Player</SelectItem>
+                  <SelectItem value="club">Club</SelectItem>
                 </SelectContent>
               </Select>
             </Field>
-            <Field className="w-40">
-              <FieldLabel htmlFor="subject-id">Id</FieldLabel>
-              <Input id="subject-id" inputMode="numeric" required placeholder="e.g. 41" value={subject} onChange={(event) => setSubject(event.target.value)} />
-            </Field>
+            <AssignmentPicker key={type} kind={type} label={type === "club" ? "Club" : "Player"} onSelect={setSubject} />
           </FieldGroup>
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" disabled={pending || ppm === null || subject === null}>
             Assign
           </Button>
         </form>
@@ -496,8 +490,8 @@ export function AssignmentManager({ assignments, preview }: { assignments: PpmAs
         title="Open assignments"
         rows={assignments}
         rowKey={(assignment) => String(assignment.id)}
-        searchText={(assignment) => `${assignment.ppm.name} ${assignment.ppm.email} ${assignment.subject_id}`}
-        searchPlaceholder="Search placement manager"
+        searchText={(assignment) => `${assignment.ppm.name} ${assignment.ppm.email} ${assignment.subject_name ?? assignment.subject_id}`}
+        searchPlaceholder="Search manager, player or club"
         tabs={[
           { value: "all", label: "All", match: () => true },
           { value: "player", label: "Players", match: (assignment) => assignment.subject_type === "player" },
@@ -507,11 +501,75 @@ export function AssignmentManager({ assignments, preview }: { assignments: PpmAs
         columns={[
           { key: "ppm", header: "Placement manager", cell: (assignment) => <PersonCell name={assignment.ppm.name} subtitle={assignment.ppm.email} /> },
           { key: "type", header: "Looks after", cell: (assignment) => <Badge variant={assignment.subject_type === "club" ? "soft" : "neutral"}>{titleCase(assignment.subject_type)}</Badge> },
-          { key: "id", header: "Id", cell: (assignment) => `#${assignment.subject_id}` },
+          { key: "subject", header: "Name", cell: (assignment) => assignment.subject_name ?? `#${assignment.subject_id}` },
           { key: "since", header: "Since", cell: (assignment) => fmt(assignment.created_at) },
         ]}
         actions={(assignment) => [{ label: "End assignment", destructive: true, onSelect: () => end(assignment.id) }]}
       />
     </div>
+  );
+}
+
+function AssignmentPicker({ kind, label, onSelect }: {
+  kind: AssignmentKind;
+  label: string;
+  onSelect: (id: number | null) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [options, setOptions] = useState<AssignmentOption[] | null>(null);
+  const [error, setError] = useState("");
+  const [chosen, setChosen] = useState("");
+  const [pending, startTransition] = useTransition();
+
+  function search() {
+    if (query.trim().length < 2 || pending) return;
+    setError("");
+    setOptions(null);
+    startTransition(async () => {
+      const result = await findAssignmentOptionsAction(kind, query);
+      if (result.ok) setOptions(result.options);
+      else setError(result.message);
+    });
+  }
+
+  return (
+    <Field>
+      <FieldLabel htmlFor={`${kind}-lookup`}>{label}</FieldLabel>
+      <div className="flex items-center gap-2">
+        <Input
+          id={`${kind}-lookup`}
+          placeholder="Search by name"
+          value={query}
+          maxLength={80}
+          disabled={pending}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setChosen("");
+            setOptions(null);
+            setError("");
+            onSelect(null);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              search();
+            }
+          }}
+        />
+        <Button type="button" variant="outline" disabled={pending || query.trim().length < 2} onClick={search}>
+          {pending ? "Searching…" : "Search"}
+        </Button>
+      </div>
+      {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+      {options?.length === 0 ? <p role="status" className="text-sm text-muted-foreground">No matching names.</p> : null}
+      {options?.length ? (
+        <Select value={chosen} onValueChange={(value) => { setChosen(value); onSelect(Number(value)); }}>
+          <SelectTrigger className="w-full" aria-label={`Select ${label.toLowerCase()}`}><SelectValue placeholder={`Select ${label.toLowerCase()}`} /></SelectTrigger>
+          <SelectContent>
+            {options.map((option) => <SelectItem key={option.id} value={String(option.id)}>{option.name} · {option.detail}</SelectItem>)}
+          </SelectContent>
+        </Select>
+      ) : null}
+    </Field>
   );
 }

@@ -11,6 +11,7 @@ async function run(playerId: number, fallback: string, work: (id: number) => Pro
     await requirePortal("guardian");
     await work(playerId);
     revalidatePath("/guardian");
+    revalidatePath("/guardian/consent");
     return { ok: true, message };
   } catch (error) {
     return toResult(error, fallback);
@@ -31,7 +32,8 @@ export async function reportConcernAction(_previous: ActionResult | null, formDa
     await requirePortal("guardian");
     const category = String(formData.get("category") ?? "").trim();
     const summary = String(formData.get("summary") ?? "");
-    await reportConcern(category ? `[${category}] ${summary}` : summary);
+    await reportConcern(summary, category);
+    revalidatePath("/guardian/safeguarding");
     return { ok: true, message: "Thank you. Your report went to our safeguarding team." };
   } catch (error) {
     return toResult(error, "Unable to send the report.");

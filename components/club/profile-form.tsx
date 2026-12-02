@@ -20,7 +20,7 @@ import { Panel } from "@/components/portal-ui/panel";
 import { StatCard } from "@/components/portal-ui/stat-card";
 import { SplitGrid, StatGrid } from "@/components/portal-ui/stat-grid";
 import { RouteReady } from "@/components/transitions/route-ready";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -43,6 +43,9 @@ export function ProfileForm({
     key_contact_role: club.key_contact_role ?? "",
     phone: club.phone ?? "",
     website: club.website ?? "",
+    safeguarding_officer_name: club.safeguarding_officer_name ?? "",
+    safeguarding_officer_email: club.safeguarding_officer_email ?? "",
+    crest_url: club.crest_url ?? "",
   });
 
   const set =
@@ -78,6 +81,7 @@ export function ProfileForm({
 
       <Card className="flex-row flex-wrap items-center gap-5 p-6">
         <Avatar className="size-20">
+          {club.crest_url ? <AvatarImage src={club.crest_url} referrerPolicy="no-referrer" alt={`${club.name} crest`} className="object-contain" /> : null}
           <AvatarFallback className="bg-secondary text-2xl font-bold text-white">
             {crest}
           </AvatarFallback>
@@ -202,6 +206,15 @@ export function ProfileForm({
                   placeholder="https://"
                 />
               </Field>
+              <Field id="officer-name" label="Safeguarding officer">
+                <Input id="officer-name" value={values.safeguarding_officer_name} onChange={set("safeguarding_officer_name")} disabled={!canEdit} maxLength={160} />
+              </Field>
+              <Field id="officer-email" label="Safeguarding officer email">
+                <Input id="officer-email" type="email" value={values.safeguarding_officer_email} onChange={set("safeguarding_officer_email")} disabled={!canEdit} maxLength={254} />
+              </Field>
+              <Field id="crest-url" label="Crest image URL">
+                <Input id="crest-url" type="url" value={values.crest_url} onChange={set("crest_url")} disabled={!canEdit} maxLength={512} placeholder="https://" />
+              </Field>
             </div>
 
             {canEdit ? (
@@ -222,11 +235,6 @@ export function ProfileForm({
               icon={Globe}
               label="League"
               value={`${club.league} · ${club.country}`}
-            />
-            <ReadOnly
-              icon={ShieldCheck}
-              label="National association affiliation"
-              value="FA-ENG-48291 (sample)"
             />
             <ReadOnly
               icon={Phone}
