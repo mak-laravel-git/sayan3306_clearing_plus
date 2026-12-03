@@ -186,18 +186,18 @@ export function GrassrootsTable({ rows }: { rows: GrassrootsRow[] }) {
       title="Grassroots allocations"
       description="5% of each paid Placement Fee to the player’s nominated grassroots club — not a regional pool."
       rows={rows}
-      rowKey={(r) => `${r.period}-${r.nominatedClub}`}
-      searchText={(r) => `${r.period} ${r.nominatedClub} ${r.player}`}
-      searchPlaceholder="Search period, club or player"
+      rowKey={(r) => r.placement}
+      searchText={(r) => `${r.placement} ${r.nominatedClub} ${r.player}`}
+      searchPlaceholder="Search placement, club or player"
       columns={[
         {
-          key: "period",
-          header: "Period",
-          cell: (r) => <span className="font-medium">{r.period}</span>,
+          key: "placement",
+          header: "Placement",
+          cell: (r) => <span className="font-medium">{r.placement}</span>,
         },
         {
           key: "placementFee",
-          header: "Placement fees paid",
+          header: "Placement fee paid",
           align: "right",
           cell: (r) => r.placementFee,
         },
@@ -246,8 +246,11 @@ export function HiresTable({ rows }: { rows: HireRow[] }) {
           cell: (r) => <PersonCell name={r.candidate} subtitle={r.role} />,
         },
         { key: "employer", header: "Employer", cell: (r) => r.employer },
-        { key: "placed", header: "Placed", cell: (r) => r.placed },
-        { key: "fee", header: "Fee", align: "right", cell: (r) => r.fee },
+        { key: "salary", header: "First-year base salary", cell: (r) => r.salary },
+        { key: "startDate", header: "Start date", cell: (r) => r.startDate },
+        { key: "fee", header: "15% success fee", align: "right", cell: (r) => r.fee },
+        { key: "paymentDue", header: "Payment due (14 days)", cell: (r) => r.paymentDue },
+        { key: "guarantee", header: "Guarantee", cell: (r) => r.guarantee },
       ]}
       actions={() => [{ label: "View hire" }, { label: "Raise invoice" }]}
     />

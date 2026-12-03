@@ -18,16 +18,17 @@ export const playerPricingTiers: readonly PricingTier[] = [
     name: "If Releasing Club IS a Founding Club Member",
     price: "£24.99",
     period: "/ year",
-    description: "Lowest Annual Player Registration Admin Fee when the releasing club is a Founding Club Member.",
+    description: "Annual Player Registration Admin Fee when your releasing club is a Founding Club Member.",
     features: [
       "Verified football profile",
       "Moderated highlight videos",
       "Dedicated placement support",
-      "Job+ career opt-in is FREE to register",
+      "Paid on submission; fully refunded if not approved",
+      "Job+ is free for players",
     ],
     featured: true,
     badge: "Lowest fee",
-    ctaLabel: "Register Interest",
+    ctaLabel: "Create your profile",
     ctaHref: "/register",
   },
   {
@@ -40,9 +41,10 @@ export const playerPricingTiers: readonly PricingTier[] = [
       "Verified football profile",
       "Moderated highlight videos",
       "Dedicated placement support",
-      "Job+ career opt-in is FREE to register",
+      "Paid on submission; fully refunded if not approved",
+      "Job+ is free for players",
     ],
-    ctaLabel: "Register Interest",
+    ctaLabel: "Create your profile",
     ctaHref: "/register",
   },
   {
@@ -55,9 +57,10 @@ export const playerPricingTiers: readonly PricingTier[] = [
       "Verified football profile",
       "Moderated highlight videos",
       "Dedicated placement support",
-      "Job+ career opt-in is FREE to register",
+      "Paid on submission; fully refunded if not approved",
+      "Job+ is free for players",
     ],
-    ctaLabel: "Register Interest",
+    ctaLabel: "Create your profile",
     ctaHref: "/register",
   },
 ]
@@ -68,18 +71,19 @@ export type ClubFeeRow = {
   fee: string
 }
 
-/** Illustrative club placement fee table from the Clubs mock. */
+/** Player Placement Fee: the greater of £3,000 or 10% of the first-year contract value. */
 export const clubFeeRows: readonly ClubFeeRow[] = [
-  { contractBand: "First-year contract under £50k", valueLabel: "10% of first-year base", fee: "From £2,500" },
-  { contractBand: "£50k – £100k", valueLabel: "10% of first-year base", fee: "£5,000 – £10,000" },
-  { contractBand: "Over £100k", valueLabel: "10% of first-year base", fee: "Custom quote" },
+  { contractBand: "First-year contract up to £30,000", valueLabel: "10% is under £3,000", fee: "£3,000 minimum" },
+  { contractBand: "£50,000", valueLabel: "10% of contract value", fee: "£5,000" },
+  { contractBand: "£100,000", valueLabel: "10% of contract value", fee: "£10,000" },
+  { contractBand: "Over £100,000", valueLabel: "10% of contract value", fee: "10% of contract value" },
 ]
 
 export const clubFeeCalculatorDefaults = {
-  salaryLabel: "Illustrative first-year base salary",
+  salaryLabel: "First-year contract value",
   salaryExample: 60000,
   rate: 0.1,
-  note: "Clubs pay the Player Placement Fee to Clearing+, NOT the player. Final fees are confirmed in writing before a Claim completes.",
+  note: "The greater of £3,000 or 10% of the first-year contract value, paid by the club on signing. Clubs pay the Player Placement Fee to Clearing+, NOT the player. 5% goes to the player’s nominated grassroots club.",
 }
 
 /** UK league licence fees shown by league name (not tiers). */

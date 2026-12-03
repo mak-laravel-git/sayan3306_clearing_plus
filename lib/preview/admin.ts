@@ -126,7 +126,7 @@ export const foundingClubsSample: FoundingClubRow[] = [
 ];
 
 export type GrassrootsRow = {
-  period: string;
+  placement: string;
   placementFee: string;
   allocation: string;
   nominatedClub: string;
@@ -134,38 +134,9 @@ export type GrassrootsRow = {
   status: "Allocated" | "Pending payment";
 };
 export const grassrootsSample: GrassrootsRow[] = [
-  {
-    period: "Q4 2026",
-    placementFee: "£62,400",
-    allocation: "£3,120",
-    nominatedClub: "Ashford Youth Academy",
-    player: "Kai Mensah",
-    status: "Allocated",
-  },
-  {
-    period: "Q3 2026",
-    placementFee: "£58,900",
-    allocation: "£2,945",
-    nominatedClub: "Kingsmere Community FC",
-    player: "Noah Fischer",
-    status: "Allocated",
-  },
-  {
-    period: "Q2 2026",
-    placementFee: "£51,200",
-    allocation: "£2,560",
-    nominatedClub: "Northgate Grassroots Trust",
-    player: "Jordan Ellis",
-    status: "Allocated",
-  },
-  {
-    period: "Q1 2026",
-    placementFee: "£44,800",
-    allocation: "£2,240",
-    nominatedClub: "Southpoint Junior League",
-    player: "Theo Asante",
-    status: "Pending payment",
-  },
+  { placement: "PL-1041 · Kingsmere United", placementFee: "£3,000", allocation: "£150", nominatedClub: "Ashford Youth Academy", player: "Kai Mensah", status: "Allocated" },
+  { placement: "PL-1038 · Southpoint FC", placementFee: "£4,500", allocation: "£225", nominatedClub: "Kingsmere Community FC", player: "Dan Oyelaran", status: "Allocated" },
+  { placement: "PL-1032 · Ashford Rovers FC", placementFee: "£3,000", allocation: "£150", nominatedClub: "Northgate Grassroots Trust", player: "Tariq Bello", status: "Pending payment" },
 ];
 
 export type HireRow = {
@@ -173,7 +144,11 @@ export type HireRow = {
   employer: string;
   role: string;
   placed: string;
+  salary: string;
+  startDate: string;
   fee: string;
+  paymentDue: string;
+  guarantee: string;
 };
 export const hiresSample: HireRow[] = [
   {
@@ -181,28 +156,44 @@ export const hiresSample: HireRow[] = [
     employer: "Horizon Sports Media",
     role: "Performance Analyst",
     placed: "14 Nov 2026",
-    fee: "£1,200",
+    salary: "£32,000",
+    startDate: "01 Dec 2026",
+    fee: "£4,800",
+    paymentDue: "15 Dec 2026",
+    guarantee: "8-week guarantee active (ends 26 Jan 2027)",
   },
   {
     candidate: "Grace Lindqvist",
     employer: "Pitchside Group",
     role: "Commercial Executive",
     placed: "02 Nov 2026",
-    fee: "£950",
+    salary: "£28,000",
+    startDate: "16 Nov 2026",
+    fee: "£4,200",
+    paymentDue: "30 Nov 2026",
+    guarantee: "8-week guarantee active (ends 11 Jan 2027)",
   },
   {
     candidate: "Omar Farouk",
     employer: "Ashford Rovers FC",
     role: "Youth Coach",
     placed: "24 Oct 2026",
-    fee: "£800",
+    salary: "£24,000",
+    startDate: "03 Nov 2026",
+    fee: "£3,600",
+    paymentDue: "17 Nov 2026",
+    guarantee: "8-week guarantee active (ends 29 Dec 2026)",
   },
   {
     candidate: "Leah Mensah",
     employer: "Clearing+ Partners",
     role: "Operations Coordinator",
     placed: "11 Oct 2026",
-    fee: "£700",
+    salary: "£30,000",
+    startDate: "19 Oct 2026",
+    fee: "£4,500",
+    paymentDue: "02 Nov 2026",
+    guarantee: "8-week guarantee completed",
   },
 ];
 
@@ -297,7 +288,7 @@ export const paymentsSample: PaymentRow[] = [
     payer: "Jordan Ellis",
     method: "Direct debit",
     date: "04 Nov 2026",
-    amount: "£24.00",
+    amount: "£24.99",
     status: "Settled",
   },
   {
@@ -331,21 +322,21 @@ export const placementsSample: PlacementRow[] = [
     club: "Kingsmere United",
     position: "Right back",
     date: "18 Oct 2026",
-    fee: "£1,800",
+    fee: "£3,000",
   },
   {
     player: "Dan Oyelaran",
     club: "Southpoint FC",
     position: "Striker",
     date: "02 Oct 2026",
-    fee: "£2,200",
+    fee: "£4,500",
   },
   {
     player: "Tariq Bello",
     club: "Ashford Rovers FC",
     position: "Midfielder",
     date: "21 Sep 2026",
-    fee: "£1,500",
+    fee: "£3,000",
   },
 ];
 
@@ -402,8 +393,9 @@ export const revenueTrendSample: RevenueRow[] = [
 ];
 export const revenueMixSample = [
   { label: "Player registration fees", value: 48 },
-  { label: "Job+ commissions", value: 27 },
-  { label: "Club subscriptions", value: 16 },
+  { label: "Job+ success fees", value: 24 },
+  { label: "Club licence fees", value: 14 },
+  { label: "Claim fees", value: 5 },
   { label: "Placement fees", value: 9 },
 ];
 

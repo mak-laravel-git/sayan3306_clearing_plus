@@ -6,27 +6,6 @@ import { Card } from "@/components/ui/card";
 import type { PricingTier } from "@/content/pricing";
 import { cn } from "cn";
 
-const copy: Record<string, { name: string; blurb: string }> = {
-  "founding-academy": {
-    name: "Founding / member academy",
-    blurb: "Players released from a Founding Club or member academy.",
-  },
-  "uk-other": {
-    name: "Other UK players",
-    blurb: "Players based in England, Scotland, Wales or Northern Ireland.",
-  },
-  international: {
-    name: "International players",
-    blurb: "Players based outside the United Kingdom.",
-  },
-};
-
-const features = [
-  "Verified football profile",
-  "Moderated highlight videos",
-  "Dedicated PPM support",
-  "Job+ career opt-in (eligible players)",
-];
 
 /** Three Annual Player Registration Admin Fee cards. Prices come from the shared tier data. */
 export function MembershipCards({ tiers }: { tiers: readonly PricingTier[] }) {
@@ -34,10 +13,8 @@ export function MembershipCards({ tiers }: { tiers: readonly PricingTier[] }) {
     <div className="grid gap-4 lg:grid-cols-3">
       {tiers.map((tier) => {
         const featured = Boolean(tier.featured);
-        const text = copy[tier.id] ?? {
-          name: tier.name,
-          blurb: tier.description,
-        };
+        const text = { name: tier.name, blurb: tier.description };
+        const features = tier.features;
         return (
           <Card
             key={tier.id}
@@ -115,7 +92,7 @@ export function MembershipCards({ tiers }: { tiers: readonly PricingTier[] }) {
                 featured ? "text-primary" : "shadow-none",
               )}
             >
-              Register
+              {tier.ctaLabel}
             </PillLink>
           </Card>
         );

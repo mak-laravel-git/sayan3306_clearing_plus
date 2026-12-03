@@ -16,10 +16,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { paymentHistory, paymentTrend, playerInvoices, type PaymentRecord } from "@/lib/preview/player";
 
-const STATUS_BADGE: Record<PaymentRecord["status"], { label: string; variant: "success" | "warning" | "destructive" }> = {
+const STATUS_BADGE: Record<PaymentRecord["status"], { label: string; variant: "success" | "warning" | "destructive" | "neutral" }> = {
   paid: { label: "Paid", variant: "success" },
   pending: { label: "Pending", variant: "warning" },
   failed: { label: "Failed", variant: "destructive" },
+  refunded: { label: "Refunded", variant: "neutral" },
 };
 
 export function PaymentsScreen() {
@@ -38,7 +39,7 @@ export function PaymentsScreen() {
       <PageHeader
         eyebrow="Player"
         title="Payment History"
-        description="Registration fees, receipts and invoices."
+        description="Your Annual Player Registration Admin Fee is paid when you submit your registration and fully refunded if it is not approved. There are no other player fees."
         actions={
           <>
             <PreviewBadge />
@@ -50,10 +51,10 @@ export function PaymentsScreen() {
       />
 
       <StatGrid>
-        <StatCard label="Paid this year" value="£113.00" icon={Wallet} note="Across 4 payments" tone="primary" trend={paymentTrend} />
+        <StatCard label="Paid this year" value="£24.99" icon={Wallet} note="Across 1 payment" tone="primary" trend={paymentTrend} />
         <StatCard label="Pending" value={count("pending")} icon={Receipt} note="Awaiting bank clearance" tone="muted" />
-        <StatCard label="Failed" value={count("failed")} icon={CreditCard} note="Update your card to retry" tone="muted" />
-        <StatCard label="Next renewal" value="£49.00" icon={FileText} note="Due 1 Sep 2026" tone="success" />
+        <StatCard label="Refunded" value={count("refunded")} icon={CreditCard} note="Full refund if not approved" tone="muted" />
+        <StatCard label="Next renewal" value="£24.99" icon={FileText} note="Due 14 Jan 2027" tone="success" />
       </StatGrid>
 
       <SplitGrid>
@@ -77,7 +78,7 @@ export function PaymentsScreen() {
                     { value: "all", label: "All", count: paymentHistory.length },
                     { value: "paid", label: "Paid", count: count("paid") },
                     { value: "pending", label: "Pending", count: count("pending") },
-                    { value: "failed", label: "Failed", count: count("failed") },
+                    { value: "refunded", label: "Refunded", count: count("refunded") },
                   ],
                 }}
               />

@@ -63,7 +63,7 @@ export function BrandLogo({
 
   const nameClass = cn(
     "font-display font-bold tracking-tight leading-none",
-    large ? "text-[1.75rem] sm:text-[2rem]" : "text-lg sm:text-xl",
+    large ? "text-[2rem] sm:text-[2.4rem]" : "text-[1.4rem] sm:text-[1.75rem]",
     onDark ? "text-white" : "text-secondary",
   )
   const taglineClass = cn(
@@ -76,7 +76,7 @@ export function BrandLogo({
     <span
       className={cn(
         "relative shrink-0 overflow-visible",
-        large ? "size-14 sm:size-16" : "size-10 sm:size-12",
+        large ? "size-[4.5rem] sm:size-20" : "size-14 sm:size-[4.5rem]",
       )}
     >
       {isLocalPublicPath(logoSrc!) ? (
@@ -115,7 +115,7 @@ export function BrandLogo({
     <Link
       href="/"
       className={cn(
-        "group inline-flex items-center gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+        "group inline-flex items-center gap-3.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
         className,
       )}
       aria-label={`${name} home`}

@@ -59,7 +59,7 @@ const adminGroups: { label: string; items: Item[] }[] = [
   {
     label: "Overview",
     items: [
-      { title: "KPI Overview", href: "/admin", icon: LayoutDashboard },
+      { title: "Overview", href: "/admin", icon: LayoutDashboard },
       {
         title: "Country Reports",
         href: "/admin/country-reports",
@@ -275,17 +275,17 @@ const simpleGroups: Record<
       label: "Job+",
       items: [
         {
-          title: "Job+ Candidate Review",
+          title: "Job+ Candidate Review (JPM)",
           href: "/ppm/job-plus/candidates",
           icon: Users,
         },
         {
-          title: "CV Draft Review",
+          title: "AI CV Draft Review (JPM)",
           href: "/ppm/job-plus/cv-drafts",
           icon: FileText,
         },
         {
-          title: "Introductions & Hires",
+          title: "Introductions & Hires (JPM)",
           href: "/ppm/job-plus/introductions",
           icon: Handshake,
         },
@@ -295,9 +295,10 @@ const simpleGroups: Record<
       label: "Safeguarding",
       items: [
         {
-          title: "Safeguarding Cases",
+          title: "Safeguarding Cases (lead only)",
           href: "/ppm/safeguarding",
           icon: ShieldAlert,
+          permission: "safeguarding.manage",
         },
       ],
     },
@@ -417,6 +418,7 @@ const simpleGroups: Record<
           title: "Club Verification",
           href: "/club/verification",
           icon: BadgeCheck,
+          permission: "club.profile.update",
         },
         { title: "Club Licence", href: "/club/membership", icon: Building2, permission: "club.terms.accept" },
         {

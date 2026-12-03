@@ -48,7 +48,7 @@ export function GuardianClaimsScreen() {
       <PageHeader
         eyebrow="Guardian"
         title="Claim Notifications"
-        description="Every club claim involving your linked player, from submission to placement."
+        description="Every club claim involving your linked player, from submission to placement, with the player’s Accept, Hold or Decline and its deadline. Registration fee: paid on submission and fully refunded if not approved."
         actions={<PreviewBadge />}
       />
 

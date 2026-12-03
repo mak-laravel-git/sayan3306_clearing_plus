@@ -13,13 +13,13 @@ export default async function Page() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader eyebrow="Platform Admin" title="Job+ Hires" description="Reported Job+ hires and introduction fees." actions={<PreviewBadge />} />
+      <PageHeader eyebrow="Platform Admin" title="Job+ Hires" description="Reported Job+ hires and 15% success fees, due 14 days after the confirmed start date." actions={<PreviewBadge />} />
 
       <StatGrid>
         <StatCard label="Hires (MTD)" value="9" note="▲ 1" icon={Briefcase} />
         <StatCard label="Hires (12 months)" value={hiresSample.length * 9} />
-        <StatCard label="Introduction fees (MTD)" value="£3,650" tone="success" />
-        <StatCard label="Avg. fee" value="£912" tone="muted" />
+        <StatCard label="Success fees (MTD)" value="£9,000" tone="success" />
+        <StatCard label="Avg. success fee" value="£4,275" tone="muted" />
       </StatGrid>
 
       <HiresTable rows={hiresSample} />

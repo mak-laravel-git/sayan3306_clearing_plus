@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import {
   actorLabel,
   CategoryIcon,
+  changedFieldsLabel,
   deviceSummary,
   formatAuditTime,
   formatRelative,
@@ -72,7 +73,7 @@ export function ActivityTimeline({
         const meta = [
           showActor ? actorLabel(entry) : null,
           subject,
-          entry.changed_fields.length > 0 ? `changed ${entry.changed_fields.join(", ")}` : null,
+          entry.changed_fields.length > 0 ? `changed ${changedFieldsLabel(entry.changed_fields)}` : null,
         ].filter(Boolean);
         const where = [entry.ip_address, device].filter(Boolean).join(" · ");
         const last = index === entries.length - 1;

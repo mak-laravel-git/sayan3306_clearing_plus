@@ -23,7 +23,7 @@ export const privacyPolicy: LegalPage = {
     {
       heading: "Who we are",
       paragraphs: [
-        "Clearing+ is a welfare-first football recruitment platform operated for Integrity Sports (UK) Ltd contexts described in the product specification. Contact details for privacy requests will be published here before launch.",
+        "Clearing+ is a welfare-first football recruitment platform operated by Integrity Sports (UK) Ltd, a UK-based company. Contact details for privacy requests will be published here before launch.",
       ],
     },
     {
@@ -102,9 +102,9 @@ export const termsOfService: LegalPage = {
       ],
     },
     {
-      heading: "Player registration & fees",
+      heading: "Annual Player Registration Admin Fee and refunds",
       paragraphs: [
-        "Annual Player Registration Admin Fees, club licensing and placement fees, and Job+ employer success fees are described on product pages and confirmed at checkout or contract. Candidates never pay Job+ placement fees. Clubs pay the Player Placement Fee to Clearing+, NOT the player.",
+        "The Annual Player Registration Admin Fee is paid when a player submits their registration. If the registration is not approved, the fee is refunded in full. Club licensing and placement fees, and Job+ employer success fees, are described on product pages and confirmed at checkout or contract. Candidates never pay Job+ placement fees. Clubs pay the Player Placement Fee to Clearing+, NOT the player.",
       ],
     },
     {

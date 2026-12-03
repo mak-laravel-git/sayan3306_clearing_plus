@@ -1,5 +1,6 @@
-import { Badge as BadgeIcon, CalendarClock, Download, Mail, ShieldCheck } from "lucide-react"
+import { Badge as BadgeIcon, CalendarClock, Download, ShieldCheck } from "lucide-react"
 
+import { RenewButton } from "@/components/player/renew-button"
 import { PageHeader } from "@/components/portal-ui/page-header"
 import { Panel } from "@/components/portal-ui/panel"
 import { PreviewBadge } from "@/components/portal-ui/preview-badge"
@@ -25,7 +26,7 @@ export default async function Page() {
       <PageHeader
         eyebrow="Player"
         title="Registration & Renewal"
-        description="Annual Player Registration Admin Fee (valid 12 months). Renewals are by Player Invitation to Renew only — no auto-renew."
+        description="Annual Player Registration Admin Fee (valid 12 months), paid when you submit your registration and fully refunded if it is not approved."
         actions={
           <>
             <PreviewBadge />
@@ -45,11 +46,11 @@ export default async function Page() {
           note="In good standing"
         />
         <StatCard
-          label="Fee tier"
+          label="Fee that applies"
           value={registrationStatus.membershipTier}
           icon={BadgeIcon}
           tone="muted"
-          note="Annual Player Registration Admin Fee"
+          note="Annual Player Registration Admin Fee · Refund status: none"
         />
         <StatCard
           label="Valid until"
@@ -78,7 +79,7 @@ export default async function Page() {
         </Panel>
 
         <Panel
-          title="Manual renewal"
+          title="Renewal"
           description="Reminders are sent 30 days before expiry via Player Invitation to Renew. Reminders stop once you sign for a club."
         >
           <div className="flex items-center justify-between text-sm">
@@ -89,7 +90,11 @@ export default async function Page() {
           <dl className="mt-5 flex flex-col gap-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Renewal fee</dt>
-              <dd className="font-medium">£49.00</dd>
+              <dd className="font-medium">£24.99</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">Refund status</dt>
+              <dd className="font-medium">No refund requested</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Payment method</dt>
@@ -97,13 +102,11 @@ export default async function Page() {
             </div>
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Auto-renew</dt>
-              <dd className="font-medium">Off — invitation only</dd>
+              <dd className="font-medium">Off — you renew manually</dd>
             </div>
           </dl>
-          <Button className="mt-5 w-full" variant="outline" disabled>
-            <Mail data-icon="inline-start" aria-hidden /> Await invitation to renew
-          </Button>
-          <p className="mt-2 text-xs text-muted-foreground">Preview: renewals are invitation-only. Reminders stop once you sign for a club.</p>
+          <RenewButton />
+          <p className="mt-2 text-xs text-muted-foreground">Preview: you can renew yourself at any time. Reminders stop once you sign for a club.</p>
         </Panel>
       </SplitGrid>
     </div>

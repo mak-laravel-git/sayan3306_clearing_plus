@@ -16,19 +16,19 @@ export default async function Page() {
       <PageHeader
         eyebrow="Platform Admin"
         title="Give Back to Grassroots"
-        description="5% of each paid Placement Fee allocated to the player’s nominated grassroots club (sample table)."
+        description="5% of each paid Player Placement Fee, per placement, to the grassroots club the player nominated (sample table)."
         actions={<PreviewBadge />}
       />
 
       <StatGrid>
         <StatCard
-          label="Reinvested (12 months)"
-          value="£10,865"
+          label="Allocated (12 months)"
+          value="£525"
           icon={Sprout}
           tone="success"
         />
-        <StatCard label="Recipients funded" value="4" />
-        <StatCard label="This quarter" value="£3,120" tone="muted" />
+        <StatCard label="Recipients" value="3" />
+        <StatCard label="Pending payment" value="£150" tone="muted" />
         <StatCard label="Reinvestment rate" value="5.0%" tone="muted" />
       </StatGrid>
 

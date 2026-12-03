@@ -17,13 +17,13 @@ export const grassrootsPage = {
     },
     {
       step: "03",
-      title: "Allocate per club",
+      title: "Paid per placement",
       description: "Each allocation is linked to the placement and the nominated grassroots club — not a regional pool.",
     },
     {
       step: "04",
-      title: "Report quarterly",
-      description: "Manual payout recording and quarterly reporting keep the programme transparent.",
+      title: "Payment recorded",
+      description: "Each payment to a grassroots club is recorded against the placement that generated it.",
     },
   ],
   tableHeading: "Illustrative quarterly report",
@@ -35,7 +35,7 @@ export const grassrootsPage = {
     { period: "Q4", allocated: "£15,000", focus: "Nominated grassroots clubs", status: "Illustrative" },
   ],
   cta: {
-    title: "Nominate during player registration",
-    lead: "Players nominate their grassroots football club when they register — once a Placement Fee is paid, 5% is allocated to that club.",
+    title: "Is your grassroots club registered? Get in touch",
+    lead: "Players nominate their grassroots football club when they register. Once a Placement Fee is paid, 5% goes to that club.",
   },
 }

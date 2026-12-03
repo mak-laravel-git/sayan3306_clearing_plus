@@ -13,7 +13,7 @@ export default async function Page() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader eyebrow="Platform Admin" title="GBP Payments" description="Payment ledger across memberships, clubs and placements." actions={<PreviewBadge />} />
+      <PageHeader eyebrow="Platform Admin" title="GBP Payments" description="Payment ledger across player registration fees, clubs and placements." actions={<PreviewBadge />} />
 
       <StatGrid>
         <StatCard label="Payments (MTD)" value={paymentsSample.length} icon={CreditCard} />

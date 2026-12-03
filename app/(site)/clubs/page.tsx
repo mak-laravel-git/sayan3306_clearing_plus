@@ -38,12 +38,12 @@ export default async function ClubsPage() {
         imageSrc="/images/marketing/clubs-hero.jpg"
         actions={
           <>
-            <PillLink href="/register" variant="light" size="pill-lg">
-              Register your club
+            <PillLink href="/founding-clubs" variant="light" size="pill-lg">
+              Activate your club
               <ArrowRight aria-hidden />
             </PillLink>
-            <PillLink href="/register" variant="glass" size="pill-lg">
-              Preview club dashboard
+            <PillLink href="/contact" variant="outline" size="pill-lg">
+              Talk to our team
             </PillLink>
           </>
         }
@@ -71,11 +71,11 @@ export default async function ClubsPage() {
         lead={clubsPage.cta.lead}
         action={
           <>
-            <PillLink href="/register" variant="light" size="pill-lg">
-              Register your club
+            <PillLink href="/founding-clubs" variant="light" size="pill-lg">
+              Activate your club
             </PillLink>
-            <PillLink href="/founding-clubs" variant="glass" size="pill-lg">
-              Founding Clubs
+            <PillLink href="/contact" variant="outline" size="pill-lg">
+              Talk to our team
             </PillLink>
           </>
         }

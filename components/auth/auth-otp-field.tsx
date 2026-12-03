@@ -23,7 +23,7 @@ type AuthOtpFieldProps = {
 };
 
 const slotClass =
-  "size-8 min-[380px]:size-10 sm:size-12 lg:size-14 lg:rounded-xl lg:border-border lg:bg-muted lg:text-xl";
+  "size-8 min-[380px]:size-10 sm:size-12 xl:size-14 lg:rounded-xl lg:border-border lg:bg-muted lg:text-xl";
 
 /** 6-digit one-time code field for the auth flows, built on the shadcn InputOTP. */
 export function AuthOtpField({
@@ -51,15 +51,15 @@ export function AuthOtpField({
       autoFocus={autoFocus}
       inputMode="numeric"
       autoComplete="one-time-code"
-      containerClassName={cn("w-full justify-start gap-2 lg:gap-3", className)}
+      containerClassName={cn("w-full justify-start gap-2 xl:gap-3", className)}
     >
-      <InputOTPGroup className="lg:gap-2.5">
+      <InputOTPGroup className="xl:gap-2.5">
         <InputOTPSlot className={slotClass} index={0} />
         <InputOTPSlot className={slotClass} index={1} />
         <InputOTPSlot className={slotClass} index={2} />
       </InputOTPGroup>
       <InputOTPSeparator aria-hidden className="hidden min-[380px]:flex" />
-      <InputOTPGroup className="lg:gap-2.5">
+      <InputOTPGroup className="xl:gap-2.5">
         <InputOTPSlot className={slotClass} index={3} />
         <InputOTPSlot className={slotClass} index={4} />
         <InputOTPSlot className={slotClass} index={5} />

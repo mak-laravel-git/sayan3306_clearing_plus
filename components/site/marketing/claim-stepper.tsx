@@ -15,17 +15,17 @@ const notes = [
   {
     icon: FileCheck,
     title: "Claim fee: £100",
-    body: "Charged only after PPM credibility approval. Rejected and withdrawn Claims are not charged.",
+    body: "Charged when the PPM approves the Claim, and invoiced monthly in one consolidated invoice. Rejected and withdrawn Claims are not charged.",
   },
   {
     icon: Trophy,
     title: "Placement fee",
-    body: "Clubs pay the Player Placement Fee to Clearing+, NOT the player.",
+    body: "The greater of £3,000 or 10% of the first-year contract value, paid by the club on signing. 5% goes to the player’s nominated grassroots club.",
   },
   {
     icon: Lock,
     title: "Controlled contact",
-    body: "Club-to-player messaging is disabled by default; PPMs may enable a monitored, Claim-specific channel.",
+    body: "Messages run between the PPM and the club. The PPM can open a monitored club-to-player channel for this Claim, with the guardian copied for under-18s.",
   },
 ] as const
 

@@ -14,7 +14,7 @@ export type PreviewClaim = {
     | "PPM Review"
     | "Approved"
     | "Discussion"
-    | "Trial"
+    | "Trial & Club Negotiations"
     | "Placement";
   decision: "Accepted" | "Hold" | "Declined" | "Awaiting player";
   contractType: "Scholarship" | "Professional" | "Semi-professional";
@@ -50,7 +50,7 @@ export const previewClaims: PreviewClaim[] = [
     id: "CLM-2040",
     player: "Oskar Lindqvist",
     club: "Ashford Rovers FC",
-    stage: "Trial",
+    stage: "Trial & Club Negotiations",
     decision: "Awaiting player",
     contractType: "Semi-professional",
     proposedLength: "1 year",
@@ -76,7 +76,7 @@ export const claimsByStage: { stage: PreviewClaim["stage"]; count: number }[] =
     { stage: "PPM Review", count: 1 },
     { stage: "Approved", count: 1 },
     { stage: "Discussion", count: 1 },
-    { stage: "Trial", count: 1 },
+    { stage: "Trial & Club Negotiations", count: 1 },
     { stage: "Placement", count: 0 },
   ];
 

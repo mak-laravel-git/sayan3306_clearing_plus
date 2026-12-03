@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { ArrowRight, Building2, Fingerprint, LifeBuoy, Lock, MessagesSquare, Video } from "lucide-react"
+import { ArrowRight, Building2, Fingerprint, HeartHandshake, LifeBuoy, Lock, MessagesSquare, Sprout, Video } from "lucide-react"
 
 import { SeoJsonLd } from "@/components/seo/json-ld"
 import {
@@ -14,13 +14,12 @@ import {
 import { PillLink } from "@/components/site/marketing/pill-link"
 import { RouteReady } from "@/components/transitions/route-ready"
 import { parentsPage } from "@/content/pages/parents"
-import { site } from "@/content/site"
 import { toMetadata } from "@/lib/seo/metadata"
 import { fetchPageSeo } from "@/lib/seo/public"
 
 const PATH = "/parents"
 
-const safeguardingIcons = [Building2, MessagesSquare, Lock, Video, Fingerprint, LifeBuoy]
+const safeguardingIcons = [Building2, MessagesSquare, Lock, Video, Fingerprint, LifeBuoy, Sprout, HeartHandshake]
 
 export async function generateMetadata(): Promise<Metadata> {
   return toMetadata(await fetchPageSeo(PATH))
@@ -44,12 +43,7 @@ export default async function ParentsPage() {
               Preview guardian dashboard
               <ArrowRight aria-hidden />
             </PillLink>
-            <PillLink
-              href={site.email ? `mailto:${site.email}` : "/contact"}
-              variant="glass"
-              size="pill-lg"
-              external={Boolean(site.email)}
-            >
+            <PillLink href="/contact" variant="outline" size="pill-lg">
               Talk to our team
             </PillLink>
           </>
@@ -63,6 +57,9 @@ export default async function ParentsPage() {
           leadClassName="text-[#45556C]"
         />
         <StepTileGrid className="mt-12" items={parentsPage.consentSteps} />
+      </Band>
+      <Band>
+        <BandHeading eyebrow={parentsPage.feesEyebrow} title="Fees for families" lead={parentsPage.feesText} leadClassName="text-[#45556C]" />
       </Band>
       <Band tone="navy">
         <BandHeading tone="light" eyebrow={parentsPage.safeguardingEyebrow} title={parentsPage.safeguardingHeading} />

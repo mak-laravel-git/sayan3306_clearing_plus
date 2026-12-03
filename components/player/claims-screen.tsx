@@ -57,7 +57,7 @@ export function ClaimsScreen() {
       <PageHeader
         eyebrow="Player"
         title="My Claims"
-        description="Every club interest is mediated by your PPM. You decide with them, and clubs never message you directly by default."
+        description="Every club interest is mediated by your PPM. You decide with them (Accept, Hold or Decline within 14 days, with one Hold of up to 7 days), and clubs never message you directly."
         actions={
           <>
             <PreviewBadge />
@@ -148,6 +148,7 @@ export function ClaimsScreen() {
                     ) : (
                       <span className="text-xs text-muted-foreground">Pending PPM</span>
                     )}
+                    {claim.decisionDeadline ? <p className="mt-1 text-xs text-muted-foreground">{claim.decisionDeadline}</p> : null}
                   </TableCell>
                   <TableCell className="hidden text-muted-foreground md:table-cell">{claim.updatedAt}</TableCell>
                   <TableCell onClick={(event) => event.stopPropagation()}>

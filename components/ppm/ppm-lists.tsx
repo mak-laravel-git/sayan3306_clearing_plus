@@ -607,7 +607,7 @@ export function PpmCandidatesScreen({ rows }: { rows: PpmJobCandidate[] }) {
   return (
     <Screen
       title="Job+ Candidate Review"
-      description="Candidate eligibility checks."
+      description="For the Job+ Placement Manager (JPM): candidate eligibility checks."
       primary="Review next"
       stats={[
         { label: "Candidates", value: rows.length, icon: Users },
@@ -679,8 +679,8 @@ const CV_TONES = {
 export function PpmCvDraftsScreen({ rows }: { rows: PpmCvDraft[] }) {
   return (
     <Screen
-      title="CV Draft Review"
-      description="Review CV drafts before they are shared with employers. AI-assisted wording only — no generate API in this prototype."
+      title="AI CV Draft Review"
+      description="For the Job+ Placement Manager (JPM): review AI-drafted CVs before they are shared with employers."
       primary="Review next"
       stats={[
         { label: "Drafts", value: rows.length, icon: FileText },
@@ -751,8 +751,8 @@ const INTRO_TONES = {
 export function PpmIntroductionsScreen({ rows }: { rows: PpmIntro[] }) {
   return (
     <Screen
-      title="Introductions"
-      description="Employer introduction requests for Job+ candidates."
+      title="Introductions & Hires"
+      description="For the Job+ Placement Manager (JPM): employer introduction requests and hires for Job+ candidates."
       primary="New introduction"
       stats={[
         { label: "Requests", value: rows.length, icon: Briefcase },

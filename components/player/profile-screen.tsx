@@ -70,7 +70,9 @@ export function ProfileScreen() {
                   ["Weight", profile.weight],
                   ["Date of birth", profile.dateOfBirth],
                   ["Nationality", profile.nationality],
-                  ["Current club", profile.currentClub],
+                  ["Releasing club", profile.releasingClub],
+                  ["Release date", profile.releaseDate],
+                  ["Nominated grassroots club", profile.nominatedGrassrootsClub],
                 ].map(([label, value]) => (
                   <div key={label}>
                     <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{label}</dt>
