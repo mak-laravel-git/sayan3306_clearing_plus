@@ -1,4 +1,13 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** On phones the header links live inside the menu, so open it when the login link is hidden. */
+async function clickLogin(page: Page) {
+  const login = page.locator('a[href="/login"]:visible').first();
+  if ((await login.count()) === 0) {
+    await page.getByRole("button", { name: "Open menu" }).click();
+  }
+  await page.locator('a[href="/login"]:visible').first().click();
+}
 
 test("direct visits are content-first with no splash bootstrap", async ({
   page,
@@ -61,7 +70,7 @@ test("prefetched navigation does not flash the delayed indicator", async ({
     });
   });
 
-  await page.locator('a[href="/login"]').first().click();
+  await clickLogin(page);
   await expect(page).toHaveURL(/\/login$/);
   await expect(page.locator("[data-navigation-progress]")).toHaveAttribute(
     "data-active",
@@ -89,7 +98,7 @@ test("slow navigation shows non-blocking progress and a delayed status", async (
   await page.goto("/");
 
   const navigation = page.locator("[data-navigation-progress]");
-  await page.locator('a[href="/login"]').first().click();
+  await clickLogin(page);
 
   await expect(navigation).toHaveCSS("pointer-events", "none");
   await expect(navigation).toHaveCSS("opacity", "1");

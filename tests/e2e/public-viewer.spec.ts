@@ -36,6 +36,9 @@ test("a guest can browse and focus the tab without asking for auth data", async 
 
 test("the signed-in dropdown shares one fresh check and reacts to cookie removal", async ({ page, context, isMobile }) => {
   await hintOnLoad(context);
+  // Opening the menu prefetches its protected links. The proxy rightly clears a viewer marker that has no real session
+  // behind it, so keep those prefetches away from it: this test only exercises the marker and the viewer check.
+  await page.route(/\/(account|admin|club|guardian|player|ppm|employer)(\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
   let checks = 0;
   let legacyChecks = 0;
   await page.route("**/api/auth/me", async (route) => {
