@@ -36,7 +36,7 @@ export const playerPricingTiers: readonly PricingTier[] = [
     name: "If Releasing Club is NOT a Founding Club Member",
     price: "£49.99",
     period: "/ year",
-    description: "Annual Player Registration Admin Fee (valid 12 months) for eligible UK players.",
+    description: "Releasing club is NOT a Founding Club Member. Annual Player Registration Admin Fee, valid 12 months.",
     features: [
       "Verified football profile",
       "Moderated highlight videos",

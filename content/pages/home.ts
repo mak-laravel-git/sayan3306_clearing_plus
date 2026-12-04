@@ -227,7 +227,7 @@ export const homePage = {
         },
         {
           from: "ppm" as const,
-          text: "I’ll talk you through it tomorrow by 10:30 on the 1st, then confirm dates, travel and the named coach with the club.",
+          text: "I’ll talk you through it tomorrow at 10:30, then confirm dates, travel and the named coach with the club.",
         },
       ],
       status: "Claim approved by PPM — status updated",

@@ -19,6 +19,7 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { previewShortlist, type PreviewShortlistEntry } from "@/lib/preview/club";
+import { clubPlayerLabel } from "@/lib/clubs/player-label";
 
 export function ShortlistScreen() {
   const [rows, setRows] = useState(previewShortlist);
@@ -31,7 +32,7 @@ export function ShortlistScreen() {
       rows.filter(
         (row) =>
           (tab === "all" || (tab === "trial" ? row.note.includes("Claim submitted") : !row.note.includes("Claim submitted"))) &&
-          `${row.name} ${row.positions} ${row.note}`.toLowerCase().includes(search.trim().toLowerCase()),
+          `${clubPlayerLabel(row.name, row.claimApproved)} ${row.positions} ${row.note}`.toLowerCase().includes(search.trim().toLowerCase()),
       ),
     [rows, search, tab],
   );
@@ -91,7 +92,7 @@ export function ShortlistScreen() {
               {pager.slice.map((row) => (
                 <TableRow key={row.id} className="cursor-pointer" onClick={() => setDetail(row)}>
                   <TableCell className="px-5">
-                    <PersonCell name={row.name} subtitle={`${row.age} · ${row.nation}`} />
+                    <PersonCell name={clubPlayerLabel(row.name, row.claimApproved)} subtitle={`${row.age} · ${row.nation}`} />
                   </TableCell>
                   <TableCell className="hidden md:table-cell text-muted-foreground">{row.positions}</TableCell>
                   <TableCell className="hidden md:table-cell text-muted-foreground">{row.addedOn}</TableCell>
@@ -101,7 +102,7 @@ export function ShortlistScreen() {
                   <TableCell onClick={(event) => event.stopPropagation()}>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${row.name}`}>
+                        <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${clubPlayerLabel(row.name, row.claimApproved)}`}>
                           <MoreHorizontal aria-hidden />
                         </Button>
                       </DropdownMenuTrigger>
@@ -135,7 +136,7 @@ export function ShortlistScreen() {
           {detail ? (
             <>
               <SheetHeader>
-                <SheetTitle>{detail.name}</SheetTitle>
+                <SheetTitle>{clubPlayerLabel(detail.name, detail.claimApproved)}</SheetTitle>
                 <SheetDescription>
                   {detail.positions} · added {detail.addedOn}
                 </SheetDescription>

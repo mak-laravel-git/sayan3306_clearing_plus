@@ -132,15 +132,18 @@ export const previewPlayers: PreviewPlayer[] = [
 export type PreviewShortlistEntry = PreviewPlayer & {
   addedOn: string;
   note: string;
+  /** The PPM has approved a Claim for this player: only then may the club see the full name. */
+  claimApproved: boolean;
 };
 
 export const previewShortlist: PreviewShortlistEntry[] = [
-  { ...previewPlayers[0], addedOn: "02 Mar 2026", note: "Claim submitted" },
-  { ...previewPlayers[1], addedOn: "24 Feb 2026", note: "Awaiting PPM review" },
+  { ...previewPlayers[0], addedOn: "02 Mar 2026", note: "Claim submitted", claimApproved: true },
+  { ...previewPlayers[1], addedOn: "24 Feb 2026", note: "Awaiting PPM review", claimApproved: false },
   {
     ...previewPlayers[2],
     addedOn: "11 Feb 2026",
     note: "Watching — next window",
+    claimApproved: false,
   },
 ];
 

@@ -68,7 +68,7 @@ export default async function GrassrootsPage() {
         </div>
       </section>
 
-      <CtaBanner title={grassrootsPage.cta.title} lead={grassrootsPage.cta.lead} primary={{ href: "/contact", label: "Is your grassroots club registered? Get in touch" }} secondary={{ href: "/register", label: "Create your profile" }} />
+      <CtaBanner title={grassrootsPage.cta.title} lead={grassrootsPage.cta.lead} primary={{ href: "/contact", label: "Get in touch" }} secondary={{ href: "/register", label: "Create your profile" }} />
     </main>
   )
 }

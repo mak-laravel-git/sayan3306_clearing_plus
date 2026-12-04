@@ -35,7 +35,7 @@ export const grassrootsPage = {
     { period: "Q4", allocated: "£15,000", focus: "Nominated grassroots clubs", status: "Illustrative" },
   ],
   cta: {
-    title: "Is your grassroots club registered? Get in touch",
+    title: "Is your grassroots club registered?",
     lead: "Players nominate their grassroots football club when they register. Once a Placement Fee is paid, 5% goes to that club.",
   },
 }

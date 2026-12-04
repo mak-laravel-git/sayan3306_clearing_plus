@@ -80,7 +80,7 @@ export const playersPage = {
       name: "If Releasing Club is NOT a Founding Club Member",
       price: "£49.99",
       period: "/year",
-      description: "Players based in England, Scotland, Wales or Northern Ireland.",
+      description: "Releasing club is NOT a Founding Club Member.",
     },
     {
       id: "international",

@@ -20,8 +20,8 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <Image src="/marketing/hero-stadium-full.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#081526]/95 via-[#0b2646]/88 to-[#3222c2]/60" />
           <Link href="/" className="inline-flex items-center gap-2.5">
-            <Image src="/images/brand/clearing-plus-icon.png" alt="" width={40} height={40} className="size-10 object-contain" priority />
-            <span className="font-display text-xl font-bold tracking-tight">
+            <Image src="/images/brand/clearing-plus-icon.png" alt="" width={64} height={64} className="size-16 object-contain" priority />
+            <span className="font-display text-2xl font-bold tracking-tight">
               Clearing<span className="text-white/90">+</span>
             </span>
           </Link>
@@ -47,12 +47,12 @@ export function AuthShell({ children }: { children: ReactNode }) {
               <Image
                 src="/images/brand/clearing-plus-icon.png"
                 alt=""
-                width={48}
-                height={48}
-                className="size-12 object-contain"
+                width={80}
+                height={80}
+                className="size-20 object-contain"
                 priority
               />
-              <span className="font-display text-2xl font-bold tracking-tight text-white">
+              <span className="font-display text-3xl font-bold tracking-tight text-white">
                 Clearing<span className="text-white/90">+</span>
               </span>
             </Link>

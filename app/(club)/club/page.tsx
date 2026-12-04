@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { hasPermission, requirePermission } from "@/lib/auth/dal"
 import { getOwnClub } from "@/lib/clubs/club"
 import { claimsByStage, previewClaims } from "@/lib/preview/club"
+import { clubPlayerLabel, claimRevealsName } from "@/lib/clubs/player-label"
 
 export default async function ClubDashboardPage() {
   const user = await requirePermission("club.view", "club")
@@ -63,7 +64,7 @@ export default async function ClubDashboardPage() {
             {previewClaims.slice(0, 3).map((claim) => (
               <li key={claim.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200/80 px-3 py-2.5">
                 <div className="min-w-0">
-                  <p className="font-medium">{claim.player}</p>
+                  <p className="font-medium">{clubPlayerLabel(claim.player, claimRevealsName(claim.stage))}</p>
                   <p className="text-xs text-muted-foreground">
                     {claim.id} · {claim.updated}
                   </p>

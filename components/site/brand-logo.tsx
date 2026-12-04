@@ -63,7 +63,7 @@ export function BrandLogo({
 
   const nameClass = cn(
     "font-display font-bold tracking-tight leading-none",
-    large ? "text-[2rem] sm:text-[2.4rem]" : "text-[1.4rem] sm:text-[1.75rem]",
+    large ? "text-[2.4rem] sm:text-[2.9rem]" : "text-[1.6rem] sm:text-[2.1rem] xl:text-[1.75rem] 2xl:text-[2.1rem]",
     onDark ? "text-white" : "text-secondary",
   )
   const taglineClass = cn(
@@ -76,7 +76,7 @@ export function BrandLogo({
     <span
       className={cn(
         "relative shrink-0 overflow-visible",
-        large ? "size-[4.5rem] sm:size-20" : "size-14 sm:size-[4.5rem]",
+        large ? "size-24 sm:size-28" : "size-16 sm:size-[5.5rem] xl:size-[4.75rem] 2xl:size-[5.5rem]",
       )}
     >
       {isLocalPublicPath(logoSrc!) ? (

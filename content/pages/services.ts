@@ -27,7 +27,7 @@ export const services: readonly Service[] = [
     title: "Club membership",
     short: "Verified clubs, founding benefits, and Claim credits without a cash wallet.",
     description: [
-      "Clubs activate via secure links, complete 2FA, and operate under anti-circumvention terms.",
+      "Clubs activate with a secure code, complete 2FA, and operate under anti-circumvention terms.",
       "Founding clubs may receive promotional Claim credit with a clear expiry — shown on the club dashboard, never as withdrawable cash.",
     ],
     deliverables: [
