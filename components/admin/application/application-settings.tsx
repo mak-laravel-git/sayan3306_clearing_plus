@@ -18,6 +18,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import { DateField } from "@/components/forms/date-field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -173,12 +174,7 @@ function PlatformFeeSamplesPanel() {
         </div>
         <div className="space-y-2">
           <Label htmlFor="fee-deadline">Founding activate-by date</Label>
-          <Input
-            id="fee-deadline"
-            type="date"
-            value={foundingDeadline}
-            onChange={(event) => setFoundingDeadline(event.target.value)}
-          />
+          <DateField id="fee-deadline" value={foundingDeadline} onChange={setFoundingDeadline} />
         </div>
         <div className="sm:col-span-2">
           <Button type="submit">Save samples</Button>

@@ -12,6 +12,8 @@ import { Stepper } from "@/components/portal-ui/stepper";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DateField } from "@/components/forms/date-field";
+import { SelectField } from "@/components/forms/select-field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,8 +31,6 @@ const STEP_LABEL: Record<StepKey, string> = {
   guardian: "Guardian",
   payment: "Review & pay",
 };
-
-const field = "h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
 function useRun() {
   const router = useRouter();
@@ -214,26 +214,15 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="grid gap-1.5">
             <Label htmlFor="main_position">Main position</Label>
-            <select id="main_position" required className={field} value={form.main_position} onChange={set("main_position")}>
-              <option value="">Choose…</option>
-              {POSITIONS.map((position) => <option key={position}>{position}</option>)}
-            </select>
+            <SelectField id="main_position" required options={POSITIONS} value={form.main_position} onChange={(value) => setForm((current) => ({ ...current, main_position: value }))} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="secondary_position">Second position (optional)</Label>
-            <select id="secondary_position" className={field} value={form.secondary_position} onChange={set("secondary_position")}>
-              <option value="">None</option>
-              {POSITIONS.map((position) => <option key={position}>{position}</option>)}
-            </select>
+            <SelectField id="secondary_position" clearLabel="None" placeholder="None" options={POSITIONS} value={form.secondary_position} onChange={(value) => setForm((current) => ({ ...current, secondary_position: value }))} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="preferred_foot">Preferred foot</Label>
-            <select id="preferred_foot" required className={field} value={form.preferred_foot} onChange={set("preferred_foot")}>
-              <option value="">Choose…</option>
-              <option value="right">Right</option>
-              <option value="left">Left</option>
-              <option value="both">Both</option>
-            </select>
+            <SelectField id="preferred_foot" required options={[{ value: "right", label: "Right" }, { value: "left", label: "Left" }, { value: "both", label: "Both" }]} value={form.preferred_foot} onChange={(value) => setForm((current) => ({ ...current, preferred_foot: value }))} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="height_cm">Height (cm)</Label>
@@ -368,11 +357,7 @@ function ClubStep({ registration }: { registration: RegistrationView }) {
             </div>
             <div className="grid gap-1.5">
               <Label htmlFor="club-uk">Is the club in the UK?</Label>
-              <select id="club-uk" className={field} value={inUk} onChange={(e) => setInUk(e.target.value as "yes" | "no" | "")}>
-                <option value="">Choose…</option>
-                <option value="yes">Yes</option>
-                <option value="no">No, it is abroad</option>
-              </select>
+              <SelectField id="club-uk" options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No, it is abroad" }]} value={inUk} onChange={(value) => setInUk(value as "yes" | "no" | "")} />
             </div>
             <button type="button" className="w-fit self-end text-sm font-semibold text-primary hover:underline" onClick={() => setManual(false)}>Search the list instead</button>
           </div>
@@ -380,7 +365,7 @@ function ClubStep({ registration }: { registration: RegistrationView }) {
 
         <div className="grid max-w-xs gap-1.5">
           <Label htmlFor="release-date">Date you were released</Label>
-          <Input id="release-date" type="date" max={new Date().toISOString().slice(0, 10)} value={releaseDate} onChange={(e) => setReleaseDate(e.target.value)} />
+          <DateField id="release-date" placeholder="Select date" startMonth={new Date(new Date().getFullYear() - 5, 0)} endMonth={new Date()} disabled={{ after: new Date() }} value={releaseDate} onChange={setReleaseDate} />
         </div>
 
         {registration.fee ? (

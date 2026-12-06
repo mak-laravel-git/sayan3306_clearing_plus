@@ -91,3 +91,18 @@ export function safeNextFor(user: Pick<User, "role">, next: string | null | unde
 
   return roleMayOpen(user.role, next) && (isAccountPath(next) || portalOfPath(next) !== null) ? next : home;
 }
+
+/** Where a player finishes setting up the account. */
+export const PLAYER_COMPLETE_PATH = "/player/registration";
+
+/**
+ * Where a person goes right after creating or confirming an account. A player whose
+ * registration is not live yet goes straight to the page that completes it, not the dashboard.
+ */
+export function afterSignUpFor(user: Pick<User, "role" | "requirements">): string {
+  if (user.role === "player" && user.requirements?.registration && !user.requirements.registration.live) {
+    return PLAYER_COMPLETE_PATH;
+  }
+
+  return homeFor(user);
+}

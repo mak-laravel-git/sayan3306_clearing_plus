@@ -9,6 +9,7 @@ import { PreviewBadge } from "@/components/portal-ui/preview-badge"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { DateField } from "@/components/forms/date-field";
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
@@ -129,7 +130,7 @@ export function ClaimReview({ claim }: { claim: PpmClaim }) {
         <Panel title="Trial & Club Negotiations" description="Record dates, notes and the trial outcome after the player accepts.">
           <fieldset disabled={decision !== "Accepted" || status === "Signed"} className="space-y-4">
             <legend className="sr-only">Trial details</legend>
-            <label className="grid gap-2 text-sm font-medium">Trial date<Input type="date" value={trialDate} onChange={(event) => setTrialDate(event.target.value)} /></label>
+            <label className="grid gap-2 text-sm font-medium">Trial date<DateField value={trialDate} onChange={setTrialDate} /></label>
             <label className="grid gap-2 text-sm font-medium">Notes<Textarea value={trialNotes} onChange={(event) => setTrialNotes(event.target.value)} maxLength={3000} rows={3} /></label>
             <label className="grid gap-2 text-sm font-medium">Outcome<Input value={trialOutcome} onChange={(event) => setTrialOutcome(event.target.value)} maxLength={160} /></label>
             <Button variant="outline" type="button" disabled={!trialDate || !trialOutcome.trim()} onClick={() => setMessage("Trial details recorded in this preview.")}>Record trial details</Button>

@@ -11,7 +11,8 @@ import {
 } from "@/components/portal/portal-dashboard";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 import { peoplePortraits } from "@/content/images";
-import { SetupHub } from "@/components/player/setup-hub";
+import { CompleteAccountDialog } from "@/components/player/complete-account-dialog";
+import { SetupHub, STEP_LABEL } from "@/components/player/setup-hub";
 import { requirePortal } from "@/lib/auth/dal";
 import { getRegistration } from "@/lib/registration/api";
 
@@ -20,7 +21,19 @@ export default async function PlayerDashboardPage() {
   const firstName = user.name.split(" ")[0] ?? user.name;
 
   if (!user.requirements?.registration?.live) {
-    return <SetupHub firstName={firstName} registration={await getRegistration()} />;
+    const registration = await getRegistration();
+    const waiting = registration.status === "submitted" || registration.status === "rejected";
+
+    return (
+      <>
+        <SetupHub firstName={firstName} registration={registration} />
+        <CompleteAccountDialog
+          firstName={firstName}
+          waiting={waiting}
+          nextLabel={registration.next_step ? STEP_LABEL[registration.next_step] : null}
+        />
+      </>
+    );
   }
 
   return (

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import type { RegistrationView, StepKey } from "@/lib/registration/api";
 
-const LABEL: Record<StepKey, string> = {
+export const STEP_LABEL: Record<StepKey, string> = {
   profile: "Football profile",
   club: "Releasing club and fee",
   documents: "Photo ID and release letter",
@@ -21,7 +21,7 @@ const LOCKED = ["My football profile", "Video uploads", "My Claims", "PPM messag
 
 /** What a player sees until the registration is approved: where they are, what is next, what is waiting. */
 export function SetupHub({ firstName, registration }: { firstName: string; registration: RegistrationView }) {
-  const keys = (Object.keys(LABEL) as StepKey[]).filter((key) => registration.steps[key].applies);
+  const keys = (Object.keys(STEP_LABEL) as StepKey[]).filter((key) => registration.steps[key].applies);
   const done = keys.filter((key) => registration.steps[key].done).length;
   const percent = Math.round((done / keys.length) * 100);
   const waiting = registration.status === "submitted" || registration.status === "rejected";
@@ -45,7 +45,7 @@ export function SetupHub({ firstName, registration }: { firstName: string; regis
           {keys.map((key) => (
             <li key={key} className="flex items-center gap-3 py-3 text-sm">
               {registration.steps[key].done ? <CheckCircle2 className="size-4 text-emerald-600" aria-hidden /> : <CircleDashed className="size-4 text-muted-foreground" aria-hidden />}
-              <span className={registration.steps[key].done ? "text-muted-foreground" : "font-medium"}>{LABEL[key]}</span>
+              <span className={registration.steps[key].done ? "text-muted-foreground" : "font-medium"}>{STEP_LABEL[key]}</span>
               {registration.next_step === key ? <Badge className="ml-auto">Next</Badge> : null}
             </li>
           ))}

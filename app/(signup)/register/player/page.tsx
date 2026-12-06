@@ -27,7 +27,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client";
-import { homeFor } from "@/lib/auth/portals";
+import { afterSignUpFor } from "@/lib/auth/portals";
 import type { User } from "@/types/auth";
 
 /** The API refuses anyone under 16; the picker simply never offers those dates. */
@@ -118,7 +118,7 @@ export default function RegisterPlayerPage() {
     }
 
     toast.success("Account created");
-    router.push(homeFor(result.data.user));
+    router.push(afterSignUpFor(result.data.user));
     router.refresh();
   }
 
