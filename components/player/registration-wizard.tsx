@@ -1,7 +1,8 @@
 "use client";
 
+import { CareerHistoryEditor } from "@/components/player/career-history-editor";
 import { RegistrationPhotoStep } from "@/components/player/registration-photo-step";
-import { AlertTriangle, BadgeCheck, Check, Clock, Lock, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Check, Clock, Lock } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -22,7 +23,7 @@ import { Textarea } from "@/components/ui/textarea";
 import type { ActionResult } from "@/lib/actions/result";
 import type { CareerEntry, RegistrationView, StepKey } from "@/lib/registration/api";
 import type { DirectoryClub } from "@/lib/clubs/types";
-import { AGE_GROUPS, AVAILABILITY, CATEGORIES, MAX_POSITIONS_PER_CLUB, POSITIONS, countryNames } from "@/lib/football-options";
+import { AVAILABILITY, POSITIONS, countryNames } from "@/lib/football-options";
 
 
 const STEP_LABEL: Record<StepKey, string> = {
@@ -230,8 +231,6 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
   const [career, setCareer] = useState<CareerEntry[]>(saved?.career_history?.length ? saved.career_history : [{ club: "" }]);
   const set = (key: keyof typeof form) => (event: { target: { value: string } }) => setForm((current) => ({ ...current, [key]: event.target.value }));
   const choose = (key: keyof typeof form) => (value: string) => setForm((current) => ({ ...current, [key]: value }));
-  const setRow = (index: number, patch: Partial<CareerEntry>) => setCareer((rows) => rows.map((row, i) => (i === index ? { ...row, ...patch } : row)));
-  const thisYear = new Date().getFullYear();
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -319,79 +318,7 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
           </div>
         </section>
 
-        <fieldset className="grid gap-3">
-          <legend className="text-sm font-semibold">Career history</legend>
-          <p className="text-sm text-muted-foreground">Add every academy and club you have played for, newest first. If you played in different positions there, tick each one (up to {MAX_POSITIONS_PER_CLUB}).</p>
-
-          {career.map((row, index) => (
-            <div key={index} className="grid gap-3 rounded-xl border border-border p-4">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-medium">Club {index + 1}</p>
-                <Button type="button" variant="ghost" size="sm" aria-label={`Remove club ${index + 1}`} disabled={career.length === 1} onClick={() => setCareer((rows) => rows.filter((_, i) => i !== index))}>
-                  <Trash2 data-icon="inline-start" aria-hidden /> Remove
-                </Button>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-3">
-                <div className="grid gap-1.5 sm:col-span-3">
-                  <Label htmlFor={`club-${index}`}>Club or academy</Label>
-                  <Input id={`club-${index}`} maxLength={160} value={row.club} onChange={(e) => setRow(index, { club: e.target.value })} />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label htmlFor={`category-${index}`}>Level (optional)</Label>
-                  <SelectField id={`category-${index}`} clearLabel="Not stated" placeholder="Choose" options={CATEGORIES.map((item) => ({ value: item, label: item }))} value={row.category ?? ""} onChange={(value) => setRow(index, { category: value })} />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label htmlFor={`age-${index}`}>Age group (optional)</Label>
-                  <SelectField id={`age-${index}`} clearLabel="Not stated" placeholder="Choose" options={AGE_GROUPS.map((item) => ({ value: item, label: item }))} value={row.age_group ?? ""} onChange={(value) => setRow(index, { age_group: value })} />
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="grid gap-1.5">
-                    <Label htmlFor={`from-${index}`}>From</Label>
-                    <Input id={`from-${index}`} type="number" inputMode="numeric" min={1990} max={thisYear} placeholder="Year" value={row.from_year ?? ""} onChange={(e) => setRow(index, { from_year: e.target.value ? Number(e.target.value) : null })} />
-                  </div>
-                  <div className="grid gap-1.5">
-                    <Label htmlFor={`to-${index}`}>To</Label>
-                    <Input id={`to-${index}`} type="number" inputMode="numeric" min={row.from_year ?? 1990} max={thisYear} placeholder={row.current ? "Present" : "Year"} disabled={Boolean(row.current)} value={row.current ? "" : (row.to_year ?? "")} onChange={(e) => setRow(index, { to_year: e.target.value ? Number(e.target.value) : null })} />
-                  </div>
-                </div>
-              </div>
-
-              <label className="flex w-fit items-center gap-2 text-sm">
-                <input type="checkbox" className="size-4 accent-primary" checked={Boolean(row.current)} onChange={(e) => setRow(index, { current: e.target.checked, to_year: e.target.checked ? null : row.to_year })} />
-                I still play here
-              </label>
-
-              <div className="grid gap-1.5">
-                <span className="text-sm font-medium">Positions you played here (optional)</span>
-                <div className="flex flex-wrap gap-2" role="group" aria-label={`Positions at club ${index + 1}`}>
-                  {POSITIONS.map((position) => {
-                    const picked = row.positions?.includes(position) ?? false;
-                    const full = !picked && (row.positions?.length ?? 0) >= MAX_POSITIONS_PER_CLUB;
-                    return (
-                      <button
-                        key={position}
-                        type="button"
-                        aria-pressed={picked}
-                        disabled={full}
-                        onClick={() => setRow(index, { positions: picked ? (row.positions ?? []).filter((item) => item !== position) : [...(row.positions ?? []), position] })}
-                        className={`rounded-full border px-3 py-1 text-xs font-medium transition outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40 ${picked ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-muted"}`}
-                      >
-                        {position}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          ))}
-
-          {career.length < 20 ? (
-            <Button type="button" variant="outline" size="sm" className="w-fit" onClick={() => setCareer((rows) => [...rows, { club: "" }])}>
-              <Plus data-icon="inline-start" aria-hidden /> Add another club
-            </Button>
-          ) : null}
-        </fieldset>
+        <CareerHistoryEditor career={career} onChange={setCareer} />
 
         <section className="grid gap-4 sm:grid-cols-2" aria-label="More about you">
           <div className="grid gap-1.5">
