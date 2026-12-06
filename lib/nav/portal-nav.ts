@@ -34,7 +34,7 @@ import {
 } from "lucide-react";
 
 import { modules } from "@/lib/modules";
-import { PLAYER_LOCKED_PATHS } from "@/lib/nav/registration-lock";
+import { GUARDIAN_LOCKED_PATHS, PLAYER_LOCKED_PATHS } from "@/lib/nav/registration-lock";
 import type { NavGroup, NavItem } from "@/lib/nav";
 import type { PortalKey, User } from "@/types/auth";
 
@@ -89,6 +89,12 @@ const adminGroups: { label: string; items: Item[] }[] = [
         href: "/admin/users",
         icon: Users,
         permission: "users.view",
+      },
+      {
+        title: "Guardian Verification",
+        href: "/admin/guardians",
+        icon: ShieldCheck,
+        permission: "guardians.review",
       },
       {
         title: "Guardian Consent",
@@ -360,7 +366,7 @@ const simpleGroups: Record<
     {
       label: "Family",
       items: [
-        { title: "Linked Player", href: "/guardian", icon: LayoutDashboard },
+        { title: "Verification & players", href: "/guardian", icon: LayoutDashboard },
         {
           title: "Guardian Consent",
           href: "/guardian/consent",
@@ -459,6 +465,18 @@ function keep(items: Item[], permissions: readonly string[]): NavItem[] {
     .filter((item) => item.children === undefined || item.children.length > 0);
 }
 
+function lockForGuardian(groups: NavGroup[], user: Pick<User, "requirements">): NavGroup[] {
+  const guardian = user.requirements?.guardian;
+  if (!guardian || guardian.verified) return groups;
+
+  return groups.map((group) => ({
+    ...group,
+    items: group.items.map((item) =>
+      item.href && (GUARDIAN_LOCKED_PATHS as readonly string[]).includes(item.href) ? { ...item, locked: true, lockedReason: "our team has verified you" } : item,
+    ),
+  }));
+}
+
 function lockForRegistration(groups: NavGroup[], user: Pick<User, "requirements">): NavGroup[] {
   const registration = user.requirements?.registration;
   if (!registration || registration.live) return groups;
@@ -496,7 +514,7 @@ export function navFor(
 
   const groups = portal === "admin" ? adminGroups : simpleGroups[portal];
 
-  return lockForRegistration(
+  return lockForGuardian(lockForRegistration(
     [
       ...groups
         .map((group) => ({
@@ -507,5 +525,5 @@ export function navFor(
       // The account pages live in the user menu, not the sidebar.
     ],
     user,
-  );
+  ), user);
 }

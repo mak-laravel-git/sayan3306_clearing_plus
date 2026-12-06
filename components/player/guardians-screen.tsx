@@ -11,22 +11,32 @@ import { ListToolbar } from "@/components/portal-ui/list-toolbar";
 import { PageHeader } from "@/components/portal-ui/page-header";
 import { PersonCell } from "@/components/portal-ui/person-cell";
 import { Panel } from "@/components/portal-ui/panel";
-import { previewToast } from "@/components/portal-ui/preview-toast";
-import { SampleBadge } from "@/components/portal-ui/sample-badge";
 import { StatCard } from "@/components/portal-ui/stat-card";
 import { SplitGrid, StatGrid } from "@/components/portal-ui/stat-grid";
 import { TablePager, usePager } from "@/components/portal-ui/table-pager";
+import { SelectField } from "@/components/forms/select-field";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { GuardianLinkRow, GuardiansOverview } from "@/lib/account/api";
-import { sampleGuardianLinks } from "@/lib/preview/player";
 
 type Result = { ok: boolean; message: string };
+
+const RELATIONSHIPS = [
+  { value: "mother", label: "Mother" },
+  { value: "father", label: "Father" },
+  { value: "step_parent", label: "Step-parent" },
+  { value: "grandparent", label: "Grandparent" },
+  { value: "legal_guardian", label: "Legal guardian" },
+  { value: "foster_carer", label: "Foster carer" },
+  { value: "other", label: "Other" },
+];
 
 const STATUS: Record<GuardianLinkRow["status"], { label: string; variant: "success" | "warning" | "neutral" | "destructive" }> = {
   accepted: { label: "Linked", variant: "success" },
@@ -47,16 +57,17 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [email, setEmail] = useState("");
+  const [guardianName, setGuardianName] = useState("");
+  const [relationship, setRelationship] = useState("");
+  const [other, setOther] = useState("");
   const [search, setSearch] = useState("");
   const [tab, setTab] = useState("all");
   const [detail, setDetail] = useState<GuardianLinkRow | null>(null);
 
-  const sample = overview.guardians.length === 0;
-  const rows = sample ? sampleGuardianLinks : overview.guardians;
-  const visible = sample ? true : overview.visible;
+  const rows = overview.guardians;
+  const visible = overview.visible;
 
-  function run(work: () => Promise<Result>, after?: () => void, preview = false) {
-    if (preview) return previewToast("This action");
+  function run(work: () => Promise<Result>, after?: () => void) {
     startTransition(async () => {
       const result = await work();
       if (!result.ok) {
@@ -77,7 +88,10 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
   const count = (status: GuardianLinkRow["status"]) => rows.filter((row) => row.status === status).length;
 
   function describe(row: GuardianLinkRow): string {
-    if (row.status === "accepted") return row.consent_given ? "Consent given" : "Linked, consent withdrawn";
+    if (row.status === "accepted") {
+      if (row.verification && row.verification !== "verified") return `Linked. Guardian ${row.verification_label?.toLowerCase() ?? "is being verified"}`;
+      return row.consent_given ? "Consent given and verified" : "Linked, consent withdrawn";
+    }
     if (row.status === "invited") return `Waiting until ${formatDate(row.expires_at)}`;
     return STATUS[row.status].label;
   }
@@ -92,7 +106,6 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
             ? "You are under 18, so a parent or guardian must agree before clubs can see your profile. Invite them by email; their link works for 48 hours."
             : "You are 18 or over, so you do not need a guardian. You can still link one."
         }
-        actions={sample ? <SampleBadge /> : undefined}
       />
 
       <StatGrid>
@@ -155,7 +168,7 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
                 {pager.slice.map((row) => (
                   <TableRow key={row.id} className="cursor-pointer" onClick={() => setDetail(row)}>
                     <TableCell className="px-5">
-                      <PersonCell name={nameFromEmail(row.email)} subtitle={row.email} />
+                      <PersonCell name={row.name ?? nameFromEmail(row.email)} subtitle={row.relationship ? `${row.relationship} · ${row.email}` : row.email} />
                     </TableCell>
                     <TableCell>
                       <Badge variant={STATUS[row.status].variant}>{STATUS[row.status].label}</Badge>
@@ -174,12 +187,12 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
                             <Eye aria-hidden /> View details
                           </DropdownMenuItem>
                           {row.status === "invited" || row.status === "expired" ? (
-                            <DropdownMenuItem onSelect={() => run(() => resendGuardianAction(row.id), undefined, sample)}>
+                            <DropdownMenuItem onSelect={() => run(() => resendGuardianAction(row.id))}>
                               <RefreshCw aria-hidden /> Send again
                             </DropdownMenuItem>
                           ) : null}
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem variant="destructive" onSelect={() => run(() => removeGuardianAction(row.id), () => setDetail(null), sample)}>
+                          <DropdownMenuItem variant="destructive" onSelect={() => run(() => removeGuardianAction(row.id), () => setDetail(null))}>
                             <UserMinus aria-hidden /> Remove
                           </DropdownMenuItem>
                         </DropdownMenuContent>
@@ -198,21 +211,46 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
             className="flex flex-col gap-3"
             onSubmit={(event) => {
               event.preventDefault();
-              run(() => inviteGuardianAction(email), () => setEmail(""));
+              run(
+                () => inviteGuardianAction({ name: guardianName, email, relationship, ...(relationship === "other" ? { relationship_other: other } : {}) }),
+                () => {
+                  setEmail("");
+                  setGuardianName("");
+                  setRelationship("");
+                  setOther("");
+                },
+              );
             }}
           >
-            <InputGroup>
-              <InputGroupAddon>
-                <MailPlus aria-hidden />
-              </InputGroupAddon>
-              <InputGroupInput type="email" required placeholder="guardian@example.com" value={email} onChange={(event) => setEmail(event.target.value)} aria-label="Guardian email" />
-              <InputGroupAddon align="inline-end">
-                <InputGroupButton type="submit" variant="default" disabled={pending || email.trim() === ""}>
-                  Send
-                </InputGroupButton>
-              </InputGroupAddon>
-            </InputGroup>
-            <p className="text-xs leading-5 text-muted-foreground">Your guardian creates an account, confirms they are your parent or guardian and gives consent. You can link up to three.</p>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="guardian-name">Their full name</Label>
+              <Input id="guardian-name" required minLength={2} maxLength={120} autoComplete="off" value={guardianName} onChange={(event) => setGuardianName(event.target.value)} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="guardian-relationship">Their relationship to you</Label>
+              <SelectField id="guardian-relationship" required value={relationship} onChange={setRelationship} options={RELATIONSHIPS} placeholder="Choose…" />
+            </div>
+            {relationship === "other" ? (
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="guardian-other">Describe the relationship</Label>
+                <Input id="guardian-other" required maxLength={80} value={other} onChange={(event) => setOther(event.target.value)} />
+              </div>
+            ) : null}
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="guardian-email">Their email</Label>
+              <InputGroup>
+                <InputGroupAddon>
+                  <MailPlus aria-hidden />
+                </InputGroupAddon>
+                <InputGroupInput id="guardian-email" type="email" required placeholder="guardian@example.com" value={email} onChange={(event) => setEmail(event.target.value)} />
+              </InputGroup>
+            </div>
+            <Button type="submit" disabled={pending || email.trim() === "" || guardianName.trim().length < 2 || relationship === ""}>
+              Send the invitation
+            </Button>
+            <p className="text-xs leading-5 text-muted-foreground">
+              Your guardian creates an account, verifies their email and sends us a photo ID and proof they are your parent or guardian. Once our team verifies them, their consent counts. You can link up to three.
+            </p>
           </form>
         </Panel>
       </SplitGrid>
@@ -222,12 +260,14 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
           {detail ? (
             <>
               <SheetHeader>
-                <SheetTitle>{nameFromEmail(detail.email)}</SheetTitle>
+                <SheetTitle>{detail.name ?? nameFromEmail(detail.email)}</SheetTitle>
                 <SheetDescription>{detail.email}</SheetDescription>
               </SheetHeader>
               <dl className="flex flex-col gap-4 px-4 text-sm">
                 {[
                   ["Status", <Badge key="s" variant={STATUS[detail.status].variant}>{STATUS[detail.status].label}</Badge>],
+                  ["Relationship", detail.relationship ?? "-"],
+                  ["Verification", detail.verification_label ?? "-"],
                   ["Consent", detail.consent_given ? "Given" : "Not given"],
                   ["Invited on", formatDate(detail.invited_at)],
                   ["Link expires", formatDate(detail.expires_at)],
@@ -240,11 +280,11 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
               </dl>
               <div className="flex gap-2 px-4">
                 {detail.status === "invited" || detail.status === "expired" ? (
-                  <Button variant="outline" disabled={pending} onClick={() => run(() => resendGuardianAction(detail.id), undefined, sample)}>
+                  <Button variant="outline" disabled={pending} onClick={() => run(() => resendGuardianAction(detail.id))}>
                     Send again
                   </Button>
                 ) : null}
-                <Button variant="destructive" disabled={pending} onClick={() => run(() => removeGuardianAction(detail.id), () => setDetail(null), sample)}>
+                <Button variant="destructive" disabled={pending} onClick={() => run(() => removeGuardianAction(detail.id), () => setDetail(null))}>
                   Remove
                 </Button>
               </div>

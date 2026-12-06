@@ -63,6 +63,8 @@ export type User = {
       live: boolean;
       next_step: string | null;
     } | null;
+    /** A guardian's staff verification; null for other roles. Consent counts only when `verified`. */
+    guardian?: { status: GuardianVerificationStatus; verified: boolean } | null;
   };
   status?: "active" | "unverified" | "suspended";
   email_verified_at?: string | null;
@@ -134,3 +136,5 @@ export type VerificationChallengeResponse = {
   email: string;
   challenge_token: string;
 };
+
+export type GuardianVerificationStatus = "unverified" | "pending_review" | "verified" | "changes_requested" | "rejected" | "revoked";

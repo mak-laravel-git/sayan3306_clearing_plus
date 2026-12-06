@@ -125,6 +125,8 @@ export async function requestActivate(input: {
 export async function requestGuardianInvitation(token: string): Promise<{
   player_first_name: string;
   email: string;
+  guardian_name: string | null;
+  relationship: string | null;
   expires_at: string;
   account_exists: boolean;
 }> {

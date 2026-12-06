@@ -79,13 +79,13 @@ function NavLeaf({ item }: { item: NavItem }) {
       <SidebarMenuItem>
         <SidebarMenuButton
           aria-disabled="true"
-          tooltip={`${item.title} (opens after your registration is approved)`}
+          tooltip={`${item.title} (opens after ${item.lockedReason ?? "your registration is approved"})`}
           className={cn(iconFit, "cursor-not-allowed opacity-55 hover:bg-transparent")}
         >
           <NavIcon icon={item.icon} />
           <span>{item.title}</span>
           <Lock className="ml-auto size-3.5 group-data-[collapsible=icon]:hidden" aria-hidden />
-          <span className="sr-only">Locked until your registration is approved</span>
+          <span className="sr-only">Locked until {item.lockedReason ?? "your registration is approved"}</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     );

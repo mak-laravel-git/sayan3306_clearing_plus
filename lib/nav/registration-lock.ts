@@ -15,3 +15,20 @@ export const PLAYER_LOCKED_PATHS = [
 export function isLockedPlayerPath(pathname: string): boolean {
   return PLAYER_LOCKED_PATHS.some((locked) => pathname === locked || pathname.startsWith(`${locked}/`));
 }
+
+/**
+ * Until staff have verified a guardian, only the setup, consent and safeguarding pages are open to them.
+ * The API refuses the calls behind the other pages as well.
+ */
+export const GUARDIAN_LOCKED_PATHS = [
+  "/guardian/progress",
+  "/guardian/claims",
+  "/guardian/messages",
+  "/guardian/player-messages",
+  "/guardian/job-plus",
+  "/guardian/job-plus-cv",
+] as const;
+
+export function isLockedGuardianPath(pathname: string): boolean {
+  return GUARDIAN_LOCKED_PATHS.some((locked) => pathname === locked || pathname.startsWith(`${locked}/`));
+}

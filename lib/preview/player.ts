@@ -1,4 +1,3 @@
-import type { GuardianLinkRow } from "@/lib/account/api";
 
 /** Sample data for player portal screens that don't have a backend yet. */
 
@@ -471,33 +470,6 @@ export const jobPlusCvStatus: JobPlusCvStatus = {
 /* ------------------------------------------------------------------ */
 /* Richer sample data for the finished player screens                  */
 /* ------------------------------------------------------------------ */
-
-export const sampleGuardianLinks: GuardianLinkRow[] = [
-  {
-    id: -1,
-    email: "claire.ellis@example.com",
-    status: "accepted",
-    invited_at: "2026-01-12T09:00:00Z",
-    expires_at: null,
-    consent_given: true,
-  },
-  {
-    id: -2,
-    email: "marcus.ellis@example.com",
-    status: "invited",
-    invited_at: "2026-03-10T11:20:00Z",
-    expires_at: "2026-03-12T11:20:00Z",
-    consent_given: false,
-  },
-  {
-    id: -3,
-    email: "nan.ellis@example.com",
-    status: "expired",
-    invited_at: "2026-02-01T18:00:00Z",
-    expires_at: "2026-02-03T18:00:00Z",
-    consent_given: false,
-  },
-];
 
 export type ProfileAttribute = { label: string; value: number };
 
