@@ -82,10 +82,10 @@ export default async function ServicesPage() {
       <Container>
         <div className="rounded-3xl bg-secondary px-8 py-10 text-white md:px-12">
           <h2 className="font-display text-2xl font-bold">Not sure where to start?</h2>
-          <p className="mt-2 max-w-xl text-white/70">Register interest as a player or club, or talk to us about founding membership.</p>
+          <p className="mt-2 max-w-xl text-white/70">Register as a player or club, or talk to us about founding membership.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={"/register-interest" as Route} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:translate-y-px bg-primary text-white hover:bg-primary/90">
-              Register interest
+            <Link href={"/register" as Route} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:translate-y-px bg-primary text-white hover:bg-primary/90">
+              Register
             </Link>
             <Link href={"/contact" as Route} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:translate-y-px border border-white/70 bg-transparent text-white hover:bg-white/10">
               Contact

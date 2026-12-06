@@ -394,8 +394,8 @@ export const homePage = {
         variant: "outline" as const,
       },
       {
-        href: "/register-interest",
-        label: "Register Interest",
+        href: "/register",
+        label: "Register",
         variant: "ghost" as const,
       },
     ],

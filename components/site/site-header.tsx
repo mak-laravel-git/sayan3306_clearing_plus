@@ -98,11 +98,11 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
                 transition={{ type: "spring", stiffness: 380, damping: 22 }}
               >
                 <PillLink
-                  href="/register-interest"
+                  href="/register"
                   variant="primary"
                   className="h-11 min-h-11 gap-1.5 px-4 text-[13px]/5 shadow-[0_10px_30px_-12px_#3222C2CC]"
                 >
-                  Register Interest
+                  Register
                 </PillLink>
               </m.div>
             </>
@@ -175,8 +175,8 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
                       Log in
                     </Link>
                     <div className="pt-3" onClick={() => setOpen(false)}>
-                      <PillLink href="/register-interest" variant="primary" className="w-full text-xs">
-                        Register Interest
+                      <PillLink href="/register" variant="primary" className="w-full text-xs">
+                        Register
                       </PillLink>
                     </div>
                   </>

@@ -126,7 +126,7 @@ export default async function HowItWorksPage() {
         title="Questions about the process?"
         lead="Our team can walk players, families and clubs through every step."
         primary={{ href: "/contact", label: "Contact us" }}
-        secondary={{ href: "/register-interest", label: "Register Interest" }}
+        secondary={{ href: "/register", label: "Register" }}
       />
     </main>
   )

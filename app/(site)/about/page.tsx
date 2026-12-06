@@ -181,8 +181,8 @@ export default async function AboutPage() {
                 <p className="mt-4 text-lg/7 text-white/60">{aboutPage.cta.lead}</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <PillLink href="/register-interest" variant="light" size="pill-lg">
-                  Register Interest
+                <PillLink href="/register" variant="light" size="pill-lg">
+                  Register
                 </PillLink>
                 <PillLink href="/contact" variant="glass" size="pill-lg">
                   Contact us

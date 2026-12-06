@@ -16,16 +16,16 @@ export default function JoinLayout({ children }: { children: ReactNode }) {
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#06101c]/97 via-[#0b2646]/92 to-[#3222c2]/65" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_15%,rgba(50,34,194,0.45),transparent_55%)]" />
 
-      <header className="px-5 pt-6 sm:px-10 sm:pt-8">
+      <header className="px-5 pt-5 sm:px-10 sm:pt-8">
         <Link href="/" className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-90">
-          <Image src="/images/brand/clearing-plus-icon.png" alt="" width={64} height={64} className="size-14 object-contain" priority />
-          <span className="font-display text-2xl font-bold tracking-tight">
+          <Image src="/images/brand/clearing-plus-icon.png" alt="" width={64} height={64} className="size-11 object-contain sm:size-14" priority />
+          <span className="font-display text-xl font-bold sm:text-2xl tracking-tight">
             Clearing<span className="text-white/90">+</span>
           </span>
         </Link>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-5 py-10 sm:px-10">{children}</main>
+      <main className="flex flex-1 items-center justify-center px-5 py-6 sm:px-10 sm:py-10">{children}</main>
     </div>
   );
 }
