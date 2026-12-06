@@ -138,14 +138,14 @@ export async function requestGuardianInvitation(token: string): Promise<{
   }
 }
 
-/** A new guardian accepts: the account is created and its email still has to be verified with a code. */
+/** A new guardian accepts: a session straight away, or an email code first when the role's policy asks for one. */
 export async function requestGuardianAccept(
   token: string,
   input: { name: string; password: string; password_confirmation: string; accept_terms: boolean; consent: boolean },
-): Promise<VerificationChallengeResponse> {
+): Promise<TokenEnvelope | VerificationChallengeResponse> {
   try {
     const response = await laravelHttp.post(`/public/guardian-invitations/${encodeURIComponent(token)}/accept`, input);
-    return unwrapOrThrow<VerificationChallengeResponse>(response);
+    return unwrapOrThrow<TokenEnvelope | VerificationChallengeResponse>(response);
   } catch (error) {
     throw toApiError(error, "Unable to accept the invitation.");
   }

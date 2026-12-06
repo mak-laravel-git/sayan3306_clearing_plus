@@ -56,7 +56,7 @@ export function GuardianInviteForm({ token, invitation }: { token: string; invit
     }
 
     setBusy(true);
-    const result = await postAuthApi<{ verification_required: true; email: string }>(`/api/guardian-invitations/${token}/accept`, {
+    const result = await postAuthApi<{ verification_required: true; email: string } | { user: unknown }>(`/api/guardian-invitations/${token}/accept`, {
       name,
       password,
       password_confirmation: confirmation,
@@ -70,9 +70,15 @@ export function GuardianInviteForm({ token, invitation }: { token: string; invit
       return;
     }
 
-    sessionStorage.setItem("verify_email", result.data.email);
-    toast.success("Thank you. Check your email for the code.");
-    router.push("/verify-email");
+    if ("verification_required" in result.data) {
+      sessionStorage.setItem("verify_email", result.data.email);
+      toast.success("Thank you. Check your email for the code.");
+      router.push("/verify-email");
+      return;
+    }
+
+    toast.success("Thank you. Your consent is recorded.");
+    router.push("/guardian");
   }
 
   async function linkExisting() {
