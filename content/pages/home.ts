@@ -384,7 +384,7 @@ export const homePage = {
     lead: "Join as a player, find your club in the Founding programme, or tell us you’re interested — opportunities with verified clubs worldwide.",
     actions: [
       {
-        href: "/register",
+        href: "/register/player",
         label: "Register as a Player",
         variant: "light" as const,
       },

@@ -11,11 +11,17 @@ import {
 } from "@/components/portal/portal-dashboard";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 import { peoplePortraits } from "@/content/images";
+import { SetupHub } from "@/components/player/setup-hub";
 import { requirePortal } from "@/lib/auth/dal";
+import { getRegistration } from "@/lib/registration/api";
 
 export default async function PlayerDashboardPage() {
   const user = await requirePortal("player");
   const firstName = user.name.split(" ")[0] ?? user.name;
+
+  if (!user.requirements?.registration?.live) {
+    return <SetupHub firstName={firstName} registration={await getRegistration()} />;
+  }
 
   return (
     <div className="flex flex-col gap-6">

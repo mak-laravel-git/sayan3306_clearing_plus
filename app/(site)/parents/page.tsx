@@ -39,7 +39,7 @@ export default async function ParentsPage() {
         imageSrc="/images/marketing/parents-hero.jpg"
         actions={
           <>
-            <PillLink href="/register" variant="light" size="pill-lg">
+            <PillLink href="/register/player" variant="light" size="pill-lg">
               Preview guardian dashboard
               <ArrowRight aria-hidden />
             </PillLink>
@@ -78,7 +78,7 @@ export default async function ParentsPage() {
         title={parentsPage.dashboardCta.title}
         lead={parentsPage.dashboardCta.lead}
         action={
-          <PillLink href="/register" variant="light" size="pill-lg">
+          <PillLink href="/register/player" variant="light" size="pill-lg">
             Open guardian preview
           </PillLink>
         }

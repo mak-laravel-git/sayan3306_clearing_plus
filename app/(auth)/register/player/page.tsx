@@ -106,8 +106,10 @@ export default function RegisterPage() {
     <Card>
       <RouteReady />
       <CardHeader>
-        <CardTitle className="text-2xl">Create an account</CardTitle>
-        <CardDescription>It only takes a minute.</CardDescription>
+        <CardTitle className="text-2xl">Create your player account</CardTitle>
+        <CardDescription>
+          Step 1 of your registration. We will confirm your email, then you can finish your profile at your own pace.
+        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
         <Form {...form}>
@@ -215,6 +217,8 @@ export default function RegisterPage() {
 
         <p className="text-center text-sm text-muted-foreground">
           Already have an account? <TextLink href="/login">Sign in</TextLink>
+          <br />
+          Not a player? <TextLink href="/register">Choose another way to join</TextLink>
         </p>
       </CardContent>
     </Card>

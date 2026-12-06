@@ -31,7 +31,7 @@ export default async function PlayersPage() {
     ...tier,
     features: playersPage.tierFeatures,
     ctaLabel: "Create your profile",
-    ctaHref: "/register",
+    ctaHref: "/register/player",
   }))
 
   return (
@@ -45,7 +45,7 @@ export default async function PlayersPage() {
         imageSrc="/images/marketing/players-hero.jpg"
         actions={
           <>
-            <PillLink href="/register" variant="light" size="pill-lg">
+            <PillLink href="/register/player" variant="light" size="pill-lg">
               Create your profile
               <ArrowRight aria-hidden />
             </PillLink>

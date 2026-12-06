@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 
 import { modules } from "@/lib/modules";
+import { PLAYER_LOCKED_PATHS } from "@/lib/nav/registration-lock";
 import type { NavGroup, NavItem } from "@/lib/nav";
 import type { PortalKey, User } from "@/types/auth";
 
@@ -81,7 +82,7 @@ const adminGroups: { label: string; items: Item[] }[] = [
         title: "Player Registrations",
         href: "/admin/player-registrations",
         icon: Users,
-        permission: "users.view",
+        permission: "registrations.review",
       },
       {
         title: "Users & roles",
@@ -458,6 +459,20 @@ function keep(items: Item[], permissions: readonly string[]): NavItem[] {
     .filter((item) => item.children === undefined || item.children.length > 0);
 }
 
+function lockForRegistration(groups: NavGroup[], user: Pick<User, "requirements">): NavGroup[] {
+  const registration = user.requirements?.registration;
+  if (!registration || registration.live) return groups;
+
+  return groups.map((group) => ({
+    ...group,
+    items: group.items.map((item) =>
+      item.href && (PLAYER_LOCKED_PATHS as readonly string[]).includes(item.href)
+        ? { ...item, locked: true }
+        : item,
+    ),
+  }));
+}
+
 export function navFor(
   portal: PortalKey | null,
   user: Pick<User, "permissions" | "requirements">,
@@ -481,13 +496,16 @@ export function navFor(
 
   const groups = portal === "admin" ? adminGroups : simpleGroups[portal];
 
-  return [
-    ...groups
-      .map((group) => ({
-        label: group.label,
-        items: keep(group.items, user.permissions),
-      }))
-      .filter((group) => group.items.length > 0),
-    account,
-  ];
+  return lockForRegistration(
+    [
+      ...groups
+        .map((group) => ({
+          label: group.label,
+          items: keep(group.items, user.permissions),
+        }))
+        .filter((group) => group.items.length > 0),
+      account,
+    ],
+    user,
+  );
 }

@@ -81,7 +81,7 @@ export default async function HowItWorksPage() {
         imageSrc="/images/marketing/how-it-works-hero.jpg"
         actions={
           <>
-            <PillLink href="/register" variant="light" size="pill-lg">
+            <PillLink href="/register/player" variant="light" size="pill-lg">
               Register as a Player
             </PillLink>
             <PillLink href="/founding-clubs" variant="glass" size="pill-lg">

@@ -29,7 +29,7 @@ export const playerPricingTiers: readonly PricingTier[] = [
     featured: true,
     badge: "Lowest fee",
     ctaLabel: "Create your profile",
-    ctaHref: "/register",
+    ctaHref: "/register/player",
   },
   {
     id: "uk-other",
@@ -45,7 +45,7 @@ export const playerPricingTiers: readonly PricingTier[] = [
       "Job+ is free for players",
     ],
     ctaLabel: "Create your profile",
-    ctaHref: "/register",
+    ctaHref: "/register/player",
   },
   {
     id: "international",
@@ -61,7 +61,7 @@ export const playerPricingTiers: readonly PricingTier[] = [
       "Job+ is free for players",
     ],
     ctaLabel: "Create your profile",
-    ctaHref: "/register",
+    ctaHref: "/register/player",
   },
 ]
 

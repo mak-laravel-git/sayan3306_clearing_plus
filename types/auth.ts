@@ -13,6 +13,15 @@ export type UserRole =
   | "club_user"
   | "employer";
 
+export type RegistrationStatus =
+  | "draft"
+  | "awaiting_payment"
+  | "submitted"
+  | "changes_requested"
+  | "approved"
+  | "rejected"
+  | "expired";
+
 /** The dashboard a role works in; it is also the URL prefix. */
 export type PortalKey = "admin" | "ppm" | "player" | "guardian" | "club" | "employer";
 
@@ -43,6 +52,12 @@ export type User = {
     idle_minutes: number;
     /** True for a few minutes after the password was typed in this browser: sensitive forms then skip asking again. */
     password_confirmed?: boolean;
+    /** A player's registration: the dashboard unlocks when `live`. Null for other roles. */
+    registration?: {
+      status: RegistrationStatus;
+      live: boolean;
+      next_step: string | null;
+    } | null;
   };
   status?: "active" | "unverified" | "suspended";
   email_verified_at?: string | null;

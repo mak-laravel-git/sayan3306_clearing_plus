@@ -41,7 +41,7 @@ export function FoundingCounter({ className }: { className?: string }) {
             </p>
           </div>
         </div>
-        <PillLink href="/register/club" variant="primary">
+        <PillLink href="/activate-club" variant="primary">
           Activate your club
         </PillLink>
       </Container>
