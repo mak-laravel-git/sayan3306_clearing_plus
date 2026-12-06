@@ -3,9 +3,12 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { CompleteAccountNotice } from "@/components/player/complete-account-notice";
+import { STEP_LABEL } from "@/components/player/setup-hub";
 import { PortalFrame } from "@/components/portal/portal-frame";
 import { requirePortal } from "@/lib/auth/dal";
 import { isLockedPlayerPath } from "@/lib/nav/registration-lock";
+import { getRegistration } from "@/lib/registration/api";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -25,9 +28,21 @@ export default async function PlayerLayout({ children }: { children: ReactNode }
     if (isLockedPlayerPath(pathname)) redirect("/player");
   }
 
+  const view = registration && !registration.live ? await getRegistration() : null;
+  const applies = view ? Object.values(view.steps).filter((step) => step.applies) : [];
+
   return (
     <PortalFrame user={user} portalKey="player">
       {children}
+      {view ? (
+        <CompleteAccountNotice
+          userId={user.id}
+          waiting={view.status === "submitted" || view.status === "rejected"}
+          nextLabel={view.next_step ? STEP_LABEL[view.next_step] : null}
+          done={applies.filter((step) => step.done).length}
+          total={applies.length}
+        />
+      ) : null}
     </PortalFrame>
   );
 }
