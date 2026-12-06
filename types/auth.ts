@@ -38,6 +38,7 @@ export type User = {
   id: string | number;
   name: string;
   email: string;
+  phone?: string | null;
   avatar?: string | null;
   /** A preset key or an uploaded image; both null means the default look. */
   banner?: { preset: string | null; url: string | null } | null;

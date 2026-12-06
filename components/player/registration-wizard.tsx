@@ -3,7 +3,7 @@
 import { RegistrationPhotoStep } from "@/components/player/registration-photo-step";
 import { AlertTriangle, BadgeCheck, Check, Clock, Lock, Plus, Trash2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { jobPlusAction, payAction, resubmitAction, saveClubAction, saveProfileAction } from "@/app/(player)/player/registration/actions";
@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DateField } from "@/components/forms/date-field";
 import { ComboboxField } from "@/components/forms/combobox-field";
+import { Flag } from "@/components/forms/flag";
 import { SelectField } from "@/components/forms/select-field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,8 +22,8 @@ import { Textarea } from "@/components/ui/textarea";
 import type { ActionResult } from "@/lib/actions/result";
 import type { CareerEntry, RegistrationView, StepKey } from "@/lib/registration/api";
 import type { DirectoryClub } from "@/lib/clubs/types";
+import { AGE_GROUPS, AVAILABILITY, CATEGORIES, MAX_POSITIONS_PER_CLUB, POSITIONS, countryNames } from "@/lib/football-options";
 
-const POSITIONS = ["Goalkeeper", "Right back", "Centre back", "Left back", "Defensive midfielder", "Central midfielder", "Attacking midfielder", "Right winger", "Left winger", "Second striker", "Striker"];
 
 const STEP_LABEL: Record<StepKey, string> = {
   profile: "Football profile",
@@ -212,7 +213,9 @@ function StatusBanner({ registration }: { registration: RegistrationView }) {
 function ProfileStep({ registration }: { registration: RegistrationView }) {
   const { run, pending } = useRun();
   const saved = registration.profile;
+  const countries = useMemo(() => countryNames(), []);
   const [form, setForm] = useState({
+    nationality: saved?.nationality ?? "",
     main_position: saved?.main_position ?? "",
     secondary_position: saved?.secondary_position ?? "",
     preferred_foot: saved?.preferred_foot ?? "",
@@ -226,17 +229,24 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
   });
   const [career, setCareer] = useState<CareerEntry[]>(saved?.career_history?.length ? saved.career_history : [{ club: "" }]);
   const set = (key: keyof typeof form) => (event: { target: { value: string } }) => setForm((current) => ({ ...current, [key]: event.target.value }));
+  const choose = (key: keyof typeof form) => (value: string) => setForm((current) => ({ ...current, [key]: value }));
   const setRow = (index: number, patch: Partial<CareerEntry>) => setCareer((rows) => rows.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  const thisYear = new Date().getFullYear();
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (!form.main_position) {
-      toast.error("Choose your main position from the list.");
-      return;
-    }
+    if (!form.main_position) return void toast.error("Choose your main position from the list.");
+    if (!form.nationality) return void toast.error("Choose your nationality from the list.");
+    if (!form.availability) return void toast.error("Say when you are available.");
+
+    const rows = career.filter((row) => row.club.trim() !== "");
+    const bad = rows.findIndex((row) => row.from_year && row.to_year && !row.current && row.to_year < row.from_year);
+    if (bad >= 0) return void toast.error(`Club ${bad + 1}: the end year is before the start year.`);
+
     const clean = (value: string) => (value.trim() === "" ? null : value.trim());
     run(() =>
       saveProfileAction({
+        nationality: form.nationality,
         main_position: form.main_position,
         secondary_position: clean(form.secondary_position),
         preferred_foot: form.preferred_foot,
@@ -247,64 +257,135 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
         representative_football: clean(form.representative_football),
         performance_notes: clean(form.performance_notes),
         nominated_grassroots_club: clean(form.nominated_grassroots_club),
-        career_history: career
-          .filter((row) => row.club.trim() !== "")
-          .map((row) => ({
-            club: row.club.trim(),
-            category: row.category?.trim() || null,
-            age_group: row.age_group?.trim() || null,
-            from_year: row.from_year || null,
-            to_year: row.to_year || null,
-          })),
+        career_history: rows.map((row) => ({
+          club: row.club.trim(),
+          category: row.category || null,
+          age_group: row.age_group || null,
+          positions: row.positions?.length ? row.positions : null,
+          from_year: row.from_year || null,
+          current: Boolean(row.current),
+          to_year: row.current ? null : row.to_year || null,
+        })),
       }),
     );
   }
 
   return (
-    <Panel title="Football profile" description="What our team reviews. Clubs see none of it until you are approved.">
-      <form onSubmit={submit} className="grid gap-5">
-        <div className="grid gap-4 sm:grid-cols-2">
+    <Panel title="Football profile" description="What our team reviews. Clubs see none of it until you are approved, and they never see your email, phone or address.">
+      <form onSubmit={submit} className="grid gap-6">
+        <section className="grid gap-4 sm:grid-cols-2" aria-label="Playing profile">
+          <div className="grid gap-1.5">
+            <Label htmlFor="nationality">Nationality</Label>
+            <ComboboxField
+              id="nationality"
+              required
+              placeholder="Search countries"
+              emptyText="No country found."
+              options={countries}
+              value={form.nationality}
+              onChange={choose("nationality")}
+              leading={form.nationality ? <Flag country={form.nationality} /> : undefined}
+              renderOption={(name) => (
+                <span className="flex items-center gap-2">
+                  <Flag country={name} />
+                  {name}
+                </span>
+              )}
+            />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="availability">Available to join</Label>
+            <SelectField id="availability" required options={AVAILABILITY} value={form.availability} onChange={choose("availability")} />
+          </div>
           <div className="grid gap-1.5">
             <Label htmlFor="main_position">Main position</Label>
-            <ComboboxField id="main_position" required placeholder="Search positions" emptyText="No position found." options={POSITIONS} value={form.main_position} onChange={(value) => setForm((current) => ({ ...current, main_position: value }))} />
+            <ComboboxField id="main_position" required placeholder="Search positions" emptyText="No position found." options={POSITIONS} value={form.main_position} onChange={choose("main_position")} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="secondary_position">Second position (optional)</Label>
-            <ComboboxField id="secondary_position" clearable placeholder="None" emptyText="No position found." options={POSITIONS} value={form.secondary_position} onChange={(value) => setForm((current) => ({ ...current, secondary_position: value }))} />
+            <ComboboxField id="secondary_position" clearable placeholder="None" emptyText="No position found." options={POSITIONS.filter((item) => item !== form.main_position)} value={form.secondary_position} onChange={choose("secondary_position")} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="preferred_foot">Preferred foot</Label>
-            <SelectField id="preferred_foot" required options={[{ value: "right", label: "Right" }, { value: "left", label: "Left" }, { value: "both", label: "Both" }]} value={form.preferred_foot} onChange={(value) => setForm((current) => ({ ...current, preferred_foot: value }))} />
+            <SelectField id="preferred_foot" required options={[{ value: "right", label: "Right" }, { value: "left", label: "Left" }, { value: "both", label: "Both" }]} value={form.preferred_foot} onChange={choose("preferred_foot")} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="height_cm">Height (cm)</Label>
             <Input id="height_cm" type="number" inputMode="numeric" min={120} max={230} required value={form.height_cm} onChange={set("height_cm")} />
           </div>
           <div className="grid gap-1.5 sm:col-span-2">
-            <Label htmlFor="availability">Availability</Label>
-            <Input id="availability" required maxLength={120} placeholder="For example: immediately, or from January" value={form.availability} onChange={set("availability")} />
-          </div>
-          <div className="grid gap-1.5 sm:col-span-2">
             <Label htmlFor="playing_style">Playing style (optional)</Label>
-            <Textarea id="playing_style" maxLength={500} rows={2} value={form.playing_style} onChange={set("playing_style")} />
+            <Textarea id="playing_style" maxLength={500} rows={2} placeholder="For example: quick, strong in the air, comfortable on the ball" value={form.playing_style} onChange={set("playing_style")} />
           </div>
-        </div>
+        </section>
 
         <fieldset className="grid gap-3">
           <legend className="text-sm font-semibold">Career history</legend>
-          <p className="text-sm text-muted-foreground">Add every academy and club you have played for, newest first.</p>
+          <p className="text-sm text-muted-foreground">Add every academy and club you have played for, newest first. If you played in different positions there, tick each one (up to {MAX_POSITIONS_PER_CLUB}).</p>
+
           {career.map((row, index) => (
-            <div key={index} className="grid gap-2 rounded-lg border p-3 sm:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto]">
-              <Input aria-label={`Club ${index + 1}`} placeholder="Club or academy" maxLength={160} value={row.club} onChange={(e) => setRow(index, { club: e.target.value })} />
-              <Input aria-label="Category" placeholder="Category" maxLength={60} value={row.category ?? ""} onChange={(e) => setRow(index, { category: e.target.value })} />
-              <Input aria-label="Age group" placeholder="Age group" maxLength={20} value={row.age_group ?? ""} onChange={(e) => setRow(index, { age_group: e.target.value })} />
-              <Input aria-label="From year" type="number" placeholder="From" value={row.from_year ?? ""} onChange={(e) => setRow(index, { from_year: e.target.value ? Number(e.target.value) : null })} />
-              <Input aria-label="To year" type="number" placeholder="To" value={row.to_year ?? ""} onChange={(e) => setRow(index, { to_year: e.target.value ? Number(e.target.value) : null })} />
-              <Button type="button" variant="ghost" size="icon" aria-label={`Remove club ${index + 1}`} disabled={career.length === 1} onClick={() => setCareer((rows) => rows.filter((_, i) => i !== index))}>
-                <Trash2 aria-hidden />
-              </Button>
+            <div key={index} className="grid gap-3 rounded-xl border border-border p-4">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-medium">Club {index + 1}</p>
+                <Button type="button" variant="ghost" size="sm" aria-label={`Remove club ${index + 1}`} disabled={career.length === 1} onClick={() => setCareer((rows) => rows.filter((_, i) => i !== index))}>
+                  <Trash2 data-icon="inline-start" aria-hidden /> Remove
+                </Button>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid gap-1.5 sm:col-span-3">
+                  <Label htmlFor={`club-${index}`}>Club or academy</Label>
+                  <Input id={`club-${index}`} maxLength={160} value={row.club} onChange={(e) => setRow(index, { club: e.target.value })} />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label htmlFor={`category-${index}`}>Level (optional)</Label>
+                  <SelectField id={`category-${index}`} clearLabel="Not stated" placeholder="Choose" options={CATEGORIES.map((item) => ({ value: item, label: item }))} value={row.category ?? ""} onChange={(value) => setRow(index, { category: value })} />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label htmlFor={`age-${index}`}>Age group (optional)</Label>
+                  <SelectField id={`age-${index}`} clearLabel="Not stated" placeholder="Choose" options={AGE_GROUPS.map((item) => ({ value: item, label: item }))} value={row.age_group ?? ""} onChange={(value) => setRow(index, { age_group: value })} />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="grid gap-1.5">
+                    <Label htmlFor={`from-${index}`}>From</Label>
+                    <Input id={`from-${index}`} type="number" inputMode="numeric" min={1990} max={thisYear} placeholder="Year" value={row.from_year ?? ""} onChange={(e) => setRow(index, { from_year: e.target.value ? Number(e.target.value) : null })} />
+                  </div>
+                  <div className="grid gap-1.5">
+                    <Label htmlFor={`to-${index}`}>To</Label>
+                    <Input id={`to-${index}`} type="number" inputMode="numeric" min={row.from_year ?? 1990} max={thisYear} placeholder={row.current ? "Present" : "Year"} disabled={Boolean(row.current)} value={row.current ? "" : (row.to_year ?? "")} onChange={(e) => setRow(index, { to_year: e.target.value ? Number(e.target.value) : null })} />
+                  </div>
+                </div>
+              </div>
+
+              <label className="flex w-fit items-center gap-2 text-sm">
+                <input type="checkbox" className="size-4 accent-primary" checked={Boolean(row.current)} onChange={(e) => setRow(index, { current: e.target.checked, to_year: e.target.checked ? null : row.to_year })} />
+                I still play here
+              </label>
+
+              <div className="grid gap-1.5">
+                <span className="text-sm font-medium">Positions you played here (optional)</span>
+                <div className="flex flex-wrap gap-2" role="group" aria-label={`Positions at club ${index + 1}`}>
+                  {POSITIONS.map((position) => {
+                    const picked = row.positions?.includes(position) ?? false;
+                    const full = !picked && (row.positions?.length ?? 0) >= MAX_POSITIONS_PER_CLUB;
+                    return (
+                      <button
+                        key={position}
+                        type="button"
+                        aria-pressed={picked}
+                        disabled={full}
+                        onClick={() => setRow(index, { positions: picked ? (row.positions ?? []).filter((item) => item !== position) : [...(row.positions ?? []), position] })}
+                        className={`rounded-full border px-3 py-1 text-xs font-medium transition outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40 ${picked ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-muted"}`}
+                      >
+                        {position}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           ))}
+
           {career.length < 20 ? (
             <Button type="button" variant="outline" size="sm" className="w-fit" onClick={() => setCareer((rows) => [...rows, { club: "" }])}>
               <Plus data-icon="inline-start" aria-hidden /> Add another club
@@ -312,24 +393,24 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
           ) : null}
         </fieldset>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <section className="grid gap-4 sm:grid-cols-2" aria-label="More about you">
           <div className="grid gap-1.5">
             <Label htmlFor="honours">Honours (optional)</Label>
-            <Textarea id="honours" rows={2} maxLength={2000} value={form.honours} onChange={set("honours")} />
+            <Textarea id="honours" rows={2} maxLength={2000} placeholder="Trophies, awards, player of the season" value={form.honours} onChange={set("honours")} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="representative_football">Representative football (optional)</Label>
-            <Textarea id="representative_football" rows={2} maxLength={2000} value={form.representative_football} onChange={set("representative_football")} />
+            <Textarea id="representative_football" rows={2} maxLength={2000} placeholder="County, regional or international caps" value={form.representative_football} onChange={set("representative_football")} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="performance_notes">Performance data (optional)</Label>
-            <Textarea id="performance_notes" rows={2} maxLength={2000} value={form.performance_notes} onChange={set("performance_notes")} />
+            <Textarea id="performance_notes" rows={2} maxLength={2000} placeholder="Appearances, goals, assists, minutes" value={form.performance_notes} onChange={set("performance_notes")} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="nominated_grassroots_club">Grassroots club you would like to support (optional)</Label>
             <Input id="nominated_grassroots_club" maxLength={160} value={form.nominated_grassroots_club} onChange={set("nominated_grassroots_club")} />
           </div>
-        </div>
+        </section>
 
         <Button type="submit" className="w-fit" disabled={pending}>{pending ? "Saving…" : "Save and continue"}</Button>
       </form>

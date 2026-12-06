@@ -33,6 +33,7 @@ export default async function ProfilePage() {
 
   const items: ChecklistItem[] = [
     { id: "email", label: "Verify your email", hint: "Confirms the address used to sign in.", done: Boolean(user.email_verified_at), href: "/verify-email", action: "Verify" },
+    { id: "phone", label: "Add a phone number", hint: "Lets our team reach you. Clubs never see it.", done: Boolean(user.phone) },
     { id: "photo", label: "Add a profile photo", hint: "Helps people recognise you across the workspace.", done: Boolean(user.avatar) },
     { id: "2fa", label: "Turn on two-factor", hint: "A second step at sign-in keeps the account safe.", done: user.two_factor_enabled, href: "/account/security", action: "Set up" },
   ];

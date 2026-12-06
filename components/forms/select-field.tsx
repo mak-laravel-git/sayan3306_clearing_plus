@@ -1,5 +1,6 @@
 "use client";
 
+import { ComboboxField } from "@/components/forms/combobox-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "cn";
 
@@ -21,8 +22,30 @@ type SelectFieldProps = {
   className?: string;
 };
 
-/** The one dropdown for forms: shadcn Select with a plain string value, never the browser's own list. */
+/** From this many options a plain list is slow to scan, so the person gets a field they can type into. */
+export const SEARCHABLE_FROM = 10;
+
+/** The one dropdown for forms: shadcn Select with a plain string value, never the browser's own list. Long lists become searchable. */
 export function SelectField({ id, value, onChange, options, placeholder = "Choose…", clearLabel, required, disabled, className }: SelectFieldProps) {
+  if (options.length >= SEARCHABLE_FROM) {
+    const items = options.map((option) => (typeof option === "string" ? { value: option, label: option } : { value: option.value, label: option.label ?? option.value }));
+    const labels = items.map((item) => item.label);
+
+    return (
+      <ComboboxField
+        id={id}
+        options={labels}
+        value={items.find((item) => item.value === value)?.label ?? ""}
+        onChange={(label) => onChange(items.find((item) => item.label === label)?.value ?? "")}
+        placeholder={placeholder === "Choose…" ? "Search…" : placeholder}
+        clearable={Boolean(clearLabel)}
+        required={required}
+        disabled={disabled}
+        className={className}
+      />
+    );
+  }
+
   return (
     <Select
       value={value === "" ? undefined : value}

@@ -15,11 +15,14 @@ export type CareerEntry = {
   club: string;
   category?: string | null;
   age_group?: string | null;
+  positions?: string[] | null;
+  current?: boolean | null;
   from_year?: number | null;
   to_year?: number | null;
 };
 
 export type PlayerProfileData = {
+  nationality: string | null;
   main_position: string | null;
   secondary_position: string | null;
   preferred_foot: "left" | "right" | "both" | null;

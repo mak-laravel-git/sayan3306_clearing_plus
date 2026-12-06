@@ -1,4 +1,6 @@
+import { Flag } from "@/components/forms/flag";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
+import { availabilityLabel } from "@/lib/football-options";
 import type { RegistrationView } from "@/lib/registration/api";
 
 const FOOT = { left: "Left", right: "Right", both: "Both" } as const;
@@ -7,10 +9,12 @@ const FOOT = { left: "Left", right: "Right", both: "Both" } as const;
 export function FootballSummary({ registration }: { registration: RegistrationView }) {
   const profile = registration.profile;
   const rows: [string, string | null | undefined][] = [
+    ["Nationality", profile?.nationality],
     ["Main position", profile?.main_position],
     ["Second position", profile?.secondary_position],
     ["Preferred foot", profile?.preferred_foot ? FOOT[profile.preferred_foot] : null],
     ["Height", profile?.height_cm ? `${profile.height_cm} cm` : null],
+    ["Available to join", profile?.availability ? availabilityLabel(profile.availability) : null],
     ["Releasing club", registration.releasing_club.name],
     ["Country", registration.releasing_club.country],
   ];
@@ -31,7 +35,10 @@ export function FootballSummary({ registration }: { registration: RegistrationVi
           {rows.map(([label, value]) => (
             <div key={label}>
               <dt className="text-xs text-muted-foreground">{label}</dt>
-              <dd className="mt-0.5 text-sm font-medium">{value || "Not added"}</dd>
+              <dd className="mt-0.5 flex items-center gap-2 text-sm font-medium">
+                {label === "Nationality" && value ? <Flag country={value} /> : null}
+                {value || "Not added"}
+              </dd>
             </div>
           ))}
         </dl>

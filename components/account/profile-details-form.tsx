@@ -27,6 +27,11 @@ export function ProfileDetailsForm({ user }: { user: User }) {
         <Label htmlFor="email">Email</Label>
         <Input id="email" name="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required className="h-10" />
       </div>
+      <div className="space-y-2 sm:col-span-2">
+        <Label htmlFor="phone">Phone number</Label>
+        <Input id="phone" name="phone" type="tel" defaultValue={user.phone ?? ""} autoComplete="tel" inputMode="tel" maxLength={20} placeholder="+44 7700 900123" className="h-10 sm:max-w-sm" />
+        <p className="text-xs text-muted-foreground">So our team can reach you about your account. Clubs never see it.</p>
+      </div>
       {emailChanged ? (
         <div className="space-y-2 sm:col-span-2">
           <Label htmlFor="profile-current-password">Current password</Label>

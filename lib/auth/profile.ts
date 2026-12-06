@@ -10,6 +10,8 @@ import type {
 export function updateProfile(input: {
   name: string;
   email: string;
+  /** Left out, the phone stays as it is; an empty string clears it. */
+  phone?: string;
   current_password?: string;
 }) {
   return authedRequest<{ user: User }>("put", "/me", input);
