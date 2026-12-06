@@ -1,5 +1,6 @@
 "use client";
 
+import { RegistrationPhotoStep } from "@/components/player/registration-photo-step";
 import { AlertTriangle, BadgeCheck, Check, Clock, Lock, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
@@ -91,9 +92,7 @@ export function RegistrationWizard({ registration }: { registration: Registratio
           {selected === "documents" ? (
             <LinkStep done={registration.steps.documents.done} title="Documents" body="Upload a photo ID and your release letter (PDF, JPG, PNG or HEIC, up to 10 MB each). You can also add proof of your academy history. Everything stays private and is checked before it counts." href="/player/documents" cta="Open my documents" />
           ) : null}
-          {selected === "photo" ? (
-            <LinkStep done={registration.steps.photo.done} title="Head-and-shoulders photo" body="Add a clear head-and-shoulders photo of yourself. Clubs only see it after your registration is approved." href="/account/profile" cta="Add my photo" />
-          ) : null}
+          {selected === "photo" ? <RegistrationPhotoStep registration={registration} /> : null}
           {selected === "guardian" ? (
             <LinkStep done={registration.steps.guardian.done} title="Guardian" body="Because you are under 18, a parent or guardian has to be invited. The link works for 48 hours. Your registration cannot be approved until they give consent." href="/player/guardians" cta="Invite a guardian" />
           ) : null}

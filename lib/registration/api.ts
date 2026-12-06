@@ -1,7 +1,7 @@
 import "server-only";
 
 import { authedRequest } from "@/lib/auth/api";
-import type { RegistrationStatus } from "@/types/auth";
+import type { RegistrationStatus, User } from "@/types/auth";
 
 /**
  * A player's registration. The API owns every status, step and amount; these
@@ -56,6 +56,8 @@ export type RegistrationView = {
   decision_reason: string | null;
   expires_at: string | null;
   job_plus_interest: boolean | null;
+  /** The private registration photo, apart from the profile picture. */
+  photo: { uploaded: boolean; avatar_differs: boolean };
   profile: PlayerProfileData | null;
   refund_policy: string;
 };
@@ -99,3 +101,13 @@ export const requestRegistrationChanges = (id: number, note: string) =>
   authedRequest<AdminRegistrationRow>("post", `/admin/player-registrations/${id}/request-changes`, { note });
 export const rejectRegistration = (id: number, reason: string) =>
   authedRequest<AdminRegistrationRow>("post", `/admin/player-registrations/${id}/reject`, { reason });
+
+export const uploadRegistrationPhoto = (file: Blob, filename = "photo.png") => {
+  const body = new FormData();
+  body.append("photo", file, filename);
+  return authedRequest<RegistrationView>("post", "/player/registration/photo", body);
+};
+
+export const deleteRegistrationPhoto = () => authedRequest<RegistrationView>("delete", "/player/registration/photo");
+
+export const copyRegistrationPhotoToAvatar = () => authedRequest<{ user: User }>("post", "/player/registration/photo/use-as-avatar");

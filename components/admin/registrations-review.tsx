@@ -65,7 +65,13 @@ export function RegistrationsReview({ rows }: { rows: AdminRegistrationRow[] }) 
           ) : null}
           {rows.map((row) => (
             <TableRow key={row.id}>
-              <TableCell><p className="font-medium">{row.player.name}</p><p className="text-xs text-muted-foreground">{row.player.email}</p></TableCell>
+              <TableCell>
+                <div className="flex items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a private image served through the BFF; hidden when the player has none */}
+                  <img src={`/api/admin/registrations/${row.id}/photo`} alt="" className="size-10 rounded-full bg-muted object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                  <div><p className="font-medium">{row.player.name}</p><p className="text-xs text-muted-foreground">{row.player.email}</p></div>
+                </div>
+              </TableCell>
               <TableCell>{row.releasing_club ?? "-"}</TableCell>
               <TableCell>{row.fee ?? "-"} <span className="text-xs text-muted-foreground">{row.payment_status ?? ""}</span></TableCell>
               <TableCell>
