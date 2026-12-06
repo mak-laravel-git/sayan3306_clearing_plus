@@ -47,19 +47,19 @@ export function NavUser({
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
-              className="h-[52px] rounded-lg bg-background p-2 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0!"
+              className="h-[56px] rounded-2xl bg-white/[0.07] p-2 ring-1 ring-white/10 hover:bg-white/[0.12] group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:ring-0"
             >
               <Avatar className="size-9 group-data-[collapsible=icon]:size-8">
                 {user.avatar ? <AvatarImage src={user.avatar} alt="" /> : null}
                 <AvatarFallback>{initials(user.name)}</AvatarFallback>
               </Avatar>
               <div className="grid min-w-0 flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
-                <span className="truncate text-sm font-semibold text-foreground">{user.name}</span>
-                <span className="truncate text-xs font-normal text-muted-foreground">
+                <span className="truncate text-sm font-semibold text-white">{user.name}</span>
+                <span className="truncate text-xs font-normal text-white/55">
                   {roleLabel(user.role) || user.email}
                 </span>
               </div>
-              <ChevronsUpDown className="ml-auto size-4 text-muted-foreground group-data-[collapsible=icon]:hidden" />
+              <ChevronsUpDown className="ml-auto size-4 text-white/50 group-data-[collapsible=icon]:hidden" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
