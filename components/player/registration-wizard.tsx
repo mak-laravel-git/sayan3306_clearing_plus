@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, BadgeCheck, CheckCircle2, CircleDashed, Clock, Lock, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Check, Clock, Lock, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import { jobPlusAction, payAction, resubmitAction, saveClubAction, saveProfileAction } from "@/app/(player)/player/registration/actions";
 import { PageHeader } from "@/components/portal-ui/page-header";
 import { Panel } from "@/components/portal-ui/panel";
-import { Stepper } from "@/components/portal-ui/stepper";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -79,15 +78,11 @@ export function RegistrationWizard({ registration }: { registration: Registratio
       {editing ? (
         <>
           <Panel contentClassName="pt-2">
-            <Stepper steps={steps.map((key) => STEP_LABEL[key])} current={Math.max(nextIndex, 0)} />
-            <div className="mt-4 flex flex-wrap gap-2">
-              {steps.map((key) => (
-                <Button key={key} type="button" size="sm" variant={selected === key ? "default" : "outline"} onClick={() => setSelected(key)} aria-current={selected === key ? "step" : undefined}>
-                  {registration.steps[key].done ? <CheckCircle2 data-icon="inline-start" aria-hidden /> : <CircleDashed data-icon="inline-start" aria-hidden />}
-                  {STEP_LABEL[key]}
-                </Button>
-              ))}
-            </div>
+            <WizardSteps
+              steps={steps.map((key) => ({ key, label: STEP_LABEL[key], done: registration.steps[key].done }))}
+              selected={selected}
+              onSelect={setSelected}
+            />
           </Panel>
 
           {selected === "profile" ? <ProfileStep registration={registration} /> : null}
@@ -113,6 +108,51 @@ export function RegistrationWizard({ registration }: { registration: Registratio
 
       {registration.status !== "rejected" && registration.status !== "expired" ? <JobPlusCard registration={registration} /> : null}
     </div>
+  );
+}
+
+/** One row of steps that is also the way to move between them: a tick for done, a ring for the one open. */
+function WizardSteps({ steps, selected, onSelect }: { steps: { key: StepKey; label: string; done: boolean }[]; selected: StepKey; onSelect: (key: StepKey) => void }) {
+  const position = Math.max(steps.findIndex((step) => step.key === selected), 0);
+
+  return (
+    <nav aria-label="Registration steps">
+      <ol className="flex items-start">
+        {steps.map((step, index) => {
+          const active = step.key === selected;
+
+          return (
+            <li key={step.key} className="relative flex flex-1 justify-center">
+              {index > 0 ? (
+                <span aria-hidden className={`absolute top-[1.125rem] right-1/2 h-0.5 w-full -translate-y-1/2 ${steps[index - 1].done ? "bg-primary" : "bg-border"}`} />
+              ) : null}
+              <button
+                type="button"
+                onClick={() => onSelect(step.key)}
+                aria-current={active ? "step" : undefined}
+                className="group relative z-10 flex flex-col items-center gap-1.5 rounded-lg px-1 pb-1 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              >
+                <span
+                  className={`flex size-9 items-center justify-center rounded-full border-2 text-sm font-semibold transition ${
+                    step.done
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : active
+                        ? "border-primary bg-card text-primary ring-4 ring-primary/15"
+                        : "border-border bg-card text-muted-foreground group-hover:border-primary/50"
+                  } ${step.done && active ? "ring-4 ring-primary/20" : ""}`}
+                >
+                  {step.done ? <Check className="size-4" aria-hidden /> : index + 1}
+                </span>
+                <span className={`hidden text-center text-xs leading-4 font-medium sm:block ${active ? "text-foreground" : "text-muted-foreground"}`}>{step.label}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-2 text-center text-sm font-semibold sm:hidden" aria-live="polite">
+        Step {position + 1} of {steps.length} · {steps[position]?.label}
+      </p>
+    </nav>
   );
 }
 
