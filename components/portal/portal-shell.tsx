@@ -1,6 +1,6 @@
 "use client";
 
-import { History, LogOut, MonitorSmartphone, Settings, Shield, UserRound } from "lucide-react";
+import { History, LogOut, MonitorSmartphone, Settings, Shield, ShieldCheck, UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useMemo, type ReactNode } from "react";
 
@@ -63,6 +63,7 @@ export function PortalShell({
           { title: "Profile", href: "/account/profile", icon: UserRound },
           { title: "Security", href: "/account/security", icon: Shield },
           { title: "Devices", href: "/account/devices", icon: MonitorSmartphone },
+          { title: "Privacy and data", href: "/account/privacy", icon: ShieldCheck },
           { title: "My activity", href: "/account/activity", icon: History },
           { title: "Settings", href: "/account/settings", icon: Settings },
         ],

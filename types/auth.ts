@@ -39,6 +39,8 @@ export type User = {
   name: string;
   email: string;
   avatar?: string | null;
+  /** A preset key or an uploaded image; both null means the default look. */
+  banner?: { preset: string | null; url: string | null } | null;
   /** The role this account works as (null only for an account with no role). */
   role: UserRole | null;
   roles: UserRole[];
@@ -52,6 +54,8 @@ export type User = {
     idle_minutes: number;
     /** True for a few minutes after the password was typed in this browser: sensitive forms then skip asking again. */
     password_confirmed?: boolean;
+    /** A player under 18 stays hidden until a guardian gives consent. */
+    guardian_consent_needed?: boolean;
     /** A player's registration: the dashboard unlocks when `live`. Null for other roles. */
     registration?: {
       status: RegistrationStatus;
@@ -61,6 +65,7 @@ export type User = {
   };
   status?: "active" | "unverified" | "suspended";
   email_verified_at?: string | null;
+  created_at?: string | null;
   two_factor_enabled: boolean;
   email_notifications?: boolean;
   push_notifications?: boolean;

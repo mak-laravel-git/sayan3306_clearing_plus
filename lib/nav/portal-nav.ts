@@ -504,7 +504,7 @@ export function navFor(
           items: keep(group.items, user.permissions),
         }))
         .filter((group) => group.items.length > 0),
-      account,
+      // The account pages live in the user menu, not the sidebar.
     ],
     user,
   );
