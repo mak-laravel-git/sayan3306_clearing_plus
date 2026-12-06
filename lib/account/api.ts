@@ -33,15 +33,26 @@ export const grantConsent = (playerId: number) => authedRequest<unknown>("post",
 
 export type DocumentRow = {
   id: number;
-  type: "id" | "release_letter";
+  type: "id" | "release_letter" | "academy_history";
   name: string;
+  mime: string;
   size: number;
   status: "pending_scan" | "clean" | "rejected";
   uploaded_at: string;
   keep_until: string;
 };
 
-export const getDocuments = async () => (await authedRequest<{ documents: DocumentRow[] }>("get", "/player/documents")).documents;
+export type DocumentList = {
+  documents: DocumentRow[];
+  /** True while the papers must stay as they are (under review or approved). */
+  locked: boolean;
+  lock_reason: string | null;
+  max_kilobytes: number;
+  max_academy_files: number;
+  retention_days: number;
+};
+
+export const getDocuments = async () => authedRequest<DocumentList>("get", "/player/documents");
 export const uploadDocument = (form: FormData) => authedRequest<unknown>("post", "/player/documents", form);
 export const deleteDocument = (id: number) => authedRequest<unknown>("delete", `/player/documents/${id}`);
 export const documentLink = async (id: number) => (await authedRequest<{ url: string }>("post", `/documents/${id}/link`)).url;

@@ -1,88 +1,62 @@
 "use client";
 
-import { Eye, FileImage, FileText, FolderLock, MoreHorizontal, Trash2, Upload } from "lucide-react";
+import { CheckCircle2, Clock, ExternalLink, FileImage, FileText, FileUp, Lock, RefreshCw, ShieldCheck, Trash2, TriangleAlert, Upload, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useMemo, useState, useTransition } from "react";
+import { useRef, useState, useTransition, type DragEvent } from "react";
 import { toast } from "sonner";
 
 import { deleteDocumentAction, uploadDocumentAction } from "@/app/(player)/player/documents/actions";
-import type { ActionResult } from "@/lib/actions/result";
 import { formatBytes, formatDate } from "@/components/portal-ui/format";
-import { ListToolbar } from "@/components/portal-ui/list-toolbar";
 import { PageHeader } from "@/components/portal-ui/page-header";
 import { Panel } from "@/components/portal-ui/panel";
-import { previewToast } from "@/components/portal-ui/preview-toast";
-import { SampleBadge } from "@/components/portal-ui/sample-badge";
-import { StatCard } from "@/components/portal-ui/stat-card";
-import { SplitGrid, StatGrid } from "@/components/portal-ui/stat-grid";
-import { TablePager, usePager } from "@/components/portal-ui/table-pager";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { DocumentRow } from "@/lib/account/api";
-import { sampleDocuments } from "@/lib/preview/player";
+import type { DocumentList, DocumentRow } from "@/lib/account/api";
+import { cn } from "cn";
 
-const TYPE_LABEL: Record<DocumentRow["type"], string> = { id: "Photo ID", release_letter: "Release letter" };
-const STATUS_LABEL: Record<DocumentRow["status"], string> = {
-  clean: "Ready",
-  pending_scan: "Being checked",
-  rejected: "Rejected",
-};
+type Kind = DocumentRow["type"];
+
+const KINDS: { type: Exclude<Kind, "academy_history">; title: string; help: string }[] = [
+  { type: "id", title: "Photo ID", help: "A passport, driving licence or national ID card. All four corners and the photo must be clear." },
+  { type: "release_letter", title: "Release letter", help: "The letter from your last club confirming you were released. It should show the club, your name and the date." },
+];
+
+const TYPE_LABEL: Record<Kind, string> = { id: "Photo ID", release_letter: "Release letter", academy_history: "Academy history" };
+const STATUS_LABEL: Record<DocumentRow["status"], string> = { clean: "Ready", pending_scan: "Being checked", rejected: "Rejected" };
 const STATUS_VARIANT = { clean: "success", pending_scan: "warning", rejected: "destructive" } as const;
+const ACCEPT = ".pdf,.jpg,.jpeg,.png,.heic,.heif";
+const ALLOWED_EXTENSIONS = ["pdf", "jpg", "jpeg", "png", "heic", "heif"];
 
-export function DocumentsScreen({ documents }: { documents: DocumentRow[] }) {
+const megabytes = (kb: number) => `${Math.round(kb / 1024)} MB`;
+const isImage = (mime: string) => mime.startsWith("image/");
+/** Browsers other than Safari cannot draw HEIC, so it is stored but not previewed. */
+const canPreview = (mime: string) => mime === "application/pdf" || mime === "image/jpeg" || mime === "image/png";
+const fileUrl = (id: number, inline = false) => `/api/documents/${id}/file${inline ? "?inline=1" : ""}`;
+
+type UploadTarget = { type: Kind; replaces: DocumentRow | null };
+
+export function DocumentsScreen({ list }: { list: DocumentList }) {
   const router = useRouter();
-    const [pending, startTransition] = useTransition();
-  const [uploadOpen, setUploadOpen] = useState(false);
-  const [state, formAction, uploading] = useActionState(async (previous: ActionResult | null, formData: FormData) => {
-    const result = await uploadDocumentAction(previous, formData);
-    if (result.ok) setUploadOpen(false);
-    return result;
-  }, null);
-  const [detail, setDetail] = useState<DocumentRow | null>(null);
-  const [search, setSearch] = useState("");
-  const [type, setType] = useState("all");
-  const [status, setStatus] = useState("all");
+  const { documents, locked, lock_reason: lockReason, max_kilobytes: maxKb, max_academy_files: maxAcademy, retention_days: retentionDays } = list;
+  const [upload, setUpload] = useState<UploadTarget | null>(null);
+  const [detailId, setDetailId] = useState<number | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<DocumentRow | null>(null);
+  const [deleting, startDelete] = useTransition();
 
-  const sample = documents.length === 0;
-  const rows = sample ? sampleDocuments : documents;
-
-  useEffect(() => {
-    if (!state) return;
-    if (state.ok) {
-      toast.success(state.message);
-      router.refresh();
-    } else {
-      toast.error(state.message);
-    }
-  }, [state, router]);
-
-  const filtered = useMemo(
-    () =>
-      rows.filter(
-        (row) =>
-          (status === "all" || row.status === status) &&
-          (type === "all" || row.type === type) &&
-          row.name.toLowerCase().includes(search.trim().toLowerCase()),
-      ),
-    [rows, search, type, status],
-  );
-  const pager = usePager(filtered, 5);
-  const count = (value: DocumentRow["status"]) => rows.filter((row) => row.status === value).length;
+  const detail = documents.find((document) => document.id === detailId) ?? null;
+  const byKind = (type: Kind) => documents.find((document) => document.type === type) ?? null;
+  const academy = documents.filter((document) => document.type === "academy_history");
+  const ready = KINDS.filter((kind) => byKind(kind.type)?.status === "clean").length;
 
   function remove(row: DocumentRow) {
-    if (sample) return previewToast("Deleting a document");
-    startTransition(async () => {
+    startDelete(async () => {
       const result = await deleteDocumentAction(row.id);
       if (result.ok) {
         toast.success(result.message);
-        setDetail(null);
+        setConfirmDelete(null);
+        setDetailId(null);
         router.refresh();
       } else {
         toast.error(result.message);
@@ -95,222 +69,449 @@ export function DocumentsScreen({ documents }: { documents: DocumentRow[] }) {
       <PageHeader
         eyebrow="Player"
         title="Private documents"
-        description="Your photo ID and release letter. They are seen only by you, your guardian, your placement manager and the platform team, never by clubs. Papers are deleted automatically after 90 days."
-        actions={
-          <>
-            {sample ? <SampleBadge /> : null}
-            <Button onClick={() => setUploadOpen(true)}>
-              <Upload data-icon="inline-start" aria-hidden />
-              Upload document
-            </Button>
-          </>
-        }
+        description={`Your photo ID and release letter. Only you, your guardian, your placement manager and the Clearing+ team can see them, never clubs. They are deleted automatically after ${retentionDays} days.`}
+        actions={<Badge variant={ready === KINDS.length ? "success" : "warning"}>{ready} of {KINDS.length} papers ready</Badge>}
       />
 
-      <StatGrid>
-        <StatCard label="Documents stored" value={rows.length} icon={FolderLock} note="Private to you and your PPM" tone="muted" />
-        <StatCard label="Ready" value={count("clean")} icon={FileText} note="Passed the safety scan" tone="success" />
-        <StatCard label="Being checked" value={count("pending_scan")} icon={FileImage} note="Usually under a day" tone="muted" />
-        <StatCard label="Rejected" value={count("rejected")} icon={Trash2} note="Upload a clearer copy" tone="primary" />
-      </StatGrid>
+      {locked && lockReason ? (
+        <div role="status" className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-slate-700">
+          <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <p className="text-sm">{lockReason}</p>
+        </div>
+      ) : null}
 
-      <SplitGrid>
-        <Panel title="Your documents" description="Search, filter and open anything you have uploaded." flush>
-          <div className="flex flex-col gap-4">
-            <div className="px-5">
-              <ListToolbar
-                search={search}
-                onSearchChange={(value) => {
-                  setSearch(value);
-                  pager.reset();
-                }}
-                placeholder="Search by file name"
-                tabs={{
-                  value: status,
-                  onChange: (value) => {
-                    setStatus(value);
-                    pager.reset();
-                  },
-                  items: [
-                    { value: "all", label: "All", count: rows.length },
-                    { value: "clean", label: "Ready", count: count("clean") },
-                    { value: "pending_scan", label: "Being checked", count: count("pending_scan") },
-                    { value: "rejected", label: "Rejected", count: count("rejected") },
-                  ],
-                }}
-                filters={[
-                  {
-                    id: "type",
-                    label: "Kind",
-                    value: type,
-                    onChange: (value) => {
-                      setType(value);
-                      pager.reset();
-                    },
-                    options: [
-                      { value: "all", label: "All kinds" },
-                      { value: "id", label: "Photo ID" },
-                      { value: "release_letter", label: "Release letter" },
-                    ],
-                  },
-                ]}
-              />
+      <div className="grid gap-4 lg:grid-cols-2">
+        {KINDS.map((kind) => (
+          <PaperCard
+            key={kind.type}
+            kind={kind}
+            document={byKind(kind.type)}
+            locked={locked}
+            onUpload={() => setUpload({ type: kind.type, replaces: null })}
+            onReplace={(row) => setUpload({ type: kind.type, replaces: row })}
+            onOpen={(row) => setDetailId(row.id)}
+          />
+        ))}
+      </div>
+
+      <Panel
+        title="Academy history (optional)"
+        description={`Anything that backs up where you played: a letter from an academy, a registration card, a season report. Up to ${maxAcademy} files. It helps our team confirm your history faster.`}
+      >
+        <div className="flex flex-col gap-3">
+          {academy.map((document) => (
+            <button
+              key={document.id}
+              type="button"
+              onClick={() => setDetailId(document.id)}
+              className="flex items-center gap-3 rounded-xl border border-border bg-muted/40 p-3 text-left transition hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-background text-primary">
+                {isImage(document.mime) ? <FileImage className="size-5" aria-hidden /> : <FileText className="size-5" aria-hidden />}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold">{document.name}</span>
+                <span className="block text-xs text-muted-foreground">
+                  {formatBytes(document.size)} · uploaded {formatDate(document.uploaded_at)}
+                </span>
+              </span>
+              <Badge variant={STATUS_VARIANT[document.status]}>{STATUS_LABEL[document.status]}</Badge>
+            </button>
+          ))}
+          {academy.length === 0 ? <p className="text-sm text-muted-foreground">Nothing added yet. You can still send your registration without it.</p> : null}
+          {!locked && academy.length < maxAcademy ? (
+            <div>
+              <Button type="button" variant="outline" onClick={() => setUpload({ type: "academy_history", replaces: null })}>
+                <Upload data-icon="inline-start" aria-hidden />
+                Add an academy paper
+              </Button>
             </div>
-            <Table>
-              <TableHeader>
-                <TableRow className="hover:bg-transparent">
-                  <TableHead className="px-5 text-xs tracking-wide text-muted-foreground uppercase">Document</TableHead>
-                  <TableHead className="text-xs tracking-wide text-muted-foreground uppercase">Status</TableHead>
-                  <TableHead className="hidden md:table-cell text-xs tracking-wide text-muted-foreground uppercase">Uploaded</TableHead>
-                  <TableHead className="hidden md:table-cell text-xs tracking-wide text-muted-foreground uppercase">Kept until</TableHead>
-                  <TableHead className="w-12" />
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {pager.slice.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={5} className="px-5 py-8 text-center text-sm text-muted-foreground">
-                      No documents match these filters.
-                    </TableCell>
-                  </TableRow>
-                ) : null}
-                {pager.slice.map((row) => (
-                  <TableRow key={row.id} className="cursor-pointer" onClick={() => setDetail(row)}>
-                    <TableCell className="px-5">
-                      <div className="flex items-center gap-3">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                          {row.name.match(/\.(jpe?g|png)$/i) ? <FileImage className="size-4" /> : <FileText className="size-4" />}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold">{row.name}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {TYPE_LABEL[row.type]} · {formatBytes(row.size)}
-                          </p>
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={STATUS_VARIANT[row.status]}>{STATUS_LABEL[row.status]}</Badge>
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell text-muted-foreground">{formatDate(row.uploaded_at)}</TableCell>
-                    <TableCell className="hidden md:table-cell text-muted-foreground">{formatDate(row.keep_until)}</TableCell>
-                    <TableCell onClick={(event) => event.stopPropagation()}>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${row.name}`}>
-                            <MoreHorizontal aria-hidden />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onSelect={() => setDetail(row)}>
-                            <Eye aria-hidden /> View details
-                          </DropdownMenuItem>
-                          {row.status === "clean" && !sample ? (
-                            <DropdownMenuItem asChild>
-                              <a href={`/api/documents/${row.id}/file`} target="_blank" rel="noreferrer">
-                                <FileText aria-hidden /> Open file
-                              </a>
-                            </DropdownMenuItem>
-                          ) : null}
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem variant="destructive" disabled={pending} onSelect={() => remove(row)}>
-                            <Trash2 aria-hidden /> Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-            <TablePager pager={pager} noun="documents" />
-          </div>
-        </Panel>
+          ) : null}
+        </div>
+      </Panel>
 
-        <Panel title="Who can see your papers" description="Clubs never get access.">
-          <ul className="flex flex-col gap-3 text-sm">
-            {[
-              ["You", "Always, and you can delete at any time"],
-              ["Your guardian", "If you are under 18"],
-              ["Your placement manager", "To verify your identity"],
-              ["Clearing+ team", "Safeguarding checks only"],
-            ].map(([who, why]) => (
-              <li key={who} className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3 last:border-0 last:pb-0">
-                <span className="font-medium">{who}</span>
-                <span className="text-right text-muted-foreground">{why}</span>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      </SplitGrid>
+      <Panel title="Who can see your papers" description="Clubs never get access.">
+        <ul className="grid gap-x-10 gap-y-3 text-sm sm:grid-cols-2">
+          {[
+            ["You", "Always, and you can delete them until your registration is under review"],
+            ["Your guardian", "If you are under 18"],
+            ["Your placement manager", "To verify your identity"],
+            ["Clearing+ team", "Safeguarding and registration checks only"],
+          ].map(([who, why]) => (
+            <li key={who} className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3 last:border-0 sm:[&:nth-last-child(2)]:border-0 sm:[&:nth-last-child(2)]:pb-0">
+              <span className="font-medium">{who}</span>
+              <span className="text-right text-muted-foreground">{why}</span>
+            </li>
+          ))}
+        </ul>
+      </Panel>
 
-      <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Upload a document</DialogTitle>
-            <DialogDescription>PDF, JPG or PNG, up to 5 MB. Every file is scanned before anyone can open it.</DialogDescription>
-          </DialogHeader>
-          <form action={formAction} className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="document-type">Kind</Label>
-              <Select name="type" defaultValue="id">
-                <SelectTrigger id="document-type" className="w-full">
-                  <SelectValue placeholder="Kind" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="id">Photo ID</SelectItem>
-                  <SelectItem value="release_letter">Release letter</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="document-file">File</Label>
-              <Input id="document-file" name="file" type="file" required accept=".pdf,.jpg,.jpeg,.png" className="h-9 pt-1.5" />
-            </div>
-            <Button type="submit" disabled={uploading}>
-              {uploading ? "Uploading…" : "Upload"}
-            </Button>
-          </form>
-        </DialogContent>
-      </Dialog>
+      <UploadDialog target={upload} maxKb={maxKb} onClose={() => setUpload(null)} />
 
-      <Sheet open={detail !== null} onOpenChange={(open) => !open && setDetail(null)}>
-        <SheetContent>
+      <Sheet open={detail !== null} onOpenChange={(open) => !open && setDetailId(null)}>
+        <SheetContent className="data-[side=right]:inset-y-3 data-[side=right]:right-3 data-[side=right]:h-auto data-[side=right]:w-[calc(100%-1.5rem)] data-[side=right]:rounded-2xl data-[side=right]:border data-[side=right]:sm:max-w-md">
           {detail ? (
-            <>
-              <SheetHeader>
-                <SheetTitle>{detail.name}</SheetTitle>
-                <SheetDescription>{TYPE_LABEL[detail.type]}</SheetDescription>
-              </SheetHeader>
-              <dl className="flex flex-col gap-4 px-4 text-sm">
-                {[
-                  ["Status", <Badge key="s" variant={STATUS_VARIANT[detail.status]}>{STATUS_LABEL[detail.status]}</Badge>],
-                  ["Size", formatBytes(detail.size)],
-                  ["Uploaded", formatDate(detail.uploaded_at)],
-                  ["Deleted automatically on", formatDate(detail.keep_until)],
-                ].map(([label, value]) => (
-                  <div key={String(label)} className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
-                    <dt className="text-muted-foreground">{label}</dt>
-                    <dd className="font-medium">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="flex gap-2 px-4">
-                {detail.status === "clean" && !sample ? (
-                  <Button asChild variant="outline">
-                    <a href={`/api/documents/${detail.id}/file`} target="_blank" rel="noreferrer">
-                      Open file
-                    </a>
-                  </Button>
-                ) : null}
-                <Button variant="destructive" disabled={pending} onClick={() => remove(detail)}>
-                  Delete
-                </Button>
-              </div>
-            </>
+            <DocumentDetail
+              document={detail}
+              locked={locked}
+              lockReason={lockReason}
+              onReplace={() => setUpload({ type: detail.type, replaces: detail })}
+              onDelete={() => setConfirmDelete(detail)}
+            />
           ) : null}
         </SheetContent>
       </Sheet>
+
+      <Dialog open={confirmDelete !== null} onOpenChange={(open) => !open && setConfirmDelete(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete this document?</DialogTitle>
+            <DialogDescription>
+              {confirmDelete?.name} is removed for good.{confirmDelete && confirmDelete.type !== "academy_history" ? ` Your registration cannot be sent until you upload a ${TYPE_LABEL[confirmDelete.type].toLowerCase()} again.` : ""}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => setConfirmDelete(null)}>
+              Keep it
+            </Button>
+            <Button type="button" variant="destructive" disabled={deleting} onClick={() => confirmDelete && remove(confirmDelete)}>
+              {deleting ? "Deleting…" : "Delete"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
+  );
+}
+
+function PaperCard({
+  kind,
+  document,
+  locked,
+  onUpload,
+  onReplace,
+  onOpen,
+}: {
+  kind: (typeof KINDS)[number];
+  document: DocumentRow | null;
+  locked: boolean;
+  onUpload: () => void;
+  onReplace: (row: DocumentRow) => void;
+  onOpen: (row: DocumentRow) => void;
+}) {
+  const state = document?.status;
+  const Icon = state === "clean" ? CheckCircle2 : state === "pending_scan" ? Clock : state === "rejected" ? TriangleAlert : FileUp;
+
+  return (
+    <section
+      className={cn(
+        "flex flex-col gap-4 rounded-2xl border bg-card p-5 shadow-xs",
+        state === "clean" && "border-emerald-200",
+        state === "rejected" && "border-red-200",
+      )}
+    >
+      <div className="flex items-start gap-3">
+        <span
+          className={cn(
+            "flex size-11 shrink-0 items-center justify-center rounded-xl",
+            state === "clean" ? "bg-emerald-50 text-emerald-600" : state === "rejected" ? "bg-red-50 text-red-600" : state === "pending_scan" ? "bg-amber-50 text-amber-600" : "bg-primary/10 text-primary",
+          )}
+        >
+          <Icon className="size-5" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-display text-base font-semibold">{kind.title}</h2>
+            {document ? <Badge variant={STATUS_VARIANT[document.status]}>{STATUS_LABEL[document.status]}</Badge> : <Badge variant="neutral">Required</Badge>}
+          </div>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">{kind.help}</p>
+        </div>
+      </div>
+
+      {document ? (
+        <button
+          type="button"
+          onClick={() => onOpen(document)}
+          className="flex items-center gap-3 rounded-xl border border-border bg-muted/40 p-3 text-left transition hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-background text-primary">
+            {isImage(document.mime) ? <FileImage className="size-5" aria-hidden /> : <FileText className="size-5" aria-hidden />}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold">{document.name}</span>
+            <span className="block text-xs text-muted-foreground">
+              {formatBytes(document.size)} · uploaded {formatDate(document.uploaded_at)}
+            </span>
+          </span>
+          <span className="text-xs font-semibold text-primary">View</span>
+        </button>
+      ) : null}
+
+      {state === "pending_scan" ? <p className="text-sm text-muted-foreground">We are scanning this file for safety. It usually takes under a day, and you can leave this page.</p> : null}
+      {state === "rejected" ? <p className="text-sm text-red-700">We could not accept this file. Upload a clearer copy.</p> : null}
+
+      <div className="mt-auto flex flex-wrap gap-2">
+        {document ? (
+          <>
+            <Button type="button" variant="outline" onClick={() => onOpen(document)}>
+              View
+            </Button>
+            {locked ? null : (
+              <Button type="button" variant="outline" onClick={() => onReplace(document)}>
+                <RefreshCw data-icon="inline-start" aria-hidden />
+                Replace
+              </Button>
+            )}
+          </>
+        ) : (
+          <Button type="button" disabled={locked} onClick={onUpload}>
+            <Upload data-icon="inline-start" aria-hidden />
+            Upload {kind.title.toLowerCase()}
+          </Button>
+        )}
+        {locked && document ? (
+          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Lock className="size-3.5" aria-hidden />
+            Final
+          </span>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+function UploadDialog({ target, maxKb, onClose }: { target: UploadTarget | null; maxKb: number; onClose: () => void }) {
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const [pending, startTransition] = useTransition();
+
+  function reset() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setFile(null);
+    setPreviewUrl(null);
+    setError(null);
+    setDragging(false);
+  }
+
+  function close() {
+    reset();
+    onClose();
+  }
+
+  function choose(next: File | null | undefined) {
+    if (!next) return;
+    if (!ALLOWED_EXTENSIONS.includes(next.name.split(".").pop()?.toLowerCase() ?? "")) return setError("Choose a PDF, JPG, PNG or HEIC file.");
+    if (next.size > maxKb * 1024) return setError(`The file is too big. The limit is ${megabytes(maxKb)}.`);
+
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setError(null);
+    setFile(next);
+    setPreviewUrl(canPreview(next.type) && isImage(next.type) ? URL.createObjectURL(next) : null);
+  }
+
+  function onDrop(event: DragEvent) {
+    event.preventDefault();
+    setDragging(false);
+    choose(event.dataTransfer.files[0]);
+  }
+
+  function submit() {
+    if (!file || !target) return;
+    const body = new FormData();
+    body.set("type", target.type);
+    body.set("file", file);
+    if (target.replaces) body.set("replaces", String(target.replaces.id));
+
+    startTransition(async () => {
+      const result = await uploadDocumentAction(null, body);
+      if (result.ok) {
+        toast.success(result.message);
+        close();
+        router.refresh();
+      } else {
+        setError(result.message);
+      }
+    });
+  }
+
+  const title = target ? `${target.replaces ? "Replace" : "Upload"} your ${TYPE_LABEL[target.type].toLowerCase()}` : "";
+
+  return (
+    <Dialog open={target !== null} onOpenChange={(open) => !open && close()}>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>PDF, JPG, PNG or HEIC, up to {megabytes(maxKb)}. Every file is scanned before anyone can open it.</DialogDescription>
+        </DialogHeader>
+
+        {file ? (
+          <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/40 p-3">
+            {previewUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element -- a local preview of the chosen file
+              <img src={previewUrl} alt="" className="size-16 shrink-0 rounded-lg object-cover" />
+            ) : (
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-lg bg-background text-primary">
+                <FileText className="size-7" aria-hidden />
+              </span>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold">{file.name}</p>
+              <p className="text-xs text-muted-foreground">{formatBytes(file.size)}</p>
+            </div>
+            <Button type="button" variant="ghost" size="icon-sm" aria-label="Remove the chosen file" onClick={reset}>
+              <X aria-hidden />
+            </Button>
+          </div>
+        ) : (
+          <div
+            onDragOver={(event) => {
+              event.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={onDrop}
+            className={cn(
+              "flex flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-8 text-center transition",
+              dragging ? "border-primary bg-primary/5" : "border-border bg-muted/30",
+            )}
+          >
+            <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <FileUp className="size-5" aria-hidden />
+            </span>
+            <p className="text-sm font-medium">Drag a file here</p>
+            <p className="text-xs text-muted-foreground">or</p>
+            <Button type="button" variant="outline" onClick={() => inputRef.current?.click()}>
+              Choose a file
+            </Button>
+          </div>
+        )}
+
+        <input ref={inputRef} type="file" accept={ACCEPT} className="sr-only" tabIndex={-1} onChange={(event) => choose(event.target.files?.[0])} />
+
+        {error ? (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        ) : null}
+
+        {target?.replaces ? <p className="text-xs text-muted-foreground">The file you have now ({target.replaces.name}) is removed once the new one is saved.</p> : null}
+
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={close}>
+            Cancel
+          </Button>
+          <Button type="button" disabled={!file || pending} onClick={submit}>
+            {pending ? "Uploading…" : target?.replaces ? "Replace" : "Upload"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function DocumentDetail({
+  document,
+  locked,
+  lockReason,
+  onReplace,
+  onDelete,
+}: {
+  document: DocumentRow;
+  locked: boolean;
+  lockReason: string | null;
+  onReplace: () => void;
+  onDelete: () => void;
+}) {
+  const [failed, setFailed] = useState(false);
+  const showPreview = document.status === "clean" && canPreview(document.mime) && !failed;
+
+  return (
+    <>
+      <SheetHeader>
+        <SheetTitle className="pr-8 break-all">{document.name}</SheetTitle>
+        <SheetDescription>{TYPE_LABEL[document.type]}</SheetDescription>
+      </SheetHeader>
+
+      <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4">
+        <div className="overflow-hidden rounded-xl border border-border bg-muted/40">
+          {showPreview ? (
+            isImage(document.mime) ? (
+              // eslint-disable-next-line @next/next/no-img-element -- a private paper served through the signed route
+              <img src={fileUrl(document.id, true)} alt={`Preview of ${document.name}`} className="max-h-72 w-full bg-white object-contain" onError={() => setFailed(true)} />
+            ) : (
+              <iframe src={`${fileUrl(document.id, true)}#toolbar=0&navpanes=0`} title={`Preview of ${document.name}`} className="h-72 w-full bg-white" />
+            )
+          ) : (
+            <div className="flex h-40 flex-col items-center justify-center gap-2 px-6 text-center text-sm text-muted-foreground">
+              {document.status === "pending_scan" ? <Clock className="size-6" aria-hidden /> : <TriangleAlert className="size-6" aria-hidden />}
+              <p>
+                {document.status === "pending_scan"
+                  ? "A preview appears once the safety check is done."
+                  : document.status === "rejected"
+                    ? "This file was not accepted, so it cannot be shown."
+                    : !canPreview(document.mime)
+                      ? "This format cannot be previewed in the browser. It is stored safely and our team can open it."
+                      : "The preview could not be loaded. Open the file in a new tab instead."}
+              </p>
+            </div>
+          )}
+        </div>
+
+        <dl className="flex flex-col gap-3 text-sm">
+          {(
+            [
+              ["Status", <Badge key="s" variant={STATUS_VARIANT[document.status]}>{STATUS_LABEL[document.status]}</Badge>],
+              ["Size", formatBytes(document.size)],
+              ["Uploaded", formatDate(document.uploaded_at)],
+              ["Deleted automatically on", formatDate(document.keep_until)],
+            ] as const
+          ).map(([label, value]) => (
+            <div key={label} className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3 last:border-0">
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="font-medium">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {locked ? (
+          <div className="flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-700">
+            <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            {lockReason}
+          </div>
+        ) : (
+          <div className="flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-700">
+            <ShieldCheck className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            You can replace or delete this until your registration is sent for review.
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-wrap gap-2 border-t px-4 py-4">
+        {document.status === "clean" ? (
+          <Button asChild variant="outline">
+            <a href={fileUrl(document.id, canPreview(document.mime))} target="_blank" rel="noreferrer">
+              <ExternalLink data-icon="inline-start" aria-hidden />
+              Open in new tab
+            </a>
+          </Button>
+        ) : null}
+        {locked ? null : (
+          <>
+            <Button type="button" variant="outline" onClick={onReplace}>
+              <RefreshCw data-icon="inline-start" aria-hidden />
+              Replace
+            </Button>
+            <Button type="button" variant="destructive" onClick={onDelete}>
+              <Trash2 data-icon="inline-start" aria-hidden />
+              Delete
+            </Button>
+          </>
+        )}
+      </div>
+    </>
   );
 }

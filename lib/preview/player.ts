@@ -1,4 +1,4 @@
-import type { DocumentRow, GuardianLinkRow } from "@/lib/account/api";
+import type { GuardianLinkRow } from "@/lib/account/api";
 
 /** Sample data for player portal screens that don't have a backend yet. */
 
@@ -471,45 +471,6 @@ export const jobPlusCvStatus: JobPlusCvStatus = {
 /* ------------------------------------------------------------------ */
 /* Richer sample data for the finished player screens                  */
 /* ------------------------------------------------------------------ */
-
-export const sampleDocuments: DocumentRow[] = [
-  {
-    id: -1,
-    type: "id",
-    name: "passport-jordan-ellis.pdf",
-    size: 1_204_000,
-    status: "clean",
-    uploaded_at: "2026-02-14T10:12:00Z",
-    keep_until: "2026-05-15T00:00:00Z",
-  },
-  {
-    id: -2,
-    type: "release_letter",
-    name: "release-letter-ashford-rovers.pdf",
-    size: 412_000,
-    status: "pending_scan",
-    uploaded_at: "2026-03-09T16:40:00Z",
-    keep_until: "2026-06-07T00:00:00Z",
-  },
-  {
-    id: -3,
-    type: "id",
-    name: "provisional-licence-scan.jpg",
-    size: 2_880_000,
-    status: "rejected",
-    uploaded_at: "2026-01-22T08:05:00Z",
-    keep_until: "2026-04-22T00:00:00Z",
-  },
-  {
-    id: -4,
-    type: "release_letter",
-    name: "release-letter-kingsmere.png",
-    size: 960_000,
-    status: "clean",
-    uploaded_at: "2025-12-02T13:30:00Z",
-    keep_until: "2026-03-02T00:00:00Z",
-  },
-];
 
 export const sampleGuardianLinks: GuardianLinkRow[] = [
   {

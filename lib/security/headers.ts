@@ -46,7 +46,7 @@ export function cspEnforced(): boolean {
   return process.env.CSP_MODE === "enforce";
 }
 
-export function buildCsp({ report = true }: { report?: boolean } = {}): string {
+export function buildCsp({ report = true, frameSelf = false }: { report?: boolean; frameSelf?: boolean } = {}): string {
   const dev = process.env.NODE_ENV === "development";
   const preview = process.env.VERCEL_ENV === "preview";
   const https = process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://") ?? false;
@@ -68,7 +68,7 @@ export function buildCsp({ report = true }: { report?: boolean } = {}): string {
       ...(preview ? ["https://vercel.live", "wss://ws-us3.pusher.com"] : []),
     ],
     "frame-src": ["'self'", ...toolbar],
-    "frame-ancestors": ["'none'"],
+    "frame-ancestors": [frameSelf ? "'self'" : "'none'"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
     "form-action": ["'self'"],
@@ -87,17 +87,18 @@ export function buildCsp({ report = true }: { report?: boolean } = {}): string {
     .join("; ");
 }
 
-export function securityHeaders({ privateRecovery = false }: { privateRecovery?: boolean } = {}): Header[] {
+/** `frameSelf` lets this site show the response in its own frame (the private-paper preview), nobody else's. */
+export function securityHeaders({ privateRecovery = false, frameSelf = false }: { privateRecovery?: boolean; frameSelf?: boolean } = {}): Header[] {
   const sentry = sentryEndpoints();
 
   return [
     {
       key: cspEnforced() ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only",
-      value: buildCsp({ report: !privateRecovery }),
+      value: buildCsp({ report: !privateRecovery, frameSelf }),
     },
     ...(sentry ? [{ key: "Reporting-Endpoints", value: `${REPORT_GROUP}="${sentry.report}"` }] : []),
     // Sent separately because frame-ancestors has no effect while the CSP is Report-Only.
-    { key: "X-Frame-Options", value: "DENY" },
+    { key: "X-Frame-Options", value: frameSelf ? "SAMEORIGIN" : "DENY" },
     { key: "X-Content-Type-Options", value: "nosniff" },
     // Off by default: the reverse proxy may already send it. Set HSTS_ENABLED=true on an https-only site.
     ...(process.env.HSTS_ENABLED === "true"

@@ -38,6 +38,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders() },
+      { source: "/api/documents/:id/file", headers: securityHeaders({ frameSelf: true }) },
       ...["/reset-password", "/api/auth/reset-password", "/api/auth/forgot-password"].map((source) => ({
         source,
         headers: securityHeaders({ privateRecovery: true }),

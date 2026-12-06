@@ -12,6 +12,7 @@ import { TransitionLink as Link } from "@/components/transitions/transition-link
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DateField } from "@/components/forms/date-field";
+import { ComboboxField } from "@/components/forms/combobox-field";
 import { SelectField } from "@/components/forms/select-field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -88,7 +89,7 @@ export function RegistrationWizard({ registration }: { registration: Registratio
           {selected === "profile" ? <ProfileStep registration={registration} /> : null}
           {selected === "club" ? <ClubStep registration={registration} /> : null}
           {selected === "documents" ? (
-            <LinkStep done={registration.steps.documents.done} title="Documents" body="Upload a photo ID and your release letter (PDF, JPG or PNG, up to 10 MB). They stay private and are checked before they count." href="/player/documents" cta="Open my documents" />
+            <LinkStep done={registration.steps.documents.done} title="Documents" body="Upload a photo ID and your release letter (PDF, JPG, PNG or HEIC, up to 10 MB each). You can also add proof of your academy history. Everything stays private and is checked before it counts." href="/player/documents" cta="Open my documents" />
           ) : null}
           {selected === "photo" ? (
             <LinkStep done={registration.steps.photo.done} title="Head-and-shoulders photo" body="Add a clear head-and-shoulders photo of yourself. Clubs only see it after your registration is approved." href="/account/profile" cta="Add my photo" />
@@ -222,6 +223,10 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
 
   function submit(event: FormEvent) {
     event.preventDefault();
+    if (!form.main_position) {
+      toast.error("Choose your main position from the list.");
+      return;
+    }
     const clean = (value: string) => (value.trim() === "" ? null : value.trim());
     run(() =>
       saveProfileAction({
@@ -254,11 +259,11 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="grid gap-1.5">
             <Label htmlFor="main_position">Main position</Label>
-            <SelectField id="main_position" required options={POSITIONS} value={form.main_position} onChange={(value) => setForm((current) => ({ ...current, main_position: value }))} />
+            <ComboboxField id="main_position" required placeholder="Search positions" emptyText="No position found." options={POSITIONS} value={form.main_position} onChange={(value) => setForm((current) => ({ ...current, main_position: value }))} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="secondary_position">Second position (optional)</Label>
-            <SelectField id="secondary_position" clearLabel="None" placeholder="None" options={POSITIONS} value={form.secondary_position} onChange={(value) => setForm((current) => ({ ...current, secondary_position: value }))} />
+            <ComboboxField id="secondary_position" clearable placeholder="None" emptyText="No position found." options={POSITIONS} value={form.secondary_position} onChange={(value) => setForm((current) => ({ ...current, secondary_position: value }))} />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="preferred_foot">Preferred foot</Label>
