@@ -2,7 +2,7 @@
 
 import { RegistrationPhotoStep } from "@/components/player/registration-photo-step";
 import { AlertTriangle, BadgeCheck, Check, Clock, Lock, Plus, Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -56,7 +56,15 @@ function useRun() {
 export function RegistrationWizard({ registration }: { registration: RegistrationView }) {
   const steps = (Object.keys(STEP_LABEL) as StepKey[]).filter((key) => registration.steps[key].applies);
   const nextIndex = registration.next_step ? steps.indexOf(registration.next_step) : steps.length - 1;
-  const [selected, setSelected] = useState<StepKey>(steps[Math.max(nextIndex, 0)] ?? "profile");
+  // The open step lives in the address (?step=photo), so a reload or a shared link comes back to the same one.
+  const asked = useSearchParams().get("step");
+  const [selected, setSelectedState] = useState<StepKey>(() =>
+    steps.includes(asked as StepKey) ? (asked as StepKey) : (steps[Math.max(nextIndex, 0)] ?? "profile"),
+  );
+  const setSelected = (key: StepKey) => {
+    setSelectedState(key);
+    window.history.replaceState(null, "", `?step=${key}`);
+  };
   const editing = registration.editable;
 
   // After a save the server moves "next step" on; follow it so the person never has to hunt.
@@ -106,7 +114,7 @@ export function RegistrationWizard({ registration }: { registration: Registratio
         <SummaryPanel registration={registration} />
       ) : null}
 
-      {registration.status !== "rejected" && registration.status !== "expired" ? <JobPlusCard registration={registration} /> : null}
+      {registration.editable ? <JobPlusCard registration={registration} /> : null}
     </div>
   );
 }
@@ -489,12 +497,38 @@ function SummaryPanel({ registration }: { registration: RegistrationView }) {
 
 function JobPlusCard({ registration }: { registration: RegistrationView }) {
   const { run, pending } = useRun();
+  const [changing, setChanging] = useState(false);
+  const answer = registration.job_plus_interest;
+
+  // Once answered, the card shrinks to one line; "Change" brings the two choices back.
+  if (answer !== null && !changing) {
+    return (
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-card px-4 py-3 text-sm">
+        <span className="font-medium">Job+</span>
+        <span className="text-muted-foreground">
+          {answer ? "You are interested. We will contact you when Job+ opens for players." : "You skipped Job+ for now."}
+        </span>
+        <button type="button" className="ml-auto font-medium text-primary hover:underline" onClick={() => setChanging(true)}>
+          Change
+        </button>
+      </div>
+    );
+  }
+
+  const choose = (interested: boolean) => run(() => jobPlusAction(interested), () => setChanging(false));
 
   return (
-    <Panel title="Explore your next career" description="Job+ helps players find work beyond football. It is separate, optional, and you can say no.">
-      <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm" variant={registration.job_plus_interest === true ? "default" : "outline"} disabled={pending} onClick={() => run(() => jobPlusAction(true))}>Tell me more</Button>
-        <Button size="sm" variant={registration.job_plus_interest === false ? "default" : "outline"} disabled={pending} onClick={() => run(() => jobPlusAction(false))}>Not now</Button>
+    <Panel title="Explore your next career" description="Job+ is our separate service that helps players find work beyond football. It is optional.">
+      <p className="max-w-2xl text-sm text-muted-foreground">
+        Choosing &ldquo;Tell me more&rdquo; only records that you are interested, so we can contact you when Job+ opens for players. Nothing is shared with
+        employers, nothing is charged, and your football registration is not affected either way.
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <Button size="sm" variant={answer === true ? "default" : "outline"} disabled={pending} onClick={() => choose(true)}>Tell me more</Button>
+        <Button size="sm" variant={answer === false ? "default" : "outline"} disabled={pending} onClick={() => choose(false)}>Not now</Button>
+        {answer !== null ? (
+          <Button size="sm" variant="ghost" disabled={pending} onClick={() => setChanging(false)}>Cancel</Button>
+        ) : null}
       </div>
     </Panel>
   );
