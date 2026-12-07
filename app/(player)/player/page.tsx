@@ -138,11 +138,11 @@ export default async function PlayerDashboardPage() {
               alt=""
               width={48}
               height={48}
-              className="size-12 rounded-full object-cover"
+              className="size-12 shrink-0 rounded-full object-cover"
             />
-            <div>
-              <p className="font-semibold">Sarah Okafor</p>
-              <p className="text-sm text-muted-foreground">
+            <div className="min-w-0">
+              <p className="truncate font-semibold">Sarah Okafor</p>
+              <p className="truncate text-sm text-muted-foreground">
                 Senior PPM · North & Midlands
               </p>
             </div>

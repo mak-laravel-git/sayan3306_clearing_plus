@@ -32,6 +32,8 @@ export type UserSummary = {
 
 export type UserMenuItem = {
   title: string;
+  /** One short line under the title. */
+  description?: string;
   href?: string;
   icon?: MenuIcon;
   onSelect?: () => void;
