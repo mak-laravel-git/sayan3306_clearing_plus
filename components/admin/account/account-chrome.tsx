@@ -66,7 +66,7 @@ export function AccountSection({
 }) {
   return (
     <section className="grid gap-4 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-10">
-      <div className="space-y-1">
+      <div className="space-y-1 lg:sticky lg:top-24 lg:self-start">
         <h3
           className={cn(
             "font-display text-[15px] font-bold tracking-tight text-slate-900",
@@ -79,7 +79,7 @@ export function AccountSection({
           <p className="text-sm leading-6 text-muted-foreground">{description}</p>
         ) : null}
       </div>
-      <Card className={cn(danger && "border-destructive/30")}>
+      <Card className={cn("min-w-0", danger && "border-destructive/30 bg-destructive/5")}>
         <CardContent>{children}</CardContent>
       </Card>
     </section>

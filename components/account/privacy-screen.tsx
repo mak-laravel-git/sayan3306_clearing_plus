@@ -10,8 +10,7 @@ import {
   requestDeletionAction,
   requestExportAction,
 } from "@/app/(account)/account/privacy/actions";
-import { AccountSection } from "@/components/admin/account/account-chrome";
-import { PageHeader } from "@/components/portal-ui/page-header";
+import { AccountPageHeader, AccountSection } from "@/components/admin/account/account-chrome";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -63,9 +62,9 @@ export function PrivacyScreen({
   useToastOnResult(reportState);
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-      <PageHeader
-        eyebrow="Account"
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+      <AccountPageHeader
+        active="privacy"
         title="Privacy and data"
         description="Ask for a copy of your data, ask for your account to be erased, or tell us about a safety concern."
       />

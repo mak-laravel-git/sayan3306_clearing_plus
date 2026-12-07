@@ -1,4 +1,4 @@
-export type AccountTab = "profile" | "security" | "devices" | "activity" | "settings";
+export type AccountTab = "profile" | "security" | "devices" | "privacy" | "activity" | "settings";
 
 export const accountTabs: {
   id: AccountTab;
@@ -23,6 +23,12 @@ export const accountTabs: {
     href: "/account/devices",
     title: "Devices",
     description: "Signed-in devices and sign-in history.",
+  },
+  {
+    id: "privacy",
+    href: "/account/privacy",
+    title: "Privacy",
+    description: "Data copies, erasure and safety concerns.",
   },
   {
     id: "activity",
