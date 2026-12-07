@@ -20,9 +20,7 @@ export type SmtpSettings = {
 export type StripeKeyState = { set: boolean; source: "settings" | "environment" | "none"; last_four: string | null };
 
 export type PaymentsSettings = {
-  gateway: "fake" | "stripe";
   mode: "test" | "live";
-  production: boolean;
   webhook_url: string;
   webhook_events: string[];
   test: { secret: StripeKeyState; webhook_secret: StripeKeyState };
@@ -30,7 +28,6 @@ export type PaymentsSettings = {
 };
 
 export type PaymentsInput = {
-  gateway: "fake" | "stripe";
   mode: "test" | "live";
   test_secret?: string;
   test_webhook_secret?: string;
