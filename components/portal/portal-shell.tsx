@@ -13,7 +13,6 @@ import { useTransitionController } from "@/components/transitions/transition-pro
 import { TimezoneProvider } from "@/lib/datetime/timezone";
 import { ACCOUNT_HOME, PORTALS, portalOfPath } from "@/lib/auth/portals";
 import type { NavGroup, UserMenuGroup, UserSummary } from "@/lib/nav";
-import { roleLabel } from "@/lib/nav/role-labels";
 import { navFor } from "@/lib/nav/portal-nav";
 import type { PortalKey, User } from "@/types/auth";
 
