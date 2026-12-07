@@ -21,6 +21,7 @@ export function VerificationScreen({ summary }: { summary: VerificationSummary }
   const { checks, completed, total, percent, next, lastUpdate } = summary;
   const outstanding = total - completed;
   const allDone = outstanding === 0;
+  const todo = checks.filter((check) => check.status !== "verified");
 
   return (
     <div className="flex flex-col gap-6">
@@ -74,7 +75,7 @@ export function VerificationScreen({ summary }: { summary: VerificationSummary }
           </ol>
         </Panel>
 
-        <Panel title="Your progress">
+        <Panel title="Your progress" className="self-start xl:sticky xl:top-24">
           <p className="font-display text-3xl font-extrabold">{percent}%</p>
           <Progress value={percent} className="mt-3" />
           <p className="mt-4 text-sm leading-6 text-muted-foreground">
@@ -84,13 +85,38 @@ export function VerificationScreen({ summary }: { summary: VerificationSummary }
                 ? `Clubs can only shortlist verified players. Next up: ${next.label.toLowerCase()}.`
                 : "Clubs can only shortlist verified players."}
           </p>
-          {next && !allDone ? (
-            <Button asChild className="mt-4 w-full" variant="outline">
-              <Link href={next.href}>
-                {next.status === "pending" ? "Check status" : next.cta}: {next.label}
-                <ArrowRight data-icon="inline-end" aria-hidden />
-              </Link>
-            </Button>
+
+          <ul className="mt-4 grid grid-cols-3 gap-2 text-center">
+            {(["verified", "pending", "action_required"] as const).map((key) => {
+              const meta = STATUS_META[key];
+              const Icon = meta.icon;
+
+              return (
+                <li key={key} className="rounded-2xl bg-muted/40 px-2 py-3 ring-1 ring-border">
+                  <span className={`mx-auto flex size-8 items-center justify-center rounded-full ${meta.tone}`}>
+                    <Icon className="size-4" aria-hidden />
+                  </span>
+                  <p className="mt-2 text-lg leading-none font-bold">{checks.filter((check) => check.status === key).length}</p>
+                  <p className="mt-1 text-[11px] text-muted-foreground">{meta.label}</p>
+                </li>
+              );
+            })}
+          </ul>
+
+          {todo.length > 0 ? (
+            <div className="mt-5">
+              <p className="mb-2 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">Still to do</p>
+              <ul className="flex flex-col gap-1.5">
+                {todo.map((check) => (
+                  <li key={check.key}>
+                    <Link href={check.href} className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm ring-1 ring-border transition hover:bg-muted/50">
+                      <span className="truncate font-medium">{check.label}</span>
+                      <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
         </Panel>
       </SplitGrid>

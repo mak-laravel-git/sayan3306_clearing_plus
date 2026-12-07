@@ -256,29 +256,46 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
       </SplitGrid>
 
       <Sheet open={detail !== null} onOpenChange={(open) => !open && setDetail(null)}>
-        <SheetContent>
+        <SheetContent className="gap-0 overflow-hidden rounded-3xl p-0 shadow-2xl data-[side=right]:inset-y-3 data-[side=right]:right-3 data-[side=right]:h-[calc(100%-1.5rem)] data-[side=right]:w-[calc(100%-1.5rem)] data-[side=right]:rounded-3xl data-[side=right]:border data-[side=right]:sm:max-w-xl [&>button]:text-white [&>button]:hover:bg-white/15">
           {detail ? (
             <>
-              <SheetHeader>
-                <SheetTitle>{detail.name ?? nameFromEmail(detail.email)}</SheetTitle>
-                <SheetDescription>{detail.email}</SheetDescription>
-              </SheetHeader>
-              <dl className="flex flex-col gap-4 px-4 text-sm">
-                {[
-                  ["Status", <Badge key="s" variant={STATUS[detail.status].variant}>{STATUS[detail.status].label}</Badge>],
-                  ["Relationship", detail.relationship ?? "-"],
-                  ["Verification", detail.verification_label ?? "-"],
-                  ["Consent", detail.consent_given ? "Given" : "Not given"],
-                  ["Invited on", formatDate(detail.invited_at)],
-                  ["Link expires", formatDate(detail.expires_at)],
-                ].map(([label, value]) => (
-                  <div key={String(label)} className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
-                    <dt className="text-muted-foreground">{label}</dt>
-                    <dd className="font-medium">{value}</dd>
+              <SheetHeader className="gap-4 bg-[linear-gradient(135deg,#0e2a52_0%,#3222c2_100%)] p-8 pr-14 text-white">
+                <div className="flex items-center gap-4">
+                  <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white/15 text-xl font-bold ring-1 ring-white/25" aria-hidden>
+                    {(detail.name ?? nameFromEmail(detail.email)).split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "?"}
+                  </span>
+                  <div className="min-w-0">
+                    <SheetTitle className="truncate text-2xl text-white">{detail.name ?? nameFromEmail(detail.email)}</SheetTitle>
+                    <SheetDescription className="truncate text-white/70">{detail.email}</SheetDescription>
                   </div>
-                ))}
-              </dl>
-              <div className="flex gap-2 px-4">
+                </div>
+                <div>
+                  <Badge variant={STATUS[detail.status].variant} className="ring-2 ring-white">{STATUS[detail.status].label}</Badge>
+                </div>
+              </SheetHeader>
+
+              <div className="flex-1 overflow-y-auto bg-muted/30 px-8 py-6 text-sm">
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    ["Relationship", detail.relationship ?? "-"],
+                    ["Verification", detail.verification_label ?? "-"],
+                    ["Consent", detail.consent_given ? "Given" : "Not given"],
+                    ["Invited on", formatDate(detail.invited_at)],
+                    ["Link expires", formatDate(detail.expires_at)],
+                  ].map(([label, value]) => (
+                    <div key={label} className="rounded-2xl bg-background p-4 ring-1 ring-border">
+                      <p className="text-[11px] text-muted-foreground">{label}</p>
+                      <p className="mt-0.5 font-semibold break-words">{value}</p>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-5 rounded-2xl border-l-4 border-primary/60 bg-background p-4 text-muted-foreground ring-1 ring-border">
+                  {describe(detail)}.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-end gap-2 border-t bg-background px-8 py-4">
+                <Button variant="ghost" className="mr-auto" onClick={() => setDetail(null)}>Close</Button>
                 {detail.status === "invited" || detail.status === "expired" ? (
                   <Button variant="outline" disabled={pending} onClick={() => run(() => resendGuardianAction(detail.id))}>
                     Send again
