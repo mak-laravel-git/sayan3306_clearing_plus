@@ -5,7 +5,9 @@ import { toast } from "sonner";
 
 import {
   saveGeneralAction,
+  savePaymentsAction,
   saveSmtpAction,
+  testPaymentsAction,
 } from "@/app/(admin)/admin/application/actions";
 import { MediaChoiceField } from "@/components/media/media-choice";
 import { Panel } from "@/components/portal-ui/panel";
@@ -29,7 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import type { AdminSettings, SmtpEncryption } from "@/lib/settings/admin";
+import type { AdminSettings, SmtpEncryption, StripeKeyState } from "@/lib/settings/admin";
 import type { LogoDisplayMode } from "@/lib/settings/public";
 
 const sections = {
@@ -41,6 +43,11 @@ const sections = {
     title: "SMTP",
     description:
       "Mail sent by the app. Empty settings keep the server environment.",
+  },
+  payments: {
+    title: "Payments",
+    description:
+      "The Stripe account that takes the registration fee. Keys are stored encrypted and are never shown again.",
   },
   seo: {
     title: "SEO",
@@ -123,6 +130,9 @@ export function ApplicationSettingsScreen({
       ) : null}
       {section === "smtp" ? (
         <SmtpForm settings={settings} onSaved={setSettings} />
+      ) : null}
+      {section === "payments" ? (
+        <PaymentsForm settings={settings} onSaved={setSettings} />
       ) : null}
     </div>
   );
@@ -598,6 +608,202 @@ function SmtpForm({
           }
         >
           Send test email
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function KeyField({
+  id,
+  label,
+  hint,
+  state,
+  value,
+  onChange,
+  remove,
+  onRemove,
+}: {
+  id: string;
+  label: string;
+  hint: string;
+  state: StripeKeyState;
+  value: string;
+  onChange: (value: string) => void;
+  remove: boolean;
+  onRemove: (value: boolean) => void;
+}) {
+  return (
+    <Field>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <FieldLabel htmlFor={id}>{label}</FieldLabel>
+        {state.set ? (
+          <Badge variant="success">
+            Saved ending {state.last_four} ({state.source === "settings" ? "settings" : "server environment"})
+          </Badge>
+        ) : (
+          <Badge variant="neutral">Not set</Badge>
+        )}
+      </div>
+      <Input
+        id={id}
+        type="password"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder={state.set ? "Leave empty to keep the saved key" : hint}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        disabled={remove}
+      />
+      {state.set && state.source === "settings" ? (
+        <label className="flex items-center gap-2 text-xs text-muted-foreground">
+          <input type="checkbox" checked={remove} onChange={(event) => onRemove(event.target.checked)} />
+          Remove the saved key (the server environment value, if any, is used instead)
+        </label>
+      ) : null}
+    </Field>
+  );
+}
+
+function PaymentsForm({
+  settings,
+  onSaved,
+}: {
+  settings: AdminSettings;
+  onSaved: (settings: AdminSettings) => void;
+}) {
+  const payments = settings.payments;
+  const [gateway, setGateway] = useState(payments.gateway);
+  const [mode, setMode] = useState(payments.mode);
+  const [keys, setKeys] = useState({ test_secret: "", test_webhook_secret: "", live_secret: "", live_webhook_secret: "" });
+  const [clear, setClear] = useState<string[]>([]);
+  const [password, setPassword] = useState("");
+  const [pending, startTransition] = useTransition();
+  const [testing, startTest] = useTransition();
+
+  const touchesLive = (mode === "live" && payments.mode !== "live") || keys.live_secret !== "" || keys.live_webhook_secret !== "";
+
+  function setKey(name: keyof typeof keys, value: string) {
+    setKeys((current) => ({ ...current, [name]: value }));
+  }
+
+  function toggleClear(name: string, on: boolean) {
+    setClear((current) => (on ? [...current, name] : current.filter((item) => item !== name)));
+  }
+
+  function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    startTransition(async () => {
+      const result = await savePaymentsAction({
+        gateway,
+        mode,
+        ...Object.fromEntries(Object.entries(keys).filter(([, value]) => value !== "")),
+        clear,
+        current_password: password || undefined,
+      });
+      if (!result.ok) {
+        toast.error(result.message);
+        return;
+      }
+      onSaved(result.settings);
+      setKeys({ test_secret: "", test_webhook_secret: "", live_secret: "", live_webhook_secret: "" });
+      setClear([]);
+      setPassword("");
+      toast.success(result.message);
+    });
+  }
+
+  function onTest() {
+    startTest(async () => {
+      const result = await testPaymentsAction();
+      if (result.ok) toast.success(result.message);
+      else toast.error(result.message);
+    });
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="flex flex-col gap-6">
+      <Panel
+        title="Gateway and mode"
+        description="Test mode uses Stripe's test cards and moves no real money. Live mode takes real payments."
+        action={
+          <Badge variant={gateway === "stripe" ? (mode === "live" ? "success" : "neutral") : "neutral"}>
+            {gateway === "stripe" ? `Stripe, ${mode} mode` : "Fake gateway (development)"}
+          </Badge>
+        }
+      >
+        <FieldGroup className="grid gap-4 sm:grid-cols-2">
+          <Field>
+            <FieldLabel htmlFor="pay-gateway">Gateway</FieldLabel>
+            <Select value={gateway} onValueChange={(value) => setGateway(value as "fake" | "stripe")}>
+              <SelectTrigger id="pay-gateway">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="stripe">Stripe</SelectItem>
+                {payments.production ? null : <SelectItem value="fake">Fake (development only, pays at once)</SelectItem>}
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="pay-mode">Active mode</FieldLabel>
+            <Select value={mode} onValueChange={(value) => setMode(value as "test" | "live")}>
+              <SelectTrigger id="pay-mode">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="test">Test</SelectItem>
+                <SelectItem value="live">Live (real money)</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+        </FieldGroup>
+      </Panel>
+
+      <Panel title="Test keys" description="From the Stripe dashboard in test mode (Developers > API keys). A restricted key (rk_test_) is best: allow Checkout Sessions, PaymentIntents (read) and Refunds.">
+        <FieldGroup className="grid gap-4">
+          <KeyField id="pay-test-secret" label="Secret key" hint="sk_test_… or rk_test_…" state={payments.test.secret} value={keys.test_secret} onChange={(value) => setKey("test_secret", value)} remove={clear.includes("test_secret")} onRemove={(on) => toggleClear("test_secret", on)} />
+          <KeyField id="pay-test-hook" label="Webhook signing secret" hint="whsec_…" state={payments.test.webhook_secret} value={keys.test_webhook_secret} onChange={(value) => setKey("test_webhook_secret", value)} remove={clear.includes("test_webhook_secret")} onRemove={(on) => toggleClear("test_webhook_secret", on)} />
+        </FieldGroup>
+      </Panel>
+
+      <Panel title="Live keys" description="Only used when the active mode is Live. Changing anything about live payments asks for your password.">
+        <FieldGroup className="grid gap-4">
+          <KeyField id="pay-live-secret" label="Secret key" hint="sk_live_… or rk_live_…" state={payments.live.secret} value={keys.live_secret} onChange={(value) => setKey("live_secret", value)} remove={clear.includes("live_secret")} onRemove={(on) => toggleClear("live_secret", on)} />
+          <KeyField id="pay-live-hook" label="Webhook signing secret" hint="whsec_…" state={payments.live.webhook_secret} value={keys.live_webhook_secret} onChange={(value) => setKey("live_webhook_secret", value)} remove={clear.includes("live_webhook_secret")} onRemove={(on) => toggleClear("live_webhook_secret", on)} />
+          {touchesLive ? (
+            <Field>
+              <FieldLabel htmlFor="pay-password">Your password</FieldLabel>
+              <Input id="pay-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} />
+              <FieldDescription>Needed to switch to live mode or change a live key.</FieldDescription>
+            </Field>
+          ) : null}
+        </FieldGroup>
+      </Panel>
+
+      <Panel title="Webhook endpoint" description="A payment only counts once Stripe calls this address with a signed event. Add it in Stripe (Developers > Webhooks), or run the Stripe CLI locally with the same path.">
+        <div className="flex flex-col gap-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <code className="rounded-md bg-muted px-3 py-2 text-xs break-all">{payments.webhook_url}</code>
+            <Button type="button" size="sm" variant="outline" onClick={() => { void navigator.clipboard.writeText(payments.webhook_url); toast.success("Copied"); }}>
+              Copy
+            </Button>
+          </div>
+          <p className="text-muted-foreground">Send these events:</p>
+          <ul className="flex flex-wrap gap-2">
+            {payments.webhook_events.map((event) => (
+              <li key={event}><code className="rounded-md bg-muted px-2 py-1 text-xs">{event}</code></li>
+            ))}
+          </ul>
+        </div>
+      </Panel>
+
+      <div className="flex items-center gap-3">
+        <Button type="submit" disabled={pending}>
+          {pending ? "Saving…" : "Save payments"}
+        </Button>
+        <Button type="button" variant="outline" disabled={testing || gateway !== "stripe"} onClick={onTest}>
+          {testing ? "Testing…" : "Test connection"}
         </Button>
       </div>
     </form>

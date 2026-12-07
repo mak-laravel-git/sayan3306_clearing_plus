@@ -1,11 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 import { toResult, type ActionResult } from "@/lib/actions/result";
 import { requirePortal } from "@/lib/auth/dal";
 import {
   payRegistration,
+  renewRegistration,
   resubmitRegistration,
   saveJobPlusInterest,
   saveRegistrationProfile,
@@ -38,12 +40,29 @@ export async function saveClubAction(body: Record<string, unknown>): Promise<Act
   });
 }
 
-/** The amount is never sent: the API works it out from the releasing club. */
-export async function payAction(): Promise<ActionResult> {
-  return run("Unable to take the payment.", async () => {
-    await payRegistration();
-    return "Payment received. Your registration is now with our team.";
+/**
+ * The amount is never sent: the API works it out from the releasing club. With Stripe this ends by
+ * sending the person to Stripe's own page; the money only counts once Stripe's signed webhook arrives.
+ */
+async function startCheckout(fallback: string, start: () => Promise<{ checkout_url: string | null }>, doneMessage: string): Promise<ActionResult> {
+  let url: string | null = null;
+  const result = await run(fallback, async () => {
+    url = (await start()).checkout_url;
+    return doneMessage;
   });
+
+  // Outside the try: redirect() works by throwing.
+  if (result.ok && url) redirect(url);
+
+  return result;
+}
+
+export async function payAction(): Promise<ActionResult> {
+  return startCheckout("Unable to start the payment.", payRegistration, "Payment received. Your registration is now with our team.");
+}
+
+export async function renewAction(): Promise<ActionResult> {
+  return startCheckout("Unable to start the renewal.", renewRegistration, "Renewed for another twelve months.");
 }
 
 export async function resubmitAction(): Promise<ActionResult> {

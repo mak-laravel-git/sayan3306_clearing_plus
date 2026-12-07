@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import { approveAction, rejectAction, requestChangesAction } from "@/app/(admin)/admin/player-registrations/actions";
+import { approveAction, rejectAction, requestChangesAction, retryRefundAction } from "@/app/(admin)/admin/player-registrations/actions";
 import { Panel } from "@/components/portal-ui/panel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -73,12 +73,20 @@ export function RegistrationsReview({ rows }: { rows: AdminRegistrationRow[] }) 
                 </div>
               </TableCell>
               <TableCell>{row.releasing_club ?? "-"}</TableCell>
-              <TableCell>{row.fee ?? "-"} <span className="text-xs text-muted-foreground">{row.payment_status ?? ""}</span></TableCell>
+              <TableCell>
+                {row.fee ?? "-"} <span className="text-xs text-muted-foreground">{row.payment_status ?? ""}</span>
+                {row.paid_by_guardian ? <p className="text-xs text-muted-foreground">Paid by a guardian</p> : null}
+                {row.refund_status === "pending" ? <p className="text-xs text-amber-700">Refund on its way</p> : null}
+                {row.refund_status === "failed" ? <p className="text-xs text-red-700">Refund failed</p> : null}
+              </TableCell>
               <TableCell>
                 <Badge variant={VARIANT[row.status]}>{row.status_label}</Badge>
                 {row.decision_reason ? <p className="mt-1 max-w-56 text-xs text-muted-foreground">{row.decision_reason}</p> : null}
               </TableCell>
               <TableCell className="text-right">
+                {row.refund_status === "failed" ? (
+                  <Button size="sm" variant="outline" disabled={pending} onClick={() => act(() => retryRefundAction(row.id))}>Retry refund</Button>
+                ) : null}
                 {row.status === "submitted" || row.status === "changes_requested" ? (
                   <div className="flex flex-wrap justify-end gap-2">
                     {row.status === "submitted" ? (

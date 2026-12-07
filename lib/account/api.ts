@@ -106,6 +106,31 @@ export type GuardianProgress = {
   consent: { given: boolean; history: { granted_at: string; withdrawn_at: string | null; terms_version: string; scope: string }[] };
 };
 
+export type GuardianRegistration = {
+  player: { id: number; name: string };
+  registration: {
+    status: string;
+    status_label: string;
+    live: boolean;
+    fee: { amount: string; reason_label: string | null } | null;
+    steps: Record<string, { done: boolean; applies: boolean }>;
+    payment: import("@/lib/registration/api").PaymentView | null;
+    renewal: { can_renew: boolean; invited_at: string | null; renewed_at: string | null; automatic: false };
+    expires_at: string | null;
+    refund_policy: string;
+  };
+};
+
+export const getGuardianRegistration = (playerId: number) =>
+  authedRequest<GuardianRegistration>("get", `/guardian/players/${playerId}/registration`);
+
+/** `checkout_url` is the Stripe page to send the guardian to. The amount is never sent. */
+export const payForPlayer = (playerId: number) =>
+  authedRequest<GuardianRegistration & { checkout_url: string | null }>("post", `/guardian/players/${playerId}/registration/payment`);
+
+export const renewForPlayer = (playerId: number) =>
+  authedRequest<GuardianRegistration & { checkout_url: string | null }>("post", `/guardian/players/${playerId}/registration/renewal`);
+
 export const getGuardianProgress = (playerId: number) => authedRequest<GuardianProgress>("get", `/guardian/players/${playerId}/progress`);
 
 export type DocumentRow = {
