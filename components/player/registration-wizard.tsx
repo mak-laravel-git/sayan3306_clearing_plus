@@ -2,7 +2,7 @@
 
 import { CareerHistoryEditor } from "@/components/player/career-history-editor";
 import { RegistrationPhotoStep } from "@/components/player/registration-photo-step";
-import { AlertTriangle, BadgeCheck, Check, Clock, Lock } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Building2, CalendarCheck, Check, Clock, CreditCard, Lock, Send } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -201,8 +201,8 @@ function StatusBanner({ registration }: { registration: RegistrationView }) {
   }
 
   return (
-    <div role="status" className={`flex items-start gap-3 rounded-xl border p-4 ${tone}`}>
-      <span className="mt-0.5">{icon}</span>
+    <div role="status" className={`flex items-start gap-4 rounded-2xl border p-5 ${tone}`}>
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/70 ring-1 ring-black/5">{icon}</span>
       <div>
         <p className="text-sm font-semibold">{title}</p>
         <p className="text-sm">{text}</p>
@@ -493,11 +493,21 @@ function ResubmitPanel({ registration }: { registration: RegistrationView }) {
 function SummaryPanel({ registration }: { registration: RegistrationView }) {
   return (
     <Panel title="Your registration">
-      <dl className="grid gap-2 text-sm sm:max-w-lg">
-        <div className="flex justify-between"><dt className="text-muted-foreground">Releasing club</dt><dd>{registration.releasing_club.name ?? "-"}</dd></div>
-        <div className="flex justify-between"><dt className="text-muted-foreground">Fee paid</dt><dd>{registration.fee?.amount ?? "-"}</dd></div>
-        <div className="flex justify-between"><dt className="text-muted-foreground">Submitted</dt><dd>{registration.submitted_at ? new Date(registration.submitted_at).toLocaleDateString("en-GB") : "-"}</dd></div>
-        {registration.expires_at ? <div className="flex justify-between"><dt className="text-muted-foreground">Valid until</dt><dd>{new Date(registration.expires_at).toLocaleDateString("en-GB")}</dd></div> : null}
+      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { icon: Building2, label: "Releasing club", value: registration.releasing_club.name ?? "-" },
+          { icon: CreditCard, label: "Fee paid", value: registration.fee?.amount ?? "-" },
+          { icon: Send, label: "Submitted", value: registration.submitted_at ? new Date(registration.submitted_at).toLocaleDateString("en-GB", { dateStyle: "medium" }) : "-" },
+          ...(registration.expires_at ? [{ icon: CalendarCheck, label: "Valid until", value: new Date(registration.expires_at).toLocaleDateString("en-GB", { dateStyle: "medium" }) }] : []),
+        ].map(({ icon: Icon, label, value }) => (
+          <div key={label} className="flex items-center gap-3 rounded-2xl bg-muted/40 p-4 ring-1 ring-border">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" aria-hidden /></span>
+            <div className="min-w-0">
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="truncate text-base font-semibold">{value}</dd>
+            </div>
+          </div>
+        ))}
       </dl>
     </Panel>
   );
