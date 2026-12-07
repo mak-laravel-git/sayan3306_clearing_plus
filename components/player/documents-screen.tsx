@@ -339,14 +339,14 @@ function UploadDialog({ target, maxKb, onClose }: { target: UploadTarget | null;
 
   return (
     <Dialog open={target !== null} onOpenChange={(open) => !open && close()}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-lg [&>*]:min-w-0">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>PDF, JPG, PNG or HEIC, up to {megabytes(maxKb)}. Every file is scanned before anyone can open it.</DialogDescription>
         </DialogHeader>
 
         {file ? (
-          <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/40 p-3">
+          <div className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-muted/40 p-3">
             {previewUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- a local preview of the chosen file
               <img src={previewUrl} alt="" className="size-16 shrink-0 rounded-lg object-cover" />
@@ -356,7 +356,7 @@ function UploadDialog({ target, maxKb, onClose }: { target: UploadTarget | null;
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">{file.name}</p>
+              <p className="truncate text-sm font-semibold" title={file.name}>{file.name}</p>
               <p className="text-xs text-muted-foreground">{formatBytes(file.size)}</p>
             </div>
             <Button type="button" variant="ghost" size="icon-sm" aria-label="Remove the chosen file" onClick={reset}>
@@ -395,7 +395,7 @@ function UploadDialog({ target, maxKb, onClose }: { target: UploadTarget | null;
           </p>
         ) : null}
 
-        {target?.replaces ? <p className="text-xs text-muted-foreground">The file you have now ({target.replaces.name}) is removed once the new one is saved.</p> : null}
+        {target?.replaces ? <p className="min-w-0 text-xs break-words text-muted-foreground [overflow-wrap:anywhere]">The file you have now ({target.replaces.name}) is removed once the new one is saved.</p> : null}
 
         <DialogFooter>
           <Button type="button" variant="outline" onClick={close}>
