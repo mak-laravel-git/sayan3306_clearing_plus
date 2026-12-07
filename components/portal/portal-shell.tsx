@@ -13,7 +13,6 @@ import { useTransitionController } from "@/components/transitions/transition-pro
 import { TimezoneProvider } from "@/lib/datetime/timezone";
 import { ACCOUNT_HOME, PORTALS, portalOfPath } from "@/lib/auth/portals";
 import type { NavGroup, UserMenuGroup, UserSummary } from "@/lib/nav";
-import { roleLabel } from "@/lib/nav/role-labels";
 import { navFor } from "@/lib/nav/portal-nav";
 import type { PortalKey, User } from "@/types/auth";
 
@@ -60,12 +59,12 @@ export function PortalShell({
       {
         label: "Account",
         items: [
-          { title: "Profile", href: "/account/profile", icon: UserRound },
-          { title: "Security", href: "/account/security", icon: Shield },
-          { title: "Devices", href: "/account/devices", icon: MonitorSmartphone },
-          { title: "Privacy and data", href: "/account/privacy", icon: ShieldCheck },
-          { title: "My activity", href: "/account/activity", icon: History },
-          { title: "Settings", href: "/account/settings", icon: Settings },
+          { title: "Profile", description: "Your photo, name and email", href: "/account/profile", icon: UserRound },
+          { title: "Security", description: "Password and two-factor", href: "/account/security", icon: Shield },
+          { title: "Devices", description: "Where you are signed in", href: "/account/devices", icon: MonitorSmartphone },
+          { title: "Privacy and data", description: "Copy of your data, safety concerns", href: "/account/privacy", icon: ShieldCheck },
+          { title: "My activity", description: "Sign-ins and account changes", href: "/account/activity", icon: History },
+          { title: "Settings", description: "Notifications and time zone", href: "/account/settings", icon: Settings },
         ],
       },
       {
@@ -73,6 +72,7 @@ export function PortalShell({
         items: [
           {
             title: "Log out",
+            description: "End this session",
             icon: LogOut,
             variant: "destructive",
             onSelect: () => {
@@ -109,7 +109,7 @@ export function PortalShell({
           ),
         }}
         site={{ href: "/", label: "Visit public site" }}
-        workspace={{ label: `${home.title} workspace`, detail: user.club?.name ?? (roleLabel(user.role) || brandLabel) }}
+        workspace={{ label: `${home.title} workspace`, detail: user.club?.name ?? brandLabel }}
         groups={groups}
         user={summary}
         menu={menu}

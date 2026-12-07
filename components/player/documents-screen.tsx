@@ -253,9 +253,6 @@ function PaperCard({
       <div className="mt-auto flex flex-wrap gap-2">
         {document ? (
           <>
-            <Button type="button" variant="outline" onClick={() => onOpen(document)}>
-              View
-            </Button>
             {locked ? null : (
               <Button type="button" variant="outline" onClick={() => onReplace(document)}>
                 <RefreshCw data-icon="inline-start" aria-hidden />

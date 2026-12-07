@@ -1,6 +1,15 @@
 "use client";
 
-import { Check, CircleDashed, FileUp, Hourglass, Lock, ShieldAlert, ShieldCheck, Trash2 } from "lucide-react";
+import {
+  Check,
+  CircleDashed,
+  FileUp,
+  Hourglass,
+  Lock,
+  ShieldAlert,
+  ShieldCheck,
+  Trash2,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -19,11 +28,21 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import type { GuardianDocumentList, GuardianDocumentRow, GuardianSetup } from "@/lib/account/api";
+import { Progress } from "@/components/ui/progress";
+import type {
+  GuardianDocumentList,
+  GuardianDocumentRow,
+  GuardianSetup,
+} from "@/lib/account/api";
 
 type PaperType = GuardianDocumentRow["type"];
 
-const PAPERS: { type: PaperType; title: string; help: string; optional?: boolean }[] = [
+const PAPERS: {
+  type: PaperType;
+  title: string;
+  help: string;
+  optional?: boolean;
+}[] = [
   {
     type: "guardian_id",
     title: "Photo ID",
@@ -42,9 +61,16 @@ const PAPERS: { type: PaperType; title: string; help: string; optional?: boolean
   },
 ];
 
-const ACCEPT = ".pdf,.jpg,.jpeg,.png,.heic,.heif,application/pdf,image/jpeg,image/png";
+const ACCEPT =
+  ".pdf,.jpg,.jpeg,.png,.heic,.heif,application/pdf,image/jpeg,image/png";
 
-export function GuardianSetup({ setup, documents }: { setup: GuardianSetup; documents: GuardianDocumentList }) {
+export function GuardianSetup({
+  setup,
+  documents,
+}: {
+  setup: GuardianSetup;
+  documents: GuardianDocumentList;
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const editable = setup.editable;
@@ -75,19 +101,34 @@ export function GuardianSetup({ setup, documents }: { setup: GuardianSetup; docu
               <PaperCard
                 key={paper.type}
                 paper={paper}
-                row={documents.documents.find((document) => document.type === paper.type) ?? null}
+                row={
+                  documents.documents.find(
+                    (document) => document.type === paper.type,
+                  ) ?? null
+                }
                 maxKb={documents.max_kilobytes}
                 onDone={refreshAfter}
               />
             ))}
           </div>
 
-          <Panel title="Send it for review" description="Our team checks your papers and details, usually within a few working days, and emails you the outcome. Your consent counts once you are verified.">
+          <Panel
+            title="Send it for review"
+            description="Our team checks your papers and details, usually within a few working days, and emails you the outcome. Your consent counts once you are verified."
+          >
             <div className="flex flex-col gap-4">
               <Checklist setup={setup} />
               <div>
-                <Button type="button" disabled={!setup.can_submit || pending} onClick={submit}>
-                  {pending ? "Sending…" : setup.status === "changes_requested" ? "Send again for review" : "Send for review"}
+                <Button
+                  type="button"
+                  disabled={!setup.can_submit || pending}
+                  onClick={submit}
+                >
+                  {pending
+                    ? "Sending…"
+                    : setup.status === "changes_requested"
+                      ? "Send again for review"
+                      : "Send for review"}
                 </Button>
               </div>
             </div>
@@ -100,17 +141,54 @@ export function GuardianSetup({ setup, documents }: { setup: GuardianSetup; docu
 
 function StatusBanner({ setup }: { setup: GuardianSetup }) {
   const tone = {
-    unverified: { icon: ShieldAlert, title: "Finish your verification", text: "Before your consent can let a club see your young player, our team has to verify who you are. It takes a few minutes here.", className: "border-amber-200 bg-amber-50 text-amber-900" },
-    changes_requested: { icon: ShieldAlert, title: "We need a few changes", text: setup.decision_reason ?? "Please update the items below and send it again.", className: "border-amber-200 bg-amber-50 text-amber-900" },
-    pending_review: { icon: Hourglass, title: "Under review", text: `Sent ${formatDate(setup.submitted_at)}. We will email you the outcome. Your papers cannot be changed while we look at them.`, className: "border-sky-200 bg-sky-50 text-sky-900" },
-    verified: { icon: ShieldCheck, title: "You are verified", text: "Your consent now counts.", className: "border-emerald-200 bg-emerald-50 text-emerald-900" },
-    rejected: { icon: ShieldAlert, title: "We could not verify you", text: setup.decision_reason ?? "Contact the Clearing+ team if you think this is a mistake.", className: "border-red-200 bg-red-50 text-red-900" },
-    revoked: { icon: ShieldAlert, title: "Your verification was removed", text: setup.decision_reason ?? "Contact the Clearing+ team for details.", className: "border-red-200 bg-red-50 text-red-900" },
+    unverified: {
+      icon: ShieldAlert,
+      title: "Finish your verification",
+      text: "Before your consent can let a club see your young player, our team has to verify who you are. It takes a few minutes here.",
+      className: "border-amber-200 bg-amber-50 text-amber-900",
+    },
+    changes_requested: {
+      icon: ShieldAlert,
+      title: "We need a few changes",
+      text:
+        setup.decision_reason ??
+        "Please update the items below and send it again.",
+      className: "border-amber-200 bg-amber-50 text-amber-900",
+    },
+    pending_review: {
+      icon: Hourglass,
+      title: "Under review",
+      text: `Sent ${formatDate(setup.submitted_at)}. We will email you the outcome. Your papers cannot be changed while we look at them.`,
+      className: "border-sky-200 bg-sky-50 text-sky-900",
+    },
+    verified: {
+      icon: ShieldCheck,
+      title: "You are verified",
+      text: "Your consent now counts.",
+      className: "border-emerald-200 bg-emerald-50 text-emerald-900",
+    },
+    rejected: {
+      icon: ShieldAlert,
+      title: "We could not verify you",
+      text:
+        setup.decision_reason ??
+        "Contact the Clearing+ team if you think this is a mistake.",
+      className: "border-red-200 bg-red-50 text-red-900",
+    },
+    revoked: {
+      icon: ShieldAlert,
+      title: "Your verification was removed",
+      text: setup.decision_reason ?? "Contact the Clearing+ team for details.",
+      className: "border-red-200 bg-red-50 text-red-900",
+    },
   }[setup.status];
   const Icon = tone.icon;
 
   return (
-    <div role="status" className={`flex items-start gap-3 rounded-xl border p-4 ${tone.className}`}>
+    <div
+      role="status"
+      className={`flex items-start gap-3 rounded-xl border p-4 ${tone.className}`}
+    >
       <Icon className="mt-0.5 size-5 shrink-0" aria-hidden />
       <div>
         <p className="text-sm font-semibold">{tone.title}</p>
@@ -125,27 +203,64 @@ const STEP_TEXT: Record<string, string> = {
   details: "Your details are saved",
   id: "Photo ID uploaded",
   relationship_proof: "Proof of relationship uploaded",
-  address_proof: "Proof of address uploaded (optional, makes verification stronger)",
+  address_proof:
+    "Proof of address uploaded (optional, makes verification stronger)",
 };
 
 function Checklist({ setup }: { setup: GuardianSetup }) {
+  const steps = Object.values(setup.steps).filter((step) => step.required);
+  const done = steps.filter((step) => step.done).length;
   return (
-    <ul className="flex flex-col gap-2">
-      {Object.entries(setup.steps).map(([key, step]) => (
-        <li key={key} className="flex items-center gap-2 text-sm">
-          {step.done ? <Check className="size-4 text-emerald-600" aria-hidden /> : <CircleDashed className="size-4 text-muted-foreground" aria-hidden />}
-          <span className={step.done ? "text-foreground" : "text-muted-foreground"}>{STEP_TEXT[key]}</span>
-          {!step.required ? <Badge variant="outline">Optional</Badge> : null}
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-3">
+      <div>
+        <div className="mb-1.5 flex justify-between text-xs font-medium text-muted-foreground">
+          <span>Verification progress</span>
+          <span>
+            {done} of {steps.length} required steps
+          </span>
+        </div>
+        <Progress
+          value={steps.length ? Math.round((done / steps.length) * 100) : 0}
+        />
+      </div>
+      <ul className="flex flex-col gap-2">
+        {Object.entries(setup.steps).map(([key, step]) => (
+          <li key={key} className="flex items-center gap-2 text-sm">
+            {step.done ? (
+              <Check className="size-4 text-emerald-600" aria-hidden />
+            ) : (
+              <CircleDashed
+                className="size-4 text-muted-foreground"
+                aria-hidden
+              />
+            )}
+            <span
+              className={
+                step.done ? "text-foreground" : "text-muted-foreground"
+              }
+            >
+              {STEP_TEXT[key]}
+            </span>
+            {!step.required ? <Badge variant="outline">Optional</Badge> : null}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-function DetailsForm({ setup, onSaved }: { setup: GuardianSetup; onSaved: (result: { ok: boolean; message: string }) => void }) {
+function DetailsForm({
+  setup,
+  onSaved,
+}: {
+  setup: GuardianSetup;
+  onSaved: (result: { ok: boolean; message: string }) => void;
+}) {
   const [pending, startTransition] = useTransition();
   const [name, setName] = useState(setup.details.name);
-  const [relationship, setRelationship] = useState(setup.details.relationship ?? "");
+  const [relationship, setRelationship] = useState(
+    setup.details.relationship ?? "",
+  );
   const [other, setOther] = useState(setup.details.relationship_other ?? "");
   const [phone, setPhone] = useState(setup.details.phone ?? "");
   const [dob, setDob] = useState(setup.details.date_of_birth ?? "");
@@ -168,23 +283,37 @@ function DetailsForm({ setup, onSaved }: { setup: GuardianSetup; onSaved: (resul
   }
 
   return (
-    <Panel title="Your details" description="They must match your photo ID. Your phone number is kept for our team and is never shown to clubs.">
+    <Panel
+      title="Your details"
+      description="They must match your photo ID. Your phone number is kept for our team and is never shown to clubs."
+    >
       <form onSubmit={save} className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="g-name">Full name</Label>
-          <Input id="g-name" required value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" />
+          <Input
+            id="g-name"
+            required
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            autoComplete="name"
+          />
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="g-email">Email</Label>
           <Input id="g-email" value={setup.details.email} readOnly disabled />
         </div>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="g-relationship">Your relationship to the player</Label>
+          <Label htmlFor="g-relationship">
+            Your relationship to the player
+          </Label>
           <SelectField
             id="g-relationship"
             value={relationship}
             onChange={setRelationship}
-            options={setup.relationships.map((item) => ({ value: item.value, label: item.label }))}
+            options={setup.relationships.map((item) => ({
+              value: item.value,
+              label: item.label,
+            }))}
             placeholder="Choose…"
             required
           />
@@ -192,20 +321,48 @@ function DetailsForm({ setup, onSaved }: { setup: GuardianSetup; onSaved: (resul
         {relationship === "other" ? (
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="g-other">Describe the relationship</Label>
-            <Input id="g-other" required maxLength={80} value={other} onChange={(event) => setOther(event.target.value)} />
+            <Input
+              id="g-other"
+              required
+              maxLength={80}
+              value={other}
+              onChange={(event) => setOther(event.target.value)}
+            />
           </div>
         ) : null}
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="g-phone">Phone number</Label>
-          <Input id="g-phone" required type="tel" inputMode="tel" autoComplete="tel" placeholder="+44 7700 900123" value={phone} onChange={(event) => setPhone(event.target.value)} />
+          <Input
+            id="g-phone"
+            required
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="+44 7700 900123"
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+          />
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="g-dob">Date of birth</Label>
-          <DateField id="g-dob" value={dob} onChange={setDob} startMonth={new Date(1930, 0)} endMonth={new Date()} placeholder="Pick your date of birth" />
+          <DateField
+            id="g-dob"
+            value={dob}
+            onChange={setDob}
+            startMonth={new Date(1930, 0)}
+            endMonth={new Date()}
+            placeholder="Pick your date of birth"
+          />
         </div>
         <div className="flex flex-col gap-1.5 sm:col-span-2">
           <Label htmlFor="g-address">Home address (optional)</Label>
-          <Input id="g-address" maxLength={300} autoComplete="street-address" value={address} onChange={(event) => setAddress(event.target.value)} />
+          <Input
+            id="g-address"
+            maxLength={300}
+            autoComplete="street-address"
+            value={address}
+            onChange={(event) => setAddress(event.target.value)}
+          />
         </div>
         <div className="sm:col-span-2">
           <Button type="submit" disabled={pending || !relationship || !dob}>
@@ -235,8 +392,12 @@ function PaperCard({
   function choose(file: File | undefined) {
     if (!file) return;
     const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
-    if (!["pdf", "jpg", "jpeg", "png", "heic", "heif"].includes(extension)) return setError("Choose a PDF, JPG, PNG or HEIC file.");
-    if (file.size > maxKb * 1024) return setError(`The file is too big. The limit is ${Math.round(maxKb / 1024)} MB.`);
+    if (!["pdf", "jpg", "jpeg", "png", "heic", "heif"].includes(extension))
+      return setError("Choose a PDF, JPG, PNG or HEIC file.");
+    if (file.size > maxKb * 1024)
+      return setError(
+        `The file is too big. The limit is ${Math.round(maxKb / 1024)} MB.`,
+      );
 
     setError(null);
     const body = new FormData();
@@ -251,20 +412,35 @@ function PaperCard({
 
   function remove() {
     if (!row) return;
-    startTransition(async () => onDone(await deleteGuardianDocumentAction(row.id)));
+    startTransition(async () =>
+      onDone(await deleteGuardianDocumentAction(row.id)),
+    );
   }
 
   return (
     <Panel
       title={paper.title}
-      action={paper.optional ? <Badge variant="outline">Optional</Badge> : row ? <Badge variant={row.status === "clean" ? "success" : "warning"}>{row.status === "clean" ? "Ready" : "Being checked"}</Badge> : <Badge variant="warning">Needed</Badge>}
+      action={
+        paper.optional ? (
+          <Badge variant="outline">Optional</Badge>
+        ) : row ? (
+          <Badge variant={row.status === "clean" ? "success" : "warning"}>
+            {row.status === "clean" ? "Ready" : "Being checked"}
+          </Badge>
+        ) : (
+          <Badge variant="warning">Needed</Badge>
+        )
+      }
     >
       <div className="flex flex-col gap-3">
         <p className="text-sm text-muted-foreground">{paper.help}</p>
 
         {row ? (
           <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/40 p-3">
-            <Lock className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+            <Lock
+              className="size-4 shrink-0 text-muted-foreground"
+              aria-hidden
+            />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">{row.name}</p>
               <p className="text-xs text-muted-foreground">
@@ -272,20 +448,47 @@ function PaperCard({
               </p>
             </div>
             <Button asChild type="button" variant="outline" size="sm">
-              <a href={`/api/documents/${row.id}/file?inline=1`} target="_blank" rel="noreferrer">
+              <a
+                href={`/api/documents/${row.id}/file?inline=1`}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Open
               </a>
             </Button>
-            <Button type="button" variant="ghost" size="icon-sm" aria-label={`Delete ${paper.title}`} disabled={pending} onClick={remove}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label={`Delete ${paper.title}`}
+              disabled={pending}
+              onClick={remove}
+            >
               <Trash2 aria-hidden />
             </Button>
           </div>
         ) : null}
 
-        <input ref={input} type="file" accept={ACCEPT} className="sr-only" tabIndex={-1} onChange={(event) => { choose(event.target.files?.[0]); event.target.value = ""; }} />
+        <input
+          ref={input}
+          type="file"
+          accept={ACCEPT}
+          className="sr-only"
+          tabIndex={-1}
+          onChange={(event) => {
+            choose(event.target.files?.[0]);
+            event.target.value = "";
+          }}
+        />
         <div>
-          <Button type="button" variant={row ? "outline" : "default"} disabled={pending} onClick={() => input.current?.click()}>
-            <FileUp aria-hidden /> {pending ? "Uploading…" : row ? "Replace" : "Upload"}
+          <Button
+            type="button"
+            variant={row ? "outline" : "default"}
+            disabled={pending}
+            onClick={() => input.current?.click()}
+          >
+            <FileUp aria-hidden />{" "}
+            {pending ? "Uploading…" : row ? "Replace" : "Upload"}
           </Button>
         </div>
         {error ? (
@@ -293,7 +496,10 @@ function PaperCard({
             {error}
           </p>
         ) : null}
-        <p className="text-xs text-muted-foreground">Only you and the Clearing+ team can open it, never a club or the player. It is deleted automatically 90 days after our decision.</p>
+        <p className="text-xs text-muted-foreground">
+          Only you and the Clearing+ team can open it, never a club or the
+          player. It is deleted automatically 90 days after our decision.
+        </p>
       </div>
     </Panel>
   );

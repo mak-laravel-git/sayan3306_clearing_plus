@@ -1,3 +1,5 @@
+import { Eye } from "lucide-react"
+
 import { GuardianEmptyState } from "@/components/guardian/guardian-empty-state"
 import { getGuardedPlayers } from "@/lib/account/api"
 import { requirePortal } from "@/lib/auth/dal"
@@ -12,6 +14,7 @@ export default async function Page() {
       empty="No messages yet"
       will="Every message and notification your child receives appears here as well, read-only."
       players={await getGuardedPlayers()}
+      icon={Eye}
     />
   )
 }

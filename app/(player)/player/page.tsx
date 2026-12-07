@@ -12,6 +12,7 @@ import {
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 import { peoplePortraits } from "@/content/images";
 import { SetupHub } from "@/components/player/setup-hub";
+import { PreviewBadge } from "@/components/portal-ui/preview-badge";
 import { requirePortal } from "@/lib/auth/dal";
 import { getRegistration } from "@/lib/registration/api";
 
@@ -24,6 +25,15 @@ export default async function PlayerDashboardPage() {
 
     return <SetupHub firstName={firstName} registration={registration} />;
   }
+
+  const registration = await getRegistration();
+  const validUntil = registration.expires_at
+    ? new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(new Date(registration.expires_at))
+    : null;
 
   return (
     <div className="flex flex-col gap-6">
@@ -57,6 +67,12 @@ export default async function PlayerDashboardPage() {
         }
       />
 
+      <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <PreviewBadge /> Profile views, shortlists, Claims, your Placement
+        Manager and recent activity are sample data until clubs and Claims go
+        live. Registration is real.
+      </p>
+
       <StatCardGrid>
         <StatCard
           label="Profile views (30 days)"
@@ -78,8 +94,10 @@ export default async function PlayerDashboardPage() {
         />
         <StatCard
           label="Registration"
-          value="Active"
-          hint="Admin fee valid to 14 Jan 2027"
+          value={registration.status_label}
+          hint={
+            validUntil ? `Admin fee valid to ${validUntil}` : "Admin fee paid"
+          }
           icon={ShieldCheck}
         />
       </StatCardGrid>
@@ -120,11 +138,11 @@ export default async function PlayerDashboardPage() {
               alt=""
               width={48}
               height={48}
-              className="size-12 rounded-full object-cover"
+              className="size-12 shrink-0 rounded-full object-cover"
             />
-            <div>
-              <p className="font-semibold">Sarah Okafor</p>
-              <p className="text-sm text-muted-foreground">
+            <div className="min-w-0">
+              <p className="truncate font-semibold">Sarah Okafor</p>
+              <p className="truncate text-sm text-muted-foreground">
                 Senior PPM · North & Midlands
               </p>
             </div>

@@ -159,9 +159,15 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
               </TableHeader>
               <TableBody>
                 {pager.slice.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={4} className="px-5 py-8 text-center text-sm text-muted-foreground">
-                      No guardians match these filters.
+                  <TableRow className="hover:bg-transparent">
+                    <TableCell colSpan={4} className="px-5 py-12">
+                      <div className="flex flex-col items-center gap-2 text-center">
+                        <Users className="size-6 text-muted-foreground" aria-hidden />
+                        <p className="font-medium">{rows.length === 0 ? "No guardian linked yet" : "No guardians match these filters"}</p>
+                        <p className="max-w-sm text-sm text-muted-foreground">
+                          {rows.length === 0 ? "Invite a parent or guardian with the form. They get a secure link by email." : "Try another search or tab."}
+                        </p>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ) : null}
@@ -248,9 +254,15 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
             <Button type="submit" disabled={pending || email.trim() === "" || guardianName.trim().length < 2 || relationship === ""}>
               Send the invitation
             </Button>
-            <p className="text-xs leading-5 text-muted-foreground">
-              Your guardian creates an account, verifies their email and sends us a photo ID and proof they are your parent or guardian. Once our team verifies them, their consent counts. You can link up to three.
-            </p>
+            <ol className="mt-1 grid gap-2 rounded-xl bg-muted/40 p-3 text-xs leading-5 text-muted-foreground">
+              {["They open the link and create an account.", "They send a photo ID and proof they are your parent or guardian.", "Our team verifies them, then their consent counts."].map((line, index) => (
+                <li key={line} className="flex items-start gap-2">
+                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-semibold text-primary">{index + 1}</span>
+                  {line}
+                </li>
+              ))}
+              <li className="pl-6">You can link up to three guardians.</li>
+            </ol>
           </form>
         </Panel>
       </SplitGrid>

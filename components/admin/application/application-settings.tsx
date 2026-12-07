@@ -673,7 +673,6 @@ function PaymentsForm({
   onSaved: (settings: AdminSettings) => void;
 }) {
   const payments = settings.payments;
-  const [gateway, setGateway] = useState(payments.gateway);
   const [mode, setMode] = useState(payments.mode);
   const [keys, setKeys] = useState({ test_secret: "", test_webhook_secret: "", live_secret: "", live_webhook_secret: "" });
   const [clear, setClear] = useState<string[]>([]);
@@ -695,7 +694,6 @@ function PaymentsForm({
     event.preventDefault();
     startTransition(async () => {
       const result = await savePaymentsAction({
-        gateway,
         mode,
         ...Object.fromEntries(Object.entries(keys).filter(([, value]) => value !== "")),
         clear,
@@ -724,27 +722,11 @@ function PaymentsForm({
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-6">
       <Panel
-        title="Gateway and mode"
-        description="Test mode uses Stripe's test cards and moves no real money. Live mode takes real payments."
-        action={
-          <Badge variant={gateway === "stripe" ? (mode === "live" ? "success" : "neutral") : "neutral"}>
-            {gateway === "stripe" ? `Stripe, ${mode} mode` : "Fake gateway (development)"}
-          </Badge>
-        }
+        title="Stripe"
+        description="Payments are taken only through Stripe Checkout. Test mode uses Stripe's test cards and moves no real money; Live mode takes real payments."
+        action={<Badge variant={mode === "live" ? "success" : "neutral"}>{mode === "live" ? "Live mode" : "Test mode"}</Badge>}
       >
-        <FieldGroup className="grid gap-4 sm:grid-cols-2">
-          <Field>
-            <FieldLabel htmlFor="pay-gateway">Gateway</FieldLabel>
-            <Select value={gateway} onValueChange={(value) => setGateway(value as "fake" | "stripe")}>
-              <SelectTrigger id="pay-gateway">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="stripe">Stripe</SelectItem>
-                {payments.production ? null : <SelectItem value="fake">Fake (development only, pays at once)</SelectItem>}
-              </SelectContent>
-            </Select>
-          </Field>
+        <FieldGroup className="grid gap-4 sm:max-w-sm">
           <Field>
             <FieldLabel htmlFor="pay-mode">Active mode</FieldLabel>
             <Select value={mode} onValueChange={(value) => setMode(value as "test" | "live")}>
@@ -802,7 +784,7 @@ function PaymentsForm({
         <Button type="submit" disabled={pending}>
           {pending ? "Saving…" : "Save payments"}
         </Button>
-        <Button type="button" variant="outline" disabled={testing || gateway !== "stripe"} onClick={onTest}>
+        <Button type="button" variant="outline" disabled={testing} onClick={onTest}>
           {testing ? "Testing…" : "Test connection"}
         </Button>
       </div>

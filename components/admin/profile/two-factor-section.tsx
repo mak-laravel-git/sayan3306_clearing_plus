@@ -12,7 +12,7 @@ import {
   type TwoFactorEnrollment,
 } from "@/app/(account)/account/profile/actions";
 import PasswordInput from "@/components/forms/password-input";
-import { KeyRound, ShieldCheck, TriangleAlert } from "lucide-react";
+import { Check, Copy, Download, KeyRound, ShieldCheck, TriangleAlert } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -24,7 +24,6 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { useActionToast } from "@/hooks/use-action-toast";
 
 const PasswordConfirmedContext = createContext(false);
@@ -43,12 +42,62 @@ function ConfirmPasswordField({ id, label = "Confirm your password" }: { id: str
 }
 
 function RecoveryCodesList({ codes }: { codes: string[] }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(codes.join("\n"));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Could not copy. Select the codes and copy them by hand.");
+    }
+  }
+
+  function download() {
+    const url = URL.createObjectURL(new Blob([`${codes.join("\n")}
+`], { type: "text/plain" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "recovery-codes.txt";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl border bg-muted/40 p-4 font-mono text-sm sm:grid-cols-4">
-      {codes.map((code) => (
-        <li key={code}>{code}</li>
-      ))}
-    </ul>
+    <div className="space-y-3">
+      <ul className="grid grid-cols-1 gap-2 rounded-xl border bg-muted/40 p-3 font-mono text-xs sm:grid-cols-2">
+        {codes.map((code) => (
+          <li key={code} className="rounded-md bg-background px-3 py-1.5 text-center break-all ring-1 ring-border">
+            {code}
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline" size="sm" onClick={copy}>
+          {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+          {copied ? "Copied" : "Copy"}
+        </Button>
+        <Button type="button" variant="outline" size="sm" onClick={download}>
+          <Download className="size-4" aria-hidden />
+          Download
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function Step({ number, title, children }: { number: number; title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-4">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+        {number}
+      </span>
+      <div className="min-w-0 flex-1 space-y-3">
+        <p className="pt-0.5 text-sm font-semibold">{title}</p>
+        {children}
+      </div>
+    </div>
   );
 }
 
@@ -113,28 +162,24 @@ function EnableTwoFactorFlow({ onEnabled }: { onEnabled: () => void }) {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-3">
-        <p className="text-sm font-semibold">1. Scan this QR code</p>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+    <div className="space-y-7">
+      <Step number={1} title="Scan this QR code with your authenticator app">
+        <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
           <div
-            className="w-fit rounded-xl border bg-white p-3 [&_svg]:size-40"
+            className="shrink-0 rounded-2xl border bg-white p-3 shadow-sm [&_svg]:block [&_svg]:size-44 [&_svg]:max-w-full"
             // Generated server-side by Laravel's Fortify/Google2FA, not user input.
             dangerouslySetInnerHTML={{ __html: enrollment.qr_code_svg }}
           />
-          <p className="text-sm text-muted-foreground">
-            Can&apos;t scan it? Enter this key manually:
-            <code className="mt-1.5 block w-fit rounded-md bg-muted px-2 py-1 font-mono text-xs break-all text-foreground">
+          <div className="min-w-0 space-y-2 text-sm text-muted-foreground">
+            <p>Can&apos;t scan it? Enter this key in your app instead:</p>
+            <code className="block rounded-lg border bg-muted/50 px-3 py-2 font-mono text-xs tracking-wider break-all text-foreground select-all">
               {enrollment.secret}
             </code>
-          </p>
+          </div>
         </div>
-      </div>
+      </Step>
 
-      <Separator />
-
-      <div className="space-y-3">
-        <p className="text-sm font-semibold">2. Save your recovery codes</p>
+      <Step number={2} title="Save your recovery codes">
         <Alert className="border-amber-500/40 bg-amber-500/10 text-amber-900">
           <TriangleAlert aria-hidden />
           <AlertTitle>Store these somewhere safe</AlertTitle>
@@ -143,28 +188,27 @@ function EnableTwoFactorFlow({ onEnabled }: { onEnabled: () => void }) {
           </AlertDescription>
         </Alert>
         <RecoveryCodesList codes={enrollment.recovery_codes} />
-      </div>
+      </Step>
 
-      <Separator />
-
-      <form action={confirmFormAction} className="space-y-4">
-        <p className="text-sm font-semibold">3. Confirm the code from your app</p>
-        <InputOTP maxLength={6} name="code" inputMode="numeric" autoComplete="one-time-code">
-          <InputOTPGroup>
-            <InputOTPSlot index={0} />
-            <InputOTPSlot index={1} />
-            <InputOTPSlot index={2} />
-          </InputOTPGroup>
-          <InputOTPSeparator />
-          <InputOTPGroup>
-            <InputOTPSlot index={3} />
-            <InputOTPSlot index={4} />
-            <InputOTPSlot index={5} />
-          </InputOTPGroup>
-        </InputOTP>
-        <Button type="submit" disabled={confirmPending}>
-          {confirmPending ? "Confirming…" : "Confirm and enable"}
-        </Button>
+      <form action={confirmFormAction}>
+        <Step number={3} title="Enter the 6-digit code from your app">
+          <InputOTP maxLength={6} name="code" inputMode="numeric" autoComplete="one-time-code">
+            <InputOTPGroup>
+              <InputOTPSlot index={0} />
+              <InputOTPSlot index={1} />
+              <InputOTPSlot index={2} />
+            </InputOTPGroup>
+            <InputOTPSeparator />
+            <InputOTPGroup>
+              <InputOTPSlot index={3} />
+              <InputOTPSlot index={4} />
+              <InputOTPSlot index={5} />
+            </InputOTPGroup>
+          </InputOTP>
+          <Button type="submit" disabled={confirmPending}>
+            {confirmPending ? "Confirming…" : "Confirm and enable"}
+          </Button>
+        </Step>
       </form>
     </div>
   );

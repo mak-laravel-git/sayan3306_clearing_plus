@@ -16,6 +16,10 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { useActionToast } from "@/hooks/use-action-toast";
+import {
+  ACCOUNT_ERASURE_ENABLED,
+  ACCOUNT_ERASURE_PAUSED_MESSAGE,
+} from "@/lib/account/erasure";
 
 export function DangerZone() {
   const [open, setOpen] = useState(false);
@@ -25,6 +29,19 @@ export function DangerZone() {
   );
 
   useActionToast(state);
+
+  if (!ACCOUNT_ERASURE_ENABLED) {
+    return (
+      <div className="space-y-3">
+        <p className="text-sm text-muted-foreground">
+          {ACCOUNT_ERASURE_PAUSED_MESSAGE}
+        </p>
+        <Button variant="destructive" disabled>
+          Delete account
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

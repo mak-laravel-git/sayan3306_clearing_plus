@@ -10,8 +10,10 @@ import {
   requestDeletionAction,
   requestExportAction,
 } from "@/app/(account)/account/privacy/actions";
-import { AccountSection } from "@/components/admin/account/account-chrome";
-import { PageHeader } from "@/components/portal-ui/page-header";
+import {
+  AccountPageHeader,
+  AccountSection,
+} from "@/components/admin/account/account-chrome";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,6 +22,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { TriangleAlert } from "lucide-react";
 import type { DataRequestRow } from "@/lib/account/api";
+import {
+  ACCOUNT_ERASURE_ENABLED,
+  ACCOUNT_ERASURE_PAUSED_MESSAGE,
+} from "@/lib/account/erasure";
 
 function useToastOnResult(
   state: { ok: boolean; message: string } | null,
@@ -63,9 +69,9 @@ export function PrivacyScreen({
   useToastOnResult(reportState);
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-      <PageHeader
-        eyebrow="Account"
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+      <AccountPageHeader
+        active="privacy"
         title="Privacy and data"
         description="Ask for a copy of your data, ask for your account to be erased, or tell us about a safety concern."
       />
@@ -205,31 +211,41 @@ export function PrivacyScreen({
         description="Permanently remove your account and its data."
         danger
       >
-        <form action={deleteAction} className="space-y-4">
-          <Alert className="border-destructive/30 bg-destructive/5 text-destructive">
+        {ACCOUNT_ERASURE_ENABLED ? (
+          <form action={deleteAction} className="space-y-4">
+            <Alert className="border-destructive/30 bg-destructive/5 text-destructive">
+              <TriangleAlert aria-hidden />
+              <AlertTitle>You will be signed out everywhere</AlertTitle>
+              <AlertDescription className="text-destructive/80">
+                Your account is erased after 7 days; sign in before then to take
+                it back.
+              </AlertDescription>
+            </Alert>
+            <Field>
+              <FieldLabel htmlFor="erase_current_password">
+                Confirm your password
+              </FieldLabel>
+              <Input
+                id="erase_current_password"
+                name="current_password"
+                type="password"
+                required
+                autoComplete="current-password"
+              />
+            </Field>
+            <Button type="submit" variant="destructive" disabled={deleting}>
+              {deleting ? "Erasing…" : "Erase my account"}
+            </Button>
+          </form>
+        ) : (
+          <Alert>
             <TriangleAlert aria-hidden />
-            <AlertTitle>You will be signed out everywhere</AlertTitle>
-            <AlertDescription className="text-destructive/80">
-              Your account is erased after 7 days; sign in before then to take
-              it back.
+            <AlertTitle>Temporarily unavailable</AlertTitle>
+            <AlertDescription>
+              {ACCOUNT_ERASURE_PAUSED_MESSAGE}
             </AlertDescription>
           </Alert>
-          <Field>
-            <FieldLabel htmlFor="erase_current_password">
-              Confirm your password
-            </FieldLabel>
-            <Input
-              id="erase_current_password"
-              name="current_password"
-              type="password"
-              required
-              autoComplete="current-password"
-            />
-          </Field>
-          <Button type="submit" variant="destructive" disabled={deleting}>
-            {deleting ? "Erasing…" : "Erase my account"}
-          </Button>
-        </form>
+        )}
       </AccountSection>
     </div>
   );

@@ -56,7 +56,7 @@ export function NavUser({
               <div className="grid min-w-0 flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
                 <span className="truncate text-sm font-semibold text-white">{user.name}</span>
                 <span className="truncate text-xs font-normal text-white/55">
-                  {roleLabel(user.role) || user.email}
+                  {user.name.trim().toLowerCase() === roleLabel(user.role).toLowerCase() ? user.email : roleLabel(user.role) || user.email}
                 </span>
               </div>
               <ChevronsUpDown className="ml-auto size-4 text-white/50 group-data-[collapsible=icon]:hidden" />
