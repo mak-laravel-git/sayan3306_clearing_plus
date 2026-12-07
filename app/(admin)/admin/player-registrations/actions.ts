@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { toResult, type ActionResult } from "@/lib/actions/result";
 import { requirePermission } from "@/lib/auth/dal";
-import { approveRegistration, rejectRegistration, requestRegistrationChanges } from "@/lib/registration/api";
+import { approveRegistration, rejectRegistration, requestRegistrationChanges, retryRegistrationRefund } from "@/lib/registration/api";
 
 /** Each action checks the right again: a server action is a public endpoint. */
 async function run(fallback: string, work: () => Promise<string>): Promise<ActionResult> {
@@ -36,5 +36,12 @@ export async function rejectAction(id: number, reason: string): Promise<ActionRe
   return run("Unable to reject.", async () => {
     await rejectRegistration(id, reason.trim());
     return "Rejected, and the fee has been refunded in full.";
+  });
+}
+
+export async function retryRefundAction(id: number): Promise<ActionResult> {
+  return run("Unable to retry the refund.", async () => {
+    await retryRegistrationRefund(id);
+    return "Refund requested again.";
   });
 }

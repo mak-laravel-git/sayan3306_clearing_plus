@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
-import { jobPlusAction, payAction, resubmitAction, saveClubAction, saveProfileAction } from "@/app/(player)/player/registration/actions";
+import { jobPlusAction, payAction, renewAction, resubmitAction, saveClubAction, saveProfileAction } from "@/app/(player)/player/registration/actions";
 import { PageHeader } from "@/components/portal-ui/page-header";
 import { Panel } from "@/components/portal-ui/panel";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
@@ -85,7 +85,9 @@ export function RegistrationWizard({ registration }: { registration: Registratio
         actions={<Badge variant={registration.live ? "success" : "warning"}>{registration.status_label}</Badge>}
       />
 
+      <CheckoutReturn registration={registration} />
       <StatusBanner registration={registration} />
+      <RenewPanel registration={registration} />
 
       {editing ? (
         <>
@@ -192,7 +194,7 @@ function StatusBanner({ registration }: { registration: RegistrationView }) {
     tone = "border-red-200 bg-red-50 text-red-900";
     icon = <AlertTriangle className="size-4" aria-hidden />;
     title = "Your registration was not approved";
-    text = `${registration.decision_reason ?? ""} ${registration.payment?.status === "refunded" ? "Your fee has been refunded in full." : ""}`.trim();
+    text = `${registration.decision_reason ?? ""} ${registration.payment?.status === "refunded" ? "Your fee has been refunded in full." : registration.payment?.refund_status === "failed" ? "We are sorting out your refund and will email you." : ""}`.trim();
   } else if (status === "expired") {
     title = "Your registration has expired";
     text = "We will send you an invitation to renew.";
@@ -452,6 +454,7 @@ function LinkStep({ done, title, body, href, cta }: { done: boolean; title: stri
 function PayStep({ registration }: { registration: RegistrationView }) {
   const { run, pending } = useRun();
   const ready = registration.status === "awaiting_payment" && registration.fee !== null;
+  const continuing = registration.payment?.status === "pending" && registration.payment.awaiting_confirmation;
   const missing = (Object.keys(STEP_LABEL) as StepKey[]).filter((key) => key !== "payment" && registration.steps[key].applies && !registration.steps[key].done);
 
   return (
@@ -472,9 +475,74 @@ function PayStep({ registration }: { registration: RegistrationView }) {
 
       <Button className="mt-5 w-fit" disabled={!ready || pending} onClick={() => run(() => payAction())}>
         {!ready ? <Lock data-icon="inline-start" aria-hidden /> : null}
-        {pending ? "Taking payment…" : registration.fee ? `Pay ${registration.fee.amount} and submit` : "Pay and submit"}
+        {pending ? "Opening the payment page…" : continuing ? "Continue to payment" : registration.fee ? `Pay ${registration.fee.amount} and submit` : "Pay and submit"}
       </Button>
-      <p className="mt-2 text-xs text-muted-foreground">Payments are taken securely. Card payments by Stripe are coming soon; until then this uses a test payment.</p>
+      <p className="mt-2 text-xs text-muted-foreground">You pay on Stripe&apos;s secure page, so your card details never reach us. Nothing is saved and nothing is ever charged again on its own.{registration.is_minor ? " Your guardian can also pay this from their own account." : ""}</p>
+    </Panel>
+  );
+}
+
+/** Back from Stripe: wait for the signed confirmation (it can arrive after the page does), or say the payment was cancelled. */
+function CheckoutReturn({ registration }: { registration: RegistrationView }) {
+  const router = useRouter();
+  const returned = useSearchParams().get("checkout");
+  const waiting = returned === "success" && (registration.status === "awaiting_payment" || registration.payment?.status === "pending");
+  const [tries, setTries] = useState(0);
+
+  useEffect(() => {
+    if (!waiting || tries >= 20) return;
+    const timer = setTimeout(() => {
+      setTries((count) => count + 1);
+      router.refresh();
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [waiting, tries, router]);
+
+  if (returned === "cancelled" && registration.status === "awaiting_payment") {
+    return (
+      <div role="status" className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700">
+        <p className="font-semibold">Payment cancelled</p>
+        <p>Nothing was charged. You can pay whenever you are ready.</p>
+      </div>
+    );
+  }
+
+  if (registration.payment?.status === "failed" && registration.status === "awaiting_payment") {
+    return (
+      <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-900">
+        <p className="font-semibold">The payment did not go through</p>
+        <p>{registration.payment.failure_reason ?? "Please try again."} Nothing was charged.</p>
+      </div>
+    );
+  }
+
+  if (!waiting) return null;
+
+  return (
+    <div role="status" className="flex items-start gap-4 rounded-2xl border border-sky-200 bg-sky-50 p-5 text-sky-900">
+      <Clock className="mt-0.5 size-4 shrink-0" aria-hidden />
+      <div className="text-sm">
+        <p className="font-semibold">Confirming your payment…</p>
+        <p>{tries >= 20 ? "This is taking longer than usual. You do not need to pay again: we will email you as soon as Stripe confirms it, and this page will update." : "Stripe is confirming it with your bank. This page updates by itself."}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Renewal is always a choice: the invitation and this button, never a charge on its own. */
+function RenewPanel({ registration }: { registration: RegistrationView }) {
+  const { run, pending } = useRun();
+
+  if (!registration.renewal.can_renew) return null;
+
+  return (
+    <Panel
+      title={registration.status === "expired" ? "Renew your registration" : "Your registration ends soon"}
+      description="Renew for another twelve months. Renewal is never automatic: nothing is charged unless you press the button."
+    >
+      <Button className="w-fit" disabled={pending} onClick={() => run(() => renewAction())}>
+        {pending ? "Opening the payment page…" : registration.fee ? `Renew for ${registration.fee.amount}` : "Renew now"}
+      </Button>
     </Panel>
   );
 }
@@ -496,7 +564,7 @@ function SummaryPanel({ registration }: { registration: RegistrationView }) {
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { icon: Building2, label: "Releasing club", value: registration.releasing_club.name ?? "-" },
-          { icon: CreditCard, label: "Fee paid", value: registration.fee?.amount ?? "-" },
+          { icon: CreditCard, label: registration.payment?.paid_by ? `Fee paid by ${registration.payment.paid_by}` : "Fee paid", value: registration.fee?.amount ?? "-" },
           { icon: Send, label: "Submitted", value: registration.submitted_at ? new Date(registration.submitted_at).toLocaleDateString("en-GB", { dateStyle: "medium" }) : "-" },
           ...(registration.expires_at ? [{ icon: CalendarCheck, label: "Valid until", value: new Date(registration.expires_at).toLocaleDateString("en-GB", { dateStyle: "medium" }) }] : []),
         ].map(({ icon: Icon, label, value }) => (

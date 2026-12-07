@@ -6,8 +6,11 @@ import { ApiError } from "@/lib/auth/api-error";
 import { SessionExpiredError } from "@/lib/auth/session-expired";
 import {
   saveGeneralSettings,
+  savePaymentsSettings,
   saveSmtpSettings,
+  testPaymentsConnection,
   type AdminSettings,
+  type PaymentsInput,
   type SmtpEncryption,
 } from "@/lib/settings/admin";
 
@@ -70,5 +73,30 @@ export async function saveSmtpAction(input: {
     return { ok: true, message: "Mail settings saved.", settings };
   } catch (error) {
     return toResult(error, "Unable to save mail settings.");
+  }
+}
+
+export async function savePaymentsAction(input: PaymentsInput): Promise<SettingsActionResult> {
+  try {
+    const settings = await savePaymentsSettings(input);
+    revalidatePath("/admin/application", "layout");
+    return { ok: true, message: "Payment settings saved.", settings };
+  } catch (error) {
+    if (error instanceof ApiError) {
+      const errors = (error.body as { errors?: Record<string, string[]> } | undefined)?.errors;
+      const first = errors ? Object.values(errors)[0]?.[0] : undefined;
+      if (first) return { ok: false, message: first };
+    }
+    return toResult(error, "Unable to save payment settings.");
+  }
+}
+
+export async function testPaymentsAction(): Promise<{ ok: boolean; message: string }> {
+  try {
+    const result = await testPaymentsConnection();
+    return { ok: true, message: `Connected to Stripe in ${result.mode} mode.` };
+  } catch (error) {
+    if (error instanceof SessionExpiredError) throw error;
+    return { ok: false, message: error instanceof ApiError ? error.message : "Could not reach Stripe." };
   }
 }

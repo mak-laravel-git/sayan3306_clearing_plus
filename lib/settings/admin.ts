@@ -17,9 +17,33 @@ export type SmtpSettings = {
   from_name: string;
 };
 
+export type StripeKeyState = { set: boolean; source: "settings" | "environment" | "none"; last_four: string | null };
+
+export type PaymentsSettings = {
+  gateway: "fake" | "stripe";
+  mode: "test" | "live";
+  production: boolean;
+  webhook_url: string;
+  webhook_events: string[];
+  test: { secret: StripeKeyState; webhook_secret: StripeKeyState };
+  live: { secret: StripeKeyState; webhook_secret: StripeKeyState };
+};
+
+export type PaymentsInput = {
+  gateway: "fake" | "stripe";
+  mode: "test" | "live";
+  test_secret?: string;
+  test_webhook_secret?: string;
+  live_secret?: string;
+  live_webhook_secret?: string;
+  clear?: string[];
+  current_password?: string;
+};
+
 export type AdminSettings = {
   general: PublicSettings & { audit_retention_days: number; api_docs_enabled?: boolean; api_docs_admin_enabled?: boolean };
   smtp: SmtpSettings;
+  payments: PaymentsSettings;
 };
 
 function rewrite(settings: AdminSettings): AdminSettings {
@@ -74,6 +98,19 @@ export async function saveSmtpSettings(input: {
     input,
   );
   return rewrite(data.settings);
+}
+
+export async function savePaymentsSettings(input: PaymentsInput) {
+  const data = await authedRequest<{ settings: AdminSettings }>(
+    "put",
+    "/admin/settings/payments",
+    input,
+  );
+  return rewrite(data.settings);
+}
+
+export async function testPaymentsConnection() {
+  return authedRequest<{ mode: string }>("post", "/admin/settings/payments/test");
 }
 
 export async function uploadBrandFile(kind: "logo" | "favicon", file: File) {

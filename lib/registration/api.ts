@@ -36,6 +36,22 @@ export type PlayerProfileData = {
   nominated_grassroots_club: string | null;
 };
 
+export type PaymentView = {
+  status: "pending" | "paid" | "failed" | "refunded";
+  kind: "registration" | "renewal";
+  paid_at: string | null;
+  /** The guardian's name when a guardian paid for the player. */
+  paid_by: string | null;
+  paid_by_guardian: boolean;
+  refunded_at: string | null;
+  refund_reason: string | null;
+  refund_status: "pending" | "succeeded" | "failed" | null;
+  failure_reason: string | null;
+  /** The payer opened the payment page; the confirmation from the bank has not arrived yet. */
+  awaiting_confirmation: boolean;
+  checkout_url: string | null;
+};
+
 export type RegistrationView = {
   status: RegistrationStatus;
   status_label: string;
@@ -53,7 +69,8 @@ export type RegistrationView = {
     release_date: string | null;
   };
   fee: { amount_minor: number; amount: string; currency: string; reason: string; reason_label: string } | null;
-  payment: { status: "pending" | "paid" | "failed" | "refunded"; paid_at: string | null; refunded_at: string | null; refund_reason: string | null } | null;
+  payment: PaymentView | null;
+  renewal: { can_renew: boolean; invited_at: string | null; renewed_at: string | null; automatic: false };
   submitted_at: string | null;
   decided_at: string | null;
   decision_reason: string | null;
@@ -76,7 +93,29 @@ export const saveReleasingClub = (body: Record<string, unknown>) =>
 export const saveJobPlusInterest = (interested: boolean) =>
   authedRequest<RegistrationView>("put", "/player/registration/job-plus", { interested });
 
-export const payRegistration = () => authedRequest<RegistrationView>("post", "/player/registration/payment");
+/** Starts the payment. `checkout_url` is the Stripe page to send the payer to (null when it was paid at once). */
+export const payRegistration = () =>
+  authedRequest<RegistrationView & { checkout_url: string | null }>("post", "/player/registration/payment");
+
+export const renewRegistration = () =>
+  authedRequest<RegistrationView & { checkout_url: string | null }>("post", "/player/registration/renewal");
+
+export type PaymentRow = {
+  id: number;
+  reference: string;
+  description: string;
+  amount_minor: number;
+  amount: string;
+  status: "pending" | "paid" | "failed" | "refunded";
+  kind: "registration" | "renewal";
+  paid_by: string | null;
+  date: string | null;
+  refunded_at: string | null;
+  refund_status: "pending" | "succeeded" | "failed" | null;
+};
+
+export const getRegistrationPayments = async () =>
+  (await authedRequest<{ payments: PaymentRow[] }>("get", "/player/registration/payments")).payments;
 
 export const resubmitRegistration = () => authedRequest<RegistrationView>("post", "/player/registration/resubmit");
 
@@ -88,6 +127,8 @@ export type AdminRegistrationRow = {
   releasing_club: string | null;
   fee: string | null;
   payment_status: string | null;
+  refund_status: "pending" | "succeeded" | "failed" | null;
+  paid_by_guardian: boolean;
   submitted_at: string | null;
   decided_at: string | null;
   decision_reason: string | null;
@@ -104,6 +145,8 @@ export const requestRegistrationChanges = (id: number, note: string) =>
   authedRequest<AdminRegistrationRow>("post", `/admin/player-registrations/${id}/request-changes`, { note });
 export const rejectRegistration = (id: number, reason: string) =>
   authedRequest<AdminRegistrationRow>("post", `/admin/player-registrations/${id}/reject`, { reason });
+
+export const retryRegistrationRefund = (id: number) => authedRequest<AdminRegistrationRow>("post", `/admin/player-registrations/${id}/retry-refund`);
 
 export const uploadRegistrationPhoto = (file: Blob, filename = "photo.png") => {
   const body = new FormData();

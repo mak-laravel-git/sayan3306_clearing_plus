@@ -1,11 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 import { toResult, type ActionResult } from "@/lib/actions/result";
 import {
   deleteGuardianDocument,
   grantConsent,
+  payForPlayer,
+  renewForPlayer,
   reportConcern,
   saveGuardianProfile,
   submitGuardianVerification,
@@ -99,4 +102,25 @@ export async function submitGuardianAction(): Promise<ActionResult> {
   } catch (error) {
     return toResult(error, "Unable to send it for review.");
   }
+}
+
+/** Sends the guardian to Stripe's page; the money counts once Stripe's signed webhook arrives. */
+async function checkout(playerId: number, start: (id: number) => Promise<{ checkout_url: string | null }>, fallback: string): Promise<ActionResult> {
+  let url: string | null = null;
+  const result = await run(playerId, fallback, async (id) => {
+    url = (await start(id)).checkout_url;
+  }, "Payment received.");
+
+  revalidatePath("/guardian/pay");
+  if (result.ok && url) redirect(url);
+
+  return result;
+}
+
+export async function payForPlayerAction(playerId: number): Promise<ActionResult> {
+  return checkout(playerId, payForPlayer, "Unable to start the payment.");
+}
+
+export async function renewForPlayerAction(playerId: number): Promise<ActionResult> {
+  return checkout(playerId, renewForPlayer, "Unable to start the renewal.");
 }

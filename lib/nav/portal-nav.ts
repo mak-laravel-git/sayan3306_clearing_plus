@@ -224,6 +224,7 @@ const adminGroups: { label: string; items: Item[] }[] = [
         children: [
           { title: "General", href: "/admin/application", icon: Settings2 },
           { title: "SMTP", href: "/admin/application/smtp", icon: Mail },
+          { title: "Payments", href: "/admin/application/payments", icon: CreditCard },
           {
             title: "Security policy",
             href: "/admin/application/security",
@@ -371,6 +372,11 @@ const simpleGroups: Record<
           title: "Guardian Consent",
           href: "/guardian/consent",
           icon: ShieldCheck,
+        },
+        {
+          title: "Registration fee",
+          href: "/guardian/pay",
+          icon: CreditCard,
         },
         {
           title: "Player Progress",
