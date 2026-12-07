@@ -9,10 +9,17 @@ import { authedRequest } from "@/lib/auth/api";
  * taken from the page: the API reads who is asking from the token.
  */
 
+export type GuardianVerification = "unverified" | "pending_review" | "verified" | "changes_requested" | "rejected" | "revoked";
+
 export type GuardianLinkRow = {
   id: number;
   email: string;
+  name: string | null;
+  relationship: string | null;
   status: "invited" | "accepted" | "declined" | "expired" | "revoked";
+  /** Staff verification of an accepted guardian; null while only invited. */
+  verification: GuardianVerification | null;
+  verification_label: string | null;
   invited_at: string;
   expires_at: string | null;
   consent_given: boolean;
@@ -21,7 +28,8 @@ export type GuardianLinkRow = {
 export type GuardiansOverview = { is_minor: boolean; visible: boolean; guardians: GuardianLinkRow[] };
 
 export const getGuardians = () => authedRequest<GuardiansOverview>("get", "/player/guardians");
-export const inviteGuardian = (email: string) => authedRequest<unknown>("post", "/player/guardians", { email });
+export type GuardianInvite = { name: string; email: string; relationship: string; relationship_other?: string };
+export const inviteGuardian = (invite: GuardianInvite) => authedRequest<unknown>("post", "/player/guardians", invite);
 export const resendGuardian = (id: number) => authedRequest<unknown>("post", `/player/guardians/${id}/resend`);
 export const removeGuardian = (id: number) => authedRequest<unknown>("delete", `/player/guardians/${id}`);
 
@@ -31,17 +39,97 @@ export const getGuardedPlayers = async () => (await authedRequest<{ players: Gua
 export const withdrawConsent = (playerId: number) => authedRequest<unknown>("post", `/guardian/players/${playerId}/consent/withdraw`);
 export const grantConsent = (playerId: number) => authedRequest<unknown>("post", `/guardian/players/${playerId}/consent/grant`);
 
+export type GuardianStepKey = "email" | "details" | "id" | "relationship_proof" | "address_proof";
+
+export type GuardianSetup = {
+  status: GuardianVerification;
+  status_label: string;
+  editable: boolean;
+  verified: boolean;
+  trust_level: "basic" | "strong";
+  decision_reason: string | null;
+  submitted_at: string | null;
+  decided_at: string | null;
+  steps: Record<GuardianStepKey, { done: boolean; required: boolean }>;
+  missing: GuardianStepKey[];
+  can_submit: boolean;
+  details: {
+    name: string;
+    email: string;
+    email_verified: boolean;
+    relationship: string | null;
+    relationship_other: string | null;
+    phone: string | null;
+    date_of_birth: string | null;
+    address: string | null;
+  };
+  relationships: { value: string; label: string }[];
+  document_types: { required: string[]; optional: string[] };
+};
+
+export type GuardianProfileInput = {
+  name: string;
+  relationship: string;
+  relationship_other?: string;
+  phone: string;
+  date_of_birth: string;
+  address?: string;
+};
+
+export const getGuardianSetup = () => authedRequest<GuardianSetup>("get", "/guardian/setup");
+export const saveGuardianProfile = (input: GuardianProfileInput) => authedRequest<GuardianSetup>("put", "/guardian/profile", input);
+export const submitGuardianVerification = () => authedRequest<GuardianSetup>("post", "/guardian/submit");
+
+export type GuardianDocumentRow = Omit<DocumentRow, "type"> & { type: "guardian_id" | "relationship_proof" | "address_proof" };
+export type GuardianDocumentList = { documents: GuardianDocumentRow[]; locked: boolean; max_kilobytes: number; retention_days: number };
+
+export const getGuardianDocuments = () => authedRequest<GuardianDocumentList>("get", "/guardian/documents");
+export const uploadGuardianDocument = (form: FormData) => authedRequest<unknown>("post", "/guardian/documents", form);
+export const deleteGuardianDocument = (id: number) => authedRequest<unknown>("delete", `/guardian/documents/${id}`);
+
+export type GuardianProgress = {
+  player: { id: number; name: string; is_minor: boolean };
+  registration: {
+    status: string;
+    status_label: string;
+    live: boolean;
+    steps: Record<string, { done: boolean; applies: boolean }>;
+    releasing_club: { name: string | null; country: string | null; release_date: string | null };
+    fee: { amount: string; reason_label: string | null } | null;
+    payment: { status: string; paid_at: string | null; refunded_at: string | null; refund_reason: string | null } | null;
+    submitted_at: string | null;
+    decided_at: string | null;
+    decision_reason: string | null;
+    expires_at: string | null;
+    refund_policy: string;
+  };
+  consent: { given: boolean; history: { granted_at: string; withdrawn_at: string | null; terms_version: string; scope: string }[] };
+};
+
+export const getGuardianProgress = (playerId: number) => authedRequest<GuardianProgress>("get", `/guardian/players/${playerId}/progress`);
+
 export type DocumentRow = {
   id: number;
-  type: "id" | "release_letter";
+  type: "id" | "release_letter" | "academy_history";
   name: string;
+  mime: string;
   size: number;
   status: "pending_scan" | "clean" | "rejected";
   uploaded_at: string;
   keep_until: string;
 };
 
-export const getDocuments = async () => (await authedRequest<{ documents: DocumentRow[] }>("get", "/player/documents")).documents;
+export type DocumentList = {
+  documents: DocumentRow[];
+  /** True while the papers must stay as they are (under review or approved). */
+  locked: boolean;
+  lock_reason: string | null;
+  max_kilobytes: number;
+  max_academy_files: number;
+  retention_days: number;
+};
+
+export const getDocuments = async () => authedRequest<DocumentList>("get", "/player/documents");
 export const uploadDocument = (form: FormData) => authedRequest<unknown>("post", "/player/documents", form);
 export const deleteDocument = (id: number) => authedRequest<unknown>("delete", `/player/documents/${id}`);
 export const documentLink = async (id: number) => (await authedRequest<{ url: string }>("post", `/documents/${id}/link`)).url;
@@ -90,6 +178,40 @@ export type AdminGuardianLink = {
 
 export const adminGuardianLinks = async (status?: string) =>
   (await authedRequest<{ links: AdminGuardianLink[] }>("get", `/admin/guardian-links${status ? `?status=${status}` : ""}`)).links;
+
+export type AdminGuardianSummary = {
+  id: number;
+  status: GuardianVerification;
+  status_label: string;
+  trust_level: "basic" | "strong";
+  name: string;
+  email: string;
+  relationship: string | null;
+  submitted_at: string | null;
+  decided_at: string | null;
+  players: string[];
+};
+
+export type AdminGuardianDetail = AdminGuardianSummary & {
+  decision_reason: string | null;
+  details: {
+    phone: string | null;
+    date_of_birth: string | null;
+    address: string | null;
+    email_verified: boolean;
+    relationship: string | null;
+    relationship_other: string | null;
+  };
+  steps: Record<GuardianStepKey, { done: boolean; required: boolean }>;
+  documents: { id: number; type: string; name: string; status: string; uploaded_at: string }[];
+  links: { player: { id: number; name: string; date_of_birth: string | null }; named_by_player: string | null; relationship_by_player: string | null; accepted_at: string | null }[];
+};
+
+export const adminGuardians = async (status?: string) =>
+  (await authedRequest<{ guardians: AdminGuardianSummary[] }>("get", `/admin/guardians${status ? `?status=${status}&per_page=100` : "?per_page=100"}`)).guardians;
+export const adminGuardian = (id: number) => authedRequest<AdminGuardianDetail>("get", `/admin/guardians/${id}`);
+export const decideGuardian = (id: number, action: "approve" | "request-changes" | "reject" | "revoke", reason?: string) =>
+  authedRequest<AdminGuardianDetail>("post", `/admin/guardians/${id}/${action}`, reason ? { reason } : undefined);
 
 export type AdminEmployer = {
   id: number;

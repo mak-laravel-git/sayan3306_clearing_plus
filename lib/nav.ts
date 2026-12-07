@@ -8,6 +8,10 @@ export type NavItem = {
   href?: string;
   icon: NavIcon;
   children?: NavItem[];
+  /** Shown with a lock and not clickable; the server still refuses the page and its API calls. */
+  locked?: boolean;
+  /** Why it is locked, finishing the sentence "Locked until …". Defaults to the registration wording. */
+  lockedReason?: string;
 };
 
 export type NavGroup = {

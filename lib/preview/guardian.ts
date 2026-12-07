@@ -89,7 +89,7 @@ export type PpmConversation = {
 export const ppmConversations: PpmConversation[] = [
   {
     id: 1,
-    name: "Priya Nair",
+    name: "Sarah Okafor",
     role: "Placement Manager",
     lastMessage: "Sharing the trial schedule for next week.",
     updatedAt: "Yesterday",
@@ -97,7 +97,7 @@ export const ppmConversations: PpmConversation[] = [
   },
   {
     id: 2,
-    name: "Daniel Reyes",
+    name: "Sarah Okafor",
     role: "Placement Manager",
     lastMessage: "Consent form received, thank you.",
     updatedAt: "3 days ago",
@@ -249,7 +249,7 @@ export type GuardianThread = {
 export const guardianThreads: GuardianThread[] = [
   {
     id: 1,
-    name: "Priya Nair",
+    name: "Sarah Okafor",
     role: "Placement Manager",
     unread: true,
     updatedAt: "Yesterday",
@@ -276,7 +276,7 @@ export const guardianThreads: GuardianThread[] = [
   },
   {
     id: 2,
-    name: "Daniel Reyes",
+    name: "Sarah Okafor",
     role: "Placement Manager",
     unread: false,
     updatedAt: "3 days ago",

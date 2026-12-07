@@ -19,6 +19,7 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { previewShortlist, type PreviewShortlistEntry } from "@/lib/preview/club";
+import { clubPlayerLabel } from "@/lib/clubs/player-label";
 
 export function ShortlistScreen() {
   const [rows, setRows] = useState(previewShortlist);
@@ -30,8 +31,8 @@ export function ShortlistScreen() {
     () =>
       rows.filter(
         (row) =>
-          (tab === "all" || (tab === "trial" ? row.note.includes("Trial") : !row.note.includes("Trial"))) &&
-          `${row.name} ${row.positions} ${row.note}`.toLowerCase().includes(search.trim().toLowerCase()),
+          (tab === "all" || (tab === "trial" ? row.note.includes("Claim submitted") : !row.note.includes("Claim submitted"))) &&
+          `${clubPlayerLabel(row.name, row.claimApproved)} ${row.positions} ${row.note}`.toLowerCase().includes(search.trim().toLowerCase()),
       ),
     [rows, search, tab],
   );
@@ -48,7 +49,7 @@ export function ShortlistScreen() {
 
       <StatGrid>
         <StatCard label="Shortlisted" value={rows.length} icon={Users} note="Across all positions" tone="muted" />
-        <StatCard label="Trial invited" value={rows.filter((row) => row.note.includes("Trial")).length} icon={Handshake} note="Via your PPM" tone="success" />
+        <StatCard label="Claim submitted" value={rows.filter((row) => row.note.includes("Claim submitted")).length} icon={Handshake} note="Handled by your PPM" tone="success" />
         <StatCard label="Awaiting PPM" value={rows.filter((row) => row.note.includes("PPM")).length} icon={Eye} note="Review in progress" tone="muted" />
         <StatCard label="Watching" value={rows.filter((row) => row.note.includes("Watching")).length} icon={StickyNote} note="Next window" tone="primary" />
       </StatGrid>
@@ -71,8 +72,8 @@ export function ShortlistScreen() {
                 },
                 items: [
                   { value: "all", label: "All", count: rows.length },
-                  { value: "trial", label: "Trial invited", count: rows.filter((row) => row.note.includes("Trial")).length },
-                  { value: "other", label: "Other", count: rows.filter((row) => !row.note.includes("Trial")).length },
+                  { value: "trial", label: "Claim submitted", count: rows.filter((row) => row.note.includes("Claim submitted")).length },
+                  { value: "other", label: "Other", count: rows.filter((row) => !row.note.includes("Claim submitted")).length },
                 ],
               }}
             />
@@ -91,17 +92,17 @@ export function ShortlistScreen() {
               {pager.slice.map((row) => (
                 <TableRow key={row.id} className="cursor-pointer" onClick={() => setDetail(row)}>
                   <TableCell className="px-5">
-                    <PersonCell name={row.name} subtitle={`${row.age} · ${row.nation}`} />
+                    <PersonCell name={clubPlayerLabel(row.name, row.claimApproved)} subtitle={`${row.age} · ${row.nation}`} />
                   </TableCell>
                   <TableCell className="hidden md:table-cell text-muted-foreground">{row.positions}</TableCell>
                   <TableCell className="hidden md:table-cell text-muted-foreground">{row.addedOn}</TableCell>
                   <TableCell>
-                    <Badge variant={row.note.includes("Trial") ? "success" : row.note.includes("PPM") ? "warning" : "neutral"}>{row.note}</Badge>
+                    <Badge variant={row.note.includes("Claim submitted") ? "success" : row.note.includes("PPM") ? "warning" : "neutral"}>{row.note}</Badge>
                   </TableCell>
                   <TableCell onClick={(event) => event.stopPropagation()}>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${row.name}`}>
+                        <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${clubPlayerLabel(row.name, row.claimApproved)}`}>
                           <MoreHorizontal aria-hidden />
                         </Button>
                       </DropdownMenuTrigger>
@@ -135,7 +136,7 @@ export function ShortlistScreen() {
           {detail ? (
             <>
               <SheetHeader>
-                <SheetTitle>{detail.name}</SheetTitle>
+                <SheetTitle>{clubPlayerLabel(detail.name, detail.claimApproved)}</SheetTitle>
                 <SheetDescription>
                   {detail.positions} · added {detail.addedOn}
                 </SheetDescription>

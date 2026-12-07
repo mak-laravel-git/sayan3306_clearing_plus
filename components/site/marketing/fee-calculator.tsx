@@ -25,7 +25,7 @@ function formatGbp(value: number) {
 
 export function FeeCalculator() {
   const [salary, setSalary] = useState(clubFeeCalculatorDefaults.salaryExample)
-  const fee = useMemo(() => Math.round(salary * clubFeeCalculatorDefaults.rate), [salary])
+  const fee = useMemo(() => Math.max(3000, Math.round(salary * clubFeeCalculatorDefaults.rate)), [salary])
 
   return (
     <SectionReveal>

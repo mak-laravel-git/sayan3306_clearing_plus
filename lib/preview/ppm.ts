@@ -193,7 +193,7 @@ export const ppmCrmSample: PpmThread[] = [
     id: "T-1",
     contact: "Jordan Ellis",
     role: "Player",
-    subject: "Medical form for trial",
+    subject: "Trial day arrangements",
     last: "Today 09:42",
     owner: "Sarah Okafor",
     status: "Replied",

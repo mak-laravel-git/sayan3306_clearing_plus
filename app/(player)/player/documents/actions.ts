@@ -15,11 +15,13 @@ export async function uploadDocumentAction(_previous: ActionResult | null, formD
 
     const body = new FormData();
     body.set("type", String(formData.get("type") ?? ""));
+    const replaces = formData.get("replaces");
+    if (replaces) body.set("replaces", String(replaces));
     body.set("file", file);
     await uploadDocument(body);
 
     revalidatePath("/player/documents");
-    return { ok: true, message: "Document uploaded." };
+    return { ok: true, message: replaces ? "Document replaced." : "Document uploaded." };
   } catch (error) {
     return toResult(error, "Unable to upload the document.");
   }

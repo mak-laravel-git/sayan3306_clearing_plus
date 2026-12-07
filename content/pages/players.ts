@@ -26,6 +26,10 @@ export const playersPage = {
       description: "Trials, dates, travel guidance and named contacts — managed for you.",
     },
     {
+      title: "Nominate your grassroots club",
+      description: "5% of your placement fee goes back to the club you choose.",
+    },
+    {
       title: "Job+ career opt-in is FREE to register",
       description: "Explore careers beyond football with a human-reviewed CV — free for candidates.",
     },
@@ -36,7 +40,7 @@ export const playersPage = {
     title: "Visible to verified clubs",
     items: [
       "Profile photo",
-      "Name & age",
+      "First name & surname initial, age",
       "Country",
       "Position(s)",
       "Preferred foot",
@@ -76,7 +80,7 @@ export const playersPage = {
       name: "If Releasing Club is NOT a Founding Club Member",
       price: "£49.99",
       period: "/year",
-      description: "Players based in England, Scotland, Wales or Northern Ireland.",
+      description: "Releasing club is NOT a Founding Club Member.",
     },
     {
       id: "international",
@@ -96,6 +100,10 @@ export const playersPage = {
   faqHeading: "Good to know.",
   faq: [
     {
+      question: "Can I opt into Job+ later?",
+      answer: "Yes. You can opt in from your dashboard at any time. Job+ is free for players.",
+    },
+    {
       question: "Who can register as a player?",
       answer:
         "Players released from professional or recognised football academies, aged 16 and over. Players aged 16–17 need verified guardian consent before their profile becomes visible to clubs.",
@@ -103,11 +111,11 @@ export const playersPage = {
     {
       question: "How much is the Annual Player Registration Admin Fee?",
       answer:
-        "The Annual Player Registration Admin Fee (valid 12 months) is £24.99, £49.99 or £29.99 depending on releasing club and country. It is calculated automatically — you do not pick a fee tier.",
+        "The Annual Player Registration Admin Fee (valid 12 months) is £24.99, £49.99 or £29.99 depending on releasing club and country. It is paid when you submit your registration and fully refunded if your registration is not approved. There are no other player fees.",
     },
     {
       question: "Can clubs contact me directly?",
-      answer: "Not by default. Claims are mediated by a PPM so contact stays controlled and auditable.",
+      answer: "No. Clubs must go through your PPM. The PPM may open a monitored channel for a specific Claim, with your guardian copied if you’re under 18.",
     },
     {
       question: "Who pays the player placement fee?",

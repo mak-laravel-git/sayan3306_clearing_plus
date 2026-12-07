@@ -1,4 +1,3 @@
-import type { DocumentRow, GuardianLinkRow } from "@/lib/account/api";
 
 /** Sample data for player portal screens that don't have a backend yet. */
 
@@ -24,7 +23,9 @@ export type PlayerProfile = {
   weight: string;
   dateOfBirth: string;
   nationality: string;
-  currentClub: string;
+  releasingClub: string;
+  releaseDate: string;
+  nominatedGrassrootsClub: string;
   bio: string;
   stats: {
     appearances: number;
@@ -45,7 +46,9 @@ export const playerProfile: PlayerProfile = {
   weight: "74 kg",
   dateOfBirth: "12 Mar 2008",
   nationality: "England",
-  currentClub: "Ashford Rovers FC (Academy U18)",
+  releasingClub: "Kingsmere United Academy (Founding Club Member)",
+  releaseDate: "30 Jun 2025",
+  nominatedGrassrootsClub: "Riverside Youth FC",
   bio: "Composed finisher with strong movement in the box. Captained the U18s this season and is looking for a clearing pathway into a professional academy.",
   stats: {
     appearances: 38,
@@ -153,8 +156,8 @@ export type VerificationStatus = {
 };
 
 export const verificationStatus: VerificationStatus = {
-  completed: 3,
-  total: 4,
+  completed: 4,
+  total: 5,
   steps: [
     {
       label: "Photo ID",
@@ -177,11 +180,18 @@ export const verificationStatus: VerificationStatus = {
       updatedAt: "Verified 2 days ago",
     },
     {
-      label: "Guardian release letter",
+      label: "Club release letter",
+      description:
+        "Required for all players. Issued by the club that released you.",
+      status: "verified",
+      updatedAt: "Verified 3 days ago",
+    },
+    {
+      label: "Guardian consent",
       description:
         "Required for players under 18 before clubs can view full profile details.",
       status: "action_required",
-      updatedAt: "Awaiting upload",
+      updatedAt: "Awaiting guardian",
     },
   ],
 };
@@ -248,6 +258,8 @@ export type PlayerClaim = {
   updatedAt: string;
   decision: PlayerDecision;
   decisionAt?: string;
+  /** Date the player must decide by (14 days; one Hold of up to 7 days). */
+  decisionDeadline?: string;
 };
 
 export const myClaims: PlayerClaim[] = [
@@ -258,6 +270,7 @@ export const myClaims: PlayerClaim[] = [
     stage: "PPM Review",
     updatedAt: "Today",
     decision: null,
+    decisionDeadline: "Decide within 14 days of approval",
   },
   {
     id: "CLM-2040",
@@ -267,6 +280,7 @@ export const myClaims: PlayerClaim[] = [
     updatedAt: "18 Feb 2026",
     decision: "Held — up to 7 days",
     decisionAt: "18 Feb 2026",
+    decisionDeadline: "Hold ends 25 Feb 2026",
   },
   {
     id: "CLM-2032",
@@ -308,8 +322,8 @@ export type PpmMessage = {
 export const ppmMessages: PpmMessage[] = [
   {
     id: "msg-1",
-    ppmName: "Dana Whitfield (PPM)",
-    initials: "DW",
+    ppmName: "Sarah Okafor (PPM)",
+    initials: "SO",
     preview:
       "Ashford Rovers want to move your trial forward to next Thursday — let me know if that works.",
     timestamp: "10:24 AM",
@@ -317,16 +331,16 @@ export const ppmMessages: PpmMessage[] = [
   },
   {
     id: "msg-2",
-    ppmName: "Dana Whitfield (PPM)",
-    initials: "DW",
+    ppmName: "Sarah Okafor (PPM)",
+    initials: "SO",
     preview: "Uploaded the guardian release letter template for you to review.",
     timestamp: "Yesterday",
     unread: false,
   },
   {
     id: "msg-3",
-    ppmName: "Priya Shah (PPM)",
-    initials: "PS",
+    ppmName: "Sarah Okafor (PPM)",
+    initials: "SO",
     preview:
       "Kingsmere United have asked for an update on your academy history verification.",
     timestamp: "2 days ago",
@@ -344,9 +358,9 @@ export type RegistrationStatus = {
 
 export const registrationStatus: RegistrationStatus = {
   membershipStatus: "active",
-  memberSince: "Sep 2022",
-  renewalDate: "1 Sep 2026",
-  membershipTier: "Player registration",
+  memberSince: "Jul 2025",
+  renewalDate: "14 Jan 2027",
+  membershipTier: "£24.99 – your releasing club is a Founding Club Member",
   history: [
     {
       label: "Annual Player Registration Admin Fee paid",
@@ -364,8 +378,8 @@ export const registrationStatus: RegistrationStatus = {
       status: "complete",
     },
     {
-      label: "Player Invitation to Renew (next)",
-      date: "1 Sep 2026",
+      label: "Renewal due",
+      date: "14 Jan 2027",
       status: "pending",
     },
   ],
@@ -376,44 +390,30 @@ export type PaymentRecord = {
   description: string;
   date: string;
   amount: string;
-  status: "paid" | "pending" | "failed";
+  status: "paid" | "pending" | "failed" | "refunded";
 };
 
 export const paymentHistory: PaymentRecord[] = [
   {
     id: "PAY-3312",
-    description: "Annual Player Registration Admin Fee",
+    description: "Annual Player Registration Admin Fee (releasing club is a Founding Club Member)",
     date: "1 Sep 2025",
-    amount: "£49.00",
+    amount: "£24.99",
     status: "paid",
-  },
-  {
-    id: "PAY-3298",
-    description: "Highlight reel production fee",
-    date: "14 Jul 2025",
-    amount: "£15.00",
-    status: "paid",
-  },
-  {
-    id: "PAY-3240",
-    description: "Guardian verification fee",
-    date: "3 Sep 2024",
-    amount: "£10.00",
-    status: "paid",
-  },
-  {
-    id: "PAY-3201",
-    description: "Late registration surcharge",
-    date: "9 Sep 2024",
-    amount: "£5.00",
-    status: "failed",
   },
   {
     id: "PAY-3188",
-    description: "Annual Player Registration Admin Fee",
-    date: "1 Sep 2024",
-    amount: "£49.00",
+    description: "Annual Player Registration Admin Fee (renewal)",
+    date: "14 Jan 2027",
+    amount: "£24.99",
     status: "pending",
+  },
+  {
+    id: "PAY-3101",
+    description: "Refund: registration not approved (sample)",
+    date: "20 Aug 2025",
+    amount: "-£24.99",
+    status: "refunded",
   },
 ];
 
@@ -470,72 +470,6 @@ export const jobPlusCvStatus: JobPlusCvStatus = {
 /* ------------------------------------------------------------------ */
 /* Richer sample data for the finished player screens                  */
 /* ------------------------------------------------------------------ */
-
-export const sampleDocuments: DocumentRow[] = [
-  {
-    id: -1,
-    type: "id",
-    name: "passport-jordan-ellis.pdf",
-    size: 1_204_000,
-    status: "clean",
-    uploaded_at: "2026-02-14T10:12:00Z",
-    keep_until: "2026-05-15T00:00:00Z",
-  },
-  {
-    id: -2,
-    type: "release_letter",
-    name: "release-letter-ashford-rovers.pdf",
-    size: 412_000,
-    status: "pending_scan",
-    uploaded_at: "2026-03-09T16:40:00Z",
-    keep_until: "2026-06-07T00:00:00Z",
-  },
-  {
-    id: -3,
-    type: "id",
-    name: "provisional-licence-scan.jpg",
-    size: 2_880_000,
-    status: "rejected",
-    uploaded_at: "2026-01-22T08:05:00Z",
-    keep_until: "2026-04-22T00:00:00Z",
-  },
-  {
-    id: -4,
-    type: "release_letter",
-    name: "release-letter-kingsmere.png",
-    size: 960_000,
-    status: "clean",
-    uploaded_at: "2025-12-02T13:30:00Z",
-    keep_until: "2026-03-02T00:00:00Z",
-  },
-];
-
-export const sampleGuardianLinks: GuardianLinkRow[] = [
-  {
-    id: -1,
-    email: "claire.ellis@example.com",
-    status: "accepted",
-    invited_at: "2026-01-12T09:00:00Z",
-    expires_at: null,
-    consent_given: true,
-  },
-  {
-    id: -2,
-    email: "marcus.ellis@example.com",
-    status: "invited",
-    invited_at: "2026-03-10T11:20:00Z",
-    expires_at: "2026-03-12T11:20:00Z",
-    consent_given: false,
-  },
-  {
-    id: -3,
-    email: "nan.ellis@example.com",
-    status: "expired",
-    invited_at: "2026-02-01T18:00:00Z",
-    expires_at: "2026-02-03T18:00:00Z",
-    consent_given: false,
-  },
-];
 
 export type ProfileAttribute = { label: string; value: number };
 
@@ -669,7 +603,7 @@ export type PpmThread = {
 export const ppmThreads: PpmThread[] = [
   {
     id: "t1",
-    ppmName: "Dana Whitfield",
+    ppmName: "Sarah Okafor",
     role: "Senior PPM",
     unread: true,
     preview: "Ashford Rovers want to move your trial forward to next Thursday.",
@@ -703,7 +637,7 @@ export const ppmThreads: PpmThread[] = [
   },
   {
     id: "t2",
-    ppmName: "Priya Shah",
+    ppmName: "Sarah Okafor",
     role: "PPM",
     unread: false,
     preview: "Kingsmere United asked for an update on your academy history.",
@@ -760,26 +694,12 @@ export const playerInvoices: Invoice[] = [
     id: "INV-8841",
     description: "Annual Player Registration Admin Fee 2025/26",
     issued: "1 Sep 2025",
-    amount: "£49.00",
+    amount: "£24.99",
     method: "Visa ending 4242",
-  },
-  {
-    id: "INV-8712",
-    description: "Highlight reel production",
-    issued: "14 Jul 2025",
-    amount: "£15.00",
-    method: "Visa ending 4242",
-  },
-  {
-    id: "INV-8530",
-    description: "Guardian verification",
-    issued: "3 Sep 2024",
-    amount: "£10.00",
-    method: "Bank transfer",
   },
 ];
 
-export const paymentTrend = [10, 49, 15, 0, 49, 0, 59];
+export const paymentTrend = [0, 0, 24.99, 0, 0, 24.99, 0];
 
 export type ProfileSection = {
   id: string;

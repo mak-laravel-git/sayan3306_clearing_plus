@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SelectField } from "@/components/forms/select-field";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { DirectoryClub, DirectoryContinent, DirectoryCountry, DirectoryLeague } from "@/lib/clubs/types";
 
@@ -127,63 +127,19 @@ export function ClubFinder({ continents }: { continents: DirectoryContinent[] })
 
           <TabsContent value="browse" className="space-y-3 pt-2">
             <Field label="Continent">
-              <Select value={continent} onValueChange={pickContinent}>
-                <SelectTrigger className="w-full" aria-label="Continent">
-                  <SelectValue placeholder="Choose a continent" />
-                </SelectTrigger>
-                <SelectContent>
-                  {continents.map((item) => (
-                    <SelectItem key={item.slug} value={item.slug}>
-                      {item.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SelectField id="finder-continent" value={continent} onChange={pickContinent} placeholder="Choose a continent" options={continents.map((item) => ({ value: item.slug, label: item.name }))} />
             </Field>
 
             <Field label="Country">
-              <Select value={country} onValueChange={pickCountry} disabled={countries.length === 0}>
-                <SelectTrigger className="w-full" aria-label="Country">
-                  <SelectValue placeholder="Choose a country" />
-                </SelectTrigger>
-                <SelectContent>
-                  {countries.map((item) => (
-                    <SelectItem key={item.slug} value={item.slug}>
-                      {item.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SelectField id="finder-country" value={country} onChange={pickCountry} placeholder="Choose a country" options={countries.map((item) => ({ value: item.slug, label: item.name }))} disabled={countries.length === 0} />
             </Field>
 
             <Field label="League">
-              <Select value={league} onValueChange={pickLeague} disabled={leagues.length === 0}>
-                <SelectTrigger className="w-full" aria-label="League">
-                  <SelectValue placeholder="Choose a league" />
-                </SelectTrigger>
-                <SelectContent>
-                  {leagues.map((item) => (
-                    <SelectItem key={item.slug} value={item.slug}>
-                      {item.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SelectField id="finder-league" value={league} onChange={pickLeague} placeholder="Choose a league" options={leagues.map((item) => ({ value: item.slug, label: item.name }))} disabled={leagues.length === 0} />
             </Field>
 
             <Field label="Club">
-              <Select value={chosen?.code ?? ""} onValueChange={(code) => setChosen(clubs.find((club) => club.code === code) ?? null)} disabled={clubs.length === 0}>
-                <SelectTrigger className="w-full" aria-label="Club">
-                  <SelectValue placeholder="Choose your club" />
-                </SelectTrigger>
-                <SelectContent>
-                  {clubs.map((item) => (
-                    <SelectItem key={item.code} value={item.code}>
-                      {item.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SelectField id="finder-club" value={chosen?.code ?? ""} onChange={(code) => setChosen(clubs.find((club) => club.code === code) ?? null)} placeholder="Choose your club" options={clubs.map((item) => ({ value: item.code, label: item.name }))} disabled={clubs.length === 0} />
             </Field>
           </TabsContent>
 

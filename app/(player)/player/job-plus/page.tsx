@@ -12,10 +12,10 @@ import { jobPlusCareers, jobPlusCvStatus } from "@/lib/preview/player"
 import type { JobPlusCareer } from "@/lib/preview/player"
 
 const APPLICATION_BADGE: Record<JobPlusCareer["applicationStatus"], { label: string; variant: "success" | "warning" | "soft" | "neutral" }> = {
-  not_applied: { label: "Not applied", variant: "neutral" },
-  applied: { label: "Applied", variant: "soft" },
-  interviewing: { label: "Interviewing", variant: "warning" },
-  offer: { label: "Offer", variant: "success" },
+  not_applied: { label: "Ask my JPM", variant: "neutral" },
+  applied: { label: "Ask my JPM", variant: "soft" },
+  interviewing: { label: "Ask my JPM", variant: "warning" },
+  offer: { label: "Ask my JPM", variant: "success" },
 }
 
 const CV_BADGE: Record<typeof jobPlusCvStatus.reviewStatus, { label: string; variant: "success" | "warning" | "neutral" }> = {
@@ -37,6 +37,13 @@ export default async function Page() {
         description="Job+ is FREE for candidates. Opt in and manage visibility. Ask your JPM about roles — there is no self-apply."
         actions={<PreviewBadge />}
       />
+
+      <Panel title="Job+ opt-in" description="Job+ is free for players. Under-18s need guardian consent before opting in.">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">Opt in to let a JPM prepare your CV and make introductions to verified UK employers.</p>
+          <Button size="sm">Opt in to Job+</Button>
+        </div>
+      </Panel>
 
       <SplitGrid>
         <Panel title="Career opportunities" description="Roles curated for Clearing+ players outside of football.">
@@ -74,9 +81,9 @@ export default async function Page() {
           <Badge variant={cvBadge.variant} className="mt-4">
             {cvBadge.label}
           </Badge>
-          <Button size="sm" variant="outline" className="mt-4 w-full">
-            Upload new CV
-          </Button>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Your CV is an AI draft reviewed by your Job+ Placement Manager (JPM). You do not upload a CV yourself.
+          </p>
         </Panel>
       </SplitGrid>
     </div>

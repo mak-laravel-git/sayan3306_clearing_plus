@@ -1,6 +1,6 @@
 "use client";
 
-import { History, LogOut, MonitorSmartphone, Settings, Shield, UserRound } from "lucide-react";
+import { History, LogOut, MonitorSmartphone, Settings, Shield, ShieldCheck, UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useMemo, type ReactNode } from "react";
 
@@ -63,6 +63,7 @@ export function PortalShell({
           { title: "Profile", href: "/account/profile", icon: UserRound },
           { title: "Security", href: "/account/security", icon: Shield },
           { title: "Devices", href: "/account/devices", icon: MonitorSmartphone },
+          { title: "Privacy and data", href: "/account/privacy", icon: ShieldCheck },
           { title: "My activity", href: "/account/activity", icon: History },
           { title: "Settings", href: "/account/settings", icon: Settings },
         ],
@@ -99,12 +100,12 @@ export function PortalShell({
             <img
               src={logoUrl ?? "/images/brand/clearing-plus-logo.png"}
               alt={brandLabel}
-              className="h-12 w-auto max-w-[223px] object-contain"
+              className="h-16 w-auto max-w-[260px] object-contain"
             />
           ),
           icon: (
             // eslint-disable-next-line @next/next/no-img-element -- brand file is served from this app
-            <img src="/images/brand/clearing-plus-icon.png" alt="" className="size-8 object-contain" />
+            <img src="/images/brand/clearing-plus-icon.png" alt="" className="size-10 object-contain" />
           ),
         }}
         site={{ href: "/", label: "Visit public site" }}

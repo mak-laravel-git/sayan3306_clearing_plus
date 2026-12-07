@@ -45,27 +45,22 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
         Skip to content
       </a>
 
-      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-6 px-4 py-3 md:px-6 md:py-5 2xl:px-0">
+      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-6 px-4 py-2 md:px-6 md:py-3 2xl:px-0">
         <BrandLogo brand={brand} priority showTagline={false} className="shrink-0" />
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
           {primaryNav.map((item, index) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
             return (
-              <m.div
-                key={item.href}
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.04 + index * 0.025, duration: 0.3 }}
-              >
+              <div key={item.href} data-index={index}>
                 <Link
                   href={item.href as Route}
-                  className={cn("inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm/5 font-medium text-[#1D3557] outline-none transition-colors hover:bg-primary/5 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40", active && "text-primary")}
+                  className={cn("inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm/5 font-semibold text-[#081526] outline-none transition-colors hover:bg-primary/5 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40", active && "text-primary")}
                   data-active={active}
                 >
                   {item.label}
                 </Link>
-              </m.div>
+              </div>
             )
           })}
         </nav>
@@ -107,7 +102,7 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
                   variant="primary"
                   className="h-11 min-h-11 gap-1.5 px-4 text-[13px]/5 shadow-[0_10px_30px_-12px_#3222C2CC]"
                 >
-                  Register Interest
+                  Register
                 </PillLink>
               </m.div>
             </>
@@ -181,7 +176,7 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
                     </Link>
                     <div className="pt-3" onClick={() => setOpen(false)}>
                       <PillLink href="/register" variant="primary" className="w-full text-xs">
-                        Register Interest
+                        Register
                       </PillLink>
                     </div>
                   </>

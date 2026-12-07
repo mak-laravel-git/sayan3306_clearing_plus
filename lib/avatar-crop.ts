@@ -58,3 +58,27 @@ export async function cropToSquareImage(
 
   throw new Error("Unable to export this image.");
 }
+
+/** Exports a rectangular crop (the profile banner) as a PNG of the given size. */
+export async function cropToRectImage(
+  imageSrc: string,
+  pixelCrop: Area,
+  width = 1500,
+  height = 400,
+): Promise<Blob> {
+  const image = await loadImage(imageSrc);
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Unable to crop this image.");
+
+  context.drawImage(image, pixelCrop.x, pixelCrop.y, pixelCrop.width, pixelCrop.height, 0, 0, width, height);
+
+  const png = await canvasToBlob(canvas, "image/png", 0.92);
+  if (png) return png;
+  const jpeg = await canvasToBlob(canvas, "image/jpeg", 0.9);
+  if (jpeg) return jpeg;
+  throw new Error("Unable to export this image.");
+}

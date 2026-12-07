@@ -88,7 +88,7 @@ export const footerProgrammesNav: readonly NavItem[] = [
 export const footerCompanyNav: readonly NavItem[] = [
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
-  { href: "/register", label: "Register Interest" },
+  { href: "/register", label: "Register" },
   { href: "/login", label: "Log in" },
 ]
 

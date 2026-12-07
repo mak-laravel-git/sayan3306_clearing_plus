@@ -7,7 +7,6 @@ import { NavMain } from "@/components/nav/nav-main";
 import { NavUser } from "@/components/nav/nav-user";
 import { useCloseSidebar } from "@/components/nav/use-close-sidebar";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
-import { Card } from "@/components/ui/card";
 import {
   Sidebar,
   SidebarContent,
@@ -44,14 +43,14 @@ export function AppSidebar({
   const closeSidebar = useCloseSidebar();
 
   return (
-    <Sidebar collapsible="icon" variant="sidebar">
-      <SidebarHeader className="z-10 shrink-0 bg-sidebar">
-        <div className="flex h-16 shrink-0 items-center overflow-hidden border-b border-sidebar-border px-5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+    <Sidebar collapsible="icon" variant="floating">
+      <SidebarHeader className="z-10 shrink-0 gap-3 p-3 group-data-[collapsible=icon]:p-2">
+        <div className="flex h-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white px-3 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)] group-data-[collapsible=icon]:size-10 group-data-[collapsible=icon]:self-center group-data-[collapsible=icon]:px-0">
           <Link
             href={brand.href}
             onClick={closeSidebar}
             aria-label={brand.label}
-            className="flex items-center group-data-[collapsible=icon]:hidden"
+            className="flex items-center group-data-[collapsible=icon]:hidden [&_img]:h-11"
           >
             {brand.logo}
           </Link>
@@ -59,28 +58,29 @@ export function AppSidebar({
             href={brand.href}
             onClick={closeSidebar}
             aria-label={brand.label}
-            className="hidden size-9 items-center justify-center group-data-[collapsible=icon]:flex"
+            className="hidden size-9 items-center justify-center group-data-[collapsible=icon]:flex [&_img]:size-8"
           >
             {brand.icon}
           </Link>
         </div>
         {workspace ? (
-          <div className="border-b border-sidebar-border px-4 py-4 group-data-[collapsible=icon]:hidden">
-            <Card className="gap-0 rounded-xl border-0 bg-background p-3 ring-1 ring-mist/50">
-              <p className="text-[10px] leading-[15px] font-bold tracking-[0.16em] text-muted-foreground uppercase">
+          <div className="flex items-center gap-2.5 rounded-2xl bg-white/[0.07] px-3 py-2.5 ring-1 ring-white/10 backdrop-blur group-data-[collapsible=icon]:hidden">
+            <span className="size-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_0_4px_rgba(52,211,153,0.18)]" aria-hidden />
+            <div className="min-w-0">
+              <p className="text-[10px] leading-[15px] font-semibold tracking-[0.18em] text-white/50 uppercase">
                 {workspace.label}
               </p>
-              <p className="truncate pt-0.5 text-sm leading-5 font-semibold text-foreground">{workspace.detail}</p>
-            </Card>
+              <p className="truncate text-sm leading-5 font-semibold text-white">{workspace.detail}</p>
+            </div>
           </div>
         ) : null}
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="px-1 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.18)_transparent]">
         <NavMain groups={groups} />
       </SidebarContent>
 
-      <SidebarFooter className="shrink-0 bg-sidebar">
+      <SidebarFooter className="shrink-0 gap-2 border-t border-white/10 p-3 group-data-[collapsible=icon]:p-2">
         {site ? (
           <SidebarMenu>
             <SidebarMenuItem>

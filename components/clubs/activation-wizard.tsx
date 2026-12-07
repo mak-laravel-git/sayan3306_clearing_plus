@@ -156,7 +156,7 @@ export function ActivationWizard({ club }: { club: ActivationClub }) {
               {busy ? "Sending…" : "Send me the code"}
             </Button>
             <p className="text-center text-xs text-muted-foreground">
-              Not your club? <Link href="/register/club" className="underline underline-offset-4">Find your club</Link>
+              Not your club? <Link href="/activate-club" className="underline underline-offset-4">Find your club</Link>
             </p>
           </div>
         ) : (

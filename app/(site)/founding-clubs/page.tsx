@@ -42,7 +42,7 @@ export default async function FoundingClubsPage() {
             <span className="text-[#8CA2BC]">Find your club and activate your licence credit.</span>
           </>
         }
-        lead="Activate by 28 January 2027 via a secure, single-use link sent to your club’s official email. Receive a first-year league licence credit plus a £100 Claim credit (valid for 60 days from activation)."
+        lead="Activate by 28 January 2027 via a secure, single-use code sent to your club’s official email. Receive a first-year league licence credit plus a £100 Claim credit (valid for 60 days from activation)."
         imageSrc="/images/marketing/founding-clubs-hero.jpg"
       />
 

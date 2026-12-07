@@ -9,6 +9,7 @@ import {
   portalOfPath,
   roleMayOpen,
   safeNextFor,
+  afterSignUpFor,
 } from "../../lib/auth/portals.ts";
 
 const ROLES = ["platform_super_admin", "platform_admin", "ppm", "player", "guardian", "club_admin", "club_user", "employer"] as const;
@@ -78,4 +79,13 @@ test("a next value only stays inside the person's own areas", () => {
   assert.equal(safeNextFor({ role: "employer" }, null), "/employer");
   assert.equal(safeNextFor({ role: "employer" }, "/"), "/employer");
   assert.equal(safeNextFor({ role: "employer" }, "/blog"), "/employer");
+});
+
+test("a new player goes to finish the account, anyone else to their dashboard", () => {
+  const pending = { registration: { status: "draft", live: false, next_step: "profile" } } as never;
+  const live = { registration: { status: "approved", live: true, next_step: null } } as never;
+
+  assert.equal(afterSignUpFor({ role: "player", requirements: pending }), "/player/registration");
+  assert.equal(afterSignUpFor({ role: "player", requirements: live }), "/player");
+  assert.equal(afterSignUpFor({ role: "employer", requirements: pending }), "/employer");
 });

@@ -163,7 +163,7 @@ export const homePage = {
       reverse: true,
       points: [
         "Guardian consent required for players aged 16–17",
-        "Clubs never contact players directly — every conversation runs through a PPM",
+        "Clubs cannot contact players directly. All contact goes through the PPM",
         "Private documents and guardian details are never visible to clubs",
         "A clear, confidential route to raise safeguarding concerns",
       ],
@@ -227,7 +227,7 @@ export const homePage = {
         },
         {
           from: "ppm" as const,
-          text: "I’ll talk you through it tomorrow by 10:30 on the 1st, then confirm dates, travel and the named coach with the club.",
+          text: "I’ll talk you through it tomorrow at 10:30, then confirm dates, travel and the named coach with the club.",
         },
       ],
       status: "Claim approved by PPM — status updated",
@@ -356,17 +356,17 @@ export const homePage = {
     {
       question: "How much is the Annual Player Registration Admin Fee?",
       answer:
-        "The Annual Player Registration Admin Fee (valid 12 months) starts from £24.99. Final amounts depend on releasing club and country and are confirmed at registration.",
+        "It is £24.99 if your releasing club is a Founding Club Member, £49.99 if it is not, and £29.99 for international players. You pay it when you submit your registration, and it is fully refunded if your registration is not approved. There are no other player fees.",
     },
     {
       question: "Can clubs contact me directly?",
       answer:
-        "No. Clubs submit a Claim. A Player Placement Manager mediates contact and keeps your private details protected.",
+        "No. Clubs must go through your Player Placement Manager (PPM). The PPM may open a monitored channel for a specific Claim, with your guardian copied if you are under 18.",
     },
     {
-      question: "Who pays the player placement fee?",
+      question: "What do clubs pay?",
       answer:
-        "The club. Clubs pay the Player Placement Fee to Clearing+, NOT the player.",
+        "Clubs pay an annual licence by league (from £500 to £4,000 in England; Founding Clubs that activate by 28 January 2027 receive a credit for the first year), a £100 Claim Fee when the PPM approves a Claim (invoiced monthly), and a Player Placement Fee on signing: the greater of £3,000 or 10% of the first-year contract value. Clubs pay, NOT the player.",
     },
     {
       question: "What information can clubs see?",
@@ -384,7 +384,7 @@ export const homePage = {
     lead: "Join as a player, find your club in the Founding programme, or tell us you’re interested — opportunities with verified clubs worldwide.",
     actions: [
       {
-        href: "/register",
+        href: "/register/player",
         label: "Register as a Player",
         variant: "light" as const,
       },
@@ -395,7 +395,7 @@ export const homePage = {
       },
       {
         href: "/register",
-        label: "Register Interest",
+        label: "Register",
         variant: "ghost" as const,
       },
     ],

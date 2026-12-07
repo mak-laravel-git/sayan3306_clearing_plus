@@ -8,6 +8,7 @@ import { saveClubSettingsAction, saveLeagueFeeAction } from "@/app/(admin)/admin
 import { RouteReady } from "@/components/transitions/route-ready";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DateField } from "@/components/forms/date-field";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { formatMoney, type ClubSettingsValues, type LeagueFee } from "@/lib/clubs/types";
@@ -97,10 +98,10 @@ export function ClubSettingsScreen({ settings, leagues, canManage }: { settings:
 
         <div className="grid gap-5 sm:grid-cols-2">
           <Labeled id="deadline" label="Founding Club deadline" hint="A club that activates by the end of this day gets the credits.">
-            <Input id="deadline" type="date" readOnly={!canManage} value={values.founding_deadline} onChange={(event) => setValues((current) => ({ ...current, founding_deadline: event.target.value }))} required />
+            <DateField id="deadline" disabled={canManage ? undefined : true} value={values.founding_deadline} onChange={(value) => setValues((current) => ({ ...current, founding_deadline: value }))} />
           </Labeled>
           <Labeled id="launch" label="Official launch date" hint="Leave empty until the launch date is confirmed.">
-            <Input id="launch" type="date" readOnly={!canManage} value={values.official_launch_date} onChange={(event) => setValues((current) => ({ ...current, official_launch_date: event.target.value }))} />
+            <DateField id="launch" disabled={canManage ? undefined : true} value={values.official_launch_date} onChange={(value) => setValues((current) => ({ ...current, official_launch_date: value }))} />
           </Labeled>
           <Labeled id="claim" label="Claim credit (£)" hint="One approved Claim, applied to the first monthly invoice.">
             <Input id="claim" type="number" readOnly={!canManage} min="0" step="0.01" value={values.claim_credit_pounds} onChange={(event) => setValues((current) => ({ ...current, claim_credit_pounds: event.target.value }))} required />

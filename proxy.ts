@@ -32,6 +32,7 @@ import { BOT_UA, reportBotHit } from "@/lib/seo/bot-hit";
 const AUTH_ONLY_PATHS = [
   "/login",
   "/register",
+  "/register/player",
   "/two-factor-challenge",
   "/verify-email",
   "/activate",
@@ -178,6 +179,7 @@ export const config = {
     "/account/:path*",
     "/login",
     "/register",
+  "/register/player",
     "/forgot-password",
     "/reset-password",
     "/two-factor-challenge",

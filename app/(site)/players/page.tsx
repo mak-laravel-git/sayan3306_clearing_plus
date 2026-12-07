@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { ArrowRight, BadgeCheck, Briefcase, Eye, EyeOff, ShieldCheck, Timer, User, Video } from "lucide-react"
+import { ArrowRight, BadgeCheck, Briefcase, Eye, EyeOff, ShieldCheck, Timer, User, Users, Video } from "lucide-react"
 
 import { SeoJsonLd } from "@/components/seo/json-ld"
 import {
@@ -19,7 +19,7 @@ import { fetchPageSeo } from "@/lib/seo/public"
 
 const PATH = "/players"
 
-const featureIcons = [User, Video, BadgeCheck, ShieldCheck, Timer, Briefcase]
+const featureIcons = [User, Video, BadgeCheck, ShieldCheck, Timer, Users, Briefcase]
 
 export async function generateMetadata(): Promise<Metadata> {
   return toMetadata(await fetchPageSeo(PATH))
@@ -30,8 +30,8 @@ export default async function PlayersPage() {
   const tiers = playersPage.tiers.map((tier) => ({
     ...tier,
     features: playersPage.tierFeatures,
-    ctaLabel: "Register",
-    ctaHref: "/register",
+    ctaLabel: "Create your profile",
+    ctaHref: "/register/player",
   }))
 
   return (
@@ -45,7 +45,7 @@ export default async function PlayersPage() {
         imageSrc="/images/marketing/players-hero.jpg"
         actions={
           <>
-            <PillLink href="/register" variant="light" size="pill-lg">
+            <PillLink href="/register/player" variant="light" size="pill-lg">
               Create your profile
               <ArrowRight aria-hidden />
             </PillLink>

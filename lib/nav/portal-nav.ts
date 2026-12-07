@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 
 import { modules } from "@/lib/modules";
+import { GUARDIAN_LOCKED_PATHS, PLAYER_LOCKED_PATHS } from "@/lib/nav/registration-lock";
 import type { NavGroup, NavItem } from "@/lib/nav";
 import type { PortalKey, User } from "@/types/auth";
 
@@ -59,7 +60,7 @@ const adminGroups: { label: string; items: Item[] }[] = [
   {
     label: "Overview",
     items: [
-      { title: "KPI Overview", href: "/admin", icon: LayoutDashboard },
+      { title: "Overview", href: "/admin", icon: LayoutDashboard },
       {
         title: "Country Reports",
         href: "/admin/country-reports",
@@ -81,13 +82,19 @@ const adminGroups: { label: string; items: Item[] }[] = [
         title: "Player Registrations",
         href: "/admin/player-registrations",
         icon: Users,
-        permission: "users.view",
+        permission: "registrations.review",
       },
       {
         title: "Users & roles",
         href: "/admin/users",
         icon: Users,
         permission: "users.view",
+      },
+      {
+        title: "Guardian Verification",
+        href: "/admin/guardians",
+        icon: ShieldCheck,
+        permission: "guardians.review",
       },
       {
         title: "Guardian Consent",
@@ -275,17 +282,17 @@ const simpleGroups: Record<
       label: "Job+",
       items: [
         {
-          title: "Job+ Candidate Review",
+          title: "Job+ Candidate Review (JPM)",
           href: "/ppm/job-plus/candidates",
           icon: Users,
         },
         {
-          title: "CV Draft Review",
+          title: "AI CV Draft Review (JPM)",
           href: "/ppm/job-plus/cv-drafts",
           icon: FileText,
         },
         {
-          title: "Introductions & Hires",
+          title: "Introductions & Hires (JPM)",
           href: "/ppm/job-plus/introductions",
           icon: Handshake,
         },
@@ -295,9 +302,10 @@ const simpleGroups: Record<
       label: "Safeguarding",
       items: [
         {
-          title: "Safeguarding Cases",
+          title: "Safeguarding Cases (lead only)",
           href: "/ppm/safeguarding",
           icon: ShieldAlert,
+          permission: "safeguarding.manage",
         },
       ],
     },
@@ -358,7 +366,7 @@ const simpleGroups: Record<
     {
       label: "Family",
       items: [
-        { title: "Linked Player", href: "/guardian", icon: LayoutDashboard },
+        { title: "Verification & players", href: "/guardian", icon: LayoutDashboard },
         {
           title: "Guardian Consent",
           href: "/guardian/consent",
@@ -417,6 +425,7 @@ const simpleGroups: Record<
           title: "Club Verification",
           href: "/club/verification",
           icon: BadgeCheck,
+          permission: "club.profile.update",
         },
         { title: "Club Licence", href: "/club/membership", icon: Building2, permission: "club.terms.accept" },
         {
@@ -456,6 +465,32 @@ function keep(items: Item[], permissions: readonly string[]): NavItem[] {
     .filter((item) => item.children === undefined || item.children.length > 0);
 }
 
+function lockForGuardian(groups: NavGroup[], user: Pick<User, "requirements">): NavGroup[] {
+  const guardian = user.requirements?.guardian;
+  if (!guardian || guardian.verified) return groups;
+
+  return groups.map((group) => ({
+    ...group,
+    items: group.items.map((item) =>
+      item.href && (GUARDIAN_LOCKED_PATHS as readonly string[]).includes(item.href) ? { ...item, locked: true, lockedReason: "our team has verified you" } : item,
+    ),
+  }));
+}
+
+function lockForRegistration(groups: NavGroup[], user: Pick<User, "requirements">): NavGroup[] {
+  const registration = user.requirements?.registration;
+  if (!registration || registration.live) return groups;
+
+  return groups.map((group) => ({
+    ...group,
+    items: group.items.map((item) =>
+      item.href && (PLAYER_LOCKED_PATHS as readonly string[]).includes(item.href)
+        ? { ...item, locked: true }
+        : item,
+    ),
+  }));
+}
+
 export function navFor(
   portal: PortalKey | null,
   user: Pick<User, "permissions" | "requirements">,
@@ -479,13 +514,16 @@ export function navFor(
 
   const groups = portal === "admin" ? adminGroups : simpleGroups[portal];
 
-  return [
-    ...groups
-      .map((group) => ({
-        label: group.label,
-        items: keep(group.items, user.permissions),
-      }))
-      .filter((group) => group.items.length > 0),
-    account,
-  ];
+  return lockForGuardian(lockForRegistration(
+    [
+      ...groups
+        .map((group) => ({
+          label: group.label,
+          items: keep(group.items, user.permissions),
+        }))
+        .filter((group) => group.items.length > 0),
+      // The account pages live in the user menu, not the sidebar.
+    ],
+    user,
+  ), user);
 }

@@ -68,7 +68,7 @@ export default async function AdminDashboardPage() {
     <div className="flex flex-col gap-6">
       <RouteReady />
       <WelcomeBanner
-        eyebrow="Platform Admin · KPI Overview"
+        eyebrow="Platform Admin · Overview"
         title={`Welcome, ${firstName}`}
         description="Players, clubs, claims, Job+ hires and revenue — the operating picture for Clearing+ HQ."
       />

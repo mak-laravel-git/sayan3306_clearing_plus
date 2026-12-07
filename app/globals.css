@@ -161,14 +161,15 @@
   --score-warn: oklch(0.769 0.165 70.08);
   --score-bad: oklch(0.577 0.245 27.325);
   --radius: 0.75rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f1419;
-  --sidebar-primary: #3222c2;
+  /* A dark, floating navigation card: the page stays light, the menu is the one deep surface. */
+  --sidebar: #0b2447;
+  --sidebar-foreground: #c7d3ea;
+  --sidebar-primary: #8b7bff;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: color-mix(in srgb, #3222c2 12%, transparent);
-  --sidebar-accent-foreground: #3222c2;
-  --sidebar-border: #f8f6f3;
-  --sidebar-ring: #3222c2;
+  --sidebar-accent: rgb(255 255 255 / 0.08);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: #8b7bff;
 }
 
 

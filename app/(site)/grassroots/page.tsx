@@ -1,10 +1,8 @@
 import type { Metadata } from "next"
-import { FileText, HeartPulse, Scale, Sprout } from "lucide-react"
+import { HeartPulse, Scale, Sprout } from "lucide-react"
 
 import { SeoJsonLd } from "@/components/seo/json-ld"
 import { BlockHeading, CtaBanner, DarkHero } from "@/components/site/marketing/inner-page-blocks"
-import { Badge } from "@/components/ui/badge"
-import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table"
 import { RouteReady } from "@/components/transitions/route-ready"
 import { grassrootsPage } from "@/content/pages/grassroots"
 import { toMetadata } from "@/lib/seo/metadata"
@@ -15,28 +13,21 @@ const PATH = "/grassroots"
 const steps = [
   {
     n: "01",
-    icon: Scale,
-    title: "Player Placement Fees",
-    description: "Player Placement Fees (payable by the club, NOT the player).",
+    icon: Sprout,
+    title: "Player signs",
+    description: "A player nominates their grassroots club when registering, then signs with a club through Clearing+.",
   },
   {
     n: "02",
-    icon: Sprout,
-    title: "Nominate at registration",
-    description:
-      "When registering a player can nominate their grassroots football club to receive 5% of the Clearing+ Player Placement Fee once paid.",
+    icon: Scale,
+    title: "Club pays the placement fee",
+    description: "The club pays the Player Placement Fee on signing (the greater of £3,000 or 10% of first-year contract value). The player pays nothing.",
   },
   {
     n: "03",
     icon: HeartPulse,
-    title: "Allocate per club",
-    description: "Each allocation is linked to the placement and the nominated grassroots club — not a regional pool.",
-  },
-  {
-    n: "04",
-    icon: FileText,
-    title: "Quarterly report",
-    description: "Manual payout recording and a clear quarterly report of amounts and recipients.",
+    title: "5% to the player’s grassroots club",
+    description: "5% of that Player Placement Fee is paid to the grassroots club the player nominated.",
   },
 ] as const
 
@@ -61,8 +52,8 @@ export default async function GrassrootsPage() {
 
       <section className="w-full bg-white py-16 md:py-28">
         <div className="mx-auto w-full max-w-[1280px] px-6 md:px-8">
-          <BlockHeading eyebrow={grassrootsPage.principlesHeading} title="How 5% reaches nominated clubs." />
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <BlockHeading eyebrow={grassrootsPage.principlesHeading} title="Player signs → club pays → 5% to grassroots." />
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {steps.map(({ n, icon: Icon, title, description }) => (
               <li key={n} className="rounded-3xl border border-[#E2E8F0] bg-[#F5F7FA] p-6">
                 <div className="flex items-center justify-between">
@@ -77,29 +68,7 @@ export default async function GrassrootsPage() {
         </div>
       </section>
 
-      <section className="w-full bg-[#F5F7FA] py-16 md:py-28">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-8">
-          <BlockHeading eyebrow={grassrootsPage.tableHeading} title="Illustrative quarterly report." lead={grassrootsPage.tableNote} />
-          <div className="mt-10 overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white">
-            <Table>
-              <TableBody>
-                {grassrootsPage.rows.map((row) => (
-                  <TableRow key={row.period} className="hover:bg-transparent">
-                    <TableCell className="px-4 sm:px-6 py-4 font-semibold">{row.period}</TableCell>
-                    <TableCell className="hidden px-6 py-4 text-[#45556C] sm:table-cell">{row.focus}</TableCell>
-                    <TableCell className="px-4 sm:px-6 py-4 font-bold">{row.allocated}</TableCell>
-                    <TableCell className="px-4 sm:px-6 py-4">
-                      <Badge variant="secondary">{row.status}</Badge>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        </div>
-      </section>
-
-      <CtaBanner title={grassrootsPage.cta.title} lead={grassrootsPage.cta.lead} primary={{ href: "/register", label: "Register as a player" }} />
+      <CtaBanner title={grassrootsPage.cta.title} lead={grassrootsPage.cta.lead} primary={{ href: "/contact", label: "Get in touch" }} secondary={{ href: "/register", label: "Create your profile" }} />
     </main>
   )
 }

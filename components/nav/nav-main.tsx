@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Lock } from "lucide-react";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 import { usePathname } from "next/navigation";
 import { useRef, useState, useSyncExternalStore } from "react";
@@ -73,6 +73,23 @@ function NavLeaf({ item }: { item: NavItem }) {
   const hash = useLocationHash();
   const closeSidebar = useCloseSidebar();
   const active = isHrefActive(pathname, hash, item.href);
+
+  if (item.locked) {
+    return (
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          aria-disabled="true"
+          tooltip={`${item.title} (opens after ${item.lockedReason ?? "your registration is approved"})`}
+          className={cn(iconFit, "cursor-not-allowed opacity-55 hover:bg-transparent")}
+        >
+          <NavIcon icon={item.icon} />
+          <span className="group-data-[collapsible=icon]:hidden">{item.title}</span>
+          <Lock className="ml-auto size-3.5 group-data-[collapsible=icon]:hidden" aria-hidden />
+          <span className="sr-only">Locked until {item.lockedReason ?? "your registration is approved"}</span>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    );
+  }
 
   return (
     <SidebarMenuItem>

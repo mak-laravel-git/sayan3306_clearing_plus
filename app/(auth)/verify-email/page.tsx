@@ -10,7 +10,7 @@ import { AuthPanel, AuthSubmitButton } from "@/components/auth/auth-panel"
 import { RouteReady } from "@/components/transitions/route-ready"
 import { useTransitionRouter } from "@/components/transitions/transition-provider"
 import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client"
-import { safeNextFor } from "@/lib/auth/portals"
+import { afterSignUpFor, safeNextFor } from "@/lib/auth/portals"
 import { safeRedirectPath } from "@/lib/auth/redirect"
 import type { User } from "@/types/auth"
 
@@ -72,10 +72,8 @@ export default function VerifyEmailPage() {
       return
     }
 
-    const next = safeNextFor(
-      result.data.user,
-      safeRedirectPath(sessionStorage.getItem("challenge_next"), "/"),
-    ) as Route
+    const requested = safeRedirectPath(sessionStorage.getItem("challenge_next"), "/")
+    const next = (requested === "/" ? afterSignUpFor(result.data.user) : safeNextFor(result.data.user, requested)) as Route
     sessionStorage.removeItem("challenge_next")
 
     toast.success("Email verified")

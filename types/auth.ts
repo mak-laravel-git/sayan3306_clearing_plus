@@ -13,6 +13,15 @@ export type UserRole =
   | "club_user"
   | "employer";
 
+export type RegistrationStatus =
+  | "draft"
+  | "awaiting_payment"
+  | "submitted"
+  | "changes_requested"
+  | "approved"
+  | "rejected"
+  | "expired";
+
 /** The dashboard a role works in; it is also the URL prefix. */
 export type PortalKey = "admin" | "ppm" | "player" | "guardian" | "club" | "employer";
 
@@ -29,7 +38,10 @@ export type User = {
   id: string | number;
   name: string;
   email: string;
+  phone?: string | null;
   avatar?: string | null;
+  /** A preset key or an uploaded image; both null means the default look. */
+  banner?: { preset: string | null; url: string | null } | null;
   /** The role this account works as (null only for an account with no role). */
   role: UserRole | null;
   roles: UserRole[];
@@ -43,9 +55,20 @@ export type User = {
     idle_minutes: number;
     /** True for a few minutes after the password was typed in this browser: sensitive forms then skip asking again. */
     password_confirmed?: boolean;
+    /** A player under 18 stays hidden until a guardian gives consent. */
+    guardian_consent_needed?: boolean;
+    /** A player's registration: the dashboard unlocks when `live`. Null for other roles. */
+    registration?: {
+      status: RegistrationStatus;
+      live: boolean;
+      next_step: string | null;
+    } | null;
+    /** A guardian's staff verification; null for other roles. Consent counts only when `verified`. */
+    guardian?: { status: GuardianVerificationStatus; verified: boolean } | null;
   };
   status?: "active" | "unverified" | "suspended";
   email_verified_at?: string | null;
+  created_at?: string | null;
   two_factor_enabled: boolean;
   email_notifications?: boolean;
   push_notifications?: boolean;
@@ -113,3 +136,5 @@ export type VerificationChallengeResponse = {
   email: string;
   challenge_token: string;
 };
+
+export type GuardianVerificationStatus = "unverified" | "pending_review" | "verified" | "changes_requested" | "rejected" | "revoked";

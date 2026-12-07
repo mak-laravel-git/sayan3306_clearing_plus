@@ -7,7 +7,7 @@ type Step = { step: string; title: string; description: string }
 const cardClass =
   "flex flex-col rounded-3xl border border-[#E2E8F0] bg-white p-7"
 
-function StepGrid({ items }: { items: readonly Step[] }) {
+export function StepGrid({ items }: { items: readonly Step[] }) {
   return (
     <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => (

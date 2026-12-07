@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { toResult, type ActionResult } from "@/lib/actions/result";
-import { inviteGuardian, removeGuardian, resendGuardian } from "@/lib/account/api";
+import { inviteGuardian, removeGuardian, resendGuardian, type GuardianInvite } from "@/lib/account/api";
 import { requirePortal } from "@/lib/auth/dal";
 
 /** Each action checks the portal again: a server action is a public endpoint. */
@@ -18,9 +18,9 @@ async function run(fallback: string, work: () => Promise<string>): Promise<Actio
   }
 }
 
-export async function inviteGuardianAction(email: string): Promise<ActionResult> {
+export async function inviteGuardianAction(invite: GuardianInvite): Promise<ActionResult> {
   return run("Unable to send the invitation.", async () => {
-    await inviteGuardian(email.trim());
+    await inviteGuardian({ ...invite, name: invite.name.trim(), email: invite.email.trim() });
     return "Invitation sent. The link works for 48 hours.";
   });
 }

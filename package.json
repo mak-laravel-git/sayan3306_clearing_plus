@@ -17,7 +17,7 @@
     "typegen": "next typegen",
     "typecheck": "next typegen && tsc --noEmit",
     "test:svg": "node --test tests/svg/*.test.mjs",
-    "test:auth": "node --test --experimental-strip-types tests/auth/*.test.ts",
+    "test:auth": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --experimental-strip-types tests/auth/*.test.ts",
     "test:e2e": "playwright test"
   },
   "lint-staged": {
@@ -38,6 +38,7 @@
     "clsx": "^2.1.1",
     "cn": "^0.4.0",
     "date-fns": "^4.4.0",
+    "flag-icons": "^7.6.0",
     "gsap": "^3.15.0",
     "input-otp": "^1.5.0",
     "jose": "^6.2.12",

@@ -1,7 +1,7 @@
 export const foundingClubsPage = {
   eyebrow: "Founding Clubs",
   heading: "835 clubs are pre-registered. Find your club and activate your licence credit.",
-  lead: "Activate by 28 January 2027 via a secure, single-use link sent to your club’s official email.",
+  lead: "Activate by 28 January 2027 via a secure, single-use code sent to your club’s official email.",
   benefitsHeading: "Activate by 28 January 2027 and receive:",
   benefits: [
     {
@@ -31,6 +31,6 @@ export const foundingClubsPage = {
   ],
   finderHeading: "Find your club",
   finderLead:
-    "Activation links are sent to your club's official email address. Each link is single-use.",
+    "Activation codes are sent to your club's official email address. Each code is single-use.",
   finderHint: "Use Continent → Country → League → Club, or search for the closest match.",
 }

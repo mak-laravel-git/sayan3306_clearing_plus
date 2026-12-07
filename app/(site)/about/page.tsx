@@ -182,7 +182,7 @@ export default async function AboutPage() {
               </div>
               <div className="flex flex-wrap gap-3">
                 <PillLink href="/register" variant="light" size="pill-lg">
-                  Register Interest
+                  Register
                 </PillLink>
                 <PillLink href="/contact" variant="glass" size="pill-lg">
                   Contact us

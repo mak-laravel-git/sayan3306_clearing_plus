@@ -10,6 +10,8 @@ import type {
 export function updateProfile(input: {
   name: string;
   email: string;
+  /** Left out, the phone stays as it is; an empty string clears it. */
+  phone?: string;
   current_password?: string;
 }) {
   return authedRequest<{ user: User }>("put", "/me", input);
@@ -39,6 +41,21 @@ export function uploadAvatar(file: Blob, filename = "avatar.jpg") {
 
 export function deleteAvatar() {
   return authedRequest<{ user: User }>("delete", "/me/avatar");
+}
+
+/** The profile banner: an uploaded image or a preset key. */
+export function uploadBanner(file: Blob, filename = "banner.png") {
+  const body = new FormData();
+  body.append("banner", file, filename);
+  return authedRequest<{ user: User }>("post", "/me/banner", body);
+}
+
+export function setBannerPreset(preset: string) {
+  return authedRequest<{ user: User }>("post", "/me/banner", { preset });
+}
+
+export function deleteBanner() {
+  return authedRequest<{ user: User }>("delete", "/me/banner");
 }
 
 export function signOutOtherSessions(input: {

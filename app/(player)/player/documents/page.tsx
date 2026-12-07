@@ -5,5 +5,5 @@ import { requirePortal } from "@/lib/auth/dal";
 export default async function PlayerDocumentsPage() {
   await requirePortal("player");
 
-  return <DocumentsScreen documents={await getDocuments()} />;
+  return <DocumentsScreen list={await getDocuments()} />;
 }

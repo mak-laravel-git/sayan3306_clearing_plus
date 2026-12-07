@@ -41,10 +41,12 @@ export async function updateProfileAction(
     const name = String(formData.get("name") ?? "");
     const email = String(formData.get("email") ?? "");
     const currentPassword = String(formData.get("current_password") ?? "");
+    const phone = formData.get("phone");
 
     const result = await updateProfile({
       name,
       email,
+      ...(phone === null ? {} : { phone: String(phone) }),
       ...(currentPassword ? { current_password: currentPassword } : {}),
     });
     await syncSessionUser(result.user);

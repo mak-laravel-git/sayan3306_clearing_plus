@@ -76,16 +76,39 @@ export function CategoryIcon({ entry, className }: { entry: Pick<AuditEntry, "ca
 
 export const ORIGIN_LABELS: Record<AuditOrigin, string> = {
   web: "Web",
-  queue: "Background job",
-  console: "Command line",
+  queue: "Automatic task",
+  console: "Clearing+ team",
   system: "System",
 };
+
+const FIELD_LABELS: Record<string, string> = {
+  name: "name",
+  email: "email address",
+  avatar: "profile photo",
+  avatar_path: "profile photo",
+  suspended_at: "account status",
+  suspended_reason: "account status",
+  email_verified_at: "email verification",
+  password: "password",
+  two_factor_secret: "two-factor setup",
+  two_factor_confirmed_at: "two-factor setup",
+  timezone: "time zone",
+  locale: "language",
+  updated_at: "last update",
+};
+
+/** Plain-English list of changed fields ("name, email address and profile photo"). */
+export function changedFieldsLabel(fields: readonly string[]): string {
+  const labels = [...new Set(fields.map((field) => FIELD_LABELS[field] ?? field.replace(/_/g, " ")))];
+  if (labels.length <= 1) return labels.join("");
+  return `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}`;
+}
 
 export function actorLabel(entry: AuditEntry) {
   if (entry.causer?.label) return entry.causer.label;
   if (entry.origin === "system") return "System";
-  if (entry.origin === "console") return "Command line";
-  if (entry.origin === "queue") return "Background job";
+  if (entry.origin === "console") return "Clearing+ team";
+  if (entry.origin === "queue") return "Automatic task";
   return "Guest";
 }
 

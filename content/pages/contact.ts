@@ -1,6 +1,6 @@
 /** Demo copy for the contact page. */
 export const contactPage = {
-  heading: "Contact Next Template about your next web project",
+  heading: "Contact Clearing+",
   lead: "Tell us a little about your team, the problem you want to solve and any deadline you are working towards. A few sentences are enough to start. A developer reads every message and replies within two working days.",
   next: {
     heading: "What happens next",

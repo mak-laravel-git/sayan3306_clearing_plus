@@ -75,7 +75,7 @@ export function FoundingClubsForm() {
       return
     }
     toast.message("Preview only", {
-      description: `Activation link would be sent to the official email for ${selected.club}. No email is sent in this prototype.`,
+      description: `Activation code would be sent to the official email for ${selected.club}. No email is sent in this prototype.`,
     })
   }
 
@@ -84,7 +84,7 @@ export function FoundingClubsForm() {
       <div className="mb-5 flex items-start gap-3 rounded-2xl bg-primary/10 px-4 py-3 text-sm text-[#314158] ring-1 ring-primary/20">
         <Info className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
         <p>
-          Activation links are sent to your club&apos;s official email address. Each link is single-use. This finder is a
+          Activation codes are sent to your club&apos;s official email address. Each code is single-use. This finder is a
           prototype — no emails are sent.
         </p>
       </div>

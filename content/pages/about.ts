@@ -1,7 +1,7 @@
 export const aboutPage = {
   eyebrow: "About Clearing+",
   heading: "Built for the moment football says “not this time.”",
-  lead: "Clearing+ is a private, welfare-first football recruitment clearing platform for released academy players aged 16+.",
+  lead: "Clearing+ is a private, welfare-first football recruitment clearing platform for released academy players aged 16+. Clearing+ is operated by Integrity Sports (UK) Ltd, a UK-based company.",
   missionHeading: "Our mission",
   mission: [
     "We connect players with verified club opportunities worldwide and with careers beyond the pitch through Job+.",
@@ -20,7 +20,7 @@ export const aboutPage = {
   team: [
     { title: "Player Placement Managers", description: "Mediate Claims, record decisions, protect welfare." },
     { title: "Verification team", description: "Eligibility, club checks and document review." },
-    { title: "Safeguarding leads", description: "Escalation paths and children’s-code practice." },
+    { title: "Named safeguarding lead", description: "Each safeguarding concern goes to a named safeguarding lead." },
     { title: "Platform ops", description: "Keep search, messaging and audit systems reliable." },
   ],
   grassrootsNote:

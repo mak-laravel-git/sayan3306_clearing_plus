@@ -42,6 +42,7 @@ import {
   previewClaims,
   type PreviewClaim,
 } from "@/lib/preview/club";
+import { clubPlayerLabel, claimRevealsName, playerInitials } from "@/lib/clubs/player-label";
 
 const decisionVariant: Record<
   PreviewClaim["decision"],
@@ -61,7 +62,7 @@ export function ClaimsScreen() {
   const filtered = previewClaims.filter(
     (claim) =>
       (stage === "all" || claim.stage === stage) &&
-      `${claim.id} ${claim.player} ${claim.contractType}`
+      `${claim.id} ${clubPlayerLabel(claim.player, claimRevealsName(claim.stage))} ${claim.contractType}`
         .toLowerCase()
         .includes(search.trim().toLowerCase()),
   );
@@ -151,7 +152,7 @@ export function ClaimsScreen() {
                 {filtered.map((claim) => (
                   <TableRow key={claim.id}>
                     <TableCell className="font-medium">{claim.id}</TableCell>
-                    <TableCell>{claim.player}</TableCell>
+                    <TableCell>{clubPlayerLabel(claim.player, claimRevealsName(claim.stage))}</TableCell>
                     <TableCell className="hidden md:table-cell text-muted-foreground">
                       {claim.contractType}
                       <span className="block text-xs">
@@ -207,9 +208,9 @@ export function ClaimsScreen() {
                   <SelectValue placeholder="Select player" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="jordan">Jordan Ellis</SelectItem>
-                  <SelectItem value="kai">Kai Mensah</SelectItem>
-                  <SelectItem value="theo">Theo Asante</SelectItem>
+                  <SelectItem value="jordan">{playerInitials("Jordan Ellis")}</SelectItem>
+                  <SelectItem value="kai">{playerInitials("Kai Mensah")}</SelectItem>
+                  <SelectItem value="theo">{playerInitials("Theo Asante")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>

@@ -12,7 +12,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { firstAuthErrorMessage, postAuthApi } from "@/lib/auth/client";
 
-type Invitation = { player_first_name: string; email: string; expires_at: string; account_exists: boolean };
+type Invitation = {
+  player_first_name: string;
+  email: string;
+  guardian_name?: string | null;
+  relationship?: string | null;
+  expires_at: string;
+  account_exists: boolean;
+};
 
 /**
  * What a guardian sees after opening the emailed link. A new guardian makes an
@@ -21,7 +28,7 @@ type Invitation = { player_first_name: string; email: string; expires_at: string
  */
 export function GuardianInviteForm({ token, invitation }: { token: string; invitation: Invitation | null }) {
   const router = useTransitionRouter();
-  const [name, setName] = useState("");
+  const [name, setName] = useState(invitation?.guardian_name ?? "");
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [terms, setTerms] = useState(false);
@@ -49,7 +56,7 @@ export function GuardianInviteForm({ token, invitation }: { token: string; invit
     }
 
     setBusy(true);
-    const result = await postAuthApi<{ verification_required: true; email: string }>(`/api/guardian-invitations/${token}/accept`, {
+    const result = await postAuthApi<{ verification_required: true; email: string } | { user: unknown }>(`/api/guardian-invitations/${token}/accept`, {
       name,
       password,
       password_confirmation: confirmation,
@@ -63,9 +70,15 @@ export function GuardianInviteForm({ token, invitation }: { token: string; invit
       return;
     }
 
-    sessionStorage.setItem("verify_email", result.data.email);
-    toast.success("Thank you. Check your email for the code.");
-    router.push("/verify-email");
+    if ("verification_required" in result.data) {
+      sessionStorage.setItem("verify_email", result.data.email);
+      toast.success("Thank you. Check your email for the code.");
+      router.push("/verify-email");
+      return;
+    }
+
+    toast.success("Thank you. Your consent is recorded.");
+    router.push("/guardian");
   }
 
   async function linkExisting() {
@@ -88,11 +101,14 @@ export function GuardianInviteForm({ token, invitation }: { token: string; invit
       <CardHeader>
         <CardTitle className="text-2xl">{invitation.player_first_name} asked you to be their guardian</CardTitle>
         <CardDescription>
-          {invitation.player_first_name} is under 18. With your consent their football profile can be shown to verified clubs on Clearing+. You can withdraw
-          consent at any time and the profile is hidden at once.
+          {invitation.player_first_name} is under 18{invitation.relationship ? ` and named you as their ${invitation.relationship.toLowerCase()}` : ""}. With your consent their name, photo and football
+          profile can be shown to verified clubs on Clearing+. You can withdraw consent at any time and the profile is hidden at once.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
+        <p className="rounded-lg bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">
+          After you accept, you verify your email, add your phone number and send us a photo ID and proof of your relationship. Our team checks them. Your consent counts once you are verified.
+        </p>
         {invitation.account_exists ? (
           <div className="space-y-3 text-sm">
             <p>There is already an account for {invitation.email}. Sign in with it, then confirm here.</p>
