@@ -21,7 +21,7 @@ export default async function TwoFactorPage() {
   const setupRequired = Boolean(user.requirements?.two_factor_setup_needed);
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <RouteReady />
 
       <PageHeader

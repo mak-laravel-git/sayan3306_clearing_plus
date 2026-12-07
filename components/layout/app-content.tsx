@@ -13,7 +13,7 @@ export function AppContent({
   return (
     <SidebarInset className="min-h-0 overflow-hidden">
       {header}
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 p-4 md:p-8">{children}</div>
       </div>
     </SidebarInset>

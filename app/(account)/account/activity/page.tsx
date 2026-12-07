@@ -33,12 +33,12 @@ export default async function MyActivityPage({
   const category = CATEGORIES.has(rawCategory) ? rawCategory : "";
 
   const [result, stats] = await Promise.all([
-    listMyActivity({ page, perPage: 20, category: category || undefined }),
+    listMyActivity({ page, perPage: 10, category: category || undefined }),
     getStatsOrNull("profile"),
   ]);
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <RouteReady />
       <AccountPageHeader
         active="activity"
