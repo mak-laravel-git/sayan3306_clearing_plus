@@ -11,7 +11,7 @@ import type { RegistrationView, StepKey } from "@/lib/registration/api";
 export const STEP_LABEL: Record<StepKey, string> = {
   profile: "Football profile",
   club: "Releasing club and fee",
-  documents: "Photo ID and release letter",
+  documents: "Photo ID",
   photo: "Head-and-shoulders photo",
   guardian: "Guardian invitation",
   payment: "Pay and submit",

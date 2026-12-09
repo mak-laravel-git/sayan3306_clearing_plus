@@ -13,7 +13,7 @@ import { requirePortal } from "@/lib/auth/dal"
 const STEP_LABEL: Record<string, string> = {
   profile: "Football profile",
   club: "Releasing club and fee",
-  documents: "Papers",
+  documents: "Documents",
   photo: "Photo",
   guardian: "Guardian",
   payment: "Fee paid",

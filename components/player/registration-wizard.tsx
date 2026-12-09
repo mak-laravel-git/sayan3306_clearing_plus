@@ -7,7 +7,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
-import { jobPlusAction, payAction, renewAction, resubmitAction, saveClubAction, saveProfileAction } from "@/app/(player)/player/registration/actions";
+import { abandonPaymentAction, jobPlusAction, payAction, renewAction, resubmitAction, saveClubAction, saveProfileAction, withdrawAction } from "@/app/(player)/player/registration/actions";
+import { formatDate } from "@/components/portal-ui/format";
 import { PageHeader } from "@/components/portal-ui/page-header";
 import { Panel } from "@/components/portal-ui/panel";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
@@ -102,11 +103,11 @@ export function RegistrationWizard({ registration }: { registration: Registratio
           {selected === "profile" ? <ProfileStep registration={registration} /> : null}
           {selected === "club" ? <ClubStep registration={registration} /> : null}
           {selected === "documents" ? (
-            <LinkStep done={registration.steps.documents.done} title="Documents" body="Upload a photo ID and your release letter (PDF, JPG, PNG or HEIC, up to 10 MB each). You can also add proof of your academy history. Everything stays private and is checked before it counts." href="/player/documents" cta="Open my documents" />
+            <LinkStep done={registration.steps.documents.done} title="Documents" body="Upload your photo ID (PDF, JPG, PNG or HEIC, up to 10 MB). That is the only document you have to add. You can also add release evidence (up to three files) and proof of your academy history. Everything stays private and is checked before it counts." href="/player/documents" cta="Open my documents" />
           ) : null}
           {selected === "photo" ? <RegistrationPhotoStep registration={registration} /> : null}
           {selected === "guardian" ? (
-            <LinkStep done={registration.steps.guardian.done} title="Guardian" body="Because you are under 18, a parent or guardian has to be invited. The link works for 48 hours. Your registration cannot be approved until they give consent." href="/player/guardians" cta="Invite a guardian" />
+            <GuardianStep registration={registration} />
           ) : null}
           {selected === "payment" ? <PayStep registration={registration} /> : null}
         </>
@@ -117,6 +118,8 @@ export function RegistrationWizard({ registration }: { registration: Registratio
       {registration.status === "submitted" || registration.status === "approved" || registration.status === "changes_requested" ? (
         <SummaryPanel registration={registration} />
       ) : null}
+
+      <WithdrawPanel registration={registration} />
 
       {registration.editable ? <JobPlusCard registration={registration} /> : null}
     </div>
@@ -177,7 +180,7 @@ function StatusBanner({ registration }: { registration: RegistrationView }) {
 
   if (status === "submitted") {
     title = "Your registration is with our team";
-    text = "We check your papers and profile. You will get an email as soon as there is a decision. Your fee is refunded in full if it is not approved.";
+    text = "We check your documents and profile. You will get an email as soon as there is a decision. Your fee is refunded in full if it is not approved.";
   } else if (status === "changes_requested") {
     tone = "border-amber-200 bg-amber-50 text-amber-900";
     icon = <AlertTriangle className="size-4" aria-hidden />;
@@ -188,7 +191,7 @@ function StatusBanner({ registration }: { registration: RegistrationView }) {
     icon = <BadgeCheck className="size-4" aria-hidden />;
     title = registration.live ? "You are registered" : "Approved, waiting for guardian consent";
     text = registration.live
-      ? `Your registration is valid until ${registration.expires_at ? new Date(registration.expires_at).toLocaleDateString("en-GB", { dateStyle: "long" }) : "next year"}.`
+      ? `Your registration is valid until ${registration.expires_at ? formatDate(registration.expires_at) : "next year"}.`
       : "Your profile goes live as soon as a guardian gives consent.";
   } else if (status === "rejected") {
     tone = "border-red-200 bg-red-50 text-red-900";
@@ -229,6 +232,11 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
     representative_football: saved?.representative_football ?? "",
     performance_notes: saved?.performance_notes ?? "",
     nominated_grassroots_club: saved?.nominated_grassroots_club ?? "",
+    grassroots_country: saved?.grassroots_country ?? "",
+    grassroots_town_city: saved?.grassroots_town_city ?? "",
+    grassroots_postcode: saved?.grassroots_postcode ?? "",
+    grassroots_contact_name: saved?.grassroots_contact_name ?? "",
+    grassroots_contact_email: saved?.grassroots_contact_email ?? "",
   });
   const [career, setCareer] = useState<CareerEntry[]>(saved?.career_history?.length ? saved.career_history : [{ club: "" }]);
   const set = (key: keyof typeof form) => (event: { target: { value: string } }) => setForm((current) => ({ ...current, [key]: event.target.value }));
@@ -239,6 +247,10 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
     if (!form.main_position) return void toast.error("Choose your main position from the list.");
     if (!form.nationality) return void toast.error("Choose your nationality from the list.");
     if (!form.availability) return void toast.error("Say when you are available.");
+
+    if (form.nominated_grassroots_club.trim() !== "" && (form.grassroots_country === "" || form.grassroots_town_city.trim() === "")) {
+      return void toast.error("For your grassroots club, add the country and the town or city.");
+    }
 
     const rows = career.filter((row) => row.club.trim() !== "");
     const bad = rows.findIndex((row) => row.from_year && row.to_year && !row.current && row.to_year < row.from_year);
@@ -258,6 +270,11 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
         representative_football: clean(form.representative_football),
         performance_notes: clean(form.performance_notes),
         nominated_grassroots_club: clean(form.nominated_grassroots_club),
+        grassroots_country: clean(form.grassroots_country),
+        grassroots_town_city: clean(form.grassroots_town_city),
+        grassroots_postcode: clean(form.grassroots_postcode),
+        grassroots_contact_name: clean(form.grassroots_contact_name),
+        grassroots_contact_email: clean(form.grassroots_contact_email),
         career_history: rows.map((row) => ({
           club: row.club.trim(),
           category: row.category || null,
@@ -335,9 +352,36 @@ function ProfileStep({ registration }: { registration: RegistrationView }) {
             <Label htmlFor="performance_notes">Performance data (optional)</Label>
             <Textarea id="performance_notes" rows={2} maxLength={2000} placeholder="Appearances, goals, assists, minutes" value={form.performance_notes} onChange={set("performance_notes")} />
           </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor="nominated_grassroots_club">Grassroots club you would like to support (optional)</Label>
+        </section>
+
+        <section className="grid gap-4 rounded-xl border p-4 sm:grid-cols-2" aria-label="Grassroots club">
+          <div className="sm:col-span-2">
+            <h3 className="text-sm font-semibold">Grassroots club you would like to support (optional)</h3>
+            <p className="text-sm text-muted-foreground">A share of the fees goes to the grassroots club that helped you. Tell us enough for our team to find it. We never contact the club without checking first.</p>
+          </div>
+          <div className="grid gap-1.5 sm:col-span-2">
+            <Label htmlFor="nominated_grassroots_club">Club name</Label>
             <Input id="nominated_grassroots_club" maxLength={160} value={form.nominated_grassroots_club} onChange={set("nominated_grassroots_club")} />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="grassroots_country">Country</Label>
+            <ComboboxField id="grassroots_country" clearable placeholder="Search countries" emptyText="No country found." options={countries} value={form.grassroots_country} onChange={choose("grassroots_country")} />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="grassroots_town_city">Town or city</Label>
+            <Input id="grassroots_town_city" maxLength={120} value={form.grassroots_town_city} onChange={set("grassroots_town_city")} />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="grassroots_postcode">Postcode (optional)</Label>
+            <Input id="grassroots_postcode" maxLength={20} value={form.grassroots_postcode} onChange={set("grassroots_postcode")} />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="grassroots_contact_name">Contact name (optional)</Label>
+            <Input id="grassroots_contact_name" maxLength={120} value={form.grassroots_contact_name} onChange={set("grassroots_contact_name")} />
+          </div>
+          <div className="grid gap-1.5 sm:col-span-2">
+            <Label htmlFor="grassroots_contact_email">Contact email (optional)</Label>
+            <Input id="grassroots_contact_email" type="email" maxLength={190} value={form.grassroots_contact_email} onChange={set("grassroots_contact_email")} />
           </div>
         </section>
 
@@ -357,6 +401,8 @@ function ClubStep({ registration }: { registration: RegistrationView }) {
   const [name, setName] = useState(saved.club_id ? "" : (saved.name ?? ""));
   const [inUk, setInUk] = useState<"yes" | "no" | "">(saved.in_uk === null || saved.club_id ? "" : saved.in_uk ? "yes" : "no");
   const [releaseDate, setReleaseDate] = useState(saved.release_date ?? "");
+  const [method, setMethod] = useState(saved.release_method ?? "");
+  const [toldBy, setToldBy] = useState(saved.told_by ?? "");
 
   useEffect(() => {
     if (query.trim().length < 2) return;
@@ -375,16 +421,17 @@ function ClubStep({ registration }: { registration: RegistrationView }) {
 
   function submit(event: FormEvent) {
     event.preventDefault();
+    const how = { release_method: method, release_told_by: toldBy.trim() === "" ? null : toldBy.trim() };
     run(() =>
       saveClubAction(
         manual
-          ? { club_name: name.trim(), in_uk: inUk === "yes", release_date: releaseDate }
-          : { club_code: club?.code ?? "", release_date: releaseDate },
+          ? { club_name: name.trim(), in_uk: inUk === "yes", release_date: releaseDate, ...how }
+          : { club_code: club?.code ?? "", release_date: releaseDate, ...how },
       ),
     );
   }
 
-  const ready = releaseDate !== "" && (manual ? name.trim() !== "" && inUk !== "" : club !== null);
+  const ready = releaseDate !== "" && method !== "" && (manual ? name.trim() !== "" && inUk !== "" : club !== null);
 
   return (
     <Panel title="Releasing club" description="The club that released you. It decides which fee applies, and we work that out for you.">
@@ -429,6 +476,23 @@ function ClubStep({ registration }: { registration: RegistrationView }) {
           <Label htmlFor="release-date">Date you were released</Label>
           <DateField id="release-date" placeholder="Select date" startMonth={new Date(new Date().getFullYear() - 5, 0)} endMonth={new Date()} disabled={{ after: new Date() }} value={releaseDate} onChange={setReleaseDate} />
         </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-1.5">
+            <Label htmlFor="release-method">How did the club tell you that you were released?</Label>
+            <SelectField id="release-method" required options={registration.release_methods} value={method} onChange={setMethod} />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="release-told-by">Who told you? (optional)</Label>
+            <Input id="release-told-by" maxLength={160} placeholder="For example: the academy manager" value={toldBy} onChange={(e) => setToldBy(e.target.value)} />
+          </div>
+        </div>
+
+        {method === "no_official_notification" || saved.no_proof ? (
+          <p role="note" className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900">
+            That is fine. Many players are released without anything in writing. Our team will check the release with the club, and you can still register.
+          </p>
+        ) : null}
 
         {registration.fee ? (
           <p className="rounded-lg bg-muted px-3 py-2 text-sm">Your fee: <span className="font-semibold">{registration.fee.amount}</span>. {registration.fee.reason_label}.</p>
@@ -489,6 +553,14 @@ function CheckoutReturn({ registration }: { registration: RegistrationView }) {
   const waiting = returned === "success" && (registration.status === "awaiting_payment" || registration.payment?.status === "pending");
   const [tries, setTries] = useState(0);
 
+  // Coming back from Stripe without paying: close the open payment page so history says "Cancelled", not "Failed".
+  const abandoned = useRef(false);
+  useEffect(() => {
+    if (returned !== "cancelled" || abandoned.current) return;
+    abandoned.current = true;
+    void abandonPaymentAction().then(() => router.refresh());
+  }, [returned, router]);
+
   useEffect(() => {
     if (!waiting || tries >= 20) return;
     const timer = setTimeout(() => {
@@ -532,6 +604,9 @@ function CheckoutReturn({ registration }: { registration: RegistrationView }) {
 /** Renewal is always a choice: the invitation and this button, never a charge on its own. */
 function RenewPanel({ registration }: { registration: RegistrationView }) {
   const { run, pending } = useRun();
+  const [profileOk, setProfileOk] = useState(false);
+  const [noContract, setNoContract] = useState(false);
+  const [changed, setChanged] = useState(false);
 
   if (!registration.renewal.can_renew) return null;
 
@@ -540,9 +615,76 @@ function RenewPanel({ registration }: { registration: RegistrationView }) {
       title={registration.status === "expired" ? "Renew your registration" : "Your registration ends soon"}
       description="Renew for another twelve months. Renewal is never automatic: nothing is charged unless you press the button."
     >
-      <Button className="w-fit" disabled={pending} onClick={() => run(() => renewAction())}>
+      <div className="mb-4 grid max-w-2xl gap-3 text-sm">
+        <label className="flex items-start gap-2">
+          <input type="checkbox" className="mt-1" checked={profileOk} onChange={(e) => setProfileOk(e.target.checked)} />
+          <span>My profile and documents are still correct.</span>
+        </label>
+        <label className="flex items-start gap-2">
+          <input type="checkbox" className="mt-1" checked={noContract} onChange={(e) => setNoContract(e.target.checked)} />
+          <span>I do not currently have a professional contract with a club.</span>
+        </label>
+        <label className="flex items-start gap-2">
+          <input type="checkbox" className="mt-1" checked={changed} onChange={(e) => setChanged(e.target.checked)} />
+          <span>Some of my key details have changed. Our team will check them again before the renewal is confirmed.</span>
+        </label>
+      </div>
+      <Button className="w-fit" disabled={pending || !profileOk || !noContract} onClick={() => run(() => renewAction({ confirm_details: profileOk, confirm_no_contract: noContract, details_changed: changed }))}>
         {pending ? "Opening the payment page…" : registration.fee ? `Renew for ${registration.fee.amount}` : "Renew now"}
       </Button>
+    </Panel>
+  );
+}
+
+/** Guardian step: four stages, because "invitation sent" and "consent given" are different things. */
+function GuardianStep({ registration }: { registration: RegistrationView }) {
+  const guardian = registration.steps.guardian;
+  const stages = [
+    { label: "Invitation sent", done: guardian.invited },
+    { label: "Guardian accepted", done: guardian.accepted },
+    { label: "Identity checked", done: guardian.verified },
+    { label: "Consent given", done: guardian.consent_given },
+  ];
+  const current = stages.findIndex((stage) => !stage.done);
+
+  return (
+    <Panel title="Guardian" action={<Badge variant={guardian.consent_given ? "success" : guardian.invited ? "warning" : "outline"}>{guardian.consent_given ? "Consent given" : guardian.invited ? "Waiting for guardian consent" : "To do"}</Badge>}>
+      <p className="max-w-2xl text-sm text-muted-foreground">
+        Because you are under 18, a parent or guardian has to be invited. Sending the invitation lets you pay and submit, but your registration cannot be approved until they have given consent. The invitation link works for 48 hours, and you can resend or cancel it at any time.
+      </p>
+      <ol className="mt-4 grid gap-2 sm:grid-cols-4" aria-label="Guardian progress">
+        {stages.map((stage, index) => (
+          <li key={stage.label} className={`rounded-lg border px-3 py-2 text-sm ${stage.done ? "border-primary bg-primary/10 font-semibold" : index === current ? "border-primary/50" : "text-muted-foreground"}`}>
+            <span className="mr-1.5 inline-flex size-5 items-center justify-center rounded-full border text-xs">{stage.done ? <Check className="size-3" aria-hidden /> : index + 1}</span>
+            {stage.label}
+          </li>
+        ))}
+      </ol>
+      <Button asChild className="mt-4 w-fit">
+        <Link href={"/player/guardians" as never}>{guardian.invited ? "Manage my guardian" : "Invite a guardian"}</Link>
+      </Button>
+    </Panel>
+  );
+}
+
+/** Within 30 days of paying and before a decision: withdraw and get everything back. */
+function WithdrawPanel({ registration }: { registration: RegistrationView }) {
+  const { run, pending } = useRun();
+  const [confirming, setConfirming] = useState(false);
+
+  if (!registration.can_withdraw) return null;
+
+  return (
+    <Panel title="Change your mind?" description={`Until we approve your registration, and within ${registration.refund_window_days} days of paying, you can withdraw and get your whole fee back.`}>
+      {confirming ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm">Withdraw and refund the fee?</span>
+          <Button size="sm" variant="destructive" disabled={pending} onClick={() => run(() => withdrawAction())}>{pending ? "Withdrawing…" : "Yes, withdraw"}</Button>
+          <Button size="sm" variant="ghost" disabled={pending} onClick={() => setConfirming(false)}>Keep my registration</Button>
+        </div>
+      ) : (
+        <Button variant="outline" className="w-fit" onClick={() => setConfirming(true)}>Withdraw and get a refund</Button>
+      )}
     </Panel>
   );
 }
@@ -565,8 +707,8 @@ function SummaryPanel({ registration }: { registration: RegistrationView }) {
         {[
           { icon: Building2, label: "Releasing club", value: registration.releasing_club.name ?? "-" },
           { icon: CreditCard, label: registration.payment?.paid_by ? `Fee paid by ${registration.payment.paid_by}` : "Fee paid", value: registration.fee?.amount ?? "-" },
-          { icon: Send, label: "Submitted", value: registration.submitted_at ? new Date(registration.submitted_at).toLocaleDateString("en-GB", { dateStyle: "medium" }) : "-" },
-          ...(registration.expires_at ? [{ icon: CalendarCheck, label: "Valid until", value: new Date(registration.expires_at).toLocaleDateString("en-GB", { dateStyle: "medium" }) }] : []),
+          { icon: Send, label: "Submitted", value: registration.submitted_at ? formatDate(registration.submitted_at) : "-" },
+          ...(registration.expires_at ? [{ icon: CalendarCheck, label: "Valid until", value: formatDate(registration.expires_at) }] : []),
         ].map(({ icon: Icon, label, value }) => (
           <div key={label} className="flex items-center gap-3 rounded-2xl bg-muted/40 p-4 ring-1 ring-border">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" aria-hidden /></span>
@@ -592,7 +734,7 @@ function JobPlusCard({ registration }: { registration: RegistrationView }) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-card px-4 py-3 text-sm">
         <span className="font-medium">Job+</span>
         <span className="text-muted-foreground">
-          {answer ? "You are interested. We will contact you when Job+ opens for players." : "You skipped Job+ for now."}
+          {answer ? "You are interested. We will be in touch about Job+." : "You skipped Job+ for now."}
         </span>
         <button type="button" className="ml-auto font-medium text-primary hover:underline" onClick={() => setChanging(true)}>
           Change
@@ -606,7 +748,7 @@ function JobPlusCard({ registration }: { registration: RegistrationView }) {
   return (
     <Panel title="Explore your next career" description="Job+ is our separate service that helps players find work beyond football. It is optional.">
       <p className="max-w-2xl text-sm text-muted-foreground">
-        Choosing &ldquo;Tell me more&rdquo; only records that you are interested, so we can contact you when Job+ opens for players. Nothing is shared with
+        Choosing &ldquo;Tell me more&rdquo; only records that you are interested, so we can tell you more about Job+. Nothing is shared with
         employers, nothing is charged, and your football registration is not affected either way.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-2">

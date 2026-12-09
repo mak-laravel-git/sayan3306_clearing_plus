@@ -1,68 +1,40 @@
 import type { Route } from "next";
-import {
-  Briefcase,
-  Building2,
-  CreditCard,
-  Handshake,
-  Receipt,
-  Sprout,
-  Trophy,
-  Users,
-} from "lucide-react";
+import { CreditCard, Receipt, Sprout, UserCheck, Users, Wallet } from "lucide-react";
 
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 import { RouteReady } from "@/components/transitions/route-ready";
-import {
-  DonutChartPanel,
-  TrendChartPanel,
-} from "@/components/portal-ui/chart-panel";
 import { Panel } from "@/components/portal-ui/panel";
-import { SplitGrid, StatGrid } from "@/components/portal-ui/stat-grid";
+import { StatGrid } from "@/components/portal-ui/stat-grid";
 import { StatCard } from "@/components/portal-ui/stat-card";
 import { WelcomeBanner } from "@/components/portal-ui/welcome-banner";
-import type { ChartConfig } from "@/components/ui/chart";
+import { getAdminOverviewOrNull } from "@/lib/admin/overview";
 import { getStatsOrNull } from "@/lib/admin/stats";
 import { getCurrentUser, hasPermission } from "@/lib/auth/dal";
-import {
-  overviewMixSample,
-  overviewRevenueTrendSample,
-} from "@/lib/preview/admin";
 
-const trendConfig = {
-  revenue: { label: "Revenue", color: "var(--primary)" },
-} satisfies ChartConfig;
-const mixConfig = Object.fromEntries(
-  overviewMixSample.map((row) => [row.label, { label: row.label }]),
-) satisfies ChartConfig;
+const pounds = (minor: number) => `£${(minor / 100).toLocaleString("en-GB", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 
-const actionQueue = [
-  {
-    href: "/admin/player-registrations",
-    label: "Player verifications",
-    value: "18",
-  },
-  {
-    href: "/admin/guardian-links",
-    label: "Guardian consents pending",
-    value: "3",
-  },
-  { href: "/admin/clubs", label: "Club verifications", value: "2" },
-  { href: "/admin/employers", label: "Employer verifications", value: "2" },
-  { href: "/admin/video-moderation", label: "Videos to moderate", value: "7" },
-  { href: "/admin/safeguarding", label: "Open safeguarding cases", value: "1" },
-];
-
+/** The dashboard shows only what the API counted: nothing here is a sample. */
 export default async function AdminDashboardPage() {
   const user = await getCurrentUser();
-  const canAudit =
-    user !== null && hasPermission(user, "application.audit.view");
+  const canAudit = user !== null && hasPermission(user, "application.audit.view");
   const canMedia = user !== null && hasPermission(user, "media.manage");
   const firstName = user?.name.trim().split(/\s+/)[0] || "Admin";
 
-  const [audit, media] = await Promise.all([
+  const [overview, audit, media] = await Promise.all([
+    getAdminOverviewOrNull(),
     canAudit ? getStatsOrNull("audit") : null,
     canMedia ? getStatsOrNull("media") : null,
   ]);
+
+  const stats = overview?.stats ?? {};
+  const queue = overview?.queue ?? {};
+
+  const actionQueue: { href: string; label: string; value: number }[] = [
+    ...(queue.registrations !== undefined ? [{ href: "/admin/player-registrations", label: "Player registrations to review", value: queue.registrations }] : []),
+    ...(queue.consent_pending !== undefined ? [{ href: "/admin/player-registrations", label: "Waiting for guardian consent", value: queue.consent_pending }] : []),
+    ...(queue.guardians !== undefined ? [{ href: "/admin/guardians", label: "Guardians to verify", value: queue.guardians }] : []),
+    ...(typeof queue.safeguarding === "number" ? [{ href: "/admin/safeguarding", label: "Open safeguarding cases", value: queue.safeguarding }] : []),
+  ];
 
   return (
     <div className="flex flex-col gap-6">
@@ -70,104 +42,39 @@ export default async function AdminDashboardPage() {
       <WelcomeBanner
         eyebrow="Platform Admin · Overview"
         title={`Welcome, ${firstName}`}
-        description="Players, clubs, claims, Job+ hires and revenue — the operating picture for Clearing+ HQ."
+        description="The live operating picture for Clearing+ HQ, counted from the real records."
       />
 
-      <StatGrid>
-        <StatCard
-          label="Player registration fees"
-          value="£48.2k"
-          note="MTD · admin fee revenue"
-          icon={Users}
-        />
-        <StatCard
-          label="Verified clubs"
-          value="148"
-          note="▲ 12 new"
-          icon={Building2}
-        />
-        <StatCard
-          label="Active claims"
-          value="63"
-          note="9 awaiting PPM review"
-          icon={Handshake}
-        />
-        <StatCard
-          label="Job+ hires (MTD)"
-          value="9"
-          note="▲ 1 vs last month"
-          icon={Briefcase}
-        />
-        <StatCard
-          label="Revenue (12 months)"
-          value="£218k"
-          note="Clearing+ + Job+"
-          icon={Receipt}
-          tone="success"
-        />
-        <StatCard
-          label="Football placements"
-          value="41"
-          note="▲ 3 this quarter"
-          icon={Trophy}
-        />
-        <StatCard
-          label="Grassroots fund"
-          value="£10,865"
-          note="5% reinvestment, 12 months"
-          icon={Sprout}
-          tone="success"
-        />
-        <StatCard
-          label="GBP payments settled"
-          value="£2,430"
-          note="This week"
-          icon={CreditCard}
-          tone="muted"
-        />
-      </StatGrid>
+      {overview ? (
+        <StatGrid>
+          {stats.fees_month_to_date !== undefined ? <StatCard label="Registration fees" value={stats.fees_month_to_date} note="This month, paid fees" icon={Wallet} tone="success" /> : null}
+          {stats.fees_week !== undefined ? <StatCard label="Fees this week" value={stats.fees_week} note="Paid fees" icon={CreditCard} tone="muted" /> : null}
+          {stats.fees_12_months !== undefined ? <StatCard label="Fees, 12 months" value={stats.fees_12_months} note="Paid fees" icon={Receipt} tone="muted" /> : null}
+          {stats.registered_players !== undefined ? <StatCard label="Registered players" value={stats.registered_players} note="Approved and in date" icon={Users} /> : null}
+          {stats.new_players_this_month !== undefined ? <StatCard label="New this month" value={stats.new_players_this_month} note="Approved this month" icon={UserCheck} /> : null}
+          {stats.open_guardian_invitations !== undefined ? <StatCard label="Open guardian invitations" value={stats.open_guardian_invitations} note="Not yet accepted" icon={UserCheck} tone="muted" /> : null}
+          {stats.grassroots_fund_minor !== undefined ? <StatCard label="Grassroots fund" value={pounds(stats.grassroots_fund_minor)} note="5%, last 12 months" icon={Sprout} tone="success" /> : null}
+        </StatGrid>
+      ) : (
+        <p role="status" className="rounded-xl border border-border bg-muted/40 p-4 text-sm text-muted-foreground">The numbers could not be loaded. Refresh the page to try again.</p>
+      )}
 
-      <SplitGrid>
-        <TrendChartPanel
-          title="Platform revenue"
-          description="Clearing+ and Job+ combined, last 6 months"
-          data={overviewRevenueTrendSample}
-          config={trendConfig}
-          dataKey="revenue"
-        />
-        <DonutChartPanel
-          title="Revenue mix"
-          description="Share by source"
-          data={overviewMixSample}
-          config={mixConfig}
-          dataKey="value"
-          nameKey="label"
-        />
-      </SplitGrid>
-
-      <Panel
-        title="Action queue"
-        description="Items waiting on your team right now."
-      >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {actionQueue.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href as Route}
-              className="flex items-center justify-between rounded-xl border border-slate-200/80 px-4 py-3 text-sm hover:bg-muted/50"
-            >
-              <span>{item.label}</span>
-              <span className="font-display text-lg font-bold text-primary">
-                {item.value}
-              </span>
-            </Link>
-          ))}
-        </div>
+      <Panel title="Action queue" description="Items waiting on your team right now.">
+        {actionQueue.length === 0 ? (
+          <p className="text-sm text-muted-foreground">Nothing is waiting for you.</p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {actionQueue.map((item) => (
+              <Link key={item.label} href={item.href as Route} className="flex items-center justify-between rounded-xl border border-slate-200/80 px-4 py-3 text-sm hover:bg-muted/50">
+                <span>{item.label}</span>
+                <span className="font-display text-lg font-bold text-primary">{item.value}</span>
+              </Link>
+            ))}
+          </div>
+        )}
         {audit || media ? (
           <p className="mt-4 text-xs text-muted-foreground">
-            {audit
-              ? `Audit log: ${audit.by_category.reduce((a, c) => a + c.count, 0)} events tracked. `
-              : null}
+            {audit ? `Audit log: ${audit.by_category.reduce((a, c) => a + c.count, 0)} events tracked. ` : null}
             {media ? `Media library: ${media.totals.count} assets.` : null}
           </p>
         ) : null}

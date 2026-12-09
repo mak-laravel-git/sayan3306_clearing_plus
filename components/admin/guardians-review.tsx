@@ -178,7 +178,7 @@ export function GuardiansReview({ rows, detail, status }: { rows: AdminGuardianS
                   </section>
 
                   <section aria-labelledby="g-papers">
-                    <h3 id="g-papers" className="mb-2 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">Papers</h3>
+                    <h3 id="g-papers" className="mb-2 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">Documents</h3>
                     {detail.documents.length === 0 ? <p className="rounded-2xl border border-dashed bg-background p-4 text-center text-muted-foreground">Nothing uploaded yet.</p> : null}
                     <ul className="grid gap-2 sm:grid-cols-2">
                       {detail.documents.map((document) => (

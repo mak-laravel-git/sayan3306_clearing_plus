@@ -18,6 +18,7 @@ const STATUS_BADGE: Record<PaymentRow["status"], { label: string; variant: "succ
   paid: { label: "Paid", variant: "success" },
   pending: { label: "Pending", variant: "warning" },
   failed: { label: "Failed", variant: "destructive" },
+  cancelled: { label: "Cancelled", variant: "neutral" },
   refunded: { label: "Refunded", variant: "neutral" },
 };
 
@@ -27,10 +28,18 @@ const pounds = (minor: number) => `£${(minor / 100).toFixed(2)}`;
 export function PaymentsScreen({ payments, expiresAt }: { payments: PaymentRow[]; expiresAt: string | null }) {
   const [search, setSearch] = useState("");
   const [tab, setTab] = useState("all");
+  // Pages that were opened and left or replaced are noise; one switch hides them.
+  const [hideCancelled, setHideCancelled] = useState(false);
 
   const filtered = useMemo(
-    () => payments.filter((row) => (tab === "all" || row.status === tab) && `${row.reference} ${row.description}`.toLowerCase().includes(search.trim().toLowerCase())),
-    [payments, search, tab],
+    () =>
+      payments.filter(
+        (row) =>
+          (tab === "all" || row.status === tab) &&
+          !(hideCancelled && row.status === "cancelled") &&
+          `${row.reference} ${row.description}`.toLowerCase().includes(search.trim().toLowerCase()),
+      ),
+    [payments, search, tab, hideCancelled],
   );
   const pager = usePager(filtered, 5);
   const count = (status: PaymentRow["status"]) => payments.filter((row) => row.status === status).length;
@@ -71,10 +80,25 @@ export function PaymentsScreen({ payments, expiresAt }: { payments: PaymentRow[]
                   { value: "all", label: "All", count: payments.length },
                   { value: "paid", label: "Paid", count: count("paid") },
                   { value: "pending", label: "Pending", count: count("pending") },
+                  { value: "failed", label: "Failed", count: count("failed") },
+                  { value: "cancelled", label: "Cancelled", count: count("cancelled") },
                   { value: "refunded", label: "Refunded", count: count("refunded") },
                 ],
               }}
             />
+            {count("cancelled") > 0 ? (
+              <label className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={hideCancelled}
+                  onChange={(event) => {
+                    setHideCancelled(event.target.checked);
+                    pager.reset();
+                  }}
+                />
+                Hide cancelled payments
+              </label>
+            ) : null}
           </div>
           <DataTable<PaymentRow>
             columns={[
@@ -85,6 +109,7 @@ export function PaymentsScreen({ payments, expiresAt }: { payments: PaymentRow[]
                 cell: (row) => (
                   <span>
                     {row.description}
+                    {row.status === "cancelled" && row.cancel_reason ? <span className="block text-xs text-muted-foreground">{row.cancel_reason}</span> : null}
                     {row.paid_by ? <span className="block text-xs text-muted-foreground">Paid by {row.paid_by}</span> : null}
                   </span>
                 ),

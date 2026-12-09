@@ -233,7 +233,7 @@ export function ClaimsScreen() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="claim-value">
-                Proposed first-year salary / value
+                Proposed total contract value
               </Label>
               <Input id="claim-value" defaultValue="£18,000" />
             </div>

@@ -53,7 +53,7 @@ export function FeeCalculator() {
           <Table>
             <TableHeader>
               <TableRow className="bg-background hover:bg-background">
-                <TableHead>First-year contract</TableHead>
+                <TableHead>Total contract</TableHead>
                 <TableHead>Value basis</TableHead>
                 <TableHead>Placement fee</TableHead>
               </TableRow>

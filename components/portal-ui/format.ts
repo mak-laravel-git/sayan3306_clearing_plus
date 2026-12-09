@@ -1,6 +1,6 @@
-const date = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" })
+const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
 
-/** 14 Feb 2026, the same on the server and in the browser. */
+/** UK format with the month in full, 1 December 2026: the same on the server and in the browser. */
 export function formatDate(value: string | null | undefined): string {
   return value ? date.format(new Date(value)) : "—"
 }

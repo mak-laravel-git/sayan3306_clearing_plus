@@ -51,7 +51,7 @@ function paper(documents: DocumentRow[], type: DocumentRow["type"]): { status: C
 export function buildVerification(registration: RegistrationView, list: DocumentList): VerificationSummary {
   const { steps, status } = registration
   const id = paper(list.documents, "id")
-  const letter = paper(list.documents, "release_letter")
+  const evidence = paper(list.documents, "release_evidence")
   const approved = status === "approved"
   const checks: VerificationCheck[] = []
 
@@ -88,23 +88,27 @@ export function buildVerification(registration: RegistrationView, list: Document
 
   if (steps.documents.applies) {
     checks.push({
-      key: "release_letter",
-      label: "Club release letter",
-      description: "Issued by the club that released you. Required for all players.",
-      ...letter,
+      key: "release_evidence",
+      label: "Release evidence",
+      description: "Optional: an email, letter or message that shows you were released. If you have none, our team checks the release with the club.",
+      // Never "action required": the evidence is optional, so the absence of it only means the team checks it.
+      ...(evidence.status === "verified"
+        ? evidence
+        : { status: "pending" as const, note: evidence.at ? evidence.note : "Nothing added. Our team will check with the club", at: evidence.at }),
       href: "/player/documents",
-      cta: "Upload",
+      cta: "Add evidence",
     })
   }
 
   if (steps.guardian.applies) {
-    const linked = steps.guardian.done
+    const linked = steps.guardian.invited
+    const given = steps.guardian.consent_given
     checks.push({
       key: "guardian",
       label: "Guardian consent",
       description: "Because you are under 18, a verified parent or guardian has to give consent.",
-      status: linked && registration.live ? "verified" : linked ? "pending" : "action_required",
-      note: linked ? (registration.live ? "Consent given by a verified guardian" : "Waiting for your guardian to be verified and give consent") : "No guardian invited yet",
+      status: given ? "verified" : linked ? "pending" : "action_required",
+      note: given ? "Consent given by a verified guardian" : linked ? "Waiting for guardian consent" : "No guardian invited yet",
       href: "/player/guardians",
       cta: "Invite",
       at: null,
@@ -115,7 +119,7 @@ export function buildVerification(registration: RegistrationView, list: Document
   checks.push({
     key: "approval",
     label: "Team approval",
-    description: "Our team reviews your papers and profile before you can be shortlisted.",
+    description: "Our team reviews your documents and profile before you can be shortlisted.",
     status: registrationStatus,
     note: approved
       ? "Approved"

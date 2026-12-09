@@ -51,7 +51,7 @@ const PAPERS: {
   {
     type: "relationship_proof",
     title: "Proof of relationship",
-    help: "A paper that shows how you are linked to the player: a birth certificate for a parent, or a court order, adoption certificate or parental responsibility document for another guardian.",
+    help: "A document that shows how you are linked to the player: a birth certificate for a parent, or a court order, adoption certificate or parental responsibility document for another guardian.",
   },
   {
     type: "address_proof",
@@ -114,7 +114,7 @@ export function GuardianSetup({
 
           <Panel
             title="Send it for review"
-            description="Our team checks your papers and details, usually within a few working days, and emails you the outcome. Your consent counts once you are verified."
+            description="Our team checks your documents and details, usually within a few working days, and emails you the outcome. Your consent counts once you are verified."
           >
             <div className="flex flex-col gap-4">
               <Checklist setup={setup} />
@@ -158,7 +158,7 @@ function StatusBanner({ setup }: { setup: GuardianSetup }) {
     pending_review: {
       icon: Hourglass,
       title: "Under review",
-      text: `Sent ${formatDate(setup.submitted_at)}. We will email you the outcome. Your papers cannot be changed while we look at them.`,
+      text: `Sent ${formatDate(setup.submitted_at)}. We will email you the outcome. Your documents cannot be changed while we look at them.`,
       className: "border-sky-200 bg-sky-50 text-sky-900",
     },
     verified: {

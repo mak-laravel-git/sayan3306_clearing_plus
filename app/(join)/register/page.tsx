@@ -34,7 +34,7 @@ function choices(): readonly Choice[] {
       product: "Clearing+",
       title: "Club",
       text: "Find verified players for your squad, with every Claim handled by a Placement Manager.",
-      cta: "Register your club",
+      cta: "Find and activate your club",
     },
     {
       key: "employer",

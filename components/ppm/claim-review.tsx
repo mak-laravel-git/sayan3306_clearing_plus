@@ -137,10 +137,10 @@ export function ClaimReview({ claim }: { claim: PpmClaim }) {
           </fieldset>
         </Panel>
 
-        <Panel title="Signing" description="The fee is the greater of £3,000 or 10% of first-year contract value.">
+        <Panel title="Signing" description="The fee is the greater of £3,000 or 10% of total contract value.">
           <div className="space-y-4 text-sm">
             <label className="grid gap-2 font-medium">
-              First-year contract value (£)
+              Total contract value (£)
               <Input type="number" min="0.01" step="0.01" value={contract} disabled={status === "Signed"} onChange={(event) => setContract(event.target.value)} />
             </label>
             <dl className="space-y-2">

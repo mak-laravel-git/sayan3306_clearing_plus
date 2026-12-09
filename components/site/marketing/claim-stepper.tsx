@@ -20,7 +20,7 @@ const notes = [
   {
     icon: Trophy,
     title: "Placement fee",
-    body: "The greater of £3,000 or 10% of the first-year contract value, paid by the club on signing. 5% goes to the player’s nominated grassroots club.",
+    body: "The greater of £3,000 or 10% of the total contract value, paid by the club on signing. 5% goes to the player’s nominated grassroots club.",
   },
   {
     icon: Lock,

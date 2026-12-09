@@ -135,7 +135,7 @@ export const getGuardianProgress = (playerId: number) => authedRequest<GuardianP
 
 export type DocumentRow = {
   id: number;
-  type: "id" | "release_letter" | "academy_history";
+  type: "id" | "release_evidence" | "academy_history";
   name: string;
   mime: string;
   size: number;
@@ -151,6 +151,7 @@ export type DocumentList = {
   lock_reason: string | null;
   max_kilobytes: number;
   max_academy_files: number;
+  max_release_evidence_files: number;
   retention_days: number;
 };
 

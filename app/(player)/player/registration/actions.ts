@@ -6,7 +6,9 @@ import { redirect } from "next/navigation";
 import { toResult, type ActionResult } from "@/lib/actions/result";
 import { requirePortal } from "@/lib/auth/dal";
 import {
+  abandonPayment,
   payRegistration,
+  withdrawRegistration,
   renewRegistration,
   resubmitRegistration,
   saveJobPlusInterest,
@@ -61,8 +63,23 @@ export async function payAction(): Promise<ActionResult> {
   return startCheckout("Unable to start the payment.", payRegistration, "Payment received. Your registration is now with our team.");
 }
 
-export async function renewAction(): Promise<ActionResult> {
-  return startCheckout("Unable to start the renewal.", renewRegistration, "Renewed for another twelve months.");
+export async function renewAction(body: { confirm_details: boolean; confirm_no_contract: boolean; details_changed: boolean }): Promise<ActionResult> {
+  return startCheckout("Unable to start the renewal.", () => renewRegistration(body), "Renewed for another twelve months.");
+}
+
+/** Back from Stripe without paying: the open payment page is shown as cancelled, not failed. */
+export async function abandonPaymentAction(): Promise<ActionResult> {
+  return run("Unable to update the payment.", async () => {
+    await abandonPayment();
+    return "Payment cancelled. Nothing was charged.";
+  });
+}
+
+export async function withdrawAction(): Promise<ActionResult> {
+  return run("Unable to withdraw your registration.", async () => {
+    await withdrawRegistration();
+    return "Your registration was withdrawn and your fee is being refunded.";
+  });
 }
 
 export async function resubmitAction(): Promise<ActionResult> {
@@ -75,6 +92,6 @@ export async function resubmitAction(): Promise<ActionResult> {
 export async function jobPlusAction(interested: boolean): Promise<ActionResult> {
   return run("Unable to save your answer.", async () => {
     await saveJobPlusInterest(interested);
-    return interested ? "Noted. We will tell you when Job+ opens." : "No problem. You can change this any time.";
+    return interested ? "Noted. We will be in touch about Job+." : "No problem. You can change this any time.";
   });
 }

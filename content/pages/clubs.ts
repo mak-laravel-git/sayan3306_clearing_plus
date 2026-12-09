@@ -26,7 +26,7 @@ export const clubFeesPage = {
   minimumFee: 3000,
   calculatorDefault: 30000,
   calculatorTitle: "Placement fee calculator",
-  calculatorValueLabel: "First-year contract value",
+  calculatorValueLabel: "Total contract value",
   calculatorFeeLabel: "Placement fee",
   licence: {
     title: "Annual club licence",
@@ -46,6 +46,6 @@ export const clubFeesPage = {
 }
 
 export const clubFeeTable = {
-  columns: ["First-year contract", "10% value", "Placement fee"],
+  columns: ["Total contract", "10% value", "Placement fee"],
   rows: [18000, 30000, 45000, 80000],
 }

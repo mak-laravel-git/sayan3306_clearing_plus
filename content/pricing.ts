@@ -71,19 +71,19 @@ export type ClubFeeRow = {
   fee: string
 }
 
-/** Player Placement Fee: the greater of £3,000 or 10% of the first-year contract value. */
+/** Player Placement Fee: the greater of £3,000 or 10% of the total contract value. */
 export const clubFeeRows: readonly ClubFeeRow[] = [
-  { contractBand: "First-year contract up to £30,000", valueLabel: "10% is under £3,000", fee: "£3,000 minimum" },
+  { contractBand: "Total contract up to £30,000", valueLabel: "10% is under £3,000", fee: "£3,000 minimum" },
   { contractBand: "£50,000", valueLabel: "10% of contract value", fee: "£5,000" },
   { contractBand: "£100,000", valueLabel: "10% of contract value", fee: "£10,000" },
   { contractBand: "Over £100,000", valueLabel: "10% of contract value", fee: "10% of contract value" },
 ]
 
 export const clubFeeCalculatorDefaults = {
-  salaryLabel: "First-year contract value",
+  salaryLabel: "Total contract value",
   salaryExample: 60000,
   rate: 0.1,
-  note: "The greater of £3,000 or 10% of the first-year contract value, paid by the club on signing. Clubs pay the Player Placement Fee to Clearing+, NOT the player. 5% goes to the player’s nominated grassroots club.",
+  note: "The greater of £3,000 or 10% of the total contract value, paid by the club on signing. Clubs pay the Player Placement Fee to Clearing+, NOT the player. 5% goes to the player’s nominated grassroots club.",
 }
 
 /** UK league licence fees shown by league name (not tiers). */

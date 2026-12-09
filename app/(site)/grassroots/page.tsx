@@ -21,7 +21,7 @@ const steps = [
     n: "02",
     icon: Scale,
     title: "Club pays the placement fee",
-    description: "The club pays the Player Placement Fee on signing (the greater of £3,000 or 10% of first-year contract value). The player pays nothing.",
+    description: "The club pays the Player Placement Fee on signing (the greater of £3,000 or 10% of total contract value). The player pays nothing.",
   },
   {
     n: "03",

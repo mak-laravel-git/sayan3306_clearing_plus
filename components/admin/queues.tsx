@@ -13,6 +13,7 @@ import {
   findAssignmentOptionsAction,
   updateSafeguardingAction,
 } from "@/app/(admin)/admin/queue-actions";
+import { formatDate } from "@/components/portal-ui/format";
 import { ManagedList, StatusPill, type RowAction } from "@/components/portal-ui/managed-list";
 import { PageHeader } from "@/components/portal-ui/page-header";
 import { Panel } from "@/components/portal-ui/panel";
@@ -52,8 +53,7 @@ function useRun() {
   return { pending, run };
 }
 
-const fmt = (value: string | null) =>
-  value ? new Date(value).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—";
+const fmt = (value: string | null) => (value ? formatDate(value) : "—");
 
 const titleCase = (value: string) => value.replace(/_/g, " ").replace(/^\w/, (char) => char.toUpperCase());
 

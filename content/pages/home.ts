@@ -366,7 +366,7 @@ export const homePage = {
     {
       question: "What do clubs pay?",
       answer:
-        "Clubs pay an annual licence by league (from £500 to £4,000 in England; Founding Clubs that activate by 28 January 2027 receive a credit for the first year), a £100 Claim Fee when the PPM approves a Claim (invoiced monthly), and a Player Placement Fee on signing: the greater of £3,000 or 10% of the first-year contract value. Clubs pay, NOT the player.",
+        "Clubs pay an annual licence by league (from £500 to £4,000 in England; Founding Clubs that activate by 28 January 2027 receive a credit for the first year), a £100 Claim Fee when the PPM approves a Claim (invoiced monthly), and a Player Placement Fee on signing: the greater of £3,000 or 10% of the total contract value. Clubs pay, NOT the player.",
     },
     {
       question: "What information can clubs see?",

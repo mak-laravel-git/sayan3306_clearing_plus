@@ -88,6 +88,25 @@ export function fallbackLlms(): string {
   ].join("\n");
 }
 
+/** AI training crawlers asked to stay away (keep in step with config/seo.php in the API). */
+export const AI_CRAWLERS = [
+  "GPTBot",
+  "ChatGPT-User",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "Claude-Web",
+  "anthropic-ai",
+  "CCBot",
+  "Google-Extended",
+  "PerplexityBot",
+  "Bytespider",
+  "Amazonbot",
+  "Applebot-Extended",
+  "cohere-ai",
+  "Meta-ExternalAgent",
+  "Diffbot",
+] as const;
+
 /** Safe robots.txt for API outages: keeps private areas out without blocking the site. */
 export function fallbackRobots(): string {
   const origin = seoPrimaryOrigin();
@@ -99,6 +118,10 @@ export function fallbackRobots(): string {
     "Disallow: /admin",
     "Disallow: /api/",
     "Allow: /",
+    "",
+    // The same AI crawler block the backend writes, so an API outage never opens the site to them.
+    ...AI_CRAWLERS.map((bot) => `User-agent: ${bot}`),
+    "Disallow: /",
     "",
     `Sitemap: ${origin}/sitemap.xml`,
     "",
