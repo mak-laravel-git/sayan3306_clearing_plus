@@ -186,8 +186,16 @@ export type OwnSafeguardingReport = {
 export const getOwnSafeguardingReports = async () =>
   (await authedRequest<{ reports: OwnSafeguardingReport[] }>("get", "/safeguarding-reports")).reports;
 
-export const reportConcern = (summary: string, category?: string) =>
-  authedRequest<unknown>("post", "/safeguarding-reports", { summary, ...(category ? { category } : {}) });
+export const reportConcern = (summary: string, category?: string, files: File[] = []) => {
+  if (files.length === 0) return authedRequest<unknown>("post", "/safeguarding-reports", { summary, ...(category ? { category } : {}) });
+
+  const body = new FormData();
+  body.set("summary", summary);
+  if (category) body.set("category", category);
+  files.forEach((file) => body.append("attachments[]", file, file.name));
+
+  return authedRequest<unknown>("post", "/safeguarding-reports", body);
+};
 
 export type Meta = { current_page: number; per_page: number; total: number; last_page: number };
 
@@ -275,6 +283,7 @@ export type AdminSafeguarding = {
   reporter: { id: number; name: string; email: string } | null;
   subject: { id: number; name: string; email: string } | null;
   resolution: string | null;
+  attachments?: { id: number; name: string; size_bytes: number }[];
   created_at: string;
 };
 

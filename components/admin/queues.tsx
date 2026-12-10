@@ -408,6 +408,18 @@ export function SafeguardingQueue({ reports, title = "Safeguarding" }: { reports
             { label: "From", value: report.reporter ? `${report.reporter.name} (${report.reporter.email})` : "Unknown" },
             { label: "About", value: report.subject ? `${report.subject.name} (${report.subject.email})` : "—" },
             { label: "Status", value: titleCase(report.status) },
+            ...(report.attachments?.length
+              ? [{
+                  label: "Attachments",
+                  value: (
+                    <ul className="flex flex-col gap-1">
+                      {report.attachments.map((file) => (
+                        <li key={file.id}><a className="text-primary underline-offset-2 hover:underline" href={`/api/admin/safeguarding/${report.id}/attachments/${file.id}`} target="_blank" rel="noreferrer">{file.name}</a></li>
+                      ))}
+                    </ul>
+                  ),
+                }]
+              : []),
             ...(report.resolution ? [{ label: "Resolution", value: report.resolution }] : []),
           ],
         })}
