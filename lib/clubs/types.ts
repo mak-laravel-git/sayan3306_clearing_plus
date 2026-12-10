@@ -39,6 +39,14 @@ export type ClubTermsText = {
 
 export type ActivationBlockedReason = "already_active" | "suspended" | "needs_email";
 
+export type FoundingOffer = {
+  deadline: string;
+  licence_credit_minor: number | null;
+  claim_credit_minor: number;
+  claim_credit_valid_days: number;
+  currency: string;
+};
+
 export type ActivationClub = {
   code: string;
   name: string;
@@ -49,6 +57,8 @@ export type ActivationClub = {
   blocked_reason: ActivationBlockedReason | null;
   /** `a•••@club.com`: enough to recognise the inbox. */
   masked_email: string | null;
+  /** What activating in time is worth; null once the deadline has passed. */
+  founding_offer: FoundingOffer | null;
   terms: ClubTermsText;
 };
 
