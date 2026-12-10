@@ -31,6 +31,9 @@ export type PlacementRow = {
   fee_rule: string;
   contract_start: string | null;
   contract_end: string | null;
+  salary: string | null;
+  signing_on_fee: string | null;
+  has_contract: boolean;
   invoices: InvoiceRow[];
 };
 
@@ -40,7 +43,14 @@ export const getPaymentTerms = async () => (await authedRequest<{ default_days: 
 export const calculatePlacementFee = (contractValue: number, kind: "placement" | "extension") =>
   authedRequest<{ contract_value: string; fee: string; fee_minor: number; rule: string }>("get", `/admin/placement-fees/calculate?contract_value=${contractValue}&kind=${kind}`);
 
-export const createPlacement = (body: Record<string, unknown>) => authedRequest<unknown>("post", "/admin/placements", body);
+export const createPlacement = (body: FormData) => authedRequest<unknown>("post", "/admin/placements", body);
+
+export type LookupResult = { id: number; label: string; detail: string };
+export const lookupPlacementParty = async (type: "player" | "club", q: string) =>
+  (await authedRequest<{ results: LookupResult[] }>("get", `/admin/placements/lookup?type=${type}&q=${encodeURIComponent(q)}`)).results;
+
+export const quotePlacement = (query: Record<string, string>) =>
+  authedRequest<{ contract_value: string; fee: string; rule: string }>("get", `/admin/placements/quote?${new URLSearchParams(query).toString()}`);
 export const createExtension = (id: number, body: Record<string, unknown>) => authedRequest<unknown>("post", `/admin/placements/${id}/extensions`, body);
 export const receiveInvoicePayment = (id: number, amount: number, reference: string | null) => authedRequest<unknown>("post", `/admin/invoices/${id}/payments`, { amount, reference });
 export const voidInvoice = (id: number) => authedRequest<unknown>("post", `/admin/invoices/${id}/void`);

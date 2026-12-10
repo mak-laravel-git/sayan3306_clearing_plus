@@ -8,6 +8,9 @@ import {
   calculatePlacementFee,
   createExtension,
   createPlacement,
+  lookupPlacementParty,
+  quotePlacement,
+  type LookupResult,
   receiveInvoicePayment,
   saveClubPaymentTerms,
   savePaymentTerms,
@@ -38,11 +41,30 @@ export async function calculateFeeAction(contractValue: number, kind: "placement
   }
 }
 
-export async function createPlacementAction(body: Record<string, unknown>): Promise<ActionResult> {
+export async function createPlacementAction(body: FormData): Promise<ActionResult> {
   return run("Unable to save the placement.", async () => {
     await createPlacement(body);
     return "Placement saved and invoiced.";
   });
+}
+
+export async function lookupPartyAction(type: "player" | "club", q: string): Promise<LookupResult[]> {
+  try {
+    await requirePermission("placements.manage", "admin");
+    return q.trim().length < 2 ? [] : await lookupPlacementParty(type, q.trim());
+  } catch {
+    return [];
+  }
+}
+
+export async function quotePlacementAction(query: Record<string, string>): Promise<{ ok: true; total: string; fee: string; rule: string } | { ok: false; message: string }> {
+  try {
+    await requirePermission("placements.manage", "admin");
+    const result = await quotePlacement(query);
+    return { ok: true, total: result.contract_value, fee: result.fee, rule: result.rule };
+  } catch (error) {
+    return { ok: false, message: toResult(error, "Unable to work out the fee.").message };
+  }
 }
 
 export async function createExtensionAction(id: number, body: Record<string, unknown>): Promise<ActionResult> {
