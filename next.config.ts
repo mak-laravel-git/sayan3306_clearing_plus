@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // Lets a layout answer "this role may not open this dashboard" with a real 403 page (forbidden()).
   experimental: {
     authInterrupts: true,
+    // Lower peak memory for a webpack build on a small server; Turbopack (the default) ignores it.
+    webpackMemoryOptimizations: true,
     // Eligibility documents go through a server action and may be 10 MB; leave room for the multipart overhead.
     serverActions: { bodySizeLimit: "11mb" },
   },
