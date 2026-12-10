@@ -9,6 +9,7 @@ import {
   CreditCard,
   Database,
   FileCheck2,
+  Gauge,
   FileText,
   Handshake,
   Flag,
@@ -183,6 +184,12 @@ const adminGroups: { label: string; items: Item[] }[] = [
         permission: "safeguarding.manage",
       },
       {
+        title: "Flagged Messages",
+        href: "/admin/flagged-messages",
+        icon: Flag,
+        permission: "safeguarding.manage",
+      },
+      {
         title: "Register Interest",
         href: "/admin/register-interest",
         icon: Inbox,
@@ -322,6 +329,7 @@ const simpleGroups: Record<
           icon: UserRound,
         },
         { title: "Video Uploads", href: "/player/videos", icon: Video },
+        { title: "Performance Testing", href: "/player/performance", icon: Gauge },
         {
           title: "Private Documents",
           href: "/player/documents",

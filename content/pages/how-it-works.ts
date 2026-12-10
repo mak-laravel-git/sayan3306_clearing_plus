@@ -28,7 +28,7 @@ export const howItWorksPage = {
     { title: "Submit Claim", description: "A formal Claim starts PPM mediation." },
     { title: "Credibility review & approval", description: "The PPM checks the club and the opportunity. The club is charged the £100 Claim Fee when the PPM approves. Messages run between the PPM and the club. The PPM can open a monitored club-to-player channel for this Claim, with the guardian copied for under-18s." },
     { title: "Player decision", description: "The PPM records the player’s Accept, Hold or Decline within 14 days (one Hold of up to 7 days)." },
-    { title: "Trial & Club Negotiations → Signing", description: "PPMs arrange trials and support negotiations. On signing the club pays the Player Placement Fee (the greater of £3,000 or 10% of first-year contract value) and 5% goes to the player’s nominated grassroots club." },
+    { title: "Trial & Club Negotiations → Signing", description: "PPMs arrange trials and support negotiations. On signing the club pays the Player Placement Fee (the greater of £3,000 or 10% of total contract value) and 5% goes to the player’s nominated grassroots club." },
   ],
   pricingHeading: "PLAYER REGISTRATION",
   pricingLead: "Simple player registration admin fees, in GBP. Paid when you submit your registration and fully refunded if your registration is not approved.",

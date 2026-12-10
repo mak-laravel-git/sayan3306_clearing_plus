@@ -18,11 +18,8 @@ export default function SignupLayout({ children }: { children: ReactNode }) {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_15%,rgba(50,34,194,0.45),transparent_55%)]" />
 
       <header className="flex items-center justify-between px-5 pt-4 sm:px-10 sm:pt-5">
-        <Link href="/" className="inline-flex items-center gap-2 transition-opacity hover:opacity-90">
-          <Image src="/images/brand/clearing-plus-icon.png" alt="" width={48} height={48} className="size-10 object-contain" priority />
-          <span className="font-display text-xl font-bold tracking-tight">
-            Clearing<span className="text-white/90">+</span>
-          </span>
+        <Link href="/" className="inline-flex items-center transition-opacity hover:opacity-90" aria-label="Clearing+ home">
+          <Image src="/images/brand/clearing-plus-logo-reverse.png" alt="Clearing+ Global Football Clearing" width={1280} height={176} className="h-10 sm:h-11 w-auto" priority />
         </Link>
         <p className="text-sm text-white/70">
           <span className="hidden sm:inline">Already registered? </span>

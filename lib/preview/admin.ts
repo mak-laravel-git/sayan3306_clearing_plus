@@ -434,48 +434,6 @@ export const circumventionSample: CircumventionRow[] = [
   },
 ];
 
-export type RegisterInterestRow = {
-  id: string;
-  name: string;
-  email: string;
-  interest: "Player" | "Club" | "Parent" | "Employer";
-  submitted: string;
-  status: "New" | "Contacted" | "Converted";
-};
-export const registerInterestSample: RegisterInterestRow[] = [
-  {
-    id: "RI-301",
-    name: "Elena Vargas",
-    email: "elena.vargas@example.com",
-    interest: "Player",
-    submitted: "12 Mar 2026",
-    status: "New",
-  },
-  {
-    id: "RI-298",
-    name: "Mark Hale",
-    email: "mark.hale@example.com",
-    interest: "Parent",
-    submitted: "11 Mar 2026",
-    status: "Contacted",
-  },
-  {
-    id: "RI-290",
-    name: "Westbury Rangers",
-    email: "office@westbury.example",
-    interest: "Club",
-    submitted: "08 Mar 2026",
-    status: "Converted",
-  },
-  {
-    id: "RI-281",
-    name: "Pitch Analytics Ltd",
-    email: "hello@pitchanalytics.example",
-    interest: "Employer",
-    submitted: "04 Mar 2026",
-    status: "New",
-  },
-];
 
 export type VideoRow = {
   player: string;
@@ -484,36 +442,6 @@ export type VideoRow = {
   duration: string;
   status: "Pending" | "Approved" | "Rejected";
 };
-export const videoModerationSample: VideoRow[] = [
-  {
-    player: "Jordan Ellis",
-    title: "Passing patterns — U21s",
-    uploaded: "13 Nov 2026",
-    duration: "2:14",
-    status: "Pending",
-  },
-  {
-    player: "Alicia Boateng",
-    title: "Match highlights vs Northgate",
-    uploaded: "11 Nov 2026",
-    duration: "4:02",
-    status: "Pending",
-  },
-  {
-    player: "Tom Baxter",
-    title: "Pre-season fitness reel",
-    uploaded: "05 Nov 2026",
-    duration: "1:48",
-    status: "Approved",
-  },
-  {
-    player: "Dan Oyelaran",
-    title: "Finishing drills",
-    uploaded: "02 Nov 2026",
-    duration: "3:10",
-    status: "Rejected",
-  },
-];
 
 export const overviewRevenueTrendSample = revenueTrendSample.map((row) => ({
   label: row.month,

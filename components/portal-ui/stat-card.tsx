@@ -28,7 +28,7 @@ export function StatCard({
   className?: string
 }) {
   return (
-    <Card size="sm" className={cn("gap-0 sm:min-h-40", className)}>
+    <Card size="sm" className={cn("justify-between gap-1", trend && "sm:min-h-36", className)}>
       <div className="flex items-start justify-between gap-3 px-(--card-spacing)">
         <p className="min-w-0 text-xs leading-4 font-medium text-muted-foreground sm:text-[13px] sm:leading-[19.5px]">{label}</p>
         {Icon ? (
@@ -37,7 +37,7 @@ export function StatCard({
           </span>
         ) : null}
       </div>
-      <p className="px-(--card-spacing) pt-1 font-display text-2xl leading-8 sm:pt-2 sm:text-[28px] sm:leading-[42px] font-extrabold tracking-[-0.025em] text-foreground">{value}</p>
+      <p className="px-(--card-spacing) font-display text-2xl leading-8 sm:text-[28px] sm:leading-9 font-extrabold tracking-[-0.025em] text-foreground">{value}</p>
       <div className="flex items-end justify-between gap-2 px-(--card-spacing) pt-0 sm:pt-1">
         {note ? (
           <p

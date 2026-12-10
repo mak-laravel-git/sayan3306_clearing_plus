@@ -30,7 +30,7 @@ export default async function PlayerDashboardPage() {
   const validUntil = registration.expires_at
     ? new Intl.DateTimeFormat("en-GB", {
         day: "numeric",
-        month: "short",
+        month: "long",
         year: "numeric",
       }).format(new Date(registration.expires_at))
     : null;

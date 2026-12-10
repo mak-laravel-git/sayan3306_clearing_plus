@@ -44,7 +44,8 @@ export async function reportConcernAction(_previous: ActionResult | null, formDa
     await requirePortal("guardian");
     const category = String(formData.get("category") ?? "").trim();
     const summary = String(formData.get("summary") ?? "");
-    await reportConcern(summary, category);
+    const files = formData.getAll("attachments").filter((file): file is File => file instanceof File && file.size > 0);
+    await reportConcern(summary, category, files);
     revalidatePath("/guardian/safeguarding");
     return { ok: true, message: "Thank you. Your report went to our safeguarding team." };
   } catch (error) {

@@ -135,7 +135,7 @@ export const getGuardianProgress = (playerId: number) => authedRequest<GuardianP
 
 export type DocumentRow = {
   id: number;
-  type: "id" | "release_letter" | "academy_history";
+  type: "id" | "release_evidence" | "academy_history";
   name: string;
   mime: string;
   size: number;
@@ -151,6 +151,7 @@ export type DocumentList = {
   lock_reason: string | null;
   max_kilobytes: number;
   max_academy_files: number;
+  max_release_evidence_files: number;
   retention_days: number;
 };
 
@@ -185,8 +186,16 @@ export type OwnSafeguardingReport = {
 export const getOwnSafeguardingReports = async () =>
   (await authedRequest<{ reports: OwnSafeguardingReport[] }>("get", "/safeguarding-reports")).reports;
 
-export const reportConcern = (summary: string, category?: string) =>
-  authedRequest<unknown>("post", "/safeguarding-reports", { summary, ...(category ? { category } : {}) });
+export const reportConcern = (summary: string, category?: string, files: File[] = []) => {
+  if (files.length === 0) return authedRequest<unknown>("post", "/safeguarding-reports", { summary, ...(category ? { category } : {}) });
+
+  const body = new FormData();
+  body.set("summary", summary);
+  if (category) body.set("category", category);
+  files.forEach((file) => body.append("attachments[]", file, file.name));
+
+  return authedRequest<unknown>("post", "/safeguarding-reports", body);
+};
 
 export type Meta = { current_page: number; per_page: number; total: number; last_page: number };
 
@@ -274,6 +283,7 @@ export type AdminSafeguarding = {
   reporter: { id: number; name: string; email: string } | null;
   subject: { id: number; name: string; email: string } | null;
   resolution: string | null;
+  attachments?: { id: number; name: string; size_bytes: number }[];
   created_at: string;
 };
 

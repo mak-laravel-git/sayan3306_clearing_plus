@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/checkbox";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -127,7 +128,7 @@ export function ClubSettingsScreen({ settings, leagues, canManage }: { settings:
             </p>
           </div>
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" className="size-4 accent-foreground" checked={onlyMissing} onChange={(event) => setOnlyMissing(event.target.checked)} />
+            <Checkbox checked={onlyMissing} onCheckedChange={(checked) => setOnlyMissing(checked === true)} />
             Only leagues without a fee <Badge variant="secondary">{missing}</Badge>
           </label>
         </div>

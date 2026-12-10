@@ -17,11 +17,8 @@ export default function JoinLayout({ children }: { children: ReactNode }) {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_15%,rgba(50,34,194,0.45),transparent_55%)]" />
 
       <header className="px-5 pt-5 sm:px-10 sm:pt-8">
-        <Link href="/" className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-90">
-          <Image src="/images/brand/clearing-plus-icon.png" alt="" width={64} height={64} className="size-11 object-contain sm:size-14" priority />
-          <span className="font-display text-xl font-bold sm:text-2xl tracking-tight">
-            Clearing<span className="text-white/90">+</span>
-          </span>
+        <Link href="/" className="inline-flex items-center transition-opacity hover:opacity-90" aria-label="Clearing+ home">
+          <Image src="/images/brand/clearing-plus-logo-reverse.png" alt="Clearing+ Global Football Clearing" width={1280} height={176} className="h-12 sm:h-14 w-auto" priority />
         </Link>
       </header>
 

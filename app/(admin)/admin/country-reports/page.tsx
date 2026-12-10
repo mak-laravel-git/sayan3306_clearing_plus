@@ -1,33 +1,28 @@
-import { CountryTable } from "@/components/admin/sample-tables"
 import { Globe2 } from "lucide-react"
 
+import { CountryReportTable } from "@/components/admin/country-table"
 import { PageHeader } from "@/components/portal-ui/page-header"
-import { PreviewBadge } from "@/components/portal-ui/preview-badge"
 import { StatCard } from "@/components/portal-ui/stat-card"
 import { StatGrid } from "@/components/portal-ui/stat-grid"
-import { requirePortal } from "@/lib/auth/dal"
-import { countryReportsSample } from "@/lib/preview/admin"
+import { getCountryReports } from "@/lib/admin/finance"
+import { requirePermission } from "@/lib/auth/dal"
 
 export default async function Page() {
-  await requirePortal("admin")
+  await requirePermission("registrations.review", "admin")
+  const { rows, totals } = await getCountryReports()
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        eyebrow="Platform Admin"
-        title="Country Reports"
-        description="Players and clubs by market, with growth trend."
-        actions={<PreviewBadge />}
-      />
+      <PageHeader eyebrow="Platform Admin" title="Country Reports" description="Club activation, registered players and registration revenue in each country, counted from the real records." />
 
       <StatGrid>
-        <StatCard label="Markets live" value={countryReportsSample.length} icon={Globe2} />
-        <StatCard label="Fastest growing" value="Nigeria" note="+14.2% MoM" tone="success" />
-        <StatCard label="Total players" value={countryReportsSample.reduce((a, r) => a + r.players, 0)} />
-        <StatCard label="Total clubs" value={countryReportsSample.reduce((a, r) => a + r.clubs, 0)} />
+        <StatCard label="Countries with activity" value={totals.countries} icon={Globe2} />
+        <StatCard label="Active clubs" value={totals.active_clubs} tone="muted" />
+        <StatCard label="Registered players" value={totals.players} tone="muted" />
+        <StatCard label="Registration revenue" value={totals.revenue} tone="success" />
       </StatGrid>
 
-      <CountryTable rows={countryReportsSample} />
+      <CountryReportTable rows={rows} />
     </div>
   )
 }

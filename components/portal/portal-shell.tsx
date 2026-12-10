@@ -100,7 +100,7 @@ export function PortalShell({
             <img
               src={logoUrl ?? "/images/brand/clearing-plus-logo.png"}
               alt={brandLabel}
-              className="h-16 w-auto max-w-[260px] object-contain"
+              className="h-auto w-full max-w-[260px] object-contain"
             />
           ),
           icon: (

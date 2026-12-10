@@ -19,7 +19,7 @@ import { leagueLicenceFees } from "@/content/pricing"
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 })
 
-/** Placement fee = 10% of first-year contract value, never below the platform minimum. */
+/** Placement fee = 10% of total contract value, never below the platform minimum. */
 function placementFee(contract: number) {
   return Math.max(clubFeesPage.minimumFee, Math.round(contract * clubFeesPage.rate))
 }
@@ -105,7 +105,7 @@ export function ClubFees() {
         <p className="mt-3 text-xs/4 text-white/50" aria-live="polite">
           {minimumApplies
             ? `The ${gbp.format(clubFeesPage.minimumFee)} minimum applies (10% would be ${gbp.format(tenPercent)}).`
-            : `Placement fee is ${gbp.format(fee)} (10% of first-year contract value).`}
+            : `Placement fee is ${gbp.format(fee)} (10% of total contract value).`}
         </p>
       </Card>
 

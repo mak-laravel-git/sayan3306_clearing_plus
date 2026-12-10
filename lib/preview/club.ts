@@ -32,7 +32,7 @@ export const previewClaims: PreviewClaim[] = [
     decision: "Hold",
     contractType: "Scholarship",
     proposedLength: "2 years",
-    proposedValue: "£18,000 first year",
+    proposedValue: "£36,000 total",
     updated: "10 Mar 2026",
   },
   {
@@ -43,7 +43,7 @@ export const previewClaims: PreviewClaim[] = [
     decision: "Accepted",
     contractType: "Professional",
     proposedLength: "3 years",
-    proposedValue: "£42,000 first year",
+    proposedValue: "£126,000 total",
     updated: "05 Mar 2026",
   },
   {
@@ -54,7 +54,7 @@ export const previewClaims: PreviewClaim[] = [
     decision: "Awaiting player",
     contractType: "Semi-professional",
     proposedLength: "1 year",
-    proposedValue: "£12,000 first year",
+    proposedValue: "£12,000 total",
     updated: "21 Feb 2026",
   },
   {
@@ -65,7 +65,7 @@ export const previewClaims: PreviewClaim[] = [
     decision: "Awaiting player",
     contractType: "Professional",
     proposedLength: "2 years",
-    proposedValue: "£28,000 first year",
+    proposedValue: "£56,000 total",
     updated: "15 Feb 2026",
   },
 ];

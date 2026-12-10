@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { safeguardingCategories, type SafeguardingCategory } from "@/lib/account/safeguarding";
 
@@ -52,6 +53,11 @@ export function SafeguardingForm() {
           placeholder="Include names, dates and where it happened if you can."
         />
         <p className="text-xs text-muted-foreground">At least 12 characters.</p>
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="concern-files">Attach evidence (optional)</Label>
+        <Input id="concern-files" name="attachments" type="file" multiple accept=".jpg,.jpeg,.png,.pdf" disabled={pending} />
+        <p className="text-xs text-muted-foreground">Screenshots, photos or a PDF. Up to 5 files of 10 MB each. Only the safeguarding team can open them.</p>
       </div>
       {state ? <p role={state.ok ? "status" : "alert"} className={state.ok ? "text-sm text-foreground" : "text-sm text-destructive"}>{state.message}</p> : null}
       <div className="flex justify-end">

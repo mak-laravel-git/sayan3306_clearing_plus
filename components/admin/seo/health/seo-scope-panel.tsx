@@ -1,3 +1,4 @@
+import { Disclosure } from "@/components/ui/disclosure";
 import { CheckCircle2, CircleSlash, Info } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -69,10 +70,7 @@ export function ScopePanel({ scope }: { scope: SeoAuditScopeInfo | undefined }) 
           </div>
           <div className="space-y-2">
             {scope.analysed.map((group) => (
-              <details key={group.section} className="rounded-lg border border-border/70 px-3 py-2">
-                <summary className="cursor-pointer text-sm font-medium">
-                  {group.label} <span className="text-muted-foreground">· {group.checks.length} checks</span>
-                </summary>
+              <Disclosure key={group.section} className="rounded-lg border border-border/70 px-3 py-2" triggerClassName="text-sm font-medium" summary={<span>{group.label} <span className="text-muted-foreground">· {group.checks.length} checks</span></span>}>
                 <ul className="mt-2 space-y-1.5">
                   {group.checks.map((check) => (
                     <li key={check.key} className="flex items-start justify-between gap-3 text-xs">
@@ -81,7 +79,7 @@ export function ScopePanel({ scope }: { scope: SeoAuditScopeInfo | undefined }) 
                     </li>
                   ))}
                 </ul>
-              </details>
+              </Disclosure>
             ))}
           </div>
         </div>

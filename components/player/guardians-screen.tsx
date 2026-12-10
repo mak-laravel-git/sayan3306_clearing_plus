@@ -103,7 +103,7 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
         title="Your guardian"
         description={
           overview.is_minor
-            ? "You are under 18, so a parent or guardian must agree before clubs can see your profile. Invite them by email; their link works for 48 hours."
+            ? "You are under 18, so a parent or guardian must agree before your registration can be approved. Invite them by email: we send them a secure link that works for 48 hours. Sending the invitation is not the same as consent: you can pay once it is sent, but you only go live once they have given consent."
             : "You are 18 or over, so you do not need a guardian. You can still link one."
         }
       />
@@ -118,7 +118,7 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
       {!visible && overview.is_minor ? (
         <Alert>
           <AlertTitle>Your profile is hidden</AlertTitle>
-          <AlertDescription>Clubs cannot see you until a guardian gives consent. Invite one below.</AlertDescription>
+          <AlertDescription>Waiting for guardian consent. Clubs cannot see you until a guardian gives it. Invite one below.</AlertDescription>
         </Alert>
       ) : null}
 
@@ -199,7 +199,7 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
                           ) : null}
                           <DropdownMenuSeparator />
                           <DropdownMenuItem variant="destructive" onSelect={() => run(() => removeGuardianAction(row.id), () => setDetail(null))}>
-                            <UserMinus aria-hidden /> Remove
+                            <UserMinus aria-hidden /> {row.status === "invited" ? "Cancel invitation" : "Remove"}
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>

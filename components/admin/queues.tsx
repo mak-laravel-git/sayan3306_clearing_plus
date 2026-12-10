@@ -13,6 +13,7 @@ import {
   findAssignmentOptionsAction,
   updateSafeguardingAction,
 } from "@/app/(admin)/admin/queue-actions";
+import { formatDate } from "@/components/portal-ui/format";
 import { ManagedList, StatusPill, type RowAction } from "@/components/portal-ui/managed-list";
 import { PageHeader } from "@/components/portal-ui/page-header";
 import { Panel } from "@/components/portal-ui/panel";
@@ -52,8 +53,7 @@ function useRun() {
   return { pending, run };
 }
 
-const fmt = (value: string | null) =>
-  value ? new Date(value).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—";
+const fmt = (value: string | null) => (value ? formatDate(value) : "—");
 
 const titleCase = (value: string) => value.replace(/_/g, " ").replace(/^\w/, (char) => char.toUpperCase());
 
@@ -408,6 +408,18 @@ export function SafeguardingQueue({ reports, title = "Safeguarding" }: { reports
             { label: "From", value: report.reporter ? `${report.reporter.name} (${report.reporter.email})` : "Unknown" },
             { label: "About", value: report.subject ? `${report.subject.name} (${report.subject.email})` : "—" },
             { label: "Status", value: titleCase(report.status) },
+            ...(report.attachments?.length
+              ? [{
+                  label: "Attachments",
+                  value: (
+                    <ul className="flex flex-col gap-1">
+                      {report.attachments.map((file) => (
+                        <li key={file.id}><a className="text-primary underline-offset-2 hover:underline" href={`/api/admin/safeguarding/${report.id}/attachments/${file.id}`} target="_blank" rel="noreferrer">{file.name}</a></li>
+                      ))}
+                    </ul>
+                  ),
+                }]
+              : []),
             ...(report.resolution ? [{ label: "Resolution", value: report.resolution }] : []),
           ],
         })}

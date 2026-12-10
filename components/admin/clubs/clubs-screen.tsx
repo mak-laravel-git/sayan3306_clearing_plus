@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/checkbox";
 import { Download, MailPlus, Search } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -331,14 +332,9 @@ export function ClubsScreen({
           </SelectContent>
         </Select>
         <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            className="size-4 accent-foreground"
-            checked={Boolean(filters.unreviewed)}
-            onChange={(event) =>
-              go({ unreviewed: event.target.checked, page: 1 })
-            }
-          />
+          <Checkbox checked={Boolean(filters.unreviewed)} onCheckedChange={(checked) =>
+              go({ unreviewed: checked === true, page: 1 })
+            } />
           Not checked yet
         </label>
         <Button type="submit" variant="secondary">
@@ -370,21 +366,15 @@ export function ClubsScreen({
             <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
               {canSend ? (
                 <th className="w-10 px-4 py-3">
-                  <input
-                    type="checkbox"
-                    className="size-4 accent-foreground"
-                    aria-label="Select every club on this page"
-                    checked={allOnPage}
-                    onChange={(event) =>
+                  <Checkbox aria-label="Select every club on this page" checked={allOnPage} onCheckedChange={(checked) =>
                       setSelected(
-                        event.target.checked
+                        checked === true
                           ? [...new Set([...selected, ...pageCodes])]
                           : selected.filter(
                               (code) => !pageCodes.includes(code),
                             ),
                       )
-                    }
-                  />
+                    } />
                 </th>
               ) : null}
               <th className="px-4 py-3 font-medium">Club</th>
@@ -504,13 +494,7 @@ function ClubRow({
     <tr className="border-b last:border-0">
       {selectable ? (
         <td className="px-4 py-3">
-          <input
-            type="checkbox"
-            className="size-4 accent-foreground"
-            aria-label={`Select ${club.name}`}
-            checked={selected}
-            onChange={(event) => onToggle(event.target.checked)}
-          />
+          <Checkbox aria-label={`Select ${club.name}`} checked={selected} onCheckedChange={(checked) => onToggle(checked === true)} />
         </td>
       ) : null}
       <td className="px-4 py-3">

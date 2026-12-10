@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 import { ImageResponse } from "next/og";
 import type { ReactElement } from "react";
 
@@ -37,6 +40,7 @@ export async function GET(_request: Request, context: RouteContext<"/brand/[file
 
   const body =
     passthrough ??
+    (brand.faviconUrl ? null : await bundled(file as BrandFile)) ??
     (spec.type === "image/x-icon"
       ? packIco(await Promise.all(ICO_SIZES.map(async (size) => ({ size, png: await renderIcon(brand, size) }))))
       : await renderIcon(brand, spec.size));
@@ -46,6 +50,15 @@ export async function GET(_request: Request, context: RouteContext<"/brand/[file
       "Content-Type": spec.type,      "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
     },
   });
+}
+
+/** The shipped Clearing+ icons, used until a favicon is uploaded in System Settings. */
+async function bundled(file: BrandFile): Promise<Uint8Array | null> {
+  try {
+    return await readFile(path.join(process.cwd(), "public", "brand", file));
+  } catch {
+    return null;
+  }
 }
 
 async function renderIcon(brand: BrandIcons, size: number): Promise<Uint8Array> {

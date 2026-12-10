@@ -56,7 +56,7 @@ export function RegistrationsReview({ rows }: { rows: AdminRegistrationRow[] }) 
             <TableHead>Releasing club</TableHead>
             <TableHead>Fee</TableHead>
             <TableHead>Status</TableHead>
-            <TableHead className="text-right">Decision</TableHead>
+            <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -64,7 +64,7 @@ export function RegistrationsReview({ rows }: { rows: AdminRegistrationRow[] }) 
             <TableRow><TableCell colSpan={5} className="py-8 text-center text-muted-foreground">No registrations to review yet.</TableCell></TableRow>
           ) : null}
           {rows.map((row) => (
-            <TableRow key={row.id}>
+            <TableRow key={row.id} className="cursor-pointer" onClick={() => router.push(`/admin/player-registrations/${row.id}`)}>
               <TableCell>
                 <div className="flex items-center gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element -- a private image served through the BFF; hidden when the player has none */}
@@ -80,10 +80,14 @@ export function RegistrationsReview({ rows }: { rows: AdminRegistrationRow[] }) 
                 {row.refund_status === "failed" ? <p className="text-xs text-red-700">Refund failed</p> : null}
               </TableCell>
               <TableCell>
-                <Badge variant={VARIANT[row.status]}>{row.status_label}</Badge>
+                <div className="flex flex-wrap gap-1">
+                  <Badge variant={VARIANT[row.status]}>{row.status_label}</Badge>
+                  {row.consent_pending ? <Badge variant="warning">Consent pending</Badge> : null}
+                  {row.recheck_required ? <Badge variant="warning">Re-check</Badge> : null}
+                </div>
                 {row.decision_reason ? <p className="mt-1 max-w-56 text-xs text-muted-foreground">{row.decision_reason}</p> : null}
               </TableCell>
-              <TableCell className="text-right">
+              <TableCell className="text-right" onClick={(event) => event.stopPropagation()}>
                 {row.refund_status === "failed" ? (
                   <Button size="sm" variant="outline" disabled={pending} onClick={() => act(() => retryRefundAction(row.id))}>Retry refund</Button>
                 ) : null}
@@ -91,13 +95,15 @@ export function RegistrationsReview({ rows }: { rows: AdminRegistrationRow[] }) 
                   <div className="flex flex-wrap justify-end gap-2">
                     {row.status === "submitted" ? (
                       <>
-                        <Button size="sm" disabled={pending} onClick={() => act(() => approveAction(row.id))}>Approve</Button>
+                        <Button size="sm" disabled={pending || row.consent_pending} title={row.consent_pending ? "Waiting for guardian consent" : undefined} onClick={() => act(() => approveAction(row.id))}>Approve</Button>
                         <Button size="sm" variant="outline" disabled={pending} onClick={() => setDecision({ row, kind: "changes" })}>Request changes</Button>
                       </>
                     ) : null}
                     <Button size="sm" variant="destructive" disabled={pending} onClick={() => setDecision({ row, kind: "reject" })}>Reject and refund</Button>
                   </div>
-                ) : null}
+                ) : row.refund_status === "failed" ? null : (
+                  <Button size="sm" variant="outline" onClick={() => router.push(`/admin/player-registrations/${row.id}`)}>Open</Button>
+                )}
               </TableCell>
             </TableRow>
           ))}

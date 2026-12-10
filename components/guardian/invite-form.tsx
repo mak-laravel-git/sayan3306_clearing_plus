@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -109,11 +110,20 @@ export function GuardianInviteForm({ token, invitation }: { token: string; invit
         <p className="rounded-lg bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">
           After you accept, you verify your email, add your phone number and send us a photo ID and proof of your relationship. Our team checks them. Your consent counts once you are verified.
         </p>
+        <div className="rounded-lg border p-3 text-sm">
+          <p className="font-medium">What you will be able to see</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+            <li>Your young player&apos;s registration progress and payment.</li>
+            <li>Which clubs have submitted Claims, and the Placement Manager&apos;s messages.</li>
+            <li>The consent you give, which you can withdraw at any time.</li>
+          </ul>
+          <p className="mt-2 text-muted-foreground">Clubs never see your contact details or {invitation.player_first_name}&apos;s. Every approach goes through a Player Placement Manager.</p>
+        </div>
         {invitation.account_exists ? (
           <div className="space-y-3 text-sm">
             <p>There is already an account for {invitation.email}. Sign in with it, then confirm here.</p>
             <label className="flex items-start gap-2">
-              <input type="checkbox" className="mt-1" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+              <Checkbox className="mt-1" checked={consent} onCheckedChange={(checked) => setConsent(checked === true)} />
               <span>I am this player&apos;s parent or guardian and I give my consent.</span>
             </label>
             <div className="flex gap-2">
@@ -132,11 +142,11 @@ export function GuardianInviteForm({ token, invitation }: { token: string; invit
             <PasswordInput autoComplete="new-password" placeholder="Password (12 characters or more)" value={password} onChange={(event) => setPassword(event.target.value)} />
             <PasswordInput autoComplete="new-password" placeholder="Confirm password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} />
             <label className="flex items-start gap-2 text-sm">
-              <input type="checkbox" className="mt-1" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+              <Checkbox className="mt-1" checked={consent} onCheckedChange={(checked) => setConsent(checked === true)} />
               <span>I am this player&apos;s parent or guardian and I give my consent.</span>
             </label>
             <label className="flex items-start gap-2 text-sm">
-              <input type="checkbox" className="mt-1" checked={terms} onChange={(event) => setTerms(event.target.checked)} />
+              <Checkbox className="mt-1" checked={terms} onCheckedChange={(checked) => setTerms(checked === true)} />
               <span>I agree to the terms and the privacy notice.</span>
             </label>
             <Button type="submit" className="w-full" disabled={busy || !consent || !terms}>

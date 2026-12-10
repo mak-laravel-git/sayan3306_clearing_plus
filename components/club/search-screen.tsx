@@ -328,8 +328,8 @@ export function SearchScreen() {
                   ))}
                 </dl>
                 <p className="text-xs text-muted-foreground">
-                  Indicative Claim fields: proposed length and first-year
-                  salary/value. Contact details stay hidden.
+                  Indicative Claim fields: proposed length and total
+                  contract value. Contact details stay hidden.
                 </p>
               </div>
               <SheetFooter>

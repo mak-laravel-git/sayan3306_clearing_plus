@@ -18,12 +18,29 @@ import { cn } from "cn";
 
 type Kind = DocumentRow["type"];
 
-const KINDS: { type: Exclude<Kind, "academy_history">; title: string; help: string }[] = [
+/** Photo ID is the only required document. */
+const KINDS: { type: "id"; title: string; help: string }[] = [
   { type: "id", title: "Photo ID", help: "A passport, driving licence or national ID card. All four corners and the photo must be clear." },
-  { type: "release_letter", title: "Release letter", help: "The letter from your last club confirming you were released. It should show the club, your name and the date." },
 ];
 
-const TYPE_LABEL: Record<Kind, string> = { id: "Photo ID", release_letter: "Release letter", academy_history: "Academy history" };
+const OPTIONAL: { type: "release_evidence" | "academy_history"; title: string; description: (max: number) => string; add: string; empty: string }[] = [
+  {
+    type: "release_evidence",
+    title: "Release evidence (optional)",
+    description: (max) => `Anything that shows you were released: an email, a letter, a screenshot of a message. Up to ${max} files. If you have nothing in writing, that is fine: our team will check the release with the club.`,
+    add: "Add release evidence",
+    empty: "Nothing added. You can still send your registration without it.",
+  },
+  {
+    type: "academy_history",
+    title: "Academy history (optional)",
+    description: (max) => `Anything that backs up where you played: a letter from an academy, a registration card, a season report. Up to ${max} files. It helps our team confirm your history faster.`,
+    add: "Add an academy document",
+    empty: "Nothing added yet. You can still send your registration without it.",
+  },
+];
+
+const TYPE_LABEL: Record<Kind, string> = { id: "Photo ID", release_evidence: "Release evidence", academy_history: "Academy history" };
 const STATUS_LABEL: Record<DocumentRow["status"], string> = { clean: "Ready", pending_scan: "Being checked", rejected: "Rejected" };
 const STATUS_VARIANT = { clean: "success", pending_scan: "warning", rejected: "destructive" } as const;
 const ACCEPT = ".pdf,.jpg,.jpeg,.png,.heic,.heif";
@@ -39,7 +56,8 @@ type UploadTarget = { type: Kind; replaces: DocumentRow | null };
 
 export function DocumentsScreen({ list }: { list: DocumentList }) {
   const router = useRouter();
-  const { documents, locked, lock_reason: lockReason, max_kilobytes: maxKb, max_academy_files: maxAcademy, retention_days: retentionDays } = list;
+  const { documents, locked, lock_reason: lockReason, max_kilobytes: maxKb, max_academy_files: maxAcademy, max_release_evidence_files: maxEvidence, retention_days: retentionDays } = list;
+  const maxFor = { release_evidence: maxEvidence, academy_history: maxAcademy };
   const [upload, setUpload] = useState<UploadTarget | null>(null);
   const [detailId, setDetailId] = useState<number | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<DocumentRow | null>(null);
@@ -47,7 +65,6 @@ export function DocumentsScreen({ list }: { list: DocumentList }) {
 
   const detail = documents.find((document) => document.id === detailId) ?? null;
   const byKind = (type: Kind) => documents.find((document) => document.type === type) ?? null;
-  const academy = documents.filter((document) => document.type === "academy_history");
   const ready = KINDS.filter((kind) => byKind(kind.type)?.status === "clean").length;
 
   function remove(row: DocumentRow) {
@@ -69,8 +86,8 @@ export function DocumentsScreen({ list }: { list: DocumentList }) {
       <PageHeader
         eyebrow="Player"
         title="Private documents"
-        description={`Your photo ID and release letter. Only you, your guardian, your placement manager and the Clearing+ team can see them, never clubs. They are deleted automatically after ${retentionDays} days.`}
-        actions={<Badge variant={ready === KINDS.length ? "success" : "warning"}>{ready} of {KINDS.length} papers ready</Badge>}
+        description={`Your photo ID is the only document you have to add. Release evidence and academy history are optional. Only you, your guardian, your placement manager and the Clearing+ team can see them, never clubs. They are deleted automatically ${retentionDays} days after our decision on your registration.`}
+        actions={<Badge variant={ready === KINDS.length ? "success" : "warning"}>{ready} of {KINDS.length} required</Badge>}
       />
 
       {locked && lockReason ? (
@@ -94,12 +111,14 @@ export function DocumentsScreen({ list }: { list: DocumentList }) {
         ))}
       </div>
 
-      <Panel
-        title="Academy history (optional)"
-        description={`Anything that backs up where you played: a letter from an academy, a registration card, a season report. Up to ${maxAcademy} files. It helps our team confirm your history faster.`}
-      >
+      {OPTIONAL.map((section) => {
+        const files = documents.filter((document) => document.type === section.type);
+        const max = maxFor[section.type];
+
+        return (
+      <Panel key={section.type} title={section.title} description={section.description(max)}>
         <div className="flex flex-col gap-3">
-          {academy.map((document) => (
+          {files.map((document) => (
             <button
               key={document.id}
               type="button"
@@ -118,19 +137,21 @@ export function DocumentsScreen({ list }: { list: DocumentList }) {
               <Badge variant={STATUS_VARIANT[document.status]}>{STATUS_LABEL[document.status]}</Badge>
             </button>
           ))}
-          {academy.length === 0 ? <p className="text-sm text-muted-foreground">Nothing added yet. You can still send your registration without it.</p> : null}
-          {!locked && academy.length < maxAcademy ? (
+          {files.length === 0 ? <p className="text-sm text-muted-foreground">{section.empty}</p> : null}
+          {!locked && files.length < max ? (
             <div>
-              <Button type="button" variant="outline" onClick={() => setUpload({ type: "academy_history", replaces: null })}>
+              <Button type="button" variant="outline" onClick={() => setUpload({ type: section.type, replaces: null })}>
                 <Upload data-icon="inline-start" aria-hidden />
-                Add an academy paper
+                {section.add}
               </Button>
             </div>
           ) : null}
         </div>
       </Panel>
+        );
+      })}
 
-      <Panel title="Who can see your papers" description="Clubs never get access.">
+      <Panel title="Who can see your documents" description="Clubs never get access.">
         <ul className="grid gap-x-10 gap-y-3 text-sm sm:grid-cols-2">
           {[
             ["You", "Always, and you can delete them until your registration is under review"],
@@ -167,7 +188,7 @@ export function DocumentsScreen({ list }: { list: DocumentList }) {
           <DialogHeader>
             <DialogTitle>Delete this document?</DialogTitle>
             <DialogDescription>
-              {confirmDelete?.name} is removed for good.{confirmDelete && confirmDelete.type !== "academy_history" ? ` Your registration cannot be sent until you upload a ${TYPE_LABEL[confirmDelete.type].toLowerCase()} again.` : ""}
+              {confirmDelete?.name} is removed for good.{confirmDelete && confirmDelete.type === "id" ? " Your registration cannot be sent until you upload your photo ID again." : ""}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/checkbox";
 import { MailPlus, MoreHorizontal, Plus, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -350,13 +351,7 @@ function ContactForm({ club, canManage, pending, run }: { club: AdminClubDetail;
       </div>
 
       <label className="flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          className="size-4 accent-foreground"
-          checked={values.do_not_contact}
-          disabled={!canManage}
-          onChange={(event) => setValues((current) => ({ ...current, do_not_contact: event.target.checked }))}
-        />
+        <Checkbox checked={values.do_not_contact} disabled={!canManage} onCheckedChange={(checked) => setValues((current) => ({ ...current, do_not_contact: checked === true }))} />
         Do not contact this club (leaves it out of every batch email)
       </label>
 

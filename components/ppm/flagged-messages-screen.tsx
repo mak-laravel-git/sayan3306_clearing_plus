@@ -20,14 +20,14 @@ const FLAG_TONES = {
   Escalated: "destructive",
 } as const;
 
-export function FlaggedMessagesScreen() {
+export function FlaggedMessagesScreen({ eyebrow = "Placement Manager" }: { eyebrow?: string }) {
   const [monitored, setMonitored] = useState(true);
   const rows = ppmFlaggedMessagesSample;
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        eyebrow="Placement Manager"
+        eyebrow={eyebrow}
         title="Flagged Messages"
         description="Messages caught by monitoring for circumvention, safeguarding or off-platform contact. Sample rows only."
         actions={<PreviewBadge />}

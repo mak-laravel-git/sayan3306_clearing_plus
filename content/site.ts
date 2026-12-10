@@ -32,7 +32,7 @@ export type BrandLockup = {
 /** Offline fallback only — live values come from System Settings → General. */
 export const brand: BrandLockup = {
   name: "Clearing+",
-  tagline: "Global Youth Talent, Verified.",
+  tagline: "Global Football Clearing",
   logoSrc: "/images/brand/clearing-plus-icon.png",
   displayMode: "logo_text",
 }
@@ -40,7 +40,7 @@ export const brand: BrandLockup = {
 export const site = {
   name: brand.name,
   role: "Football recruitment clearing for released academy players" as string | undefined,
-  tagline: brand.tagline ?? "Global Youth Talent, Verified.",
+  tagline: brand.tagline ?? "Global Football Clearing",
   summary:
     "The global football recruitment platform connecting released academy players with verified clubs worldwide — with professional placement support at every step." as
     | string
