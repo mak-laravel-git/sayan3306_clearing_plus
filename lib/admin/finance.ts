@@ -34,3 +34,8 @@ export const getRevenue = () => authedRequest<RevenueData>("get", "/admin/financ
 export function gbp(minor: number): string {
   return new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", minimumFractionDigits: minor % 100 === 0 ? 0 : 2 }).format(minor / 100);
 }
+
+export type CountryReportRow = { country: string; clubs: number; active_clubs: number; activation_percent: number; players: number; revenue_minor: number; revenue: string };
+
+export const getCountryReports = () =>
+  authedRequest<{ rows: CountryReportRow[]; totals: { countries: number; players: number; active_clubs: number; revenue: string } }>("get", "/admin/country-reports");

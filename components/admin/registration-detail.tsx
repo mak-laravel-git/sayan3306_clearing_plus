@@ -1,5 +1,6 @@
 "use client";
 
+import { Disclosure } from "@/components/ui/disclosure";
 import { ArrowLeft, BadgeCheck, ExternalLink } from "lucide-react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
@@ -171,14 +172,13 @@ export function RegistrationDetail({ registration }: { registration: AdminRegist
           ))}
         </ul>
         {registration.document_access_log.length > 0 ? (
-          <details className="mt-4 text-sm">
-            <summary className="cursor-pointer font-medium">Access log ({registration.document_access_log.length})</summary>
-            <ul className="mt-2 grid gap-1 text-muted-foreground">
+          <Disclosure className="mt-4 text-sm" triggerClassName="font-medium" summary={`Access log (${registration.document_access_log.length})`}>
+            <ul className="mt-2 grid gap-1 pl-5 text-muted-foreground">
               {registration.document_access_log.map((entry, index) => (
                 <li key={index}>{formatDate(entry.created_at)} · {entry.actor ?? "System"} · {titleCase(entry.action)} · {titleCase(entry.type)}</li>
               ))}
             </ul>
-          </details>
+          </Disclosure>
         ) : null}
       </Panel>
 

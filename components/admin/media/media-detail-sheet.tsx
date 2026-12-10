@@ -1,5 +1,6 @@
 "use client";
 
+import { Disclosure } from "@/components/ui/disclosure";
 import { useRef, useState } from "react";
 import { Check, Copy, Expand, WandSparkles } from "lucide-react";
 import { toast } from "sonner";
@@ -203,12 +204,11 @@ function MediaDetailForm({
               <p className="text-sm font-medium">{streamStatusTitle(item)}</p>
               <p className="text-xs text-muted-foreground">{streamStatusDetail(item)}</p>
               {item.status === "failed" && item.error_message ? (
-                <details className="mt-1 min-w-0 text-xs">
-                  <summary className="cursor-pointer text-muted-foreground">Technical details</summary>
+                <Disclosure className="mt-1 min-w-0 text-xs" triggerClassName="text-muted-foreground" summary="Technical details">
                   <pre className="mt-2 max-h-28 max-w-full overflow-auto rounded-md bg-background p-2 font-mono text-[11px] leading-relaxed break-all whitespace-pre-wrap text-muted-foreground">
                     {item.error_message}
                   </pre>
-                </details>
+                </Disclosure>
               ) : null}
             </div>
             {item.status === "awaiting_upload" || converting ? (

@@ -13,6 +13,7 @@ import { PageHeader } from "@/components/portal-ui/page-header";
 import { Panel } from "@/components/portal-ui/panel";
 import { TransitionLink as Link } from "@/components/transitions/transition-link";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { DateField } from "@/components/forms/date-field";
 import { ComboboxField } from "@/components/forms/combobox-field";
@@ -617,15 +618,15 @@ function RenewPanel({ registration }: { registration: RegistrationView }) {
     >
       <div className="mb-4 grid max-w-2xl gap-3 text-sm">
         <label className="flex items-start gap-2">
-          <input type="checkbox" className="mt-1" checked={profileOk} onChange={(e) => setProfileOk(e.target.checked)} />
+          <Checkbox className="mt-0.5" checked={profileOk} onCheckedChange={(checked) => setProfileOk(checked === true)} />
           <span>My profile and documents are still correct.</span>
         </label>
         <label className="flex items-start gap-2">
-          <input type="checkbox" className="mt-1" checked={noContract} onChange={(e) => setNoContract(e.target.checked)} />
+          <Checkbox className="mt-0.5" checked={noContract} onCheckedChange={(checked) => setNoContract(checked === true)} />
           <span>I do not currently have a professional contract with a club.</span>
         </label>
         <label className="flex items-start gap-2">
-          <input type="checkbox" className="mt-1" checked={changed} onChange={(e) => setChanged(e.target.checked)} />
+          <Checkbox className="mt-0.5" checked={changed} onCheckedChange={(checked) => setChanged(checked === true)} />
           <span>Some of my key details have changed. Our team will check them again before the renewal is confirmed.</span>
         </label>
       </div>

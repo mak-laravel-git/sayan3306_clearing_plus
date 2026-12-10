@@ -8,6 +8,7 @@ import { Panel } from "@/components/portal-ui/panel"
 import { PreviewBadge } from "@/components/portal-ui/preview-badge"
 import { TransitionLink as Link } from "@/components/transitions/transition-link"
 import { Badge } from "@/components/ui/badge"
+import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button"
 import { DateField } from "@/components/forms/date-field";
 import { Input } from "@/components/ui/input"
@@ -86,12 +87,10 @@ export function ClaimReview({ claim }: { claim: PpmClaim }) {
             <legend className="sr-only">Credibility checklist</legend>
             {checks.map((check) => (
               <label className="flex min-h-8 items-center gap-3 text-sm" key={check}>
-                <input
-                  type="checkbox"
-                  className="size-4 accent-primary"
+                <Checkbox
                   checked={completed.includes(check)}
-                  onChange={(event) => {
-                    const checked = event.target.checked
+                  onCheckedChange={(value) => {
+                    const checked = value === true
                     setCompleted((current) => checked ? [...current, check] : current.filter((item) => item !== check))
                   }}
                 />

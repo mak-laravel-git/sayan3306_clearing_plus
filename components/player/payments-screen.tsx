@@ -12,6 +12,7 @@ import { StatCard } from "@/components/portal-ui/stat-card";
 import { StatGrid } from "@/components/portal-ui/stat-grid";
 import { TablePager, usePager } from "@/components/portal-ui/table-pager";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import type { PaymentRow } from "@/lib/registration/api";
 
 const STATUS_BADGE: Record<PaymentRow["status"], { label: string; variant: "success" | "warning" | "destructive" | "neutral" }> = {
@@ -88,11 +89,10 @@ export function PaymentsScreen({ payments, expiresAt }: { payments: PaymentRow[]
             />
             {count("cancelled") > 0 ? (
               <label className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={hideCancelled}
-                  onChange={(event) => {
-                    setHideCancelled(event.target.checked);
+                  onCheckedChange={(checked) => {
+                    setHideCancelled(checked === true);
                     pager.reset();
                   }}
                 />
