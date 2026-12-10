@@ -14,6 +14,7 @@ import {
   savePaymentTermsAction,
   voidInvoiceAction,
 } from "@/app/(admin)/admin/placements/actions";
+import { DateField } from "@/components/forms/date-field";
 import { formatDate } from "@/components/portal-ui/format";
 import { PageHeader } from "@/components/portal-ui/page-header";
 import { Panel } from "@/components/portal-ui/panel";
@@ -179,8 +180,8 @@ export function PlacementsScreen({ placements, defaultDays }: { placements: Plac
             ) : null}
             <div className="grid gap-1.5 sm:col-span-2"><Label htmlFor="pl-value">{target?.kind === "extension" ? "Extension value (£)" : "Total contract value (£)"}</Label><Input id="pl-value" type="number" min={0} step="0.01" value={form.value} onChange={set("value", target?.kind ?? "placement")} /></div>
             {preview ? <p role="status" className="rounded-lg bg-muted px-3 py-2 text-sm sm:col-span-2">{preview}</p> : null}
-            {target?.kind === "placement" ? <div className="grid gap-1.5"><Label htmlFor="pl-start">Contract start</Label><Input id="pl-start" type="date" value={form.start} onChange={set("start", "placement")} /></div> : null}
-            <div className="grid gap-1.5"><Label htmlFor="pl-end">Contract end</Label><Input id="pl-end" type="date" value={form.end} onChange={set("end", target?.kind ?? "placement")} /></div>
+            {target?.kind === "placement" ? <div className="grid gap-1.5"><Label htmlFor="pl-start">Contract start</Label><DateField id="pl-start" value={form.start} onChange={(value) => setForm((current) => ({ ...current, start: value }))} /></div> : null}
+            <div className="grid gap-1.5"><Label htmlFor="pl-end">Contract end</Label><DateField id="pl-end" value={form.end} onChange={(value) => setForm((current) => ({ ...current, end: value }))} /></div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={close}>Cancel</Button>

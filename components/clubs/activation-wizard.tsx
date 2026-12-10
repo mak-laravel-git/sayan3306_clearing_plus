@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/checkbox";
 import { CheckCircle2, MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -209,12 +210,7 @@ export function ActivationWizard({ club }: { club: ActivationClub }) {
                 {club.terms.body}
               </div>
               <label className="flex items-start gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  className="mt-0.5 size-4 accent-foreground"
-                  checked={accepted}
-                  onChange={(event) => setAccepted(event.target.checked)}
-                />
+                <Checkbox className="mt-0.5" checked={accepted} onCheckedChange={(checked) => setAccepted(checked === true)} />
                 <span>I accept the Club Terms, including the anti-circumvention clause, on behalf of {club.name}.</span>
               </label>
             </section>

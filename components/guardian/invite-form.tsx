@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -113,7 +114,7 @@ export function GuardianInviteForm({ token, invitation }: { token: string; invit
           <div className="space-y-3 text-sm">
             <p>There is already an account for {invitation.email}. Sign in with it, then confirm here.</p>
             <label className="flex items-start gap-2">
-              <input type="checkbox" className="mt-1" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+              <Checkbox className="mt-1" checked={consent} onCheckedChange={(checked) => setConsent(checked === true)} />
               <span>I am this player&apos;s parent or guardian and I give my consent.</span>
             </label>
             <div className="flex gap-2">
@@ -132,11 +133,11 @@ export function GuardianInviteForm({ token, invitation }: { token: string; invit
             <PasswordInput autoComplete="new-password" placeholder="Password (12 characters or more)" value={password} onChange={(event) => setPassword(event.target.value)} />
             <PasswordInput autoComplete="new-password" placeholder="Confirm password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} />
             <label className="flex items-start gap-2 text-sm">
-              <input type="checkbox" className="mt-1" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+              <Checkbox className="mt-1" checked={consent} onCheckedChange={(checked) => setConsent(checked === true)} />
               <span>I am this player&apos;s parent or guardian and I give my consent.</span>
             </label>
             <label className="flex items-start gap-2 text-sm">
-              <input type="checkbox" className="mt-1" checked={terms} onChange={(event) => setTerms(event.target.checked)} />
+              <Checkbox className="mt-1" checked={terms} onCheckedChange={(checked) => setTerms(checked === true)} />
               <span>I agree to the terms and the privacy notice.</span>
             </label>
             <Button type="submit" className="w-full" disabled={busy || !consent || !terms}>

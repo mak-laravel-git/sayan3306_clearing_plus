@@ -6,6 +6,7 @@ import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { deletePerformanceAction, savePerformanceAction, uploadPerformanceReportAction } from "@/app/(player)/player/performance/actions";
+import { MonthField } from "@/components/forms/month-field";
 import { SelectField } from "@/components/forms/select-field";
 import { PageHeader } from "@/components/portal-ui/page-header";
 import { Panel } from "@/components/portal-ui/panel";
@@ -150,7 +151,7 @@ function CategoryCard({ category, test, sources }: { category: PerformanceCatego
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="grid gap-1.5">
               <Label htmlFor={`${category.key}-month`}>Month and year of the test</Label>
-              <Input id={`${category.key}-month`} type="month" max={thisMonth()} value={testedOn} onChange={(event) => setTestedOn(event.target.value)} />
+              <MonthField id={`${category.key}-month`} max={thisMonth()} value={testedOn} onChange={setTestedOn} />
             </div>
             <div className="grid gap-1.5">
               <Label htmlFor={`${category.key}-source`}>Where did it come from?</Label>

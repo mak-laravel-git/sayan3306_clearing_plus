@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/checkbox";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -26,7 +27,7 @@ export function TermsBanner({ version, canAccept, showTermsLink = true }: { vers
         {canAccept ? (
           <div className="space-y-3">
             <label className="flex items-start gap-2 text-sm">
-              <input type="checkbox" className="mt-0.5 size-4 accent-foreground" checked={read} onChange={(event) => setRead(event.target.checked)} />
+              <Checkbox className="mt-0.5" checked={read} onCheckedChange={(checked) => setRead(checked === true)} />
               <span>I have read version {version} and accept it on behalf of the club.</span>
             </label>
             <Button

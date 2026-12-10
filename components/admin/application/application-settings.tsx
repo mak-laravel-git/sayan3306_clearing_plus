@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/checkbox";
 import { useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -657,7 +658,7 @@ function KeyField({
       />
       {state.set && state.source === "settings" ? (
         <label className="flex items-center gap-2 text-xs text-muted-foreground">
-          <input type="checkbox" checked={remove} onChange={(event) => onRemove(event.target.checked)} />
+          <Checkbox checked={remove} onCheckedChange={(checked) => onRemove(checked === true)} />
           Remove the saved key (the server environment value, if any, is used instead)
         </label>
       ) : null}
