@@ -12,7 +12,6 @@ import { AppToaster } from "@/components/app-toaster";
 import { SectionErrorBoundary } from "@/components/site/section-error-boundary";
 import { TransitionProvider } from "@/components/transitions/transition-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { activeBranding } from "@/lib/brand/flag";
 import { fetchBrandIcons } from "@/lib/brand/icons";
 import { fetchPageSeo } from "@/lib/seo/public";
 
@@ -91,7 +90,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={home.identity.locale.replace("_", "-") || "en"}
       suppressHydrationWarning
-      data-branding={activeBranding()}
       style={{ colorScheme: "light" }}
       className={`${inter.variable} ${manrope.variable} ${jakarta.variable} ${hanken.variable} ${instrumentSerif.variable} ${playfair.variable} h-full antialiased`}
     >

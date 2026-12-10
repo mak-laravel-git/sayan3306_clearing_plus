@@ -50,7 +50,7 @@ export function AppSidebar({
             href={brand.href}
             onClick={closeSidebar}
             aria-label={brand.label}
-            className="flex items-center group-data-[collapsible=icon]:hidden [&_img]:h-11"
+            className="flex w-full items-center justify-center group-data-[collapsible=icon]:hidden [&_img]:max-h-11 [&_img]:w-full [&_img]:object-contain"
           >
             {brand.logo}
           </Link>

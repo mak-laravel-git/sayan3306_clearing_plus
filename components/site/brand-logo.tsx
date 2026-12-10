@@ -57,6 +57,29 @@ export function BrandLogo({
   const large = size === "lg"
   const onDark = tone === "onDark"
 
+  // No uploaded logo: show the official Clearing+ lockup (globe, wordmark and strapline in one file).
+  if (!brand?.logoUrl?.trim() && mode !== "text") {
+    return (
+      <Link
+        href="/"
+        className={cn(
+          "group inline-flex items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+          className,
+        )}
+        aria-label={`${name} home`}
+      >
+        <Image
+          src={onDark ? "/images/brand/clearing-plus-logo-reverse.png" : "/images/brand/clearing-plus-logo.png"}
+          alt={name}
+          width={1280}
+          height={176}
+          priority={priority}
+          className={cn("w-auto", large ? "h-12 sm:h-14" : "h-9 sm:h-10 xl:h-9 2xl:h-10")}
+        />
+      </Link>
+    )
+  }
+
   const showMark = (mode === "logo" || mode === "logo_text") && Boolean(logoSrc)
   const showWordmark = mode === "logo" && !logoSrc
   const showText = mode === "logo_text" || mode === "text" || showWordmark

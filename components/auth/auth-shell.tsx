@@ -19,14 +19,11 @@ export function AuthShell({ children }: { children: ReactNode }) {
         <header className="relative isolate overflow-hidden bg-secondary px-5 pt-7 pb-16 text-white sm:px-8 lg:hidden">
           <Image src="/marketing/hero-stadium-full.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#081526]/95 via-[#0b2646]/88 to-[#3222c2]/60" />
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <Image src="/images/brand/clearing-plus-icon.png" alt="" width={64} height={64} className="size-16 object-contain" priority />
-            <span className="font-display text-2xl font-bold tracking-tight">
-              Clearing<span className="text-white/90">+</span>
-            </span>
+          <Link href="/" className="inline-flex items-center" aria-label="Clearing+ home">
+            <Image src="/images/brand/clearing-plus-logo-reverse.png" alt="Clearing+ Global Football Clearing" width={1280} height={176} className="h-11 w-auto" priority />
           </Link>
           <p className="mt-6 max-w-xs font-display text-[1.65rem] leading-tight font-semibold tracking-tight">
-            Global youth talent, verified.
+            Global Football Clearing
           </p>
         </header>
 
@@ -43,24 +40,21 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_18%,rgba(50,34,194,0.4),transparent_52%)]" />
 
           <div className="relative z-10 flex h-full flex-col justify-between px-12 py-14 xl:px-16">
-            <Link href="/" className="inline-flex items-center gap-3 transition-opacity hover:opacity-90">
+            <Link href="/" className="inline-flex items-center transition-opacity hover:opacity-90" aria-label="Clearing+ home">
               <Image
-                src="/images/brand/clearing-plus-icon.png"
-                alt=""
-                width={80}
-                height={80}
-                className="size-20 object-contain"
+                src="/images/brand/clearing-plus-logo-reverse.png"
+                alt="Clearing+ Global Football Clearing"
+                width={1280}
+                height={176}
+                className="h-16 w-auto"
                 priority
               />
-              <span className="font-display text-3xl font-bold tracking-tight text-white">
-                Clearing<span className="text-white/90">+</span>
-              </span>
             </Link>
 
             <div className="max-w-xl">
               <Eyebrow tone="light">Workspace access</Eyebrow>
               <h1 className="font-display mt-5 text-5xl font-semibold tracking-tight text-balance text-white xl:text-[3.5rem] xl:leading-[1.05]">
-                Global youth talent, verified.
+                Global Football Clearing
               </h1>
               <p className="mt-5 max-w-md text-[1.05rem] leading-8 text-white/72">
                 One safeguarded workspace for verified clubs, players and guardians.
