@@ -1,0 +1,36 @@
+import "server-only";
+
+import { authedRequest } from "@/lib/auth/api";
+
+export type PaymentLine = {
+  id: string;
+  kind: string;
+  payer: string;
+  player: string | null;
+  method: string;
+  reference: string | null;
+  status: "paid" | "pending" | "failed" | "cancelled" | "refunded";
+  amount_minor: number;
+  amount: string;
+  at: string | null;
+};
+
+export type PaymentsData = {
+  payments: PaymentLine[];
+  stats: { received_month_minor: number; payments_month: number; pending: number; failed: number; refunded_minor: number };
+};
+
+export type RevenueData = {
+  trend: { month: string; registration_minor: number; renewal_minor: number; placement_minor: number; total_minor: number }[];
+  mix: { label: string; value_minor: number }[];
+  total_12_months_minor: number;
+  this_month_minor: number;
+};
+
+export const getPayments = () => authedRequest<PaymentsData>("get", "/admin/finance/payments");
+export const getRevenue = () => authedRequest<RevenueData>("get", "/admin/finance/revenue");
+
+/** £1,234.50 from pence. */
+export function gbp(minor: number): string {
+  return new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", minimumFractionDigits: minor % 100 === 0 ? 0 : 2 }).format(minor / 100);
+}
