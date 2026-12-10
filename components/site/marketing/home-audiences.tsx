@@ -39,7 +39,7 @@ export function HomeAudiences() {
                 </div>
                 <div
                   className={cn(
-                    "absolute -bottom-6 z-10 rounded-2xl bg-[#0b1d33] p-5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]",
+                    "absolute -bottom-6 z-10 rounded-2xl bg-[#0B2646] p-5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]",
                     reverse ? "left-3 lg:-left-6" : "right-3 lg:-right-6",
                   )}
                 >
@@ -57,7 +57,7 @@ export function HomeAudiences() {
               className={cn(reverse && "lg:order-1")}
             >
               <Eyebrow>{audience.eyebrow}</Eyebrow>
-              <h3 className="pt-4 font-display text-4xl/[1.04] font-extrabold tracking-[-0.03em] text-[#0b1d33] md:text-5xl/[49.92px]">
+              <h3 className="pt-4 font-display text-4xl/[1.04] font-extrabold tracking-[-0.03em] text-[#0B2646] md:text-5xl/[49.92px]">
                 {audience.title}
               </h3>
               <ul className="space-y-4 pt-8">

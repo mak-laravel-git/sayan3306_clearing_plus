@@ -14,7 +14,7 @@ export default function SignupLayout({ children }: { children: ReactNode }) {
   return (
     <div className="relative isolate flex min-h-svh flex-col overflow-hidden bg-secondary text-white">
       <Image src="/marketing/hero-stadium-full.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#06101c]/97 via-[#0b1d33]/92 to-[#0e8a4f]/65" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#06101c]/97 via-[#0b2646]/92 to-[#3222c2]/65" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_15%,rgba(50,34,194,0.45),transparent_55%)]" />
 
       <header className="flex items-center justify-between px-5 pt-4 sm:px-10 sm:pt-5">

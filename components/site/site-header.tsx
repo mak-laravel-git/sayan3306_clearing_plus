@@ -100,7 +100,7 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
                 <PillLink
                   href="/register"
                   variant="primary"
-                  className="h-11 min-h-11 gap-1.5 px-4 text-[13px]/5 shadow-[0_10px_30px_-12px_#0e8a4fCC]"
+                  className="h-11 min-h-11 gap-1.5 px-4 text-[13px]/5 shadow-[0_10px_30px_-12px_#3222C2CC]"
                 >
                   Register
                 </PillLink>

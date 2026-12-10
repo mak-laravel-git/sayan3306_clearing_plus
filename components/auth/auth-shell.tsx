@@ -18,7 +18,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
         {/* Phones and tablets: short brand band; form sheet slides over it. */}
         <header className="relative isolate overflow-hidden bg-secondary px-5 pt-7 pb-16 text-white sm:px-8 lg:hidden">
           <Image src="/marketing/hero-stadium-full.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#081526]/95 via-[#0b1d33]/88 to-[#0e8a4f]/60" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#081526]/95 via-[#0b2646]/88 to-[#3222c2]/60" />
           <Link href="/" className="inline-flex items-center" aria-label="Clearing+ home">
             <Image src="/images/brand/clearing-plus-logo-reverse.png" alt="Clearing+ Global Football Clearing" width={1280} height={176} className="h-11 w-auto" priority />
           </Link>
@@ -36,7 +36,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
             className="object-cover object-center"
             sizes="58vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#06101c]/97 via-[#0b1d33]/90 to-[#0e8a4f]/58" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#06101c]/97 via-[#0b2646]/90 to-[#3222c2]/58" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_18%,rgba(50,34,194,0.4),transparent_52%)]" />
 
           <div className="relative z-10 flex h-full flex-col justify-between px-12 py-14 xl:px-16">
@@ -99,7 +99,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
               className="pointer-events-none absolute inset-0 hidden lg:block"
               style={{
                 backgroundImage:
-                  "radial-gradient(ellipse at 100% 0%, color-mix(in srgb, #0e8a4f 10%, transparent), transparent 40%)",
+                  "radial-gradient(ellipse at 100% 0%, color-mix(in srgb, #3222C2 10%, transparent), transparent 40%)",
               }}
               aria-hidden
             />

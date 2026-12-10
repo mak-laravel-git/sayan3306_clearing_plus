@@ -79,7 +79,7 @@ export function InterestForm({ email }: { email: string }) {
             <Input id="interest-country" name="country" required maxLength={80} autoComplete="country-name" className={inputCls} />
           </Field>
         </div>
-        <Button type="submit" disabled={busy} variant="pill" size="pill-lg" glow className="w-fit px-6 text-[15px] shadow-[0_10px_30px_0_#0e8a4f]">
+        <Button type="submit" disabled={busy} variant="pill" size="pill-lg" glow className="w-fit px-6 text-[15px] shadow-[0_10px_30px_0_#3222C2]">
           Register interest
           <ArrowRight aria-hidden />
         </Button>
