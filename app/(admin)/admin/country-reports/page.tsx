@@ -7,9 +7,11 @@ import { StatGrid } from "@/components/portal-ui/stat-grid"
 import { getCountryReports } from "@/lib/admin/finance"
 import { requirePermission } from "@/lib/auth/dal"
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ period?: string }> }) {
   await requirePermission("registrations.review", "admin")
-  const { rows, totals } = await getCountryReports()
+  const { period } = await searchParams
+  const chosen = ["12m", "ytd", "month"].includes(period ?? "") ? (period as string) : "all"
+  const { rows, totals } = await getCountryReports(chosen)
 
   return (
     <div className="flex flex-col gap-6">
@@ -22,7 +24,7 @@ export default async function Page() {
         <StatCard label="Registration revenue" value={totals.revenue} tone="success" />
       </StatGrid>
 
-      <CountryReportTable rows={rows} />
+      <CountryReportTable rows={rows} period={chosen} />
     </div>
   )
 }

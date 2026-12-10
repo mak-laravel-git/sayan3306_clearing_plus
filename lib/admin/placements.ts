@@ -25,6 +25,7 @@ export type PlacementRow = {
   extends: number | null;
   player: { id: number; name: string | null };
   club: { id: number; name: string | null };
+  country?: string | null;
   contract_value: string;
   fee_minor: number;
   fee: string;

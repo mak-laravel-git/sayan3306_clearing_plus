@@ -32,7 +32,7 @@ function exportCsv(rows: CountryReportRow[]) {
   URL.revokeObjectURL(url)
 }
 
-export function CountryReportTable({ rows }: { rows: CountryReportRow[] }) {
+export function CountryReportTable({ rows, period }: { rows: CountryReportRow[]; period: string }) {
   const router = useRouter()
   const [pending, start] = useTransition()
   const [editing, setEditing] = useState<string | null>(null)
@@ -72,7 +72,7 @@ export function CountryReportTable({ rows }: { rows: CountryReportRow[] }) {
         pageSize={15}
         searchText={(row) => row.country}
         searchPlaceholder="Search country"
-        toolbarEnd={<Button variant="outline" size="sm" onClick={() => exportCsv(rows)}><Download data-icon="inline-start" aria-hidden /> Export CSV</Button>}
+        toolbarEnd={<><div className="w-44"><SelectField value={period} onChange={(value) => router.push(`/admin/country-reports?period=${value || "all"}`)} options={[{ value: "all", label: "All time" }, { value: "12m", label: "Last 12 months" }, { value: "ytd", label: "This year" }, { value: "month", label: "This month" }]} /></div><Button variant="outline" size="sm" onClick={() => exportCsv(rows)}><Download data-icon="inline-start" aria-hidden /> Export CSV</Button></>}
         columns={[
           { key: "country", header: "Country", cell: (row) => <span className="font-medium">{row.country}</span> },
           { key: "status", header: "Status", cell: (row) => <Badge variant={LIGHT[row.light]}>{LIGHT_LABEL[row.light]}</Badge> },

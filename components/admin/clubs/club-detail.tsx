@@ -1,5 +1,6 @@
 "use client";
 
+import { DateField } from "@/components/forms/date-field";
 import { Checkbox } from "@/components/ui/checkbox";
 import { MailPlus, MoreHorizontal, Plus, ShieldCheck } from "lucide-react";
 import Link from "next/link";
@@ -296,6 +297,8 @@ function ContactForm({ club, canManage, pending, run }: { club: AdminClubDetail;
     phone: club.phone ?? "",
     website: club.website ?? "",
     do_not_contact: club.do_not_contact,
+    founding_member: club.founding_member,
+    free_period_ends_at: club.free_period_ends_at ?? "",
   });
   const waiting = club.status === "pre_registered";
   const set = (key: keyof typeof values) => (event: React.ChangeEvent<HTMLInputElement>) => setValues((current) => ({ ...current, [key]: event.target.value }));
@@ -314,6 +317,8 @@ function ContactForm({ club, canManage, pending, run }: { club: AdminClubDetail;
             phone: clean(values.phone),
             website: clean(values.website),
             do_not_contact: values.do_not_contact,
+            founding_member: values.founding_member,
+            free_period_ends_at: values.founding_member && values.free_period_ends_at ? values.free_period_ends_at : null,
           }),
         );
       }}
@@ -354,6 +359,19 @@ function ContactForm({ club, canManage, pending, run }: { club: AdminClubDetail;
         <Checkbox checked={values.do_not_contact} disabled={!canManage} onCheckedChange={(checked) => setValues((current) => ({ ...current, do_not_contact: checked === true }))} />
         Do not contact this club (leaves it out of every batch email)
       </label>
+
+      <div className="grid gap-4 rounded-xl border border-border/70 p-4 sm:grid-cols-2">
+        <label className="flex items-start gap-2 text-sm">
+          <Checkbox className="mt-0.5" checked={values.founding_member} disabled={!canManage} onCheckedChange={(checked) => setValues((current) => ({ ...current, founding_member: checked === true }))} />
+          <span>
+            Founding Club member
+            <span className="block text-xs text-muted-foreground">Players leaving this club pay the Founding Club registration fee.</span>
+          </span>
+        </label>
+        <Labeled id="c-free" label="Free period ends">
+          <DateField id="c-free" value={values.free_period_ends_at} onChange={(value) => setValues((current) => ({ ...current, free_period_ends_at: value }))} disabled={!canManage || !values.founding_member} placeholder="Choose the last free day" />
+        </Labeled>
+      </div>
 
       {canManage ? (
         <Button type="submit" disabled={pending}>

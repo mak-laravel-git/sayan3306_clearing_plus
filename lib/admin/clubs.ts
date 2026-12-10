@@ -46,6 +46,8 @@ export type ClubPatch = {
   phone?: string | null;
   website?: string | null;
   do_not_contact?: boolean;
+  founding_member?: boolean;
+  free_period_ends_at?: string | null;
 };
 
 export async function updateClub(code: string, patch: ClubPatch): Promise<AdminClubDetail> {

@@ -21,6 +21,8 @@ import { LookupField, type LookupItem } from "@/components/forms/lookup-field";
 import { SelectField } from "@/components/forms/select-field";
 import { formatDate } from "@/components/portal-ui/format";
 import { PageHeader } from "@/components/portal-ui/page-header";
+import { CountryFilterBar } from "@/components/admin/country-filter-bar";
+import { downloadCsv } from "@/lib/csv";
 import { Panel } from "@/components/portal-ui/panel";
 import { StatCard } from "@/components/portal-ui/stat-card";
 import { StatGrid } from "@/components/portal-ui/stat-grid";
@@ -59,7 +61,10 @@ function useAct() {
 type Target = { kind: "placement" } | { kind: "extension"; parent: PlacementRow };
 
 /** Placements: the fee comes from the TOTAL value of the contract, never the first year. */
-export function PlacementsScreen({ placements, defaultDays }: { placements: PlacementRow[]; defaultDays: number }) {
+export function PlacementsScreen({ placements: allPlacements, defaultDays }: { placements: PlacementRow[]; defaultDays: number }) {
+  const [country, setCountry] = useState("all");
+  const placements = country === "all" ? allPlacements : allPlacements.filter((row) => row.country === country);
+  const countries = [...new Set(allPlacements.map((row) => row.country).filter((c): c is string => !!c))].sort();
   const { act, pending } = useAct();
   const [target, setTarget] = useState<Target | null>(null);
   const [form, setForm] = useState({ value: "", start: "", end: "", salary: "", period: "annual", signing: "" });
@@ -148,6 +153,7 @@ export function PlacementsScreen({ placements, defaultDays }: { placements: Plac
       </StatGrid>
 
       <Panel title="Placements and extensions" flush>
+        <CountryFilterBar countries={countries} value={country} onChange={setCountry} onExport={() => downloadCsv("placements.csv", ["Player", "Club", "Country", "Contract value", "Fee"], placements.map((row) => [row.player.name, row.club.name, row.country, row.contract_value, row.fee]))} />
         <Table>
           <TableHeader>
             <TableRow>

@@ -24,6 +24,8 @@ export type DatePickerProps = {
   disabled?: Matcher | Matcher[];
   startMonth?: Date;
   endMonth?: Date;
+  /** The month the calendar opens on when nothing is chosen yet; defaults to the end month. */
+  defaultMonth?: Date;
   /** Quick picks under the calendar; a preset matching `disabled` is disabled too. */
   presets?: DatePickerPreset[];
   className?: string;
@@ -37,6 +39,7 @@ export function DatePicker({
   disabled,
   startMonth,
   endMonth,
+  defaultMonth,
   presets,
   className,
 }: DatePickerProps) {
@@ -58,14 +61,14 @@ export function DatePicker({
           className={cn("w-full justify-start font-normal data-[empty=true]:text-muted-foreground", className)}
         >
           <CalendarIcon data-icon="inline-start" />
-          {value ? format(value, "PPP") : <span>{placeholder}</span>}
+          {value ? format(value, "d MMMM yyyy") : <span>{placeholder}</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto overflow-hidden p-0" align="start">
         <Calendar
           mode="single"
           selected={value}
-          defaultMonth={value ?? endMonth}
+          defaultMonth={value ?? defaultMonth ?? endMonth}
           captionLayout="dropdown"
           startMonth={startMonth}
           endMonth={endMonth}

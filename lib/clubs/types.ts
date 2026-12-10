@@ -142,6 +142,7 @@ export type AdminClub = {
 };
 
 export type AdminClubDetail = AdminClub & {
+  free_period_ends_at: string | null;
   allowed_email_domains: string[];
   terms_accepted_at: string | null;
   league_fee_minor: number | null;

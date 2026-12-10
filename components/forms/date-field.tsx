@@ -18,9 +18,14 @@ type DateFieldProps = Omit<DatePickerProps, "value" | "onChange"> & {
 
 /** DatePicker for forms that keep the day as a `YYYY-MM-DD` string; replaces `<input type="date">`. */
 export function DateField({ value, onChange, startMonth = new Date(2000, 0), endMonth = new Date(2100, 11), ...props }: DateFieldProps) {
+  // Open on this month, not on the last month the calendar allows, unless today is out of range (a date of birth, a past release).
+  const today = new Date()
+  const defaultMonth = today >= startMonth && today <= endMonth ? today : undefined
+
   return (
     <DatePicker
       {...props}
+      defaultMonth={props.defaultMonth ?? defaultMonth}
       value={parse(value)}
       startMonth={startMonth}
       endMonth={endMonth}

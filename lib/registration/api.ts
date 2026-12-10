@@ -149,6 +149,7 @@ export type AdminRegistrationRow = {
   status: RegistrationStatus;
   status_label: string;
   player: { id: number; name: string; email: string };
+  country?: string | null;
   releasing_club: string | null;
   fee: string | null;
   payment_status: string | null;

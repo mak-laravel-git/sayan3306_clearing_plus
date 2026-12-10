@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { approveAction, rejectAction, requestChangesAction, retryRefundAction } from "@/app/(admin)/admin/player-registrations/actions";
+import { CountryFilterBar } from "@/components/admin/country-filter-bar";
 import { Panel } from "@/components/portal-ui/panel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,13 +14,17 @@ import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import type { ActionResult } from "@/lib/actions/result";
+import { downloadCsv } from "@/lib/csv";
 import type { AdminRegistrationRow } from "@/lib/registration/api";
 
 const VARIANT = { submitted: "warning", changes_requested: "warning", approved: "success", rejected: "destructive", draft: "secondary", awaiting_payment: "secondary", expired: "secondary" } as const;
 
 type Decision = { row: AdminRegistrationRow; kind: "changes" | "reject" };
 
-export function RegistrationsReview({ rows }: { rows: AdminRegistrationRow[] }) {
+export function RegistrationsReview({ rows: allRows }: { rows: AdminRegistrationRow[] }) {
+  const [country, setCountry] = useState("all");
+  const rows = country === "all" ? allRows : allRows.filter((row) => row.country === country);
+  const countries = [...new Set(allRows.map((row) => row.country).filter((c): c is string => !!c))].sort();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [decision, setDecision] = useState<Decision | null>(null);
@@ -49,6 +54,7 @@ export function RegistrationsReview({ rows }: { rows: AdminRegistrationRow[] }) 
 
   return (
     <Panel title="Review queue" description="Oldest submissions first. Rejecting refunds the fee in full." flush>
+      <CountryFilterBar countries={countries} value={country} onChange={setCountry} onExport={() => downloadCsv("registrations.csv", ["Player", "Email", "Country", "Releasing club", "Fee", "Status"], rows.map((row) => [row.player.name, row.player.email, row.country, row.releasing_club, row.fee, row.status_label]))} />
       <Table>
         <TableHeader>
           <TableRow>

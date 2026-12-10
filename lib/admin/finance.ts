@@ -7,6 +7,7 @@ export type PaymentLine = {
   kind: string;
   payer: string;
   player: string | null;
+  country: string | null;
   method: string;
   reference: string | null;
   status: "paid" | "pending" | "failed" | "cancelled" | "refunded";
@@ -37,8 +38,8 @@ export function gbp(minor: number): string {
 
 export type CountryReportRow = { country: string; light: "green" | "amber" | "blue" | "grey"; status: string; national_manager: string | null; target_percent: number | null; clubs: number; active_clubs: number; activation_percent: number; players: number; revenue_minor: number; revenue: string };
 
-export const getCountryReports = () =>
-  authedRequest<{ rows: CountryReportRow[]; totals: { countries: number; players: number; active_clubs: number; revenue: string } }>("get", "/admin/country-reports");
+export const getCountryReports = (period = "all") =>
+  authedRequest<{ rows: CountryReportRow[]; totals: { countries: number; players: number; active_clubs: number; revenue: string } }>("get", `/admin/country-reports?period=${encodeURIComponent(period)}`);
 
 export const saveCountrySetting = (country: string, body: { status: string; national_manager: string | null; target_percent: number | null }) =>
   authedRequest<unknown>("put", `/admin/country-reports/${encodeURIComponent(country)}`, body);
