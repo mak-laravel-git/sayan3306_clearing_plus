@@ -184,6 +184,12 @@ const adminGroups: { label: string; items: Item[] }[] = [
         permission: "safeguarding.manage",
       },
       {
+        title: "Flagged Messages",
+        href: "/admin/flagged-messages",
+        icon: Flag,
+        permission: "safeguarding.manage",
+      },
+      {
         title: "Register Interest",
         href: "/admin/register-interest",
         icon: Inbox,

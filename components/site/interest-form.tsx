@@ -17,16 +17,36 @@ const roles = ["Player", "Parent or guardian", "Club", "Employer", "Grassroots c
 export function InterestForm({ email }: { email: string }) {
   const [role, setRole] = useState(roles[0])
   const [sent, setSent] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const name = String(data.get("name") ?? "").trim()
-    const from = String(data.get("email") ?? "").trim()
-    const country = String(data.get("country") ?? "").trim()
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${from}\nRole: ${role}\nCountry: ${country}`)
-    setSent(true)
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent("Register interest")}&body=${body}`
+    const form = event.currentTarget
+    const data = new FormData(form)
+    setError(null)
+    setBusy(true)
+
+    try {
+      const response = await fetch("/api/interest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: data.get("name"), email: data.get("email"), role, country: data.get("country") }),
+      })
+
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as { message?: string } | null
+        setError(payload?.message ?? `We could not save that. Please email ${email}.`)
+        return
+      }
+
+      form.reset()
+      setSent(true)
+    } catch {
+      setError(`We could not save that. Please email ${email}.`)
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -59,10 +79,11 @@ export function InterestForm({ email }: { email: string }) {
             <Input id="interest-country" name="country" required maxLength={80} autoComplete="country-name" className={inputCls} />
           </Field>
         </div>
-        <Button type="submit" variant="pill" size="pill-lg" glow className="w-fit px-6 text-[15px] shadow-[0_10px_30px_0_#3222C2]">
+        <Button type="submit" disabled={busy} variant="pill" size="pill-lg" glow className="w-fit px-6 text-[15px] shadow-[0_10px_30px_0_#3222C2]">
           Register interest
           <ArrowRight aria-hidden />
         </Button>
+        {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
         {sent ? <p role="status" className="text-sm text-[#45556C]">Thank you. We will be in touch.</p> : null}
       </FieldGroup>
     </form>
