@@ -1,6 +1,6 @@
 /** The ready-made banners. Keys match App\Support\BannerPresets on the API. */
 export const BANNER_PRESETS = [
-  { key: "midnight", label: "Midnight", className: "bg-gradient-to-br from-[#0b2646] via-[#1b2a6b] to-[#3222c2]" },
+  { key: "midnight", label: "Midnight", className: "bg-gradient-to-br from-[#0b1d33] via-[#1b2a6b] to-[#0e8a4f]" },
   { key: "pitch", label: "Pitch", className: "bg-gradient-to-br from-[#063b2a] via-[#0f6b45] to-[#2fa36b]" },
   { key: "sunrise", label: "Sunrise", className: "bg-gradient-to-br from-[#7a2d12] via-[#d9541e] to-[#f5a524]" },
   { key: "ocean", label: "Ocean", className: "bg-gradient-to-br from-[#06324a] via-[#0a6a9c] to-[#38b6d8]" },

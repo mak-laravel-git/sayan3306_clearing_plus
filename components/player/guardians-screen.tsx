@@ -271,7 +271,7 @@ export function GuardiansScreen({ overview }: { overview: GuardiansOverview }) {
         <SheetContent className="gap-0 overflow-hidden rounded-3xl p-0 shadow-2xl data-[side=right]:inset-y-3 data-[side=right]:right-3 data-[side=right]:h-[calc(100%-1.5rem)] data-[side=right]:w-[calc(100%-1.5rem)] data-[side=right]:rounded-3xl data-[side=right]:border data-[side=right]:sm:max-w-xl [&>button]:text-white [&>button]:hover:bg-white/15">
           {detail ? (
             <>
-              <SheetHeader className="gap-4 bg-[linear-gradient(135deg,#0e2a52_0%,#3222c2_100%)] p-8 pr-14 text-white">
+              <SheetHeader className="gap-4 bg-[linear-gradient(135deg,#0e2a52_0%,#0e8a4f_100%)] p-8 pr-14 text-white">
                 <div className="flex items-center gap-4">
                   <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white/15 text-xl font-bold ring-1 ring-white/25" aria-hidden>
                     {(detail.name ?? nameFromEmail(detail.email)).split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "?"}

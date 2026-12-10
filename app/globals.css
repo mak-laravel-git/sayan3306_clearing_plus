@@ -138,23 +138,23 @@
   --card-foreground: #0f1419;
   --popover: #ffffff;
   --popover-foreground: #0f1419;
-  --primary: #3222c2;
+  --primary: #0e8a4f;
   --primary-foreground: #ffffff;
-  --secondary: #0b2646;
+  --secondary: #0b1d33;
   --secondary-foreground: #ffffff;
   --muted: #f1f5f9;
   --muted-foreground: #457b9c;
   --accent: #eceff6;
-  --accent-foreground: #0b2646;
+  --accent-foreground: #0b1d33;
   --success: #3ed598;
   --mist: #8ca2bc;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: color-mix(in srgb, #0b2646 12%, transparent);
-  --input: color-mix(in srgb, #0b2646 14%, transparent);
-  --ring: #3222c2;
-  --chart-1: #3222c2;
+  --border: color-mix(in srgb, #0b1d33 12%, transparent);
+  --input: color-mix(in srgb, #0b1d33 14%, transparent);
+  --ring: #0e8a4f;
+  --chart-1: #0e8a4f;
   --chart-2: #3ed598;
-  --chart-3: #0b2646;
+  --chart-3: #0b1d33;
   --chart-4: #8ca2bc;
   --chart-5: #457b9c;
   --score-good: oklch(0.627 0.17 149.214);
@@ -162,14 +162,14 @@
   --score-bad: oklch(0.577 0.245 27.325);
   --radius: 0.75rem;
   /* A dark, floating navigation card: the page stays light, the menu is the one deep surface. */
-  --sidebar: #0b2447;
+  --sidebar: #0b1d33;
   --sidebar-foreground: #c7d3ea;
-  --sidebar-primary: #8b7bff;
+  --sidebar-primary: #3ed598;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: rgb(255 255 255 / 0.08);
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgb(255 255 255 / 0.1);
-  --sidebar-ring: #8b7bff;
+  --sidebar-ring: #3ed598;
 }
 
 
@@ -192,8 +192,8 @@
    * transparent track, navy thumb, primary hover — no arrow buttons.
    */
   :root {
-    --scrollbar-thumb: color-mix(in srgb, var(--secondary) 45%, transparent);
-    --scrollbar-thumb-hover: color-mix(in srgb, var(--primary) 78%, transparent);
+    --scrollbar-thumb: color-mix(in srgb, var(--primary) 55%, transparent);
+    --scrollbar-thumb-hover: var(--primary);
   }
 
   /* Firefox and current Chromium */
@@ -287,10 +287,10 @@
   transform: scaleX(0.06);
   transform-origin: left center;
   background: linear-gradient(90deg,
-      var(--brand-cyan),
-      var(--brand-indigo),
-      var(--brand-purple));
-  box-shadow: 0 0 10px color-mix(in oklab, var(--brand-indigo) 55%, transparent);
+      var(--success),
+      var(--primary),
+      var(--secondary));
+  box-shadow: 0 0 10px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
 .navigation-progress__bar::after {
@@ -327,7 +327,7 @@
   width: 0.38rem;
   height: 0.38rem;
   border-radius: 999px;
-  background: var(--brand-cyan);
+  background: var(--success);
   animation: navigation-pulse 0.8s ease-in-out infinite alternate;
 }
 

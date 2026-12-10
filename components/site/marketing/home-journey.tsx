@@ -28,11 +28,11 @@ export function HomeJourney() {
   return (
     <Section
       tone="transparent"
-      className="relative isolate overflow-hidden bg-[#0B2646] text-white"
+      className="relative isolate overflow-hidden bg-[#0b1d33] text-white"
       innerClassName="relative z-10 max-w-[1280px] px-4 py-16 md:px-8 lg:py-32"
     >
       <div
-        className="pointer-events-none absolute top-10 left-[calc(50%+600px)] -z-10 hidden size-[520px] rounded-full bg-[#3222C2]/[0.32] blur-[103px] lg:block"
+        className="pointer-events-none absolute top-10 left-[calc(50%+600px)] -z-10 hidden size-[520px] rounded-full bg-[#0e8a4f]/[0.32] blur-[103px] lg:block"
         aria-hidden
       />
 

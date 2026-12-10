@@ -244,7 +244,7 @@ export default function RegisterPlayerPage() {
             </p>
           ) : null}
 
-          <Button type="submit" className="h-11 w-full text-sm shadow-[0_10px_30px_-12px_#3222C2CC] sm:col-span-2" disabled={submitting}>
+          <Button type="submit" className="h-11 w-full text-sm shadow-[0_10px_30px_-12px_#0e8a4fCC] sm:col-span-2" disabled={submitting}>
             {submitting ? "Creating account…" : "Create account"}
           </Button>
         </form>

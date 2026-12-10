@@ -69,7 +69,7 @@ export function ContactForm({ email }: { email: string }) {
           <Label htmlFor="contact-message" className={labelCls}>Message <Req /></Label>
           <Textarea id="contact-message" name="message" required maxLength={5000} rows={6} placeholder="Write your message…" className="min-h-[154px] rounded-xl border-[#E2E8F0] bg-white px-3.5 py-3 text-sm placeholder:text-[#94A3B8]" />
         </Field>
-        <Button type="submit" variant="pill" size="pill-lg" glow className="w-fit px-6 text-[15px] shadow-[0_10px_30px_0_#3222C2]">
+        <Button type="submit" variant="pill" size="pill-lg" glow className="w-fit px-6 text-[15px] shadow-[0_10px_30px_0_#0e8a4f]">
           Send message
           <ArrowRight aria-hidden />
         </Button>

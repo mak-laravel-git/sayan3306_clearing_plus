@@ -26,7 +26,7 @@ export function HomeFounding() {
           />
           <div className="relative grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center lg:gap-14">
             <div>
-              <Badge className="h-7 gap-1.5 bg-white px-3 text-[11px]/[16.5px] font-semibold text-[#0B2646]">
+              <Badge className="h-7 gap-1.5 bg-white px-3 text-[11px]/[16.5px] font-semibold text-[#0b1d33]">
                 <Crown className="size-3.5" aria-hidden />
                 {founding.badge}
               </Badge>

@@ -64,7 +64,7 @@ export function CompleteAccountNotice({ userId, waiting, nextLabel, done, total 
     <aside
       role="status"
       aria-live="polite"
-      className="fixed inset-x-3 bottom-3 z-40 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0b2646] via-[#0f1f3d] to-[#3222c2] text-white shadow-2xl shadow-black/30 animate-in fade-in slide-in-from-bottom-4 duration-300 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[22rem] motion-reduce:animate-none"
+      className="fixed inset-x-3 bottom-3 z-40 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0b1d33] via-[#0f1f3d] to-[#0e8a4f] text-white shadow-2xl shadow-black/30 animate-in fade-in slide-in-from-bottom-4 duration-300 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[22rem] motion-reduce:animate-none"
     >
       <button
         type="button"

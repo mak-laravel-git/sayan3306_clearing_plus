@@ -54,7 +54,7 @@ export function MarketingHero({
           className="absolute inset-0 opacity-40"
           style={{
             backgroundImage:
-              "radial-gradient(ellipse at 20% 20%, color-mix(in srgb, #3222C2 35%, transparent), transparent 50%), radial-gradient(ellipse at 80% 70%, color-mix(in srgb, #457B9C 30%, transparent), transparent 45%)",
+              "radial-gradient(ellipse at 20% 20%, color-mix(in srgb, #0e8a4f 35%, transparent), transparent 50%), radial-gradient(ellipse at 80% 70%, color-mix(in srgb, #457B9C 30%, transparent), transparent 45%)",
           }}
           aria-hidden
         />
