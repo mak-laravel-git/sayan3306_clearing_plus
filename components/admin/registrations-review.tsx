@@ -56,7 +56,7 @@ export function RegistrationsReview({ rows }: { rows: AdminRegistrationRow[] }) 
             <TableHead>Releasing club</TableHead>
             <TableHead>Fee</TableHead>
             <TableHead>Status</TableHead>
-            <TableHead className="text-right">Decision</TableHead>
+            <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -101,7 +101,9 @@ export function RegistrationsReview({ rows }: { rows: AdminRegistrationRow[] }) 
                     ) : null}
                     <Button size="sm" variant="destructive" disabled={pending} onClick={() => setDecision({ row, kind: "reject" })}>Reject and refund</Button>
                   </div>
-                ) : null}
+                ) : row.refund_status === "failed" ? null : (
+                  <Button size="sm" variant="outline" onClick={() => router.push(`/admin/player-registrations/${row.id}`)}>Open</Button>
+                )}
               </TableCell>
             </TableRow>
           ))}

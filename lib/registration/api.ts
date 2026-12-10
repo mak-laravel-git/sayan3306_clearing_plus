@@ -177,6 +177,20 @@ export type AdminRegistrationDetail = RegistrationView & {
   document_access_log: { document_id: number; action: string; created_at: string; actor: string | null; type: string }[];
   guardians: { id: number; status: string; name: string | null; email: string; invited_at: string | null; accepted_at: string | null; expires_at: string | null }[];
   payments: { id: number; kind: string; status: string; amount: string; payer: string | null; paid_at: string | null; created_at: string; failure_reason: string | null; cancel_reason: string | null; refund_status: string | null; refunded_at: string | null }[];
+  player_profile: {
+    age: number | null;
+    nationality: string | null;
+    main_position: string | null;
+    secondary_position: string | null;
+    preferred_foot: string | null;
+    height_cm: number | null;
+    playing_style: string | null;
+    availability: string | null;
+    career_history: Record<string, string | number | null>[];
+    honours: string | null;
+    representative_football: string | null;
+    has_photo: boolean;
+  } | null;
   grassroots: { name: string; country: string | null; town_city: string | null; postcode: string | null; contact_name: string | null; contact_email: string | null; club_id: number | null } | null;
   performance: {
     id: number;

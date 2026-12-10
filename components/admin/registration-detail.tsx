@@ -48,7 +48,7 @@ export function RegistrationDetail({ registration }: { registration: AdminRegist
       <PageHeader
         eyebrow="Platform Admin · Player registration"
         title={registration.player.name}
-        description={`${registration.player.email}${registration.player.date_of_birth ? ` · born ${formatDate(registration.player.date_of_birth)}` : ""}`}
+        description={`${registration.player.email}${registration.player.date_of_birth ? ` · born ${formatDate(registration.player.date_of_birth)}${registration.player_profile?.age != null ? ` (age ${registration.player_profile.age})` : ""}` : ""}`}
         actions={
           <>
             {registration.consent_pending ? <Badge variant="warning">Consent pending</Badge> : null}
@@ -80,6 +80,43 @@ export function RegistrationDetail({ registration }: { registration: AdminRegist
           </div>
         </Panel>
       ) : null}
+
+      <Panel title="Player profile" description="Check the photo and details against the documents.">
+        <div className="flex flex-col gap-5 sm:flex-row">
+          {registration.player_profile?.has_photo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- private admin-only image
+            <img src={`/api/admin/registrations/${registration.id}/photo`} alt={`Head and shoulders photo of ${registration.player.name}`} className="size-40 shrink-0 rounded-xl border object-cover" />
+          ) : (
+            <p className="flex size-40 shrink-0 items-center justify-center rounded-xl border border-dashed px-3 text-center text-sm text-muted-foreground">No photo uploaded</p>
+          )}
+          {registration.player_profile ? (
+            <dl className="grid flex-1 gap-2 text-sm sm:grid-cols-2">
+              <Row label="Age" value={registration.player_profile.age != null ? String(registration.player_profile.age) : "-"} />
+              <Row label="Nationality" value={registration.player_profile.nationality ?? "-"} />
+              <Row label="Main position" value={registration.player_profile.main_position ?? "-"} />
+              <Row label="Other position" value={registration.player_profile.secondary_position ?? "-"} />
+              <Row label="Preferred foot" value={registration.player_profile.preferred_foot ? titleCase(registration.player_profile.preferred_foot) : "-"} />
+              <Row label="Height" value={registration.player_profile.height_cm ? `${registration.player_profile.height_cm} cm` : "-"} />
+              <Row label="Availability" value={registration.player_profile.availability ?? "-"} />
+              <Row label="Playing style" value={registration.player_profile.playing_style ?? "-"} />
+              <Row label="Honours" value={registration.player_profile.honours ?? "-"} />
+              <Row label="Representative football" value={registration.player_profile.representative_football ?? "-"} />
+            </dl>
+          ) : (
+            <p className="text-sm text-muted-foreground">The player has not filled in a football profile yet.</p>
+          )}
+        </div>
+        {registration.player_profile && registration.player_profile.career_history.length > 0 ? (
+          <div className="mt-4">
+            <p className="text-sm font-medium">Career history</p>
+            <ul className="mt-2 grid gap-1.5 text-sm">
+              {registration.player_profile.career_history.map((entry, index) => (
+                <li key={index} className="rounded-lg border px-3 py-2">{Object.values(entry).filter((value) => value !== null && value !== "").join(" · ")}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </Panel>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Releasing club">
@@ -233,9 +270,9 @@ export function RegistrationDetail({ registration }: { registration: AdminRegist
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-slate-100 pb-2 last:border-0">
+    <div className="grid grid-cols-[minmax(7rem,9rem)_1fr] items-baseline gap-x-4 border-b border-slate-100 pb-2 last:border-0">
       <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right font-medium">{value}</dd>
+      <dd className="min-w-0 font-medium break-words">{value}</dd>
     </div>
   );
 }
