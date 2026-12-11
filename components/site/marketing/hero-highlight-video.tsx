@@ -34,7 +34,7 @@ export function HeroHighlightVideo({
       >
         <span className="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg">
           <Image src={posterSrc} alt="" fill className="object-cover" sizes="80px" />
-          <span className="absolute inset-0 flex items-center justify-center bg-[#081526]/40">
+          <span className="absolute inset-0 flex items-center justify-center bg-[#0b1d33]/40">
             <Play className="size-4 fill-white text-white" aria-hidden />
           </span>
         </span>

@@ -490,7 +490,7 @@ function ClubStep({ registration }: { registration: RegistrationView }) {
         </div>
 
         {method === "no_official_notification" || saved.no_proof ? (
-          <p role="note" className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900">
+          <p role="note" className="rounded-lg border border-secondary/15 bg-secondary/5 px-3 py-2 text-sm text-secondary">
             That is fine. Many players are released without anything in writing. Our team will check the release with the club, and you can still register.
           </p>
         ) : null}
@@ -592,7 +592,7 @@ function CheckoutReturn({ registration }: { registration: RegistrationView }) {
   if (!waiting) return null;
 
   return (
-    <div role="status" className="flex items-start gap-4 rounded-2xl border border-sky-200 bg-sky-50 p-5 text-sky-900">
+    <div role="status" className="flex items-start gap-4 rounded-2xl border border-secondary/15 bg-secondary/5 p-5 text-secondary">
       <Clock className="mt-0.5 size-4 shrink-0" aria-hidden />
       <div className="text-sm">
         <p className="font-semibold">Confirming your payment…</p>

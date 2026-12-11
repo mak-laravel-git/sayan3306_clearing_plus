@@ -9,7 +9,7 @@ import world from "world-atlas/countries-110m.json"
 
 import type { CountryReportRow } from "@/lib/admin/finance"
 
-const FILL = { green: "#16a34a", amber: "#f59e0b", blue: "#3b82f6", grey: "#e2e8f0" } as const
+const FILL = { green: "#0e8a4f", amber: "#f59e0b", blue: "#7d93ad", grey: "#e2e8f0" } as const
 const LABEL = { green: "Live with a National Manager", amber: "Live, no National Manager", blue: "Targeted", grey: "Not active" } as const
 
 /** World names the atlas spells differently from our directory. */

@@ -15,7 +15,7 @@ export async function GET() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          background: "#0a0a0a",
+          background: "#0b1d33",
           color: "#fafafa",
           padding: "80px",
         }}
@@ -29,7 +29,7 @@ export async function GET() {
               display: "flex",
               fontSize: 36,
               marginTop: 24,
-              color: "#a1a1aa",
+              color: "#3ddc84",
             }}
           >
             {identity.tagline}

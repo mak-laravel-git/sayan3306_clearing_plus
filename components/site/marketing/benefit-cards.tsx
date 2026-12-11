@@ -13,7 +13,7 @@ export function BenefitCards({
           <span className="grid size-11 place-items-center rounded-2xl bg-primary text-white">
             <Icon className="size-5" aria-hidden />
           </span>
-          <h3 className="font-display mt-6 text-lg/7 font-bold text-[#081526]">{title}</h3>
+          <h3 className="font-display mt-6 text-lg/7 font-bold text-[#0b1d33]">{title}</h3>
           <p className="mt-2 text-[15px]/[24.375px] text-[#45556C]">{description}</p>
         </li>
       ))}

@@ -51,7 +51,7 @@ export default async function FoundingClubsPage() {
           <Eyebrow className="text-[11px]/[16.5px] font-bold tracking-[0.2em] before:w-7">
             {foundingClubsPage.benefitsHeading}
           </Eyebrow>
-          <h2 className="font-display mt-4 max-w-3xl text-3xl/[1.03] font-extrabold tracking-[-0.035em] text-[#081526] md:text-5xl/[49.44px]">
+          <h2 className="font-display mt-4 max-w-3xl text-3xl/[1.03] font-extrabold tracking-[-0.035em] text-[#0b1d33] md:text-5xl/[49.44px]">
             Licence credit, Claim credit and a dedicated PPM.
           </h2>
           <div className="mt-12">

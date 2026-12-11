@@ -24,7 +24,7 @@ export function DarkHero({
   className?: string
 }) {
   return (
-    <section className={cn("relative isolate w-full overflow-hidden bg-[#081526] text-white", className)}>
+    <section className={cn("relative isolate w-full overflow-hidden bg-[#0b1d33] text-white", className)}>
       <Image
         src={imageSrc}
         alt=""
@@ -35,9 +35,9 @@ export function DarkHero({
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-[#081526] via-[#081526]/90 to-[#081526]/30"
+        className="absolute inset-0 bg-gradient-to-r from-[#0b1d33] via-[#0b1d33]/90 to-[#0b1d33]/30"
       />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#081526] to-transparent to-50%" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b1d33] to-transparent to-50%" />
       <div className="relative mx-auto w-full max-w-[1280px] px-6 pt-20 pb-16 md:px-8 md:pt-32 lg:pt-44 lg:pb-28">
         {eyebrow ? (
           <Eyebrow className="text-[11px]/[16.5px] font-bold tracking-[0.2em] text-[#8CA2BC] before:w-7">
@@ -106,7 +106,7 @@ export function CtaBanner({
           ) : (
             <div
               aria-hidden
-              className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_100%_0%,rgba(50,34,194,0.45),transparent_55%)]"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_100%_0%,rgba(14,138,79,0.45),transparent_55%)]"
             />
           )}
           <div className="flex flex-col justify-between gap-8 p-8 md:p-14 lg:flex-row lg:items-center lg:gap-8">

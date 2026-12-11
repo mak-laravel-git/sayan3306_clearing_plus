@@ -42,7 +42,7 @@ export function ClaimStepper() {
                 className={cn(
                   "grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold",
                   stage.state === "done" && "bg-primary text-white",
-                  stage.state === "current" && "bg-secondary text-white shadow-[0_0_0_4px_rgba(50,34,194,0.35)]",
+                  stage.state === "current" && "bg-secondary text-white shadow-[0_0_0_4px_rgba(14,138,79,0.35)]",
                   stage.state === "todo" && "bg-[#F1F5F9] text-[#457B9C]",
                 )}
               >
@@ -75,7 +75,7 @@ export function ClaimStepper() {
                   className={cn(
                     "grid size-7 place-items-center rounded-full text-[11px]/[16.5px] font-bold",
                     stage.state === "done" && "bg-primary text-white",
-                    stage.state === "current" && "bg-secondary text-white shadow-[0_0_0_4px_rgba(50,34,194,0.5)]",
+                    stage.state === "current" && "bg-secondary text-white shadow-[0_0_0_4px_rgba(14,138,79,0.5)]",
                     stage.state === "todo" && "bg-[#F1F5F9] text-[#457B9C]",
                   )}
                 >

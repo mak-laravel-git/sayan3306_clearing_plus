@@ -25,7 +25,7 @@ export function PortalWelcomeBanner({
         className,
       )}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(50,34,194,0.35),transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(14,138,79,0.35),transparent_50%)]" />
       <div className="relative flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
           {eyebrow ? <p className="text-xs font-semibold tracking-[0.16em] text-white/60 uppercase">{eyebrow}</p> : null}

@@ -41,7 +41,7 @@ export const SEVERITY_LABELS: Record<AuditSeverity, string> = {
 
 const SEVERITY_TONES: Record<AuditSeverity, string> = {
   info: "border-border/70 bg-muted/40 text-muted-foreground",
-  notice: "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+  notice: "border-secondary/30 bg-secondary/10 text-secondary",
   warning: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
   critical: "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300",
 };

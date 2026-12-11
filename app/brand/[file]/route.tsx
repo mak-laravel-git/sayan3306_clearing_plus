@@ -88,7 +88,7 @@ async function renderIcon(brand: BrandIcons, size: number): Promise<Uint8Array> 
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#111111",
+        background: "#0b1d33",
         color: "#fafafa",
         fontSize: Math.round(size * 0.62),
         fontWeight: 600,

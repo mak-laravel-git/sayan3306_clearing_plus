@@ -49,7 +49,7 @@ export function SiteFooter({ brand }: { brand: BrandLogoModel }) {
   ]
 
   return (
-    <footer className="border-t border-[#8CA2BC]/50 bg-[#081526] text-white">
+    <footer className="border-t border-[#8CA2BC]/50 bg-[#0b1d33] text-white">
       <div className="mx-auto w-full max-w-[1280px] px-6 pt-16 pb-10 md:px-8 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-9 lg:gap-12">
           <div className="lg:col-span-4">

@@ -25,7 +25,7 @@ export function SectionHeading({
       <h2
         className={cn(
           "font-display mt-4 text-4xl/[1.03] font-extrabold tracking-[-0.035em] md:text-5xl",
-          light ? "text-white" : "text-[#081526]",
+          light ? "text-white" : "text-[#0b1d33]",
         )}
       >
         {title}

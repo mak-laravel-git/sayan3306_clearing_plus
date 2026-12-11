@@ -59,11 +59,11 @@ export default async function ContactPage() {
                   <div className="min-w-0">
                     <p className="text-sm/5 font-semibold text-[#62748E]">{label}</p>
                     {href ? (
-                      <a href={href} className="block text-base/6 font-semibold break-words text-[#081526] hover:text-primary">
+                      <a href={href} className="block text-base/6 font-semibold break-words text-[#0b1d33] hover:text-primary">
                         {value}
                       </a>
                     ) : (
-                      <p className="text-base/6 font-semibold text-[#081526]">{value}</p>
+                      <p className="text-base/6 font-semibold text-[#0b1d33]">{value}</p>
                     )}
                   </div>
                 </CardContent>

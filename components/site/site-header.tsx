@@ -55,7 +55,7 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
               <div key={item.href} data-index={index}>
                 <Link
                   href={item.href as Route}
-                  className={cn("inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm/5 font-semibold text-[#081526] outline-none transition-colors hover:bg-primary/5 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40", active && "text-primary")}
+                  className={cn("inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm/5 font-semibold text-[#0b1d33] outline-none transition-colors hover:bg-primary/5 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40", active && "text-primary")}
                   data-active={active}
                 >
                   {item.label}
@@ -68,7 +68,7 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <m.a
             href={jobPlus}
-            className="mr-2 hidden items-center gap-1.5 rounded-full border border-primary px-3 py-1.5 text-[13px]/5 font-semibold text-[#1D3557] transition-colors hover:text-primary xl:inline-flex"
+            className="mr-2 hidden items-center gap-1.5 rounded-full border border-primary px-3 py-1.5 text-[13px]/5 font-semibold text-[#0b1d33] transition-colors hover:text-primary xl:inline-flex"
             rel="noopener"
             target="_blank"
             whileHover={reduce ? undefined : { y: -1 }}
@@ -87,7 +87,7 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
               <Button
                 asChild
                 variant="ghost"
-                className="hidden h-auto rounded-full p-3 text-[13.5px]/5 font-semibold text-[#1D3557] hover:bg-primary/5 hover:text-primary sm:inline-flex"
+                className="hidden h-auto rounded-full p-3 text-[13.5px]/5 font-semibold text-[#0b1d33] hover:bg-primary/5 hover:text-primary sm:inline-flex"
               >
                 <Link href={"/login" as Route}>Log in</Link>
               </Button>
@@ -100,7 +100,7 @@ export function SiteHeader({ brand }: { brand: BrandLogoModel }) {
                 <PillLink
                   href="/register"
                   variant="primary"
-                  className="h-11 min-h-11 gap-1.5 px-4 text-[13px]/5 shadow-[0_10px_30px_-12px_#3222C2CC]"
+                  className="h-11 min-h-11 gap-1.5 px-4 text-[13px]/5 shadow-[0_10px_30px_-12px_#0c8348CC]"
                 >
                   Register
                 </PillLink>

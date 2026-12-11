@@ -36,7 +36,7 @@ export function FaqAccordion({
           >
             <AccordionTrigger
               className={cn(
-                "group/faq items-center py-[22px] text-base/6 font-semibold text-[#081526] hover:no-underline",
+                "group/faq items-center py-[22px] text-base/6 font-semibold text-[#0b1d33] hover:no-underline",
                 "**:data-[slot=accordion-trigger-icon]:hidden",
               )}
             >

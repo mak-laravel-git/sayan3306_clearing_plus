@@ -99,7 +99,7 @@ export function ProfileScreen({ name, avatar, registration }: { name: string; av
       />
 
       <section className="overflow-hidden rounded-2xl border bg-card">
-        <div className="h-24 bg-[linear-gradient(135deg,#0e2a52_0%,#3222c2_100%)]" />
+        <div className="h-24 bg-[linear-gradient(135deg,#0b1d33_0%,#0c8348_100%)]" />
         <div className="flex flex-wrap items-end gap-5 px-6 pb-6">
           <Avatar className="-mt-12 size-24 border-4 border-card shadow-sm">
             {avatar ? <AvatarImage src={avatar} alt={`Photo of ${name}`} /> : null}

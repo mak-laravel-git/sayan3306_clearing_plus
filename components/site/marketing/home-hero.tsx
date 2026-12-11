@@ -25,7 +25,7 @@ export function HomeHero() {
   const [headingStart, headingEnd] = homePage.heading.split(accent)
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#081526] text-white lg:min-h-[919px]">
+    <section className="relative isolate overflow-hidden bg-[#0b1d33] text-white lg:min-h-[919px]">
       <Image
         src="/marketing/hero-stadium-full.jpg"
         alt=""
@@ -35,11 +35,11 @@ export function HomeHero() {
         sizes="100vw"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#081526]/95 via-[#081526]/78 to-[#081526]/45"
+        className="absolute inset-0 bg-gradient-to-r from-[#0b1d33]/95 via-[#0b1d33]/78 to-[#0b1d33]/45"
         aria-hidden
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-[#081526] via-transparent to-[#081526]/40"
+        className="absolute inset-0 bg-gradient-to-t from-[#0b1d33] via-transparent to-[#0b1d33]/40"
         aria-hidden
       />
 
@@ -100,10 +100,10 @@ export function HomeHero() {
                 sizes="474px"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#081526] via-[#081526]/30 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#0b1d33] via-[#0b1d33]/30 to-transparent"
                 aria-hidden
               />
-              <span className="absolute top-4 left-4 rounded-full bg-[#081526]/70 px-2.5 py-1 text-[11px]/[16.5px] font-semibold text-white/80 backdrop-blur-lg">
+              <span className="absolute top-4 left-4 rounded-full bg-[#0b1d33]/70 px-2.5 py-1 text-[11px]/[16.5px] font-semibold text-white/80 backdrop-blur-lg">
                 {profile.badge}
               </span>
               <span className="absolute top-4 right-4 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[11px]/[16.5px] font-bold text-white">
@@ -146,7 +146,7 @@ export function HomeHero() {
               videoType={profile.highlightVideoType}
             />
 
-            <div className="absolute top-20 -left-12 z-10 hidden w-max min-w-[196px] rounded-2xl border border-white/10 bg-[#081526]/90 p-3.5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] backdrop-blur-lg lg:block">
+            <div className="absolute top-20 -left-12 z-10 hidden w-max min-w-[196px] rounded-2xl border border-white/10 bg-[#0b1d33]/90 p-3.5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] backdrop-blur-lg lg:block">
               <p className="text-[10px]/[15px] font-semibold tracking-[0.5px] text-white/45 uppercase">
                 {profile.claimLabel}
               </p>
@@ -168,7 +168,7 @@ export function HomeHero() {
         </ScaleIn>
       </div>
 
-      <div className="relative z-10 border-t border-white/10 bg-[#081526]/60 backdrop-blur-xl lg:absolute lg:inset-x-0 lg:bottom-0">
+      <div className="relative z-10 border-t border-white/10 bg-[#0b1d33]/60 backdrop-blur-xl lg:absolute lg:inset-x-0 lg:bottom-0">
         <ul className="mx-auto grid w-full max-w-[1280px] px-4 sm:grid-cols-2 md:px-8 lg:grid-cols-4">
           {homePage.trustBar.map((item, i) => {
             const Icon = trustIcons[item.icon]

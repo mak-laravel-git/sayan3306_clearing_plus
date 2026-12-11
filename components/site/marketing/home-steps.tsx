@@ -32,7 +32,7 @@ export function HomeSteps() {
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
         <SectionReveal className="lg:col-span-7">
           <Eyebrow>{homePage.stepsEyebrow}</Eyebrow>
-          <h2 className="mt-4 font-display text-4xl/[1.03] font-extrabold tracking-[-0.035em] text-[#081526] md:text-5xl">
+          <h2 className="mt-4 font-display text-4xl/[1.03] font-extrabold tracking-[-0.035em] text-[#0b1d33] md:text-5xl">
             Four steps from release <br className="hidden md:block" />
             to your next club.
           </h2>
@@ -41,7 +41,7 @@ export function HomeSteps() {
           <p className="text-lg/[29.25px] text-[#45556C]">{homePage.stepsIntro}</p>
           <Link
             href={homePage.stepsCta.href as Route}
-            className="mt-5 inline-flex items-center gap-2 text-base/6 font-semibold text-[#081526] hover:underline"
+            className="mt-5 inline-flex items-center gap-2 text-base/6 font-semibold text-[#0b1d33] hover:underline"
           >
             {homePage.stepsCta.label}
             <ArrowRight className="size-4" aria-hidden />
@@ -59,11 +59,11 @@ export function HomeSteps() {
                   <p className="font-display text-5xl/[48px] font-extrabold tracking-[-0.025em] text-primary">
                     {step.step}
                   </p>
-                  <span className="flex size-11 items-center justify-center rounded-2xl bg-[#F5F7FA] text-[#081526]">
+                  <span className="flex size-11 items-center justify-center rounded-2xl bg-[#F5F7FA] text-[#0b1d33]">
                     <Icon className="size-5" aria-hidden />
                   </span>
                 </div>
-                <h3 className="pt-10 font-display text-xl/7 font-bold text-[#081526]">{step.title}</h3>
+                <h3 className="pt-10 font-display text-xl/7 font-bold text-[#0b1d33]">{step.title}</h3>
                 <p className="pt-3 text-[15px]/[24.375px] text-[#457B9C]">{step.description}</p>
               </Card>
             </StaggerItem>

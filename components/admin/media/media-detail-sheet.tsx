@@ -91,7 +91,7 @@ export function MediaDetailSheet({
           <SheetDescription className="flex items-center gap-2">
             <span>{item ? `${item.kind} · ${item.status.replaceAll("_", " ")}` : "Details"}</span>
             {item && (item.kind === "video" || item.kind === "audio") && item.status === "ready" && item.stream_url ? (
-              <Badge className="bg-sky-600 text-white hover:bg-sky-600">HLS</Badge>
+              <Badge className="bg-secondary text-white hover:bg-secondary">HLS</Badge>
             ) : null}
           </SheetDescription>
         </SheetHeader>

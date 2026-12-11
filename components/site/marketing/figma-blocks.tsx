@@ -122,8 +122,8 @@ export function PageHero({
         sizes="100vw"
         className="-z-30 object-cover opacity-40"
       />
-      <div aria-hidden className="absolute inset-0 -z-20 bg-gradient-to-r from-[#081526] via-[#081526]/90 to-[#081526]/30" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081526] to-transparent to-50%" />
+      <div aria-hidden className="absolute inset-0 -z-20 bg-gradient-to-r from-[#0b1d33] via-[#0b1d33]/90 to-[#0b1d33]/30" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b1d33] to-transparent to-50%" />
       <div className="mx-auto w-full max-w-[1280px] px-4 pt-24 pb-16 md:px-8 md:pt-44 md:pb-28">
         <Eyebrow tone="mist">
           {eyebrow}
@@ -238,7 +238,7 @@ export function PrivacyPanels({
           ))}
         </ul>
       </Card>
-      <Card className="gap-0 rounded-[24px] border-0 bg-[#081526] p-7 text-white shadow-none">
+      <Card className="gap-0 rounded-[24px] border-0 bg-[#0b1d33] p-7 text-white shadow-none">
         <h3 className="font-display flex items-center gap-2 text-lg/7 font-bold">
           <HiddenIcon className="size-5 text-muted-foreground" strokeWidth={1.67} aria-hidden />
           {hidden.title}

@@ -93,8 +93,8 @@ function formatSize(size: number) {
 }
 
 const TYPE_BADGE: Record<Preview["kind"], string> = {
-  image: "bg-sky-600 text-white",
-  video: "bg-violet-600 text-white",
+  image: "bg-secondary text-white",
+  video: "bg-secondary text-white",
   audio: "bg-amber-500 text-white",
   pdf: "bg-rose-600 text-white",
   document: "bg-emerald-700 text-white",

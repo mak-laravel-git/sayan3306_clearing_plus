@@ -83,11 +83,11 @@ export default async function AboutPage() {
         />
         <div
           aria-hidden
-          className="absolute inset-0 -z-20 bg-gradient-to-r from-[#081526] via-[#081526]/90 to-[#081526]/30"
+          className="absolute inset-0 -z-20 bg-gradient-to-r from-[#0b1d33] via-[#0b1d33]/90 to-[#0b1d33]/30"
         />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081526] to-transparent to-50%"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b1d33] to-transparent to-50%"
         />
         <Container size="figma" className="py-20 md:pt-44 md:pb-28">
           <Eyebrow size="figma" tone="mist">
@@ -118,7 +118,7 @@ export default async function AboutPage() {
         <Container size="figma" className="py-16 md:py-28">
           <div className="max-w-3xl">
             <Eyebrow size="figma">Our values</Eyebrow>
-            <h2 className={`${h2} mt-4 text-[#081526]`}>{aboutPage.valuesHeading}</h2>
+            <h2 className={`${h2} mt-4 text-[#0b1d33]`}>{aboutPage.valuesHeading}</h2>
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {aboutPage.values.map((item, index) => {
@@ -132,7 +132,7 @@ export default async function AboutPage() {
                     <span className="flex size-11 items-center justify-center rounded-2xl bg-primary text-white">
                       <Icon className="size-5" aria-hidden />
                     </span>
-                    <h3 className="font-display mt-6 text-lg/7 font-bold text-[#081526]">
+                    <h3 className="font-display mt-6 text-lg/7 font-bold text-[#0b1d33]">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-[15px]/6 text-[#45556C]">{item.description}</p>

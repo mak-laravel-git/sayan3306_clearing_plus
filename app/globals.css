@@ -16,6 +16,9 @@
     "Courier New", monospace;
   --font-heading: var(--font-display);
   --color-success: var(--success);
+  --color-brand-green: var(--brand-green);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-mint: var(--brand-mint);
   --color-mist: var(--mist);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -131,45 +134,48 @@
 }
 
 :root {
-  /* Brand (Figma paint styles): Primary plus, Primary, Secondary, Accent, Font 2nd, BG, text. */
+  /* Brand: the Clearing+ logo green and navy. White on --primary is AA (4.8:1); --brand-green is the exact logo colour for large shapes and icons. */
+  --brand-green: #0e8a4f;
+  --brand-navy: #0b1d33;
+  --brand-mint: #3ddc84;
   --background: #f8f6f3;
   --foreground: #0f1419;
   --card: #ffffff;
   --card-foreground: #0f1419;
   --popover: #ffffff;
   --popover-foreground: #0f1419;
-  --primary: #3222c2;
+  --primary: #0c8348;
   --primary-foreground: #ffffff;
-  --secondary: #0b2646;
+  --secondary: #0b1d33;
   --secondary-foreground: #ffffff;
   --muted: #f1f5f9;
   --muted-foreground: #457b9c;
-  --accent: #eceff6;
-  --accent-foreground: #0b2646;
-  --success: #3ed598;
+  --accent: #e8f3ed;
+  --accent-foreground: #0b1d33;
+  --success: #0e8a4f;
   --mist: #8ca2bc;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: color-mix(in srgb, #0b2646 12%, transparent);
-  --input: color-mix(in srgb, #0b2646 14%, transparent);
-  --ring: #3222c2;
-  --chart-1: #3222c2;
-  --chart-2: #3ed598;
-  --chart-3: #0b2646;
-  --chart-4: #8ca2bc;
-  --chart-5: #457b9c;
+  --border: color-mix(in srgb, #0b1d33 12%, transparent);
+  --input: color-mix(in srgb, #0b1d33 14%, transparent);
+  --ring: #0c8348;
+  --chart-1: #0e8a4f;
+  --chart-2: #0b1d33;
+  --chart-3: #8ca2bc;
+  --chart-4: #457b9c;
+  --chart-5: #3ddc84;
   --score-good: oklch(0.627 0.17 149.214);
   --score-warn: oklch(0.769 0.165 70.08);
   --score-bad: oklch(0.577 0.245 27.325);
   --radius: 0.75rem;
   /* A dark, floating navigation card: the page stays light, the menu is the one deep surface. */
-  --sidebar: #0b2447;
+  --sidebar: #0b1d33;
   --sidebar-foreground: #c7d3ea;
-  --sidebar-primary: #8b7bff;
-  --sidebar-primary-foreground: #ffffff;
+  --sidebar-primary: #3ddc84;
+  --sidebar-primary-foreground: #0b1d33;
   --sidebar-accent: rgb(255 255 255 / 0.08);
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgb(255 255 255 / 0.1);
-  --sidebar-ring: #8b7bff;
+  --sidebar-ring: #3ddc84;
 }
 
 

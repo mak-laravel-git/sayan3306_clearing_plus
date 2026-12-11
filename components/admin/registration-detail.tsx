@@ -129,7 +129,7 @@ export function RegistrationDetail({ registration }: { registration: AdminRegist
             <Row label="Fee" value={registration.fee ? `${registration.fee.amount} · ${registration.fee.reason_label}` : "-"} />
           </dl>
           {registration.releasing_club.no_proof ? (
-            <p className="mt-3 rounded-lg bg-sky-50 px-3 py-2 text-sm text-sky-900">No release evidence was provided. Check the release with the club.</p>
+            <p className="mt-3 rounded-lg bg-secondary/5 px-3 py-2 text-sm text-secondary">No release evidence was provided. Check the release with the club.</p>
           ) : null}
         </Panel>
 

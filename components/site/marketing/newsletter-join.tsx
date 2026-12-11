@@ -45,7 +45,7 @@ export function NewsletterJoin() {
       </div>
       <Button
         type="submit"
-        className="h-11 rounded-xl bg-white px-4 text-sm font-semibold text-[#081526] shadow-[0_10px_30px_-12px_#fff] hover:bg-white/90"
+        className="h-11 rounded-xl bg-white px-4 text-sm font-semibold text-[#0b1d33] shadow-[0_10px_30px_-12px_#fff] hover:bg-white/90"
       >
         Join
       </Button>

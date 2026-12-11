@@ -33,7 +33,7 @@ export function HomeSafety() {
   const { safety } = homePage
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#081526] text-white">
+    <section className="relative isolate overflow-hidden bg-[#0b1d33] text-white">
       <Image
         src="/marketing/safety-stadium.jpg"
         alt=""
@@ -41,7 +41,7 @@ export function HomeSafety() {
         className="-z-20 object-cover object-center"
         sizes="100vw"
       />
-      <div className="absolute inset-0 -z-10 bg-[#081526]/80" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-[#0b1d33]/80" aria-hidden />
 
       <Container
         size="sm"

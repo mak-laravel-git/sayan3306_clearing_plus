@@ -176,7 +176,7 @@ function cardActivity(row: MediaViewRow): { label: string; value: number } | nul
 
 function HlsTag({ className }: { className?: string }) {
   return (
-    <Badge className={cn("bg-sky-600 text-white hover:bg-sky-600", className)}>
+    <Badge className={cn("bg-secondary text-white hover:bg-secondary", className)}>
       HLS
     </Badge>
   );

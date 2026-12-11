@@ -108,7 +108,7 @@ export function LegalArticle({ page, path, seo }: { page: LegalPage; path: strin
                 id={sectionId(section.heading)}
                 className="scroll-mt-28 pt-10 first:pt-0"
               >
-                <h2 className="font-display text-2xl/8 font-extrabold text-[#081526]">
+                <h2 className="font-display text-2xl/8 font-extrabold text-[#0b1d33]">
                   {index + 1}. {section.heading}
                 </h2>
                 {section.paragraphs.map((paragraph) => (

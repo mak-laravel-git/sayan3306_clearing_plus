@@ -49,12 +49,12 @@ const buttonVariants = cva(
       {
         variant: "pill",
         glow: true,
-        className: "shadow-[0_10px_28px_-4px_rgba(50,34,194,0.55),0_0_40px_-8px_rgba(50,34,194,0.45)]",
+        className: "shadow-[0_10px_28px_-4px_rgba(14,138,79,0.55),0_0_40px_-8px_rgba(14,138,79,0.45)]",
       },
       {
         variant: "pill-light",
         glow: true,
-        className: "text-[#081526] shadow-[0_10px_30px_-12px_#fff]",
+        className: "text-[#0b1d33] shadow-[0_10px_30px_-12px_#fff]",
       },
     ],
     defaultVariants: {

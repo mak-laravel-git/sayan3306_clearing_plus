@@ -39,7 +39,7 @@ export function PayScreen({ registrations }: { registrations: GuardianRegistrati
       />
 
       {waiting ? (
-        <div role="status" className="flex items-start gap-4 rounded-2xl border border-sky-200 bg-sky-50 p-5 text-sky-900">
+        <div role="status" className="flex items-start gap-4 rounded-2xl border border-secondary/15 bg-secondary/5 p-5 text-secondary">
           <Clock className="mt-0.5 size-4 shrink-0" aria-hidden />
           <div className="text-sm">
             <p className="font-semibold">Confirming your payment…</p>

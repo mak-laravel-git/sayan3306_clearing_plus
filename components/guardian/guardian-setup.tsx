@@ -159,7 +159,7 @@ function StatusBanner({ setup }: { setup: GuardianSetup }) {
       icon: Hourglass,
       title: "Under review",
       text: `Sent ${formatDate(setup.submitted_at)}. We will email you the outcome. Your documents cannot be changed while we look at them.`,
-      className: "border-sky-200 bg-sky-50 text-sky-900",
+      className: "border-secondary/15 bg-secondary/5 text-secondary",
     },
     verified: {
       icon: ShieldCheck,

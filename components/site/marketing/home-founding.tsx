@@ -26,7 +26,7 @@ export function HomeFounding() {
           />
           <div className="relative grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center lg:gap-14">
             <div>
-              <Badge className="h-7 gap-1.5 bg-white px-3 text-[11px]/[16.5px] font-semibold text-[#0B2646]">
+              <Badge className="h-7 gap-1.5 bg-white px-3 text-[11px]/[16.5px] font-semibold text-[#0b1d33]">
                 <Crown className="size-3.5" aria-hidden />
                 {founding.badge}
               </Badge>
@@ -48,7 +48,7 @@ export function HomeFounding() {
             <ul className="grid gap-4 sm:grid-cols-2">
               {founding.perks.map((perk) => (
                 <li key={perk.title}>
-                  <Card className="h-full gap-0 rounded-2xl border-0 bg-[#081526]/30 p-5 text-white shadow-none ring-0">
+                  <Card className="h-full gap-0 rounded-2xl border-0 bg-[#0b1d33]/30 p-5 text-white shadow-none ring-0">
                     <span className="flex size-6 items-center justify-center rounded-full bg-white text-primary">
                       <Check className="size-3.5" strokeWidth={2.5} aria-hidden />
                     </span>
